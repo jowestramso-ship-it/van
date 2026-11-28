@@ -158,12 +158,23 @@
   bx(WEND, WEND + 62, 0, 80, -1, 0, MT.seat, 40, { cast: false }); bx(WEND, WEND + 62, 0, 80, VW, VW + 1, MT.seat, 40, { cast: false }); bx(WEND, WEND + 62, 78, 80, 0, VW, MT.seat, 40, { cast: false }); bx(WEND, WEND + .5, 52, 80, 0, VW, MT.seat, 40, { cast: false });
   /* ---------- soft LED strip around the ceiling edge ---------- */
   { const y = hw - .5, e = .9;
-    bx(XB + .2, WEND, y, y + .35, e, e + .55, MT.glowSoft, 8, { cast: false }); bx(XB + .2, WEND, y, y + .35, VW - e - .55, VW - e, MT.glowSoft, 8, { cast: false }); bx(XB + e, XB + e + .55, y, y + .35, e, VW - e, MT.glowSoft, 8, { cast: false }); }
+    // the driver side run: on the top front of the wall cabinets when they go up to the ceiling (user, 2026-11-28), else along the wall top
+    if (P.cabToCeil) L.cabs.forEach(c => { const yf = plyU(P.cabDepth) - 1.6; bx(c[0] + .3, c[1] - .3, yf, yf + .5, P.cabDepth, P.cabDepth + .35, MT.glowSoft, 8, { cast: false }); }); else bx(XB + .2, WEND, y, y + .35, e, e + .55, MT.glowSoft, 8, { cast: false });
+    bx(XB + .2, WEND, y, y + .35, VW - e - .55, VW - e, MT.glowSoft, 8, { cast: false }); bx(XB + e, XB + e + .55, y, y + .35, e, VW - e, MT.glowSoft, 8, { cast: false }); }
 
   /* ---------- driver side: couch, closet, dinette, wall cabinets ---------- */
   const handle = (x, y, z, len, vertical, face) => { const h = bx(x - (vertical ? .22 : len / 2), x + (vertical ? .22 : len / 2), y - (vertical ? len / 2 : .22), y + (vertical ? len / 2 : .22), z, z + .55 * face, MT.black, 4, { cast: false }); return h; };
   // wall cabinets (front faces the aisle at z = depth); doors with gaps and pulls
-  L.cabs.forEach((c, i) => bx(c[0], c[1], L.cabBots[i], hw - .05, 0, P.cabDepth, MT.wood, 36));
+  L.cabs.forEach((c, i) => {
+    if (!P.cabToCeil) { bx(c[0], c[1], L.cabBots[i], hw - .05, 0, P.cabDepth, MT.wood, 36); return; }
+    // user, 2026-11-28: the cabinets go all the way up to the plywood ceiling, so the top follows the curve of the roof (taller at the front than at the wall); the shape is drawn across (z) and up (y) and extruded along the wall
+    const cb = L.cabBots[i], sh = new THREE.Shape(); sh.moveTo(0, cb); sh.lineTo(-P.cabDepth, cb);
+    for (let z = P.cabDepth; z >= -.001; z -= 1) sh.lineTo(-z, plyU(Math.max(0, z)) - .03);
+    sh.lineTo(0, plyU(0) - .03); sh.lineTo(0, cb);
+    const g = new THREE.ExtrudeGeometry(sh, { depth: c[1] - c[0], bevelEnabled: false }); g.rotateY(Math.PI / 2); g.translate(c[0], 0, 0);
+    const uv = g.attributes.uv; for (let k = 0; k < uv.count; k++) uv.setXY(k, uv.getX(k) / 36, uv.getY(k) / 36);
+    const m = new THREE.Mesh(g, MT.wood); m.castShadow = true; m.receiveShadow = true; add(m);
+  });
   L.doors.forEach(d => { const dz = P.cabDepth, y0 = d.z0, y1 = d.z1; bx(d.x0 - .2, d.x1 + .2, y0 - .2, y1 + .2, dz - .05, dz + .12, MT.gap, 8, { cast: false }); bx(d.x0, d.x1, y0, y1, dz + .1, dz + .75, MT.woodH, 36); handle((d.x0 + d.x1) / 2, y0 + 1.6, dz + .75, 4, false, 1); });
   // couch: the deck (with its leaf, legs and cushions) is lidG and the frame (back rail on the wall blocks, front rail and posts) is frameG; they are one piece and lift out together.
   // With the gear shelf but no cabinet the base is the old open frame; without the shelf, a solid box.

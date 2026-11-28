@@ -166,10 +166,10 @@ BA(f'<line x1="{X(WIN_GX0+28.625)}" y1="{Y(WIN_GZ1)}" x2="{X(WIN_GX0+28.625)}" y
 BA(f'<text class="th" x="{X((WIN_CX0+WIN_CX1)/2)}" y="{Y(WIN_CZ0+4.4)}" text-anchor="middle" style="fill:#0C447C;font-size:12px;paint-order:stroke;stroke:#fff;stroke-width:3px">Side window cutout {fr16(WIN_CW)} x {fr16(WIN_CH)}, sill {fr8(WIN_CZ0)} in up</text>')
 BA(f'<text class="ts" x="{X((WIN_CX0+WIN_CX1)/2)}" y="{Y(WIN_CZ0+4.4)+15}" text-anchor="middle" style="fill:#0C447C;font-size:10.5px;paint-order:stroke;stroke:#fff;stroke-width:3px">dashed: the glass outside, {fr16(WIN_GW)} x {fr16(WIN_GH)}</text>')
 BG('wallcab','Wall cabinets')
-item(0,74,CAB_BOT_C,CAB_TOP,P,'',None,Y((CAB_BOT_C+CAB_TOP)/2))
-item(89,154,CAB_BOT,CAB_TOP,P,'',None,Y((CAB_BOT+CAB_TOP)/2))
-BA(f'<text class="th" x="{X(37)}" y="{Y(CAB_BOT_C-2.4)}" text-anchor="middle" style="fill:{P};font-size:12px;paint-order:stroke;stroke:#fff;stroke-width:3px">Wall cabinet, 74 long x 14 deep x 8 1/16 tall (66 to 74 1/16 in up)</text>')
-BA(f'<text class="th" x="{X(121.5)}" y="{Y(CAB_BOT-2.4)}" text-anchor="middle" style="fill:{P};font-size:12px;paint-order:stroke;stroke:#fff;stroke-width:3px">Wall cabinet, 65 long x 14 deep x 11 1/16 tall (63 to 74 1/16 in up)</text>')
+item(0,74,CAB_BOT_C,CAB_TOP_F,P,'',None,Y((CAB_BOT_C+CAB_TOP_F)/2))
+item(89,154,CAB_BOT,CAB_TOP_F,P,'',None,Y((CAB_BOT+CAB_TOP_F)/2))
+BA(f'<text class="th" x="{X(37)}" y="{Y(CAB_BOT_C-2.4)}" text-anchor="middle" style="fill:{P};font-size:12px;paint-order:stroke;stroke:#fff;stroke-width:3px">Wall cabinet, 74 long x 14 deep, up to the ceiling: 11 7/16 tall at the front (66 to 77 7/16 in up), 8 13/16 at the wall</text>')
+BA(f'<text class="th" x="{X(121.5)}" y="{Y(CAB_BOT-2.4)}" text-anchor="middle" style="fill:{P};font-size:12px;paint-order:stroke;stroke:#fff;stroke-width:3px">Wall cabinet, 65 long x 14 deep, up to the ceiling: 14 7/16 tall at the front (63 to 77 7/16 in up), 11 13/16 at the wall</text>')
 BG('pockets','Closet door pockets')
 # pockets on the inside of the upper closet door (dashed: they face into the closet): 2 columns x 3 rows
 for _z0,_z1 in ((34.65,41.65),(42.15,49.15),(49.65,56.65)):

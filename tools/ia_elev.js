@@ -104,9 +104,9 @@ function drawDriver(L, V) {
   // wall cabinets
   o.push(GB('wallcab', 'Wall cabinets'));
   L.cabs.forEach((c, ci) => {
-    const cb = L.cabBots[ci];
-    o.push(box(c[0], c[1], cb, L.ceilF, { fill: COL.P, fo: .12, stroke: COL.P, sw: 1.4, rx: 3 }));
-    o.push(LBL(X((c[0] + c[1]) / 2), Y(cb - 2.4), 'Wall cabinet', `${fmt(c[1] - c[0])} long x ${fmt(P.cabDepth)} deep x ${fmt(L.ceilF - cb)} tall (${fmt(cb)} to ${fmt(L.ceilF)} in up)`, { size: 12, fill: COL.P }));
+    const cb = L.cabBots[ci], top = L.cabTopF;   // the front of the cabinet reaches the plywood ceiling, which is higher than at the wall
+    o.push(box(c[0], c[1], cb, top, { fill: COL.P, fo: .12, stroke: COL.P, sw: 1.4, rx: 3 }));
+    o.push(LBL(X((c[0] + c[1]) / 2), Y(cb - 2.4), 'Wall cabinet', `${fmt(c[1] - c[0])} long x ${fmt(P.cabDepth)} deep x ${fmt(top - cb)} tall at the front (${fmt(cb)} to ${fmt(top)} in up)${P.cabToCeil ? `, ${fmt(L.cabTopWall - cb)} at the wall: the top follows the curve of the plywood ceiling` : ''}`, { size: 12, fill: COL.P }));
   });
   o.push(GE());
   // the nook in the wall behind the couch: an opening in the covering from the top edge of S4 to the bottom edge of S6 (S5 is cut away there), over the pans; the back cushion tilts back into it
@@ -673,7 +673,8 @@ function drawCross(L, V) {
   o.push(GB('wallcab', 'Wall cabinets'));
   {
     const bk = P.cabBackIn, yf = bk + P.cabDepth, b0 = Math.max(bk, lean(P.cabBotC)), b1 = Math.max(bk, lean(L.ceilF));
-    o.push(Poly([[xx(b0), yy(P.cabBotC)], [xx(yf), yy(P.cabBotC)], [xx(yf), yy(L.ceilF)], [xx(b1), yy(L.ceilF)]], { fill: '#534AB7', fo: .16, stroke: '#534AB7', sw: 1.6, dash: '5 3' }));
+    const cpts = [[xx(b0), yy(P.cabBotC)], [xx(yf), yy(P.cabBotC)]]; for (let y = yf; y > b1 + .01; y -= 2) cpts.push([xx(y), yy(L.cabTop(y))]); cpts.push([xx(b1), yy(L.cabTop(b1))]);   // the top follows the plywood ceiling
+    o.push(Poly(cpts, { fill: '#534AB7', fo: .16, stroke: '#534AB7', sw: 1.6, dash: '5 3' }));
   }
   o.push(T(xx(P.cabBackIn + P.cabDepth / 2 + 1.5), yy((P.cabBotC + L.ceilF) / 2), 'wall cabinet', { size: 11, fill: '#3C3489' })); o.push(T(xx(P.cabBackIn + P.cabDepth / 2 + 1.5), yy((P.cabBotC + L.ceilF) / 2) + 13, `${fmt(P.cabDepth)} deep`, { size: 10, fill: '#3C3489' }));
   o.push(GE());

@@ -86,6 +86,9 @@ POST_X = (COUCH_X0, SH_DIV - POST)      # two posts (the rear one at the rear en
 # the wall cabinets: the bottom was 61, raised 2 in to 63 (user: 'make the wall cabinets be 2 in higher'); the top stays at the finished ceiling at the wall
 CAB_BOT = 63; CAB_TOP = 74.0625; DOOR_H = 10; DOOR_Z0 = CAB_BOT + .5; DOOR_Z1 = DOOR_Z0 + DOOR_H   # the dinette side cabinet (89 to 154)
 # the cabinet over the couch (0 to 74) is 2 in higher again (user, 2026-11-14: 'Raise the wall cabinets over the couch to 65'), so a seated head clears the taller couch (then 'Move the cabinet to 66 in', 2026-11-27): 8 1/16 tall, doors 8 in
+# the wall cabinets go all the way up to the plywood ceiling (user, 2026-11-28), hung before the slats: the top follows the curve of the roof; heights of the plywood underside 0, 2, 4 ... 14 in out from the wall (the plan's ia_core.js: the roof arc minus the 1/2 in strips and the 3/16 plywood; recompute if the roof numbers change)
+CAB_TOP_PROFILE = [(0, 74.8125), (2, 74.8125), (4, 75.0995), (6, 75.6525), (8, 76.1635), (10, 76.6355), (12, 77.0675), (14, 77.4605)]
+CAB_TOP_W = CAB_TOP_PROFILE[0][1]; CAB_TOP_F = CAB_TOP_PROFILE[-1][1]      # at the wall 74 13/16, at the front 77 7/16
 CAB_BOT_C = 66; DOOR_H_C = 7; DOOR_Z0_C = CAB_BOT_C + .5; DOOR_Z1_C = DOOR_Z0_C + DOOR_H_C
 # the side window over the dinette: Van Windows Direct TL201-SE, driver side forward slider (the numbers of window.py and wtemplate.py)
 WIN_CX0, WIN_CZ0 = 101.75, 39.0       # the cutout's left edge from the back, and its bottom edge up from the floor (centered on the table, sill 1 in over the backrests)

@@ -86,6 +86,7 @@ const PD = [
   { k: 'cabBackIn', g: 'Wall cabinets', l: 'Set a solid back of the cabinets in from the wall (0 = open backs: the sides are cut to follow the leaning wall)', d: 0, s: .5, a: 0, b: 8 },
   { k: 'cabDepth', g: 'Wall cabinets', l: 'Depth', d: 14, s: .5, a: 6, b: 24 },
   { k: 'doorH', g: 'Wall cabinets', l: 'Door height on the dinette side (3 doors a side, widths follow the cabinet; 10 now the cabinets are 2 in shorter)', d: 10, s: .5, a: 6, b: 24 },
+  { k: 'cabToCeil', g: 'Wall cabinets', l: 'The wall cabinets go all the way up to the plywood ceiling, hung before the slats (user, 2026-11-28): their tops and sides are cut to the curve of the roof, so the front is taller than the back, and the slats stop at their fronts (untick for flat tops at the finished ceiling height at the wall)', d: true, t: 'c' },
   { k: 'doorHC', g: 'Wall cabinets', l: 'Door height on the couch side (7: the cabinet over the couch is 8 1/16 tall)', d: 7, s: .5, a: 6, b: 24 },
   { k: 'panW', g: 'Passenger side', l: 'Shower pan length', d: 36, s: .5, a: 20, b: 50 },
   { k: 'panD', g: 'Passenger side', l: 'Shower pan depth', d: 24, s: .5, a: 16, b: 36 },
@@ -615,11 +616,15 @@ function layout(P0) {
     L.roofZ = y => { const d = Math.min(Math.abs(y - P.vanW / 2), c / 2); return zw + (R > 1e8 ? 0 : Math.sqrt(R * R - d * d) - Math.sqrt(R * R - c * c / 4)); };
     L.roofTilt = y => R > 1e8 ? 0 : Math.atan(Math.min(Math.abs(y - P.vanW / 2), c / 2) / Math.sqrt(R * R - Math.pow(Math.min(Math.abs(y - P.vanW / 2), c / 2), 2))) * 180 / Math.PI;
   }
+  // where the plywood ceiling is under the ribs and the strips (the slats go on it, 3/4 thick), and the height of the tops of the wall cabinets: with 'cabToCeil' they reach the plywood, so the top follows the curve of the roof (higher at the front of a 14 in deep cabinet than at the wall)
+  L.plyUnder = y => L.roofZ(y) - (P.blkOn ? P.blkT : 0) - (P.liningOn ? P.plyT : 0);
+  L.cabTop = y => P.cabToCeil && P.liningOn ? L.plyUnder(y) : L.ceilF;
   L.ribs = String(P.ribList || '').split(/[\s,;]+/).map(parseFloat).filter(v => isFinite(v) && v >= 0 && v <= P.ceilLen + 20).sort((a, b) => a - b);
   L.ribBands = L.ribs.map(r => P.ribRef === 'center' ? [r - P.ribW / 2, r + P.ribW / 2] : P.ribRef === 'front' ? [r - P.ribW, r] : [r, r + P.ribW]);
   L.ledgeTot = P.ledgeOff + P.ledgeLen;
   L.lining = P.liningOn ? P.plyT + P.slatT + (P.blkOn ? P.blkT : 0) : 0;   // the furring strips (under the ribs), the plywood and the slats
   L.ceilF = P.ceil - L.lining;
+  L.cabTopWall = L.cabTop(0); L.cabTopF = L.cabTop(P.cabBackIn + P.cabDepth);   // the top of the wall cabinets at the wall and at their front
   L.slatLen = P.slatAuto ? P.ceilLen : P.slatLen;
   L.nSlats = Math.max(0, Math.floor((P.ceilW + P.slatGap) / (P.slatW + P.slatGap)));
   // slat rows across the width (centered), the lights (each row of lights is mounted on the slat nearest its row, centered on it, so every slat still runs the whole length except where a cutout crosses it), and the cutouts
