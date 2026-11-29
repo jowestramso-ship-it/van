@@ -33,6 +33,7 @@ function elevFrame(E, L, title) {
 }
 // wall covering: the sheet joints (sheets run floor to ceiling from the rear edge, 6 in behind the 0 mark), left out below the top of the sliding door opening
 const FURR = [3, 12, 21.25, 30.25, 43.5, 57.25, 66, 76.75];   // center heights of the main furring rails S1 to S8
+const FURR_D = [3, 12, 21.25, 30.25, 43.5, 57.25, 60, 76.75], FURR_DW = [3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 6, 3.5];   // the DRIVER wall as built (user, 2026-11-29: 'S7 is now double wide from 57 to 63', heights up from the floor; S6 stays, the cabinet hangs from S8): the same as HT_D and WID_D in furring.py, so change both. The passenger wall keeps FURR
 const STRIP_W = 3.5;                                           // they are 1x4 laid flat: 3 1/2 wide, 3/4 thick (the window and nook frames are 1x2)
 function wallSeams(E, L, pass) {
   const P = L.P, { xx, yy } = E, o = [];

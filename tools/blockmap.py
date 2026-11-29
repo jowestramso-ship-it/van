@@ -50,10 +50,12 @@ def _map(FD, side):
     a(_t(xx(W / 2), FL + 30, 'inches along the wall from the back mark (6 in in from the rear-door edge)', 10.5, 'middle', '#5F5E5A'))
     # the furring rails S1 to S8 (3 1/2 wide), pale, with the segments each really has
     SEG = FD['SEG_D'] if not flip else FD['SEG_P']
-    for n, h in HT.items():
+    RH = FD['HT'] if flip else FD['HT_D']                     # the driver wall as built: S7 is 57 to 63 up, 6 wide (furring.py)
+    RW = (lambda n: FD['STRIP_W']) if flip else (lambda n: FD['WID_D'][n])
+    for n, h in RH.items():
         for x0, x1 in SEG[n]:
             xa, xb = sorted((xx(x0), xx(x1)))
-            a(_r(xa, yy(h + FD['STRIP_W'] / 2), xb - xa, S * FD['STRIP_W'], STRIP, '#B8975A', 1))
+            a(_r(xa, yy(h + RW(n) / 2), xb - xa, S * RW(n), STRIP, '#B8975A', 1))
         x2 = SEG[n][0][0] + 2 if SEG[n][0][0] > 2 else 2                # the name sits on the first piece (S5 starts after the nook behind the couch)
         a(_t(xx(x2) if not flip else xx(W - 2), yy(h) + 3.5, n, 10, 'middle', '#5A3A00', 700))
     # the wheel well, the window, the sliding door, the nooks

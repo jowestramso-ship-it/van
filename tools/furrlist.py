@@ -7,7 +7,8 @@ exec(open(HERE + '/furring.py').read())
 def dots(d): return ', '.join(f'{v:g}' for v in d)
 def row(tag, i, p):
     n, k, x0, x1, joined, d = p
-    return f'| {tag}{i:02d} | {n}{k} | {fr8(HT[n])} | {fr16(x0)} | {fr16(x1)} | **{fr16(x1 - x0)}** | {"joins its other half" if joined else ""} | {dots(d)} |'
+    h = fr8(HT_D[n]) + ' (57 to 63, 6 wide, as built)' if tag == 'D' and n == 'S7' else fr8(HT[n])      # driver S7 as built (user, 2026-11-29)
+    return f'| {tag}{i:02d} | {n}{k} | {h} | {fr16(x0)} | {fr16(x1)} | **{fr16(x1 - x0)}** | {"joins its other half" if joined else ""} | {dots(d)} |'
 HEAD = '| Cut | Furring rail | Height up | From (in) | To (in) | Length | Joint | Dots (attachment points) within the piece |\n|---|---|---|---|---|---|---|---|'
 drv = [row('D', i + 1, p) for i, p in enumerate(DRV_PIECES)]
 pas = [row('P', i + 1, p) for i, p in enumerate(PASS_PIECES)]
@@ -98,6 +99,7 @@ The wood blocks are the spacers that hold S4, S5, S6, the window frame (J1 to J4
 - **Furring rail to the block:** wood glue or construction adhesive plus one #8 x 1 1/2 in screw through the furring rail into the block.
 - **How many:** {DRV_BLOCKS} on the driver side (S4 {len(AP['S4'])}, S5 {len(AP['S5'])}, S6 {len(AP['S6'])}, {len(FRAME_BLK)} under the window frame, 3 under each of J1 to J4, and {len(NOOK_BLK_D)} under the couch nook frames V5 and V6) and {PASS_BLOCKS} on the passenger side (S4 {len(PAP['S4'])}, S5 {sum(1 for x in PAP['S5'] if 31.25 <= x <= 74.5)} in the middle piece only, S6 {len(PAP['S6'])}, and 3 each under V1, V2 and V3), so **{tot_blocks}**. A 2x4x8 ft stick gives about {BLK_PER_STICK} blocks of 3 1/2 in with a 1/8 in kerf, so **{N_2X4} sticks of 2x4** (with 10 percent spare).
 - **Where each one goes:** one at every dot of those furring rails, drawn as a dark square on the furring maps (diagram A for the driver side, diagram D for the passenger side) with the count printed on each furring rail.
+- **Driver S7 is as built (user, 2026-11-29: "S7 is now double wide from 57 to 63")**: one wide rail from 57 to 63 in up (6 in, not 3 1/2), so it overlaps the top 2 in of S6 (55 1/2 to 59). The piece lengths above are the plan's, and the stick and spacer counts still count it as a 1x4 (what it is made of, and what is under it, were not given). The passenger S7 is as planned, 64 1/4 to 67 3/4.
 - **S7 and S8** only need thin shims at their dots: 1/4 in thick for S7 and 5/8 in for S8 (1 1/2 x 1 1/2 in, cut from plywood), glued the same way: {tot_shims} in all (driver S7 {len(AP['S7'])} and S8 {len(AP['S8'])}, passenger S7 {len(PAP['S7'])} and S8 {len(PAP['S8'])}), drawn as light dashed squares.
 
 ## Things to check before you cut

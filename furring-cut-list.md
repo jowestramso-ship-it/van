@@ -21,8 +21,8 @@ A 154 in wall does not come in one stick, so a furring rail that is longer than 
 | D11 | S6a | 57 1/4 | 0 | 71 1/4 | **71 1/4** | joins its other half | 10, 17.75, 31.25, 44.5, 58.6, 71.31 |
 | D12 | S6b | 57 1/4 | 71 1/4 | 100 1/4 | **29** | joins its other half | 82.94, 98.9 |
 | D13 | S6c | 57 1/4 | 142 15/16 | 154 | **11 1/16** |  | 147 |
-| D14 | S7a | 66 | 0 | 71 1/4 | **71 1/4** | joins its other half | 17.75, 31.25, 44.5, 58.6, 71.31 |
-| D15 | S7b | 66 | 71 1/4 | 154 | **82 3/4** | joins its other half | 82.94, 98.9, 114.94, 127.25, 139.75 |
+| D14 | S7a | 60 (57 to 63, 6 wide, as built) | 0 | 71 1/4 | **71 1/4** | joins its other half | 17.75, 31.25, 44.5, 58.6, 71.31 |
+| D15 | S7b | 60 (57 to 63, 6 wide, as built) | 71 1/4 | 154 | **82 3/4** | joins its other half | 82.94, 98.9, 114.94, 127.25, 139.75 |
 | D16 | S8a | 76 3/4 | 0 | 76 | **76** | joins its other half | 10, 24, 36, 58.6, 76 |
 | D17 | S8b | 76 3/4 | 76 | 154 | **78** | joins its other half | 93, 98.9, 114, 127, 140 |
 
@@ -112,6 +112,7 @@ The wood blocks are the spacers that hold S4, S5, S6, the window frame (J1 to J4
 - **Furring rail to the block:** wood glue or construction adhesive plus one #8 x 1 1/2 in screw through the furring rail into the block.
 - **How many:** 42 on the driver side (S4 12, S5 3, S6 9, 12 under the window frame, 3 under each of J1 to J4, and 6 under the couch nook frames V5 and V6) and 29 on the passenger side (S4 8, S5 4 in the middle piece only, S6 8, and 3 each under V1, V2 and V3), so **71**. A 2x4x8 ft stick gives about 26 blocks of 3 1/2 in with a 1/8 in kerf, so **4 sticks of 2x4** (with 10 percent spare).
 - **Where each one goes:** one at every dot of those furring rails, drawn as a dark square on the furring maps (diagram A for the driver side, diagram D for the passenger side) with the count printed on each furring rail.
+- **Driver S7 is as built (user, 2026-11-29: "S7 is now double wide from 57 to 63")**: one wide rail from 57 to 63 in up (6 in, not 3 1/2), so it overlaps the top 2 in of S6 (55 1/2 to 59). The piece lengths above are the plan's, and the stick and spacer counts still count it as a 1x4 (what it is made of, and what is under it, were not given). The passenger S7 is as planned, 64 1/4 to 67 3/4.
 - **S7 and S8** only need thin shims at their dots: 1/4 in thick for S7 and 5/8 in for S8 (1 1/2 x 1 1/2 in, cut from plywood), glued the same way: 37 in all (driver S7 10 and S8 10, passenger S7 7 and S8 10), drawn as light dashed squares.
 
 ## Things to check before you cut
