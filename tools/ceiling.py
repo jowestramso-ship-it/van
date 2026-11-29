@@ -37,11 +37,24 @@ def _g():
     fan=(13.25,34,14); ac=(49.5,34,14.25)
     cut=[(c[0]-c[2]/2,c[0]+c[2]/2,c[1]-c[2]/2,c[1]+c[2]/2) for c in (fan,ac)]
     ys=[4.5+4*k for k in range(15)]
-    cutn=[0,0]
+    cutn=[0,0]; _need=[0,0,0]   # slat length needed (in), slats that are full length, slats that are only a stub
     LIGHTS=((26.5,58),(95.375,58),(35.875,34),(102.125,34))   # the lights, from the rear doors and across from the driver wall (the same as in the plan's ceiling lights); each slat is cut away LGAP in at its light
     LGAP=3; LD=2.75; LH=2.25
     for y0 in ys:
         parts=[(0,CL)]
+        # the wall cabinets (0 to 74 and 89 to 154 along the wall, 14 deep) and the closet (74 to 89, 25 deep) reach the plywood (user, 2026-11-28 and 29), so a slat stops wherever its near edge is nearer the driver wall than their front: from the rear doors that is 6 to 80, 80 to 95 and 95 to 160
+        _blk=[]
+        if y0<14-1e-6: _blk+=[(6,80),(95,160)]
+        if y0<25-1e-6: _blk+=[(80,95)]
+        for g0,g1 in sorted(_blk):
+            nx=[]
+            for p0,p1 in parts:
+                if g1<=p0 or g0>=p1: nx.append((p0,p1))
+                else:
+                    if g0>p0: nx.append((p0,g0))
+                    if g1<p1: nx.append((g1,p1))
+            parts=nx
+        _need[0]+=sum(p1-p0 for p0,p1 in parts); _need[1]+=(1 if parts==[(0,CL)] else 0); _need[2]+=(1 if parts and parts!=[(0,CL)] and sum(p1-p0 for p0,p1 in parts)<=12 else 0)
         for ci,(x0,x1,ya,yb) in enumerate(cut):
             if y0<yb and y0+3>ya:
                 cutn[ci]+=1
@@ -97,10 +110,10 @@ def _g():
         a(f'<text x="{xx(xt):.1f}" y="{yy(CW)+54:.1f}" text-anchor="middle" style="font-size:11px;font-weight:700;fill:#185FA5">{xt}</text>')
     a(f'<text x="{xx(0)-6:.1f}" y="{yy(CW/2)+4:.1f}" text-anchor="end" style="font-size:11px;fill:#5F5E5A">rear</text><text x="{xx(CL/2):.1f}" y="{yy(0)-6:.1f}" text-anchor="middle" style="font-size:11px;fill:#5F5E5A">driver side wall</text><text x="{xx(CL/2):.1f}" y="{yy(CW)+72:.1f}" text-anchor="middle" style="font-size:11px;fill:#5F5E5A">passenger side wall (inches from the rear doors along the bottom)</text>')
     a('</svg>')
-    return '\n'.join(o), cutn
-_svg,_cutn=_g()
+    return '\n'.join(o), cutn, _need
+_svg,_cutn,_slatneed=_g()
 _rows=[('Plywood','3/16 in','3 sheets of 4 x 8 ft at least (69 sq ft of ceiling: 160 x 62), cut into six pieces: 59 3/4, 68 and 32 1/4 long, each 48 wide, and the same three 14 wide (the two seams across the van are on the middle of rib 3 and rib 5, 59 3/4 and 127 3/4 in from the rear doors, so the steel is under them; the long seam is 51 in across from the driver wall, over CB3; no seam crosses a light hole or an opening)','on the six furring strips under the ribs, screwed up into them about every 8 in (1/2 in pieces of plywood: 5/8 in screws with washers); about 37 lb'),
- ('Slats','3 wide x 3/4 thick x 160 long','15, with 1 in gaps (1 1/2 in left at each side of the 62 in flat part); each one is cut where the fan or the A/C opening crosses it: the fan cuts %d, the A/C cuts %d; and each light cuts a 3 in gap in its slat (4 gaps: two in the slat at 58 across, two in the slat at 34 across)'%(_cutn[0],_cutn[1]),'14 ft stock (8 in waste each); about 72 lb in western red cedar (about 23 lb per cubic foot, pine would be about 90); a board sold as 1 x 4 is 3/4 x 3 1/2, so rip it to 3 in wide'),
+ ('Slats','3 wide x 3/4 thick, 160 long when full','15 rows with 1 in gaps (1 1/2 in left at each side of the 62 in flat part), but the wall cabinets (14 deep) and the closet (25 deep) reach the plywood, so the slats stop at their fronts: %d of them run the full 160 in; the 3 at 16 1/2, 20 1/2 and 24 1/2 in across stop at the closet and are two pieces each, 80 and 65 long; the 3 nearest the driver wall (4 1/2, 8 1/2 and 12 1/2 in across) are only 6 in stubs at the rear doors, before the cabinets start: %d in of slats in all instead of 2400. Each one is cut where the fan or the A/C opening crosses it: the fan cuts %d, the A/C cuts %d; and each light cuts a 3 in gap in its slat (4 gaps: two in the slat at 58 across, two in the slat at 34 across)'%(_slatneed[1],_slatneed[0],_cutn[0],_cutn[1]),'12 sticks of 14 ft stock instead of 15 (the 9 full ones with 8 in waste each, the 3 two-piece ones from one stick each with 23 in left over, which makes the three 6 in stubs); about 57 lb in western red cedar (it was 72 lb with all 15 full length; about 23 lb per cubic foot, pine would be about 71); a board sold as 1 x 4 is 3/4 x 3 1/2, so rip it to 3 in wide'),
  ('Round lights','Acegoo 12 V slim pucks, 2 3/4 in across, 1/2 in thick, in 2 1/4 in holes; 4','over the shower (26 1/2 in from the rear doors) and one over the countertop and sink together (95 3/8), both on the slat at 58 in across from the driver wall, and two in the center row on the slat at 34 in across, at 35 7/8 (36 asked for) and 102 1/8 (around 100 asked for) from the rear doors; no other ceiling lights','centered on a 3 in slat and 2 in clear of the ribs (7/8 in from the hole to the rib edge); the slat is cut away 3 in at each light (the flange 2 3/4 plus 1/8 each side), so the puck clips into the 3/16 plywood alone: its two spring clips cannot reach behind the slat and plywood together (15/16 in); the hole is 2 1/4 in; the face sits about 5/8 in behind the slat faces; the shower one is wet rated; the two in the center row share one switch on the passenger wall just rear of the sink'),
  ('Ceiling furring strips','1/2 thick x 2 1/2 wide, six strips CB1 to CB6, 160 long, each in 3 pieces: 23 1/8, 75 5/8 and 61 1/4 (about 24 lb of 1/2 in plywood, 12 sticks of 8 ft, one 4 x 8 sheet ripped)','they run the whole length of the ceiling, lengthwise, centered across from the driver wall at 4 1/4 (CB1, the driver side trim, its edge on the plywood edge, 3 in from the wall), 14 (CB4), 24 1/4 (CB5, beside the openings), 43 5/8 (CB6, beside the openings), 51 (CB3, under the long plywood seam) and 63 3/4 (CB2, the passenger side trim, its edge on the plywood edge); they clear the fan and A/C frames and the light holes; the joints are on the middle of rib 1 (23 1/8) and rib 4 (98 3/4), so they never meet the plywood seams (the middle of rib 3 and rib 5)','under the bottoms of the steel ribs (so the finished ceiling is 1/2 in lower), each screwed to every rib it crosses with two self-drilling screws about 1 in apart (a piece joined on a rib: each piece takes its own half); the plywood is screwed to them about every 8 in, and the trim (CB1, CB2) is screwed up through the plywood into them; the cables run in the 2 in bays above them, so no gaps are needed'),
  ('Roof fan cutout','14 x 14','centered 13 1/4 in from the rear doors (7 1/4 on the datum of the other diagrams: it spans 6 1/4 to 20 1/4 from the rear doors, 1 1/2 in clear of the roof rib that starts at 21 3/4) and 34 in across from the driver wall, the middle of the van (not over the wet bath, as you decided); the fan unit is 17 3/4 square, so it sits on the roof from 4 3/8 to 22 1/8 from the rear doors','the F36AR fan cutout, 356 x 356 mm (14.02 in, drawn 14 x 14); framed between the roof bows'),

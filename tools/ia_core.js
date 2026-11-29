@@ -87,6 +87,7 @@ const PD = [
   { k: 'cabDepth', g: 'Wall cabinets', l: 'Depth', d: 14, s: .5, a: 6, b: 24 },
   { k: 'doorH', g: 'Wall cabinets', l: 'Door height on the dinette side (3 doors a side, widths follow the cabinet; 10 now the cabinets are 2 in shorter)', d: 10, s: .5, a: 6, b: 24 },
   { k: 'cabToCeil', g: 'Wall cabinets', l: 'The wall cabinets go all the way up to the plywood ceiling, hung before the slats (user, 2026-11-28): their tops and sides are cut to the curve of the roof, so the front is taller than the back, and the slats stop at their fronts (untick for flat tops at the finished ceiling height at the wall)', d: true, t: 'c' },
+  { k: 'closetToCeil', g: 'Closet', l: 'The closet (its door and drawers) goes up to the plywood ceiling too, like the wall cabinets (user, 2026-11-29): its top and sides are cut to the curve of the roof and its door is taller (needs the wall cabinets to ceiling ticked)', d: true, t: 'c' },
   { k: 'doorHC', g: 'Wall cabinets', l: 'Door height on the couch side (7: the cabinet over the couch is 8 1/16 tall)', d: 7, s: .5, a: 6, b: 24 },
   { k: 'panW', g: 'Passenger side', l: 'Shower pan length', d: 36, s: .5, a: 20, b: 50 },
   { k: 'panD', g: 'Passenger side', l: 'Shower pan depth', d: 24, s: .5, a: 16, b: 36 },
@@ -625,6 +626,9 @@ function layout(P0) {
   L.lining = P.liningOn ? P.plyT + P.slatT + (P.blkOn ? P.blkT : 0) : 0;   // the furring strips (under the ribs), the plywood and the slats
   L.ceilF = P.ceil - L.lining;
   L.cabTopWall = L.cabTop(0); L.cabTopF = L.cabTop(P.cabBackIn + P.cabDepth);   // the top of the wall cabinets at the wall and at their front
+  // the closet goes up to the plywood too (user, 2026-11-29: 'the closet drawers will go up to the ceiling too'): 25 deep, so its front is higher than the cabinets' fronts; its one door goes up with it
+  L.closetUp = !!(P.cabToCeil && P.closetToCeil && P.closetOn && P.liningOn);
+  L.closetTopWall = L.closetUp ? L.cabTop(0) : L.ceilF; L.closetTopF = L.closetUp ? L.cabTop(P.closetD) : L.ceilF; L.cloDoorTop = L.closetTopF - .25;
   L.slatLen = P.slatAuto ? P.ceilLen : P.slatLen;
   L.nSlats = Math.max(0, Math.floor((P.ceilW + P.slatGap) / (P.slatW + P.slatGap)));
   // slat rows across the width (centered), the lights (each row of lights is mounted on the slat nearest its row, centered on it, so every slat still runs the whole length except where a cutout crosses it), and the cutouts
@@ -658,6 +662,16 @@ function layout(P0) {
     L.slatsCut = c => L.slatY.filter((sy, k) => !L.slatOut.has(k) && sy < c.y + c.w / 2 && sy + P.slatW > c.y - c.w / 2).length;
     // the slat is cut away at each light (the puck clips into the plywood alone; the slat and the plywood together, 15/16 in, are too thick for its clips): the x ranges, from the rear-door edge, by slat
     L.lightCuts = k => L.lights.filter(l => l.k === k).map(l => [l.x - P.lightGap / 2, l.x + P.lightGap / 2]);
+    // the slats stop at the wall cabinets and the closet, which reach the plywood (user, 2026-11-28 and 29): slat k is blocked, from the rear-door edge (the plan's numbers + 6), wherever its near edge is nearer the driver wall than the front of the cabinet or the closet standing there
+    L.slatBlocks = k => {
+      const sy = L.slatY[k], b = []; if (!P.liningOn || sy === undefined) return b;
+      const add = (x0, x1, front) => { if (sy < front - 1e-6) b.push([x0 + 6, x1 + 6]); };
+      if (P.cabToCeil) L.cabs.forEach(c => add(c[0], c[1], P.cabBackIn + P.cabDepth)); if (L.closetUp) add(L.c0, L.c1, P.closetD);
+      b.sort((p, q) => p[0] - q[0]); const m = []; b.forEach(r => { if (m.length && r[0] <= m[m.length - 1][1] + 1e-6) m[m.length - 1][1] = Math.max(m[m.length - 1][1], r[1]); else m.push(r.slice()); }); return m;
+    };
+    L.slatSegs = k => { let parts = [[0, P.ceilLen]]; L.slatBlocks(k).forEach(([e0, e1]) => { const nx = []; parts.forEach(([p0, p1]) => { if (e1 <= p0 || e0 >= p1) nx.push([p0, p1]); else { if (e0 > p0) nx.push([p0, e0]); if (e1 < p1) nx.push([e1, p1]); } }); parts = nx; }); return parts.filter(p => p[1] - p[0] > .01); };
+    L.slatNeed = 0; L.slatFull = 0; L.slatCutDown = 0; L.slatNone = 0; L.slatStubs = 0;   // the slats wanted: in all (in), full length, shortened by the cabinets, none left
+    L.slatY.forEach((sy, k) => { if (L.slatOut.has(k)) return; const sg = L.slatSegs(k), t = sg.reduce((s, p) => s + p[1] - p[0], 0); L.slatNeed += t; if (!L.slatBlocks(k).length) L.slatFull++; else if (t > .01) { L.slatCutDown++; if (t <= 12) L.slatStubs++; } else L.slatNone++; });
     // plywood seams across the van: each lands on the middle of a roof rib, so the steel is under it and the seam needs no blocking (cut from 4 x 8 ft sheets, so no piece is longer than 96 in): the farthest rib middle within 96 in of the last seam;
     // 59 3/4 and 127 3/4 with the five ribs measured (pieces 59 3/4, 68 and 32 1/4; from the rear doors the first seam fell at 96, across the countertop light's hole). With no usable rib it falls back to 96 in steps from the cab wall.
     L.plyX = [];

@@ -104,6 +104,7 @@
     D.L.slatY.forEach((sy, k) => {
       const zc = sy + P.slatW / 2, yb = fin(zc), yt = plyU(zc), sl = (fin(zc + 1) - fin(zc - 1)) / 2, cuts = [];
       [L.fan, L.ac].forEach((c, ci) => { const off = ci ? 3.125 : 0; if (zc + P.slatW / 2 > c.y - c.w / 2 && zc - P.slatW / 2 < c.y + c.w / 2) cuts.push([c.x - c.w / 2 - 6, c.x + c.w / 2 - 6]); });
+      (D.L.slatBlk[k] || []).forEach(b => cuts.push([b[0] - 6, b[1] - 6]));   // the slat stops at the wall cabinets and the closet, which reach the plywood
       L.lights.forEach(l => { if (l.k === k) cuts.push([l.x - P.lightGap / 2 - 6, l.x + P.lightGap / 2 - 6]); });   // the slat is cut away at each light: the puck clips into the plywood alone
       cuts.sort((a, b) => a[0] - b[0]); let x = XB; const segs = [];
       cuts.forEach(c => { if (c[0] > x) segs.push([x, c[0]]); x = Math.max(x, c[1]); }); if (x < XE) segs.push([x, XE]);
@@ -165,16 +166,16 @@
   /* ---------- driver side: couch, closet, dinette, wall cabinets ---------- */
   const handle = (x, y, z, len, vertical, face) => { const h = bx(x - (vertical ? .22 : len / 2), x + (vertical ? .22 : len / 2), y - (vertical ? len / 2 : .22), y + (vertical ? len / 2 : .22), z, z + .55 * face, MT.black, 4, { cast: false }); return h; };
   // wall cabinets (front faces the aisle at z = depth); doors with gaps and pulls
-  L.cabs.forEach((c, i) => {
-    if (!P.cabToCeil) { bx(c[0], c[1], L.cabBots[i], hw - .05, 0, P.cabDepth, MT.wood, 36); return; }
-    // user, 2026-11-28: the cabinets go all the way up to the plywood ceiling, so the top follows the curve of the roof (taller at the front than at the wall); the shape is drawn across (z) and up (y) and extruded along the wall
-    const cb = L.cabBots[i], sh = new THREE.Shape(); sh.moveTo(0, cb); sh.lineTo(-P.cabDepth, cb);
-    for (let z = P.cabDepth; z >= -.001; z -= 1) sh.lineTo(-z, plyU(Math.max(0, z)) - .03);
-    sh.lineTo(0, plyU(0) - .03); sh.lineTo(0, cb);
-    const g = new THREE.ExtrudeGeometry(sh, { depth: c[1] - c[0], bevelEnabled: false }); g.rotateY(Math.PI / 2); g.translate(c[0], 0, 0);
+  // a box that goes all the way up to the plywood ceiling (user, 2026-11-28 and 29: the wall cabinets and the closet): its top follows the curve of the roof, so the front is taller than the back; the shape is drawn across (z) and up (y) and extruded along the wall
+  const ceilBox = (x0, x1, yBot, depth, mat) => {
+    const sh = new THREE.Shape(); sh.moveTo(0, yBot); sh.lineTo(-depth, yBot);
+    for (let z = depth; z >= -.001; z -= 1) sh.lineTo(-z, plyU(Math.max(0, z)) - .03);
+    sh.lineTo(0, plyU(0) - .03); sh.lineTo(0, yBot);
+    const g = new THREE.ExtrudeGeometry(sh, { depth: x1 - x0, bevelEnabled: false }); g.rotateY(Math.PI / 2); g.translate(x0, 0, 0);
     const uv = g.attributes.uv; for (let k = 0; k < uv.count; k++) uv.setXY(k, uv.getX(k) / 36, uv.getY(k) / 36);
-    const m = new THREE.Mesh(g, MT.wood); m.castShadow = true; m.receiveShadow = true; add(m);
-  });
+    const m = new THREE.Mesh(g, mat); m.castShadow = true; m.receiveShadow = true; return add(m);
+  };
+  L.cabs.forEach((c, i) => { if (P.cabToCeil) ceilBox(c[0], c[1], L.cabBots[i], P.cabDepth, MT.wood); else bx(c[0], c[1], L.cabBots[i], hw - .05, 0, P.cabDepth, MT.wood, 36); });
   L.doors.forEach(d => { const dz = P.cabDepth, y0 = d.z0, y1 = d.z1; bx(d.x0 - .2, d.x1 + .2, y0 - .2, y1 + .2, dz - .05, dz + .12, MT.gap, 8, { cast: false }); bx(d.x0, d.x1, y0, y1, dz + .1, dz + .75, MT.woodH, 36); handle((d.x0 + d.x1) / 2, y0 + 1.6, dz + .75, 4, false, 1); });
   // couch: the deck (with its leaf, legs and cushions) is lidG and the frame (back rail on the wall blocks, front rail and posts) is frameG; they are one piece and lift out together.
   // With the gear shelf but no cabinet the base is the old open frame; without the shelf, a solid box.
@@ -324,9 +325,9 @@
   }
   // closet
   const cEnd = L.c1 - (L.walls.some(w => w.id === 'W1') ? P.fwT : 0);   // the closet's cab-side panel is the wall the rear bench leans on
-  bx(L.c0, cEnd, 0, L.ceilF, 0, P.closetD, MT.wood, 36);
+  if (L.closetUp) ceilBox(L.c0, cEnd, 0, P.closetD, MT.wood); else bx(L.c0, cEnd, 0, L.ceilF, 0, P.closetD, MT.wood, 36);
   { // one door above, drawers under the hanging clothes (fronts the width of the closet, a horizontal pull each)
-    const dr = [[L.split, L.ceilF - .25]]; L.cloDr.forEach(d => dr.push([d.z0, d.z1]));
+    const dr = [[L.split, L.cloDoorTop]]; L.cloDr.forEach(d => dr.push([d.z0, d.z1]));
     dr.forEach((r, i) => { bx(L.c0 + .1, L.c1 - .1, r[0] - .15, r[1] + .15, P.closetD - .05, P.closetD + .1, MT.gap, 8, { cast: false }); bx(L.c0 + .3, L.c1 - .3, r[0], r[1], P.closetD + .08, P.closetD + .75, MT.wood, 36); if (i) handle((L.c0 + L.c1) / 2 - .15, (r[0] + r[1]) / 2 + 1.4, P.closetD + .75, 5, false, 1); else handle(L.c1 - 2.2, r[0] + 8, P.closetD + .75, 5, true, 1); });
   }
   // dinette benches, table

@@ -186,8 +186,8 @@ function drawDriver(L, V) {
   }
   // closet
   o.push(GB('closet', 'Closet and its doors'));
-  o.push(box(L.c0, L.c1, 0, L.ceilF, { fill: COL.G, fo: .12, stroke: COL.G, sw: 1.4, rx: 3 }));
-  o.push(LBL(X((L.c0 + L.c1) / 2), Y(L.ceilF * 0.62), 'Closet', `${fmt(P.closetW)} in wide`, { size: 12.5, fill: COL.G, dy: 15, size2: 11 }));
+  o.push(box(L.c0, L.c1, 0, L.closetTopF, { fill: COL.G, fo: .12, stroke: COL.G, sw: 1.4, rx: 3 }));   // up to the plywood ceiling at its front when 'closetToCeil'
+  o.push(LBL(X((L.c0 + L.c1) / 2), Y(L.ceilF * 0.62), 'Closet', `${fmt(P.closetW)} in wide${L.closetUp ? ', up to the ceiling (' + fmt(L.closetTopF) + ' in at the front)' : ''}`, { size: 12.5, fill: COL.G, dy: 15, size2: 11 }));
 
   // pockets on the inside of the closet doors
   const pw = (P.closetW - 1.75) / 2;
@@ -196,7 +196,7 @@ function drawDriver(L, V) {
   o.push(NOTE(X((L.c0 + L.c1) / 2), Y(L.split + 28.5), 'dashed: door pockets inside', { size: 9.5, fill: '#8A5A00' }));
   // closet interior when the doors are open: darker back, garments
   const hx = P.hinge === 'rear' ? L.c0 + 0.125 : L.c1 - 0.125, wC = P.closetW - 0.25;
-  const cdoors = [{ id: 'clo_hi', z0: L.split, z1: L.ceilF - 0.25, nm: 'upper door' }];
+  const cdoors = [{ id: 'clo_hi', z0: L.split, z1: L.cloDoorTop, nm: 'upper door' }];
   cdoors.forEach(dc => {
     const s = V[dc.id] || 0;
     if (s > 0.02) o.push(box(L.c0 + 0.125, L.c1 - 0.125, dc.z0, dc.z1, { fill: '#2C2C2A', fo: .3 * Math.min(1, s * 1.5) }));
@@ -680,8 +680,11 @@ function drawCross(L, V) {
   o.push(GE());
   o.push(GB('closet', 'Closet and its doors'));
   {
-    const cd = P.closetD, c1 = Math.max(0, lean(L.ceilF));
-    o.push(Poly([[xx(0), yy(0)], [xx(cd), yy(0)], [xx(cd), yy(L.ceilF)], [xx(c1), yy(L.ceilF)], [xx(lean(Math.max(L.leanStart, 0.0001)) ), yy(Math.min(L.leanStart, L.ceilF))]], { fill: 'none', stroke: '#444441', sw: 1.2, dash: '2 3' }));
+    const cd = P.closetD, c1 = Math.max(0, lean(L.closetTopWall)), cpts = [[xx(0), yy(0)], [xx(cd), yy(0)]];
+    if (L.closetUp) for (let y = cd; y > c1 + .01; y -= 2) cpts.push([xx(y), yy(L.cabTop(y))]);   // the top follows the plywood ceiling
+    cpts.push([xx(c1), yy(L.closetUp ? L.cabTop(c1) : L.ceilF)], [xx(lean(Math.max(L.leanStart, 0.0001)) ), yy(Math.min(L.leanStart, L.closetTopWall))]);
+    if (!L.closetUp) cpts.splice(2, 0, [xx(cd), yy(L.ceilF)]);
+    o.push(Poly(cpts, { fill: 'none', stroke: '#444441', sw: 1.2, dash: '2 3' }));
     o.push(T(xx(cd - 4), yy(L.ceilF - 26), `closet ${fmt(cd)} deep`, { size: 10, fill: '#444441' }));
   }
   o.push(GE());

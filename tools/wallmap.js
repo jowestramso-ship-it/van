@@ -45,7 +45,7 @@ async function grab(page, side) {
       }
       if (L.chairs) add('Lawn chairs, folded flat', L.chairs.x0, L.chairs.x1, L.chairs.z0, L.chairs.z1, `${P.chairN} stacked`);
       if (P.closetOn) {
-        add('Closet', L.c0, L.c1, 0, L.ceilF, `${F(P.closetW)} wide x ${F(P.closetD)} deep, one door above ${F(L.split)} up, drawers below`);
+        add('Closet', L.c0, L.c1, 0, L.closetTopWall, `${F(P.closetW)} wide x ${F(P.closetD)} deep${L.closetUp ? ', up to the plywood ceiling (' + F(L.closetTopWall) + ' in up at the wall, ' + F(L.closetTopF) + ' at the front: the top follows the curve; the door goes up to ' + F(L.cloDoorTop) + ')' : ''}, one door above ${F(L.split)} up, drawers below`);
         add('Closet rod', L.c0, L.c1, P.rodHi - .75, P.rodHi + .75, `${F(P.rodHi)} up, ${F(P.cloLen)} in clothes hang to ${F(L.hangBot)}`, P.rodHi);
         add('Closet drawers', L.c0, L.c1, 1, L.drawTop, `${L.cloDr.length} drawers, each ${F(L.cloDrH)} tall x ${F(L.cloDrW)} wide x ${F(P.cloDrawD)} deep inside`);
       }

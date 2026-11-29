@@ -376,7 +376,7 @@ function drawCeiling(L, V) {
   const P = L.P, S = 5, X0 = 70, Y0 = 90, CL = P.ceilLen, CW = P.ceilW, o = [];
   const xx = x => X0 + S * x, yy = y => Y0 + S * y, hits = [];
   o.push(T(X0, 22, 'The ceiling covering seen from above through the roof: rear doors on the left, cab wall on the right, driver side at the top.', { anchor: 'start', size: 14, fill: '#5F5E5A', halo: false }));
-  o.push(T(X0, 40, P.liningOn ? `${L.blocks.length ? fmt(P.blkT) + ' in furring strips under the ribs, then ' : ''}${fmt(P.plyT)} in plywood screwed to them, then ${L.nSlats - L.slatOut.size} ${slatWood(P)} slats (${fmt(P.slatW)} wide x ${fmt(P.slatT)} thick x ${fmt(L.slatLen)} long) with ${fmt(P.slatGap)} in gaps, each cut ${fmt(P.lightGap)} in at its light (the ${fmt(P.lightD)} in puck clips into the plywood alone). Finished ceiling at ${fmt(L.ceilF)} in.${L.blocks.length ? ` Dashed brown: the furring strips CB1 to CB6, ${fmt(P.blkT)} x ${fmt(P.blkW)} in, under the ribs.` : ''}` : 'The covering is turned off (Ceiling sizes on the right).', { anchor: 'start', size: 12, fill: '#5F5E5A', halo: false }));
+  o.push(T(X0, 40, P.liningOn ? `${L.blocks.length ? fmt(P.blkT) + ' in furring strips under the ribs, then ' : ''}${fmt(P.plyT)} in plywood screwed to them, then ${L.nSlats - L.slatOut.size} ${slatWood(P)} slats${P.cabToCeil ? ' (' + L.slatFull + ' full length; they stop at the cabinets and the closet, which reach the plywood)' : ''} (${fmt(P.slatW)} wide x ${fmt(P.slatT)} thick x ${fmt(L.slatLen)} long) with ${fmt(P.slatGap)} in gaps, each cut ${fmt(P.lightGap)} in at its light (the ${fmt(P.lightD)} in puck clips into the plywood alone). Finished ceiling at ${fmt(L.ceilF)} in.${L.blocks.length ? ` Dashed brown: the furring strips CB1 to CB6, ${fmt(P.blkT)} x ${fmt(P.blkW)} in, under the ribs.` : ''}` : 'The covering is turned off (Ceiling sizes on the right).', { anchor: 'start', size: 12, fill: '#5F5E5A', halo: false }));
   // plywood sheets (4 x 8 ft, long way along the van): pieces
   const cx = [0].concat(L.plyX), cy = [0]; cx.push(CL); for (let y = 48; y < CW; y += 48) cy.push(y); cy.push(CW);   // the 8 ft sheets start at the cab wall (seam at 64 from the rear doors, clear of the lights)
   if (P.liningOn) {
@@ -391,9 +391,13 @@ function drawCeiling(L, V) {
     o.push(GB('slats', 'Slats'));
     L.slatY.forEach((y0, k) => {
       if (L.slatOut.has(k)) return;
-      const ex = [L.fan, L.ac].filter(c => y0 < c.y + c.w / 2 && y0 + P.slatW > c.y - c.w / 2).map(c => [c.x - c.w / 2, c.x + c.w / 2]).concat(L.lightCuts(k));
+      const ex = [L.fan, L.ac].filter(c => y0 < c.y + c.w / 2 && y0 + P.slatW > c.y - c.w / 2).map(c => [c.x - c.w / 2, c.x + c.w / 2]).concat(L.lightCuts(k)).concat(L.slatBlocks(k));
       for (let x0 = 0; x0 < CL; x0 += L.slatLen + .25) seg(x0, Math.min(CL, x0 + L.slatLen), ex).forEach(([a0, a1]) => o.push(R(xx(a0), yy(y0), S * (a1 - a0), S * P.slatW, { fill: '#9A6B3A', fo: .85, stroke: '#5A3A00', sw: .8 })));
     });
+    if (P.cabToCeil) {   // the footprints of the wall cabinets and the closet, which reach the plywood: the slats stop at their fronts
+      const fp = [...L.cabs.map(c => [c[0] + 6, c[1] + 6, P.cabBackIn + P.cabDepth, 'wall cabinet']), ...(L.closetUp ? [[L.c0 + 6, L.c1 + 6, P.closetD, 'closet']] : [])];
+      fp.forEach(f => { o.push(R(xx(f[0]), yy(0), S * (f[1] - f[0]), S * f[2], { fill: '#534AB7', fo: .1, stroke: '#534AB7', sw: 1.2, dash: '5 3' })); o.push(T(xx((f[0] + f[1]) / 2), yy(f[2]) - 3, f[3] + ' up to the ceiling', { size: 9, fill: '#3C3489', halo: false })); });
+    }
     o.push(T(xx(CL * .62), yy(L.slatY[Math.min(L.slatY.length - 1, 6)] || 4) + 9, `slats ${fmt(P.slatW)} x ${fmt(P.slatT)} x ${fmt(L.slatLen)}`, { size: 11, fill: '#fff', w: 600, halo: false }));
     o.push(GE());
     o.push(GB('lights', 'Ceiling lights'));

@@ -168,8 +168,8 @@ BA(f'<text class="ts" x="{X((WIN_CX0+WIN_CX1)/2)}" y="{Y(WIN_CZ0+4.4)+15}" text-
 BG('wallcab','Wall cabinets')
 item(0,74,CAB_BOT_C,CAB_TOP_F,P,'',None,Y((CAB_BOT_C+CAB_TOP_F)/2))
 item(89,154,CAB_BOT,CAB_TOP_F,P,'',None,Y((CAB_BOT+CAB_TOP_F)/2))
-BA(f'<text class="th" x="{X(37)}" y="{Y(CAB_BOT_C-2.4)}" text-anchor="middle" style="fill:{P};font-size:12px;paint-order:stroke;stroke:#fff;stroke-width:3px">Wall cabinet, 74 long x 14 deep, up to the ceiling: 11 7/16 tall at the front (66 to 77 7/16 in up), 8 13/16 at the wall</text>')
-BA(f'<text class="th" x="{X(121.5)}" y="{Y(CAB_BOT-2.4)}" text-anchor="middle" style="fill:{P};font-size:12px;paint-order:stroke;stroke:#fff;stroke-width:3px">Wall cabinet, 65 long x 14 deep, up to the ceiling: 14 7/16 tall at the front (63 to 77 7/16 in up), 11 13/16 at the wall</text>')
+BA(f'<text class="th" x="{X(37)}" y="{Y(CAB_BOT_C-2.4)}" text-anchor="middle" style="fill:{P};font-size:12px;paint-order:stroke;stroke:#fff;stroke-width:3px">Wall cabinet, 66 to 77 7/16 in up, to the ceiling</text>')
+BA(f'<text class="th" x="{X(121.5)}" y="{Y(CAB_BOT-2.4)}" text-anchor="middle" style="fill:{P};font-size:12px;paint-order:stroke;stroke:#fff;stroke-width:3px">Wall cabinet, 63 to 77 7/16 in up, to the ceiling</text>')
 BG('pockets','Closet door pockets')
 # pockets on the inside of the upper closet door (dashed: they face into the closet): 2 columns x 3 rows
 for _z0,_z1 in ((34.65,41.65),(42.15,49.15),(49.65,56.65)):
@@ -201,7 +201,7 @@ for _px in POST_X: BA(box(_px,_px+POST,0,BR_Z0,f'fill="{G}" fill-opacity="0.35" 
 for _bx in BLK_X: BA(box(_bx-BLK_W/2,_bx+BLK_W/2,BLK_Z0,BLK_Z1,'fill="#5A2E0A" fill-opacity="0.8" stroke="#3E230B" stroke-width="1.2"'))
 BA(f'<text class="ts" x="{X(SH_DIV/2)}" y="{Y(4.4)}" text-anchor="middle" style="fill:#5A2E0A;font-size:9.5px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:3px">couch frame (lifts out): front rail on 2 posts,</text><text class="ts" x="{X(SH_DIV/2)}" y="{Y(4.4)+11}" text-anchor="middle" style="fill:#5A2E0A;font-size:9.5px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:3px">back rail on wall blocks at 3, 20 and 41 in</text>')
 BG('closet','Closet')
-item(74,89,0,74.0625,G,'Closet','15 in',Y(47))
+item(74,89,0,CLO_TOP_F,G,'Closet','15 in, to the ceiling',Y(47))
 BG('ceil','Ceiling covering')
 BA(box(0,154,75.0,75.5,'fill="#B8895A" stroke="#5A2E0A" stroke-width="0.8"'))                      # the 1/2 in furring strips under the ribs
 BA(box(0,154,74.8125,75.0,'fill="#D9C7A5" stroke="#8A6B4D" stroke-width="0.8"'))                   # the 3/16 plywood
@@ -212,9 +212,9 @@ for _x0,_x1,_nm in ((0.25,14.25,'roof fan'),(36.375,50.625,'A/C')):
 for _lx in (20.67,74,127.33): BA(f'<circle cx="{X(_lx)}" cy="{Y(73.9)}" r="3" fill="#FFD84A" stroke="#B8860B" stroke-width="0.8"/>')
 BA(f'<text class="ts" x="{X(152)}" y="{Y(77.4)}" text-anchor="end" style="font-size:10px;fill:#5A3A00;paint-order:stroke;stroke:#fff;stroke-width:3px">ceiling covering: 1/2 strips + 3/16 plywood + 3/4 in cedar slats, finished ceiling at 74 1/16</text>')
 BG('cdoors','Closet door and drawers')
-# one door above the drawers (30.65 to 74.31 up) and four drawer fronts under the hanging clothes (1 to 30 1/2 up, 7 5/16 tall each)
-BA(box(74.125,88.875,30.65,74.3125,f'rx="3" fill="{G}" fill-opacity="0.12" stroke="{G}" stroke-width="1.6"'))
-BA(f'<text class="th" x="{X(81.5)}" y="{Y(62)}" text-anchor="middle" style="fill:{G};font-size:11.5px;paint-order:stroke;stroke:#fff;stroke-width:3px">upper door</text><text class="ts" x="{X(81.5)}" y="{Y(62)+13}" text-anchor="middle" style="fill:{G};font-size:10px;paint-order:stroke;stroke:#fff;stroke-width:3px">14 3/4 x 43 11/16</text>')
+# one door above the drawers (30.65 to 78.69 up, up to the ceiling) and four drawer fronts under the hanging clothes (1 to 30 1/2 up, 7 5/16 tall each)
+BA(box(74.125,88.875,30.65,CLO_DOOR_TOP,f'rx="3" fill="{G}" fill-opacity="0.12" stroke="{G}" stroke-width="1.6"'))
+BA(f'<text class="th" x="{X(81.5)}" y="{Y(62)}" text-anchor="middle" style="fill:{G};font-size:11.5px;paint-order:stroke;stroke:#fff;stroke-width:3px">upper door</text><text class="ts" x="{X(81.5)}" y="{Y(62)+13}" text-anchor="middle" style="fill:{G};font-size:10px;paint-order:stroke;stroke:#fff;stroke-width:3px">14 3/4 x 48 1/16</text>')
 for _i in range(4):
     _z0=1+_i*(7.28125+.125)
     BA(box(74.125,88.875,_z0,_z0+7.28125,f'rx="2" fill="#7A5A2E" fill-opacity="0.12" stroke="{G}" stroke-width="1.4"'))
@@ -537,7 +537,7 @@ html=open((ROOT+'/sides.html')).read()
 blk='''<h3>Driver side: built items</h3>
 <div class="wide">'''+svg2+'''</div>
 <p><b>Battery.</b> The 21 x 10 x 9.5 in battery (280 Ah, taken as 12 V) sits on the floor next to the wheel well, on its aisle side, 1 in from the closet (52 to 73 in from the back). The well sticks out 7 in and the battery adds 10 in, so the two together reach 17 in into the van, which leaves 10 in of the bed's 27 in depth for storage. The battery is 9.5 in tall, so it clears the underside of the bed deck (17 in up, after the couch was raised 4 1/2 in for the gear shelf and the front rail) by 7 1/2 in: that room holds the pull-out gear shelf (diagram C4) with the inverter, the DC-DC charger and the shore charger on it, 1 in over the battery. The looking-down view below shows the depths.</p>
-<p><b>Closet.</b> One rod runs along the wall inside the closet (74 to 89 in from the back, 15 wide by 25 deep) at 71 in up, about 11 in long (76 to 87). The hangers sit across the 25 in depth, 1 1/2 in apart. Clothes up to 36 in long hang from it (the shoulder is 3 1/2 in below the rod), down to 31 1/2 in up; under them, starting 1 in lower, are four drawers (1 to 30 1/2 in up, each 7 5/16 tall by 12 1/2 wide by 22 deep inside). One door above the drawers, 14 3/4 by 43 11/16, opens on the bed-side hinge; the drawers pull out 21 in, which leaves about 1 in of the aisle, so open them while standing there.</p>
+<p><b>Closet.</b> One rod runs along the wall inside the closet (74 to 89 in from the back, 15 wide by 25 deep) at 71 in up, about 11 in long (76 to 87). The hangers sit across the 25 in depth, 1 1/2 in apart. Clothes up to 36 in long hang from it (the shoulder is 3 1/2 in below the rod), down to 31 1/2 in up; under them, starting 1 in lower, are four drawers (1 to 30 1/2 in up, each 7 5/16 tall by 12 1/2 wide by 22 deep inside). One door above the drawers, 14 3/4 by 48 1/16 (up to the ceiling, 30.65 to 78.69 in up), opens on the bed-side hinge; the drawers pull out 21 in, which leaves about 1 in of the aisle, so open them while standing there.</p>
 <p>The bed, closet, dinette and wall cabinets, drawn on their own so they do not cover the wall details above. They were measured from the rear doors earlier; check whether they use the same zero as the wall numbers (about 6 in in from the rear edge).</p>
 '''
 html=html.replace('<h2>Depth sections</h2>',blk+'\n<h2>Depth sections</h2>',1)

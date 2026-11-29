@@ -118,7 +118,7 @@ async function readPlan(page) {
 async function grabItems(page) {            // the furniture outlines (same positions as wall-map)
   return page.evaluate(() => {
     const P = L.P, ch = P.counterH, f = v => Math.round(v * 100) / 100, a = (x0, x1, z0, z1) => ({ x0: f(x0), x1: f(x1), z0: f(z0), z1: f(z1) });
-    const D = [a(P.bedX0, P.bedX1, 0, P.platform + P.mattress + P.bedBack), a(42, 76, 0, 7.5), a(L.c0, L.c1, 0, L.ceilF), a(L.bA[0], L.bA[1], 0, P.seatH), a(L.bB[0], L.bB[1], 0, P.seatH)];
+    const D = [a(P.bedX0, P.bedX1, 0, P.platform + P.mattress + P.bedBack), a(42, 76, 0, 7.5), a(L.c0, L.c1, 0, L.closetTopWall), a(L.bA[0], L.bA[1], 0, P.seatH), a(L.bB[0], L.bB[1], 0, P.seatH)];
     if (L.tableLen > 0) D.push(a(L.tbl[0], L.tbl[1], P.tableH - 1.5, P.tableH));
     L.cabs.forEach((c, i) => D.push(a(c[0], c[1], L.cabBots[i], L.cabTopWall)));
     if (L.win) D.push(Object.assign(a(L.win.cx0, L.win.cx1, L.win.cz0, L.win.cz1), { win: true }));
