@@ -4,6 +4,7 @@
    With SC set it also writes a copy that loads a local three.js (SC/three3d/node_modules/three/build/three.min.js), for stills. */
 const {chromium} = require(process.env.NODE_PATH + '/playwright');
 const fs = require('fs');
+const {TRAY_PARTS} = require('./elhub.js');   // your real board on the gear tray (photo IMG_0143): the units, the two bus bars and the breaker
 
 (async () => {
   const b = await chromium.launch({executablePath: '/opt/pw-browsers/chromium'});
@@ -61,6 +62,7 @@ const fs = require('fs');
   <div class="bar" id="liftbar"><button id="lplay" type="button">Play</button><label class="sl">The leaf, then the couch frame, lift out of the van <input type="range" id="ls" min="0" max="100" value="0"></label></div>
   <p class="note" id="lcap"></p>
   <p class="note">This is a rendering of a model, not a photograph. The positions and sizes come from the plan. The finishes are placeholders where you have not chosen: the fabric (oatmeal), the floor (a mid grey-brown plank), the fridge (white), the pulls (black), and the cab seen through the open end. The sliding door is drawn open with daylight coming in.</p></div>`;
+  D.board = TRAY_PARTS.map(q => ({k: q.k, x0: q.x0, x1: q.x1, y0: q.z0, y1: q.z1, h: q.h}));   // out from the wall is z0..z1 in TRAY_PARTS
   const mk = three => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Van interior in 3D</title><style>${css}</style></head><body>${body}<script src="${three}"></script><script>const D=${JSON.stringify(D)};</script><script>${scene}</script></body></html>`;
   fs.writeFileSync(__dirname + '/../interior.html', mk('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'));
   if (process.env.SC) {

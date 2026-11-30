@@ -221,7 +221,7 @@
   { const q = SH || { x0: 24, x1: 46, y0: 8, y1: 25 }, hx0 = q.x0 + 1, hx1 = q.x1 - 1, hz0 = Math.max(1.5, q.y0 - 1), hz1 = Math.min(P.bedD - 1.5, q.y1 + .75);   // the gear tray's depth runs y0 to y1 in the plan data (z is its height)
     [[0, hx0, 0, P.bedD], [hx1, P.bedLen, 0, P.bedD], [hx0, hx1, 0, hz0], [hx0, hx1, hz1, P.bedD]].forEach(r => bxIn(deckN, r[0], r[1], DU, DT, r[2], r[3], MT.low, 36));
     bxIn(deckN, 13.625 - P.bedX0 - 2.5, 13.625 - P.bedX0 + 2.5, DT - .01, DT + .015, P.bedD - 4.75, P.bedD - 3.25, MT.black, 6);   // the hand slot in the west part of the deck (user, 2026-11-29): 1 1/2 x 5 in, 4 in back from the front edge; the lid's opening is the other handhold
-    hatchG.position.set(0, DT, hz0); deckN.add(hatchG);
+    hatchG.position.set(0, DT, hz0); hatchG.userData.z0 = hz0; deckN.add(hatchG);
     { const m = bx(hx0 + .06, hx1 - .06, DU, DT, hz0 + .06, hz1 - .06, MT.lowH, 36); scene.remove(m); m.position.sub(hatchG.position); hatchG.add(m);
       const f = bx((hx0 + hx1) / 2 - 3, (hx0 + hx1) / 2 + 3, DT, DT + .06, hz1 - 2.4, hz1 - 1.8, MT.black, 4, { cast: false }); scene.remove(f); f.position.sub(hatchG.position); hatchG.add(f); } }
   const leafN = new THREE.Group(); leafN.position.set(0, DT - .75, HZ); lidG.add(leafN);
@@ -261,7 +261,8 @@
     draw();
   }
   function setNew(on) {
-    newC = true;   // the hanging leaf is the plan's couch now (user, 2026-11-29); the old fold-back couch in this file is never shown if (deckOld) deckOld.visible = !newC; deckN.visible = newC; leafG.visible = !newC; leafN.visible = newC; hatchG.rotation.x = 0; hatchG.position.y = DT;
+    newC = true;   // the hanging leaf is the plan's couch now (user, 2026-11-29); the old fold-back couch in this file is never shown
+    if (deckOld) deckOld.visible = !newC; deckN.visible = newC; leafG.visible = !newC; leafN.visible = newC; hatchG.rotation.x = 0; hatchG.position.y = DT;
     ['railbar', 'cap'].forEach(i => { const e = document.getElementById(i); if (e) e.style.display = newC ? 'none' : ''; }); ['gearbar', 'gcap'].forEach(i => { const e = document.getElementById(i); if (e) e.style.display = newC ? '' : 'none'; });
     const nb = document.getElementById('newc'); if (nb) { nb.setAttribute('aria-pressed', String(newC)); nb.textContent = newC ? 'New couch idea: ON' : 'New couch idea: off (the plan as it is)'; }
     if (G) applyStep(0); applyBed(0); if (newC) applyGear(0); draw();
@@ -284,7 +285,7 @@
     seatMat.opacity = backMat.opacity = 1 - c; seatG.visible = backG.visible = c < .99; pilG.visible = c < .01;
     lidG.position.y = frameG.position.y = 34 * up;
     leafN.position.y = DT - .75 + 30 * lf - 34 * up; leafN.position.x = -90 * lo; leafG.position.y = DT + 30 * lf - 34 * up; leafG.position.x = -90 * lo;      // the leaf lifts off its hinges, is carried out of the way (it stays put in the world while the frame lifts)
-    hatchG.position.y = DT + 20 * lid;      // the gear lid lifts off (it rides up with the deck afterwards)
+    hatchG.position.y = DT + 12 * lid; hatchG.position.z = hatchG.userData.z0 + 26 * lid;      // the gear lid lifts off and is set aside toward the aisle, so the board under it shows (it rides up with the deck afterwards)
     const cap = document.getElementById('lcap'); if (cap) cap.textContent = (LIFTCAPS.find(x => s < x[0]) || LIFTCAPS[LIFTCAPS.length - 1])[1];
     const ls = document.getElementById('ls'); if (ls && +ls.value !== Math.round(s * 100)) ls.value = Math.round(s * 100);
     draw();
@@ -301,27 +302,33 @@
       const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sp, { depth: 7, bevelEnabled: false }), MU.well); m.castShadow = true; m.receiveShadow = true; add(m); }
     if (L.chairs) { const c = L.chairs; bx(c.x0, c.x1, c.z0, c.z1, c.d0, c.d1, std({ color: 0x4f7c5a, roughness: .8 }), 12); bx(c.x0 + .5, c.x1 - .5, c.z0 + 2.6, c.z0 + 2.9, c.d0 + .5, c.d1 - .5, MT.black, 6, { cast: false }); }
     if (P.battOn) { bx(L.batt[0], L.batt[1], 0, 9.5, 7, 17, MU.batt, 20); [[L.batt[0] + 3, MU.red], [L.batt[0] + 5.5, MU.black]].forEach(p => { const c = new THREE.Mesh(new THREE.CylinderGeometry(.5, .5, .7, 14), p[1]); c.position.set(p[0], 9.85, 15.8); add(c); }); }
-    // fixed slide members on the two cabinet panels
-    const GW = SH.div + .75, GE = L.c0, zc = SH.z0 + 1.25, sl = (x0, x1, g) => (g ? bxg.bind(null, g) : bx)(x0, x1, zc - .875, zc + .875, SH.y1 - 18, SH.y1, MU.rail, 6);
-    sl(GW, GW + .25); sl(GE - .25, GE); bxg(shG, SH.x0 - .4, SH.x0, zc - .875, zc + .875, SH.y1 - 18, SH.y1, MU.rail, 6); bxg(shG, SH.x1, SH.x1 + .4, zc - .875, zc + .875, SH.y1 - 18, SH.y1, MU.rail, 6);
+    // the tray rests on a 3/4 x 1 in ledger on each cabinet panel (the shelf is fixed now: user, 2026-11-29)
+    { const GW = SH.div + .75, GE = L.c0; bx(GW, GW + 1.4, SH.z0 - 1, SH.z0, SH.y0, SH.y1, MT.low, 12); bx(GE - 1.4, GE, SH.z0 - 1, SH.z0, SH.y0, SH.y1, MT.low, 12); }
     // the shelf: tray, end rails, rear lip, the face with louvers and a finger slot, slide members, the three units
     bxg(shG, SH.x0 + .75, SH.x1 - .75, SH.z0, SH.z1, SH.y0, SH.y1, MT.lowH, 24);
     bxg(shG, SH.x0, SH.x0 + .75, SH.z0, SH.z0 + 2.5, SH.y0, SH.y1, MT.low, 24); bxg(shG, SH.x1 - .75, SH.x1, SH.z0, SH.z0 + 2.5, SH.y0, SH.y1, MT.low, 24);
     bxg(shG, SH.x0 + .75, SH.x1 - .75, SH.z1, SH.z1 + .75, SH.y0, SH.y0 + .75, MT.low, 24);
-    const fz0 = SH.z0 - .25, fz1 = DU - 1.5 - .25;
-    bxg(shG, SH.x0, SH.x1, fz0, fz1, SH.y1, SH.y1 + .75, MT.low, 36);
-    bxg(shG, (SH.x0 + SH.x1) / 2 - 3, (SH.x0 + SH.x1) / 2 + 3, fz1 - 1, fz1 - .6, SH.y1 + .74, SH.y1 + .8, MT.black, 4, { cast: false });
     const U = u => [u.x0, u.x1, u.z0, u.z1, u.y0, u.y1];
+    if (D.board) {   // YOUR REAL BOARD (photo IMG_0143, TRAY_PARTS in elhub.js): the inverter, the DC-DC charger, the shore charger, the two bus bars and the 100 A breaker, under the loose lid in the deck
+      const BO = {}; D.board.forEach(q => { BO[q.k] = q; });
+      const col = { inv: MU.inv, dc: MU.dc, ch: MU.chg, rb: std({ color: 0xc23b2a, metalness: .4, roughness: .5 }), bb: std({ color: 0x2a2a2a, metalness: .4, roughness: .5 }), br: std({ color: 0x7a3fb0, roughness: .5 }) };
+      D.board.forEach(q => bxg(shG, q.x0, q.x1, SH.z1, SH.z1 + q.h, q.y0, q.y1, col[q.k], 12));
+      { const q = BO.inv, f = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.4, .12, 24), MT.black); f.rotation.x = Math.PI / 2; f.position.set((q.x0 + q.x1) / 2, SH.z1 + q.h / 2, q.y1 + .02); toG(shG, f); }
+      { const q = BO.dc; for (let i = 0; i < 8; i++) bxg(shG, q.x0 + .6 + i * 1.3, q.x0 + .8 + i * 1.3, SH.z1 + q.h, SH.z1 + q.h + .3, q.y0 + .4, q.y1 - .4, MT.black, 4, { cast: false }); }
+      { const q = BO.ch; bxg(shG, q.x0 + .8, q.x0 + 1.6, SH.z1 + q.h, SH.z1 + q.h + .05, q.y1 - 1, q.y1 - .6, MU.led, 4, { cast: false }); }
+      { const q = BO.br; bxg(shG, (q.x0 + q.x1) / 2 - .3, (q.x0 + q.x1) / 2 + .3, SH.z1 + q.h, SH.z1 + q.h + .7, (q.y0 + q.y1) / 2 - .5, (q.y0 + q.y1) / 2 + .5, MT.black, 4, { cast: false }); }
+    } else {
     bxg(shG, ...U(G.dc), MU.dc, 12); for (let i = 0; i < 12; i++) bxg(shG, G.dc.x0 + .6 + i * 1.28, G.dc.x0 + .8 + i * 1.28, G.dc.z1, G.dc.z1 + .3, G.dc.y0 + .4, G.dc.y1 - .4, MT.black, 4, { cast: false });
-    bxg(shG, ...U(G.inv), MU.inv, 12); { const cx = (G.inv.x0 + G.inv.x1) / 2, f = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 2.6, .12, 24), MT.black); f.rotation.x = Math.PI / 2; f.position.set(cx, (G.inv.z0 + G.inv.z1) / 2, G.inv.y1 + .02); toG(shG, f); bxg(shG, G.inv.x1 - 2.4, G.inv.x1 - 1.4, G.inv.z1 - 1.3, G.inv.z1 - .9, G.inv.y1, G.inv.y1 + .05, MU.led, 4, { cast: false }); }
-    bxg(shG, ...U(G.ch), MU.chg, 12); bxg(shG, G.ch.x0 + .8, G.ch.x0 + 1.6, G.ch.z1 - 1, G.ch.z1 - .6, G.ch.y1, G.ch.y1 + .05, MU.led, 4, { cast: false });
+    bxg(shG, ...U(G.inv), MU.inv, 12);
+    bxg(shG, ...U(G.ch), MU.chg, 12);
+    }
     { const l = new THREE.PointLight(0xfff0d8, .35, 55, 2); l.position.set((SH.x0 + SH.x1) / 2, 13, 12); scene.add(l); }
   }
   const ease = t => t * t * (3 - 2 * t), cl = v => Math.max(0, Math.min(1, v));
   const CAPS = [[.001, 'The gear shelf is home: the cabinet has no front, so the battery and the face are in view, and nothing crosses the front under the couch.'], [.999, 'Pulling the shelf by its face: it slides out of the cabinet on two 18 in slides, and 18 in of travel puts the whole tray in the aisle, so every unit and terminal is open from above.'], [1.01, 'Fully out: the inverter, the DC-DC charger and the shore charger are all reachable; the battery stays on the floor under it.']];
   function applyStep(s) {
     if (!G) return;
-    shG.position.z = P.shPull * ease(cl(s));
+    shG.position.z = 0;      // the shelf is fixed (no pull-out)
     const cap = document.getElementById('cap'); if (cap) cap.textContent = (CAPS.find(c => s < c[0]) || CAPS[CAPS.length - 1])[1];
     const rs = document.getElementById('rs'); if (rs && +rs.value !== Math.round(s * 100)) rs.value = Math.round(s * 100);
     draw();
