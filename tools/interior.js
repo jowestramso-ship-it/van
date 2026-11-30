@@ -10,7 +10,7 @@ const fs = require('fs');
   const page = await b.newPage({viewport: {width: 1400, height: 1000}});
   await page.goto('file://' + __dirname + '/../interactive.html'); await page.waitForTimeout(700);
   // THE NEW COUCH IDEA (user, 2026-11-11): the 3D shows the couch 3 1/4 in taller than the plan, so that the 20 in leaf can hang from its underside (deck top 21 in, seat base 21 3/4): the plan itself is NOT changed, so the layout is worked out again here with the taller seat base
-  const NC = {platform: 21.75};
+  const NC = process.env.PLAN_COUCH ? {} : {platform: 21.75};   // PLAN_COUCH=1 (stills only: it writes nothing into the repo) draws the couch at the plan's own height
   const D = await page.evaluate((NC) => {
     const L = layout(Object.assign({}, (0, eval)('P'), NC));
     const P = L.P, f = v => Math.round(v * 1000) / 1000, o = {};
@@ -60,10 +60,11 @@ const fs = require('fs');
   <p class="note" id="gcap"></p>
   <div class="bar" id="bedbar"><button id="bplay" type="button">Play</button><label class="sl">The couch becomes a bed <input type="range" id="bs" min="0" max="100" value="0"></label></div>
   <p class="note" id="bcap"></p>
-  <div class="bar" id="liftbar"><button id="lplay" type="button">Play</button><label class="sl">The couch/bed frame lifts out in one piece <input type="range" id="ls" min="0" max="100" value="0"></label></div>
+  <div class="bar" id="liftbar"><button id="lplay" type="button">Play</button><label class="sl">The leaf, then the couch frame, lift out of the van <input type="range" id="ls" min="0" max="100" value="0"></label></div>
   <p class="note" id="lcap"></p>
   <p class="note">This is a rendering of a model, not a photograph. The positions and sizes come from the plan. The finishes are placeholders where you have not chosen: the fabric (oatmeal), the floor (a mid grey-brown plank), the fridge (white), the pulls (black), and the cab seen through the open end. The sliding door is drawn open with daylight coming in.</p></div>`;
   const mk = three => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Van interior in 3D</title><style>${css}</style></head><body>${body}<script src="${three}"></script><script>const D=${JSON.stringify(D)};</script><script>${scene}</script></body></html>`;
+  if (process.env.PLAN_COUCH) { fs.writeFileSync(process.env.SC + '/three3d/interior_plan.html', mk('node_modules/three/build/three.min.js')); console.log('plan-height couch written to the scratchpad only'); await b.close(); return; }
   fs.writeFileSync(__dirname + '/../interior.html', mk('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'));
   if (process.env.SC) {
     fs.writeFileSync(process.env.SC + '/three3d/interior_local.html', mk('node_modules/three/build/three.min.js'));

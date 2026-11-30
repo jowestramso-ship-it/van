@@ -190,6 +190,7 @@
     // the gear cabinet (two floor-mounted side panels, no front, back or top) and the removable couch: a deck lid, a back rail on the wall blocks, a front rail on two posts west of the cabinet, an end rail and a cross rail
     const cb = L.gcab, cm = L.cmod, BH = 3.5;
     deckOld = bxIn(lidG, 0, P.bedLen, DU, DT, 0, P.bedD, MT.low, 36);        // the deck lid
+    [13.625, 56.25].forEach(sx => bxIn(lidG, sx - P.bedX0 - 2.5, sx - P.bedX0 + 2.5, DT - .01, DT + .015, P.bedD - 4.75, P.bedD - 3.25, MT.black, 6));   // the two hand slots (user, 2026-11-29): 1 1/2 x 5 in, 4 in back from the front edge, under the folded leaf
     bxIn(frameG, 0, P.bedLen, DU - BH, DU, 0, .75, MT.low, 36);              // the back rail, full length, on the wall blocks
     bxIn(frameG, 0, cm.west, DU - BH, DU, P.bedD - .75, P.bedD, MT.low, 36); // the front rail, west of the cabinet only
     bxIn(frameG, 0, .75, DU - BH, DU, .75, P.bedD - .75, MT.low, 36); bxIn(frameG, cm.west / 2, cm.west / 2 + .75, DU - BH, DU, .75, P.bedD - .75, MT.low, 36);   // the end rail and the cross rail
@@ -244,7 +245,7 @@
   const lerp3 = (a, b, t) => a + (b - a) * t;
   function applyBedN(s) {
     const ph = (Math.PI / 2) * (1 - ease3(cl3(s / .5))), psi = (Math.PI / 2) * ease3(cl3((s - .45) / .25)), t = ease3(cl3((s - .72) / .28));
-    leafN.rotation.x = ph; legsN.forEach(l => { l.g.rotation.x = -psi; l.foot.visible = psi > 1.3; });
+    leafN.position.set(0, DT - .75, HZ); leafN.rotation.x = ph; legsN.forEach(l => { l.g.rotation.x = -psi; l.foot.visible = psi > 1.3; });
     seatMat.opacity = backMat.opacity = 1; seatG.visible = backG.visible = true; seatG.position.y = -.75; pilG.visible = s < .72; pilG.position.y = -.75;
     backG.position.set(0, lerp3(yb - .75, DT + 5.05, t) + 18 * Math.sin(Math.PI * t), lerp3(.3, HZ + .2, t)); backG.rotation.x = (Math.PI / 2) * t;
     const cap = document.getElementById('bcap'); if (cap) cap.textContent = (BEDCAPS_N.find(c => s < c[0]) || BEDCAPS_N[BEDCAPS_N.length - 1])[1];
@@ -268,7 +269,7 @@
   function applyBed(s) {
     if (newC) return applyBedN(s);
     const c1 = cl3(s / .2), c2 = cl3((s - .8) / .2), ph = Math.PI * ease3(cl3((s - .2) / .45)), psi = (Math.PI / 2) * ease3(cl3((s - .6) / .22)), night = s >= .8, op = night ? c2 : 1 - c1;
-    leafG.rotation.x = ph; legs.forEach(l => { l.g.rotation.x = -psi; l.foot.visible = psi > 1.3; });
+    leafG.position.set(0, DT, HZ); leafG.rotation.x = ph; legs.forEach(l => { l.g.rotation.x = -psi; l.foot.visible = psi > 1.3; });
     seatMat.opacity = backMat.opacity = Math.max(0, op); seatG.visible = backG.visible = op > .01; pilG.visible = s < .14; pilG.position.y = 10 * c1;
     seatG.position.y = night ? -.75 : 10 * c1;
     if (night) { backG.position.set(0, DT + 5.05, HZ + .2); backG.rotation.x = Math.PI / 2; } else { backG.position.set(0, yb + 10 * c1, .3); backG.rotation.x = 0; }
@@ -277,11 +278,13 @@
     draw();
   }
   // the couch/bed frame, deck included, lifts straight up and out in one piece; the cabinet, the shelf and the battery stay
-  const LIFTCAPS = [[.25, '1. The cushions come off and the leaf is folded back.'], [1.01, '2. Two people lift the whole frame, deck included, straight up off its dowels (about 80 lb) and carry it out end first through the rear doors. The cabinet, the shelf and the battery stay; setting it down is the same in reverse and it just sits over the cabinet.']];
+  const LIFTCAPS = [[.2, '1. The cushions come off and the leaf is folded back.'], [.45, '2. The five hinge pins are pulled (pliers) and the leaf lifts off: about 33 lb with its legs.'], [.6, '3. The leaf is carried out of the rear doors. The two hand slots in the deck are now open: 1 1/2 x 5 in, 4 in back from its front edge.'], [1.01, '4. Two people, a hand in each slot, lift the frame and deck (about 46 lb) straight up off its dowels and carry it out end first through the rear doors. The cabinet, the shelf and the battery stay; setting it down is the same in reverse and it just sits over the cabinet.']];
   function applyLift(s) {
-    applyBed(0); const c = cl3(s / .25), up = ease3(cl3((s - .25) / .75));
+    applyBed(0); const c = cl3(s / .2), lf = ease3(cl3((s - .2) / .25)), lo = ease3(cl3((s - .45) / .15)), up = ease3(cl3((s - .6) / .4));
     seatMat.opacity = backMat.opacity = 1 - c; seatG.visible = backG.visible = c < .99; pilG.visible = c < .01;
     lidG.position.y = frameG.position.y = 34 * up;
+    leafG.position.y = DT + 30 * lf - 34 * up; leafG.position.x = -90 * lo;
+    leafN.position.y = DT - .75 + 30 * lf - 34 * up; leafN.position.x = -90 * lo;      // the same for the leaf of the new couch idea      // the leaf lifts off its hinges first, is carried out of the way (stays put in the world while the frame lifts), then the deck and the frame lift
     const cap = document.getElementById('lcap'); if (cap) cap.textContent = (LIFTCAPS.find(x => s < x[0]) || LIFTCAPS[LIFTCAPS.length - 1])[1];
     const ls = document.getElementById('ls'); if (ls && +ls.value !== Math.round(s * 100)) ls.value = Math.round(s * 100);
     draw();
