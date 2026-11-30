@@ -148,33 +148,34 @@ function drawDriver(L, V) {
   o.push(GE());
   if (L.gear) {
     const g = L.gear, sh = g.sh, s = 0;
-    o.push(GB('gear', 'Charging gear on the shelf over the battery'));
-    let gg = box(sh.x0, sh.x1, sh.z0, sh.z1, { fill: '#8A6B4D', fo: .5, stroke: '#5A3A00', sw: 1.2 });
+    o.push(GB('gear', 'Charging gear on the top of the gear box'));
+    let gg = '';
     gg += [[g.inv, 1, 'Inverter', 'BELTTT 2000 W'], [g.dc, 3.5, 'DC-DC charger', 'LiTime 60 A'], [g.ch, 1, 'Shore charger', 'VEVOR 80 A'], [g.rb, 0, 'Red bus bar', 'DC +'], [g.bb, 0, 'Black bus bar', 'DC -'], [g.br, 0, '100 A breaker', 'the DC-DC input']].map(r => { const u = r[0];
       return box(u.x0, u.x1, u.z0, u.z1, { fill: '#B45309', fo: .16 + s * .1, stroke: '#B45309', sw: 1.4, rx: 2, dash: s > .01 ? null : '4 3' }) +
-        LBL(X(u.x0 + r[1]), Y((u.z0 + u.z1) / 2), r[2], `${r[3]}: ${fmt(u.x1 - u.x0)} x ${fmt(u.y1 - u.y0)} x ${fmt(u.z1 - u.z0)} in, on the gear shelf (${fmt(sh.z1)} up), ${fmt(u.y0)} to ${fmt(u.y1)} in out from the wall`, { size: 9.5, fill: '#B45309' }); }).join('');
-    gg += NOTE(X((sh.x0 + sh.x1) / 2), Y(sh.z1 + 7.6), 'gear shelf over the battery (fixed; lift the seat cushion and the loose lid in the deck to reach it)', { size: 9.5, fill: '#5A3A00' });
+        LBL(X(u.x0 + r[1]), Y((u.z0 + u.z1) / 2), r[2], `${r[3]}: ${fmt(u.x1 - u.x0)} x ${fmt(u.y1 - u.y0)} x ${fmt(u.z1 - u.z0)} in, on the gear box's top plate (${fmt(sh.z1)} up), ${fmt(u.y0)} to ${fmt(u.y1)} in out from the wall`, { size: 9.5, fill: '#B45309' }); }).join('');
     o.push(gg);
     o.push(GE());
   }
-  // the gear cabinet (two floor-mounted side panels), the removable couch frame (rails and posts west of the cabinet) and its wall blocks
+  // the gear box (a top plate on two sides, free-standing, 25 wide x 20 deep x 17 high with the gear), the removable couch frame (a ladder on its own posts, wall blocks and a cleat on the closet's panel) and its wall blocks
   if (L.gcab) {
-    const c = L.gcab, m = L.cmod, W = .75, wood = { fill: '#8A6B4D', fo: .55, stroke: '#5A3A00', sw: 1.2 }, rz0 = m.rz0, du = m.du;
-    o.push(GB('gcab', 'Gear cabinet and couch frame'));
-    o.push(box(c.x0, c.x0 + W, 0, du, wood)); o.push(box(c.x1, c.x1 + W, 0, du, wood));
-    o.push(LBL(X(c.x0 + W / 2), Y(du - 2.2), 'Gear cabinet (permanent)', `it stays in the van when the couch base comes out (diagram C6); floor-mounted: two 3/4 in plywood side panels ${fmt(c.x0)} and ${fmt(c.x1)} in from the back, ${fmt(c.x1 - c.x0 - W)} in apart, ${fmt(c.y1)} deep, floor to the deck (${fmt(du)} up); the gear shelf is fixed in it and reached from the top through a loose lid in the deck; the leaf hangs over its front`, { size: 11, fill: '#5A3A00' }));
-    // the couch frame: the front rail (3/4 x 3 1/2 on edge under the deck edge) and three posts; the back rail and the end rail are behind
-    o.push(box(P.bedX0, m.west, rz0, du, { fill: COL.G, fo: .3, stroke: COL.G, sw: 1.2 }));
+    const c = L.gcab, m = L.cmod, W = c.t, wood = { fill: '#8A6B4D', fo: .55, stroke: '#5A3A00', sw: 1.2 }, rz0 = m.rz0, du = m.du;
+    o.push(GB('gcab', 'Gear box and couch frame'));
+    o.push(box(c.x0, c.x0 + W, 0, c.z1, wood)); o.push(box(c.x1 - W, c.x1, 0, c.z1, wood));                 // the two sides
+    o.push(box(c.x0, c.x1, c.z1, c.zt, { fill: '#D6B27A', fo: .8, stroke: '#5A3A00', sw: 1.2 }));              // the top plate
+    o.push(box(c.x0 - c.leftParts, c.x0, 3.5, c.z1 - .5, { fill: '#8A8F96', fo: .6, stroke: '#444', sw: 1.2, dash: '4 3' }));   // the parts on the west (left) face
+    o.push(box(c.x0 - c.leftClear, c.x0, 0, c.z1, { stroke: '#B3261E', sw: .9, dash: '3 3', so: .5 }));       // the kept-clear zone
+    o.push(LBL(X(c.x0 + W / 2), Y(c.z1 - 2.2), 'Gear box (permanent)', `a free-standing plywood box, a ${fmt(W)} in top plate on two ${fmt(W)} in sides, ${fmt(c.x1 - c.x0)} wide (${fmt(c.x0)} to ${fmt(c.x1)} in along the wall, its right side against the closet's outside wall), ${fmt(c.y1)} deep, ${fmt(c.h)} in up with the gear on it (the plate top ${fmt(c.zt)} up); the battery is under the plate and the wheel well under its back; it stays in the van when the couch base comes out and does NOT hold the base up (diagram C6)`, { size: 11, fill: '#5A3A00' }));
+    o.push(LBL(X(c.x0 - c.leftParts / 2), Y(c.z1 - 4.5), 'Parts on the left face', `the TS-30, the AC panel and the fuse block are on the box's west (left) face; they stick out about ${fmt(c.leftParts)} in, so ${fmt(c.leftClear)} in west of the face (${fmt(c.x0 - c.leftClear)} to ${fmt(c.x0)} in, dashed red) is kept clear`, { size: 10, fill: '#444', dy: 13 }));
+    // the couch frame: a ladder (the front rail and the back rail the full length, tops at the deck's underside) on two front posts, the wall blocks and the cleat
+    o.push(box(P.bedX0, L.c0, rz0, du, { fill: COL.G, fo: .3, stroke: COL.G, sw: 1.2 }));
     m.posts.forEach(px => o.push(box(px, px + 1.5, 0, rz0, { fill: COL.G, fo: .35, stroke: COL.G, sw: 1.2 })));
-    o.push(box(P.bedX0, c.x1, rz0, du, { stroke: COL.G, sw: .9, dash: '4 3', so: .6 }));
+    o.push(box(m.cleat.x0, m.cleat.x1, m.cleat.z0, m.cleat.z1, { fill: '#B5833C', fo: .9, stroke: '#5A3A00', sw: 1.2 }));
+    o.push(LBL(X(m.cleat.x0), Y(m.cleat.z0 - .6), 'Cleat on the closet panel', `3/4 x 1 in hardwood, ${fmt(m.cleat.y1)} in long (the couch's depth), screwed to the closet's side panel with its top at ${fmt(m.cleat.z1)} in up: the east end rail of the couch frame (and the ends of the back and front rails) rest on it; two dowels in its top, ${m.cleatDowels.map(fmt).join(' and ')} in out from the wall`, { size: 10, fill: '#5A3A00', dy: 15 }));
     // the hinge strip (user, 2026-11-30): seen from the aisle it is the deck's front face, 3/4 x 1 1/2 hardwood, the whole length; the five hinge halves are on its underside
     o.push(box(m.hs.x0, m.hs.x1, m.hs.z0, m.hs.z1, { fill: '#C9A263', fo: .95, stroke: '#5A3A00', sw: 1.2 }));
     m.hinges.forEach(hx => o.push(box(hx - m.hingeL / 2, hx + m.hingeL / 2, du - .3, du, { fill: '#55595F', fo: 1, stroke: '#222', sw: .8 })));
-    o.push(LBL(X(m.hs.x0 + 6), Y(m.hs.z1 + .4), 'Hinge strip (the deck\'s front rim)', `3/4 x ${fmt(m.hs.w)} in hardwood, ${fmt(m.hs.x1 - m.hs.x0)} in long, glued edge to edge to the plywood and flush with it, so the hinge line stays at the deck\'s underside and the leaf stays ${fmt(P.bedBack)} in; the leaf\'s five 3 1/2 in hinge halves (dark) are screwed up into its underside; the rails and posts stand ${fmt(m.hs.w)} in behind it, and two tie blocks under it hold it to the rail over the gear lid's opening; hinge 3 lies over the west cabinet panel, whose front top corner needs a 1/8 in notch (diagrams C3 and C5, 3D page Leaf 3D)`));
-    // the front rail across the cabinet: 3/4 x 1 hardwood on edge, glued and screwed to the deck's underside, 1/2 in over the tallest unit
-    o.push(box(m.fr.x0, m.fr.x1, m.fr.z0, m.fr.z1, { fill: '#B5833C', fo: .85, stroke: '#5A3A00', sw: 1.2 }));
-    o.push(LBL(X((m.fr.x0 + m.fr.x1) / 2), Y(m.fr.z0 - .5), 'Front rail over the cabinet', `3/4 x ${fmt(m.fr.h)} in hardwood on edge, ${fmt(m.fr.x1 - m.fr.x0)} in long between the panels, glued and screwed to the underside of the deck so the rail and the plywood work as one stiff beam (a bare deck edge sags 1/4 to 1 in under a person); its bottom is ${fmt(m.fr.z0)} in up, ${m.fr.tall ? fmt(m.fr.z0 - m.fr.tall) + ' in over the tallest unit' : 'clear of the units'}`, { size: 10, fill: '#5A3A00', dy: 13 }));
-    o.push(LBL(X((P.bedX0 + m.west) / 2), Y(rz0 + 1.8), 'Couch frame (the removable base)', `it sits on the permanent gear cabinet and the wall blocks and lifts out (diagram C6); front rail 3/4 x 3 1/2 in on edge, ${fmt(m.west)} long, standing ${fmt(m.hs.w)} in back from the front edge (behind the hinge strip), on two 1 1/2 in posts with screw-out feet (the lawn chairs slide in between them); behind it a full-length back rail (dashed), a west end rail and a middle cross rail; the deck is part of the frame, which lifts out in one piece and rests on the cabinet's side panels east of ${fmt(c.x0)} in`, { size: 11, fill: COL.G }));
+    o.push(LBL(X(m.hs.x0 + 6), Y(m.hs.z1 + .4), 'Hinge strip (the deck\'s front rim)', `3/4 x ${fmt(m.hs.w)} in hardwood, ${fmt(m.hs.x1 - m.hs.x0)} in long, glued edge to edge to the plywood and flush with it, so the hinge line stays at the deck\'s underside and the leaf stays ${fmt(P.bedBack)} in; the leaf\'s five 3 1/2 in hinge halves (dark) are screwed up into its underside; the rails and posts stand ${fmt(m.hs.w)} in behind it; hinge 3 lies over nothing now (the box is at ${fmt(c.x0)} to ${fmt(c.x1)} in) (diagrams C3 and C5, 3D page Leaf 3D)`, { size: 10, fill: '#5A3A00' }));
+    o.push(LBL(X((P.bedX0 + c.x0 - c.leftClear) / 2), Y(rz0 + 1.8), 'Couch frame (the removable base)', `it stands on its own: a ladder of 3/4 x 3 1/2 in rails (a back rail and a front rail ${fmt(P.bedLen)} long, an end rail at each end and two cross rails), on ${m.posts.length} front posts (${m.posts.map(fmt).join(' and ')} in along) with screw-out feet, the wall blocks at the back and the cleat at the east end, and lifts out (diagram C6); the front rail stands ${fmt(m.hs.w)} in back from the front edge (behind the hinge strip); the deck is part of the frame, which lifts out with it`, { size: 11, fill: COL.G }));
     o.push(GE());
   }
   if (L.cblk.length) {
@@ -745,10 +746,9 @@ function drawBedEnd(L, V) {
   o.push(bx(fyE, P.bedD, deck - lt, deck, { fill: '#C9A263', fo: .95, stroke: '#5A3A00', sw: 1.3 }));
   o.push(bx(fyE, P.bedD, deck - lt - .12, deck - lt, { fill: '#55595F', fo: 1, stroke: '#222', sw: .8 }));
   o.push(bx(fyE - .75, fyE, deck - lt - 3.5, deck - lt, { fill: COL.G, fo: .2, stroke: COL.G, sw: 1, dash: '4 3' }));
-  if (L.cmod) o.push(bx(fyE - .75, fyE, deck - lt - L.cmod.fr.h, deck - lt, { fill: '#B5833C', fo: .85, stroke: '#5A3A00', sw: 1.2 }));
-  o.push(T(xx(P.bedD + 1.5), yy(pz + 4.2), `hinge strip ${fmt(P.hsW)} in: the deck's hardwood front rim`, { anchor: 'start', size: 10, fill: '#5A3A00', halo: false, op: bs.ang < .2 ? 1 : 0 }));
-  o.push(T(xx(P.bedD + 1.2), yy(deck - lt - 2.8), 'front rail under the deck: 3/4 x 3 1/2 west of the cabinet', { anchor: 'start', size: 10, fill: COL.G, halo: false, op: bs.ang < .2 ? 1 : 0 }));
-  if (L.cmod) o.push(T(xx(P.bedD + 1.2), yy(deck - lt - .5), `(solid) 3/4 x ${fmt(L.cmod.fr.h)} glued to the deck over the cabinet`, { anchor: 'start', size: 10, fill: '#5A3A00', halo: false, op: bs.ang < .2 ? 1 : 0 }));
+  o.push(T(xx(P.bedD + 1.5), yy(deck - lt + 4.2), `hinge strip ${fmt(P.hsW)} in: the deck's hardwood front rim`, { anchor: 'start', size: 10, fill: '#5A3A00', halo: false, op: bs.ang < .2 ? 1 : 0 }));
+  o.push(T(xx(P.bedD + 1.2), yy(deck - lt - 2.8), 'front rail under the deck: 3/4 x 3 1/2, the full length', { anchor: 'start', size: 10, fill: COL.G, halo: false, op: bs.ang < .2 ? 1 : 0 }));
+  if (L.gcab) { o.push(bx(0, L.gcab.y1, 0, L.gcab.h, { fill: '#8A6B4D', fo: .08, stroke: '#5A3A00', sw: 1.2, dash: '5 3' })); o.push(T(xx(1), yy(L.gcab.h + 1.2), `gear box behind (${fmt(L.gcab.x0)} to ${fmt(L.gcab.x1)} in along): ${fmt(L.gcab.y1)} deep, ${fmt(L.gcab.h)} up with the gear`, { anchor: 'start', size: 10, fill: '#5A3A00', halo: false })); }
   o.push(GE());
   // the leaf: hinged on the underside of the deck's front edge (y = bedD, z = deck - lt); ang: 0 hanging down over the front, pi/2 swung up level with the deck
   const ang = bs.ang, hy = P.bedD, pz = deck - lt, d = [Math.sin(ang), -Math.cos(ang)], n = [Math.cos(ang), Math.sin(ang)];

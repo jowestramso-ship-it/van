@@ -135,26 +135,28 @@ function drawPlan(L, V) {
   }
   if (L.gear) {
     const g = L.gear, sh = g.sh, s = 0, off = 0, ink = '#B45309';
-    o.push(GB('gear', 'Charging gear on the shelf over the battery'));
-    let gg = it(sh.x0, sh.x1, sh.y0 + off, sh.y1 + off, '#8A6B4D', '', null, { fo: .1 + s * .12, dash: s > .01 ? null : '5 3' });
+    o.push(GB('gear', 'Charging gear on the top of the gear box'));
+    let gg = it(sh.x0, sh.x1, sh.y0 + off, sh.y1 + off, '#D6B27A', '', null, { fo: .35 + s * .12 });
     gg += [[g.inv, 'Inverter', 'BELTTT 2000 W'], [g.dc, 'DC-DC', 'LiTime 60 A'], [g.ch, 'Charger', 'VEVOR 80 A'], [g.rb, '+', 'red bus'], [g.bb, '-', 'black bus'], [g.br, '100 A', 'breaker']].map(r => it(r[0].x0, r[0].x1, r[0].y0 + off, r[0].y1 + off, ink, r[1], `${fmt(r[0].x1 - r[0].x0)} x ${fmt(r[0].y1 - r[0].y0)}`, { fo: .22 + s * .1, fs: 9, dash: s > .01 ? null : '3 2' })).join('');
-    gg += it(sh.x0, sh.x1, sh.y1 + off, sh.y1 + off + .75, '#5A3A00', '', null, { fo: .5 });
     gg += it(g.lid.x0, g.lid.x1, g.lid.y0, g.lid.y1, '#5A3A00', '', null, { fo: 0, dash: '6 3' });
-    gg += T(xx((sh.x0 + sh.x1) / 2), yy(sh.y1 + off + 2), 'gear shelf over the battery, fixed; the dashed lid in the deck lifts off', { size: 9.5, fill: '#5A3A00' });
+    gg += T(xx((sh.x0 + sh.x1) / 2), yy(sh.y1 + off + 2), 'gear box top plate (25 x 20); the dashed lid in the deck lifts off', { size: 9.5, fill: '#5A3A00' });
     o.push(gg);
     o.push(GE());
   }
   if (L.gcab) {
-    const c = L.gcab, m = L.cmod, W = .75;
-    o.push(GB('gcab', 'Gear cabinet, couch frame and wall blocks'));
+    const c = L.gcab, m = L.cmod, W = c.t;
+    o.push(GB('gcab', 'Gear box, couch frame and wall blocks'));
     o.push(it(c.x0, c.x0 + W, 0, c.y1, '#8A6B4D', '', null, { fo: .85 }));
-    o.push(it(c.x1, c.x1 + W, 0, c.y1, '#8A6B4D', '', null, { fo: .85 }));
-    m.posts.forEach(px => o.push(it(px, px + 1.5, m.fy - 1.5, m.fy, COL.G, '', null, { fo: .85 })));
+    o.push(it(c.x1 - W, c.x1, 0, c.y1, '#8A6B4D', '', null, { fo: .85 }));
+    o.push(it(c.x0 - c.leftParts, c.x0, 3, c.y1 - 3, '#8A8F96', '', null, { fo: .6, dash: '3 2' }));
+    o.push(it(c.x0 - c.leftClear, c.x0, 0, c.y1, '#B3261E', '', null, { fo: 0, dash: '3 3' }));
+    m.posts.forEach(px => o.push(it(px, px + 1.5, m.postY[0], m.postY[1], COL.G, '', null, { fo: .85 })));
+    o.push(it(m.cleat.x0, m.cleat.x1, m.cleat.y0, m.cleat.y1, '#B5833C', '', null, { fo: .9 }));
+    m.ledges.forEach(ld => o.push(it(ld.x0, ld.x1, ld.y0, ld.y1, '#C9A263', '', null, { fo: .7 })));      // the four lid ledges under the deck around the opening
     o.push(it(m.hs.x0, m.hs.x1, m.hs.y0, m.hs.y1, '#C9A263', '', null, { fo: .5 }));      // the hinge strip, the deck's front rim
     m.hinges.forEach(hx => o.push(it(hx - m.hingeL / 2, hx + m.hingeL / 2, m.hs.y0, m.hs.y1, '#55595F', '', null, { fo: .8 })));
     L.cblk.forEach(b => o.push(it(b.x0, b.x1, b.y0, b.y1, '#5A2E0A', '', null, { fo: .85 })));
-    o.push(it(m.fr.x0, m.fr.x1, m.fr.y0, m.fr.y1, '#B5833C', '', null, { fo: .9 }));
-    o.push(T(xx(c.x0 - .6), yy(c.y1 + 2.6), 'gear cabinet panels, front rail, posts, hinge strip, wall blocks', { anchor: 'end', size: 9, fill: '#5A3A00' }));
+    o.push(T(xx(c.x0 - c.leftClear - .6), yy(c.y1 + 2.6), 'gear box (top plate and two sides), left-face parts (grey) and the clear zone (red dashes), cleat, posts, lid ledges, hinge strip, wall blocks', { anchor: 'end', size: 9, fill: '#5A3A00' }));
     o.push(GE());
   }
   if (L.chairs) {

@@ -20,9 +20,9 @@ const PD = [
   { k: 'snItemsOn', g: 'Take items out', l: 'Toilet paper and bottles (and the towel bar, if it is ticked below) in the shower nook', d: true, t: 'c' },
   { k: 'tbarOn', g: 'Take items out', l: 'Towel bar in the rear 6 in of the shower nook (user: remove the 5 in towel bar, so it is off; tick it to put it back)', d: false, t: 'c' },
   { k: 'winOn', g: 'Take items out', l: 'Side window over the dinette (Van Windows Direct TL201-SE, driver side forward slider)', d: true, t: 'c' },
-  { k: 'gearOn', g: 'Take items out', l: 'Charging gear on a shelf over the battery under the couch (fixed: it is reached from the top, through a loose lid in the deck): the BELTTT inverter, the LiTime DC-DC charger and the VEVOR shore charger', d: true, t: 'c' },
+  { k: 'gearOn', g: 'Take items out', l: 'Charging gear on the top plate of the gear box over the battery under the couch (reached from the top, through a loose lid in the deck): the BELTTT inverter, the LiTime DC-DC charger and the VEVOR shore charger', d: true, t: 'c' },
   { k: 'cnOn', g: 'Take items out', l: 'Nook in the wall behind the couch, where the back cushion tilts into the pans (31 to 57 in up) with furring rail S5 cut away there', d: true, t: 'c' },
-  { k: 'gcabOn', g: 'Take items out', l: 'Gear cabinet under the east end of the couch (floor-mounted, two side panels, the gear shelf fixed in it, a loose lid in the deck over it) and the removable couch frame with its wall blocks', d: true, t: 'c' },
+  { k: 'gcabOn', g: 'Take items out', l: 'Gear box under the east end of the couch (a top plate on two sides, 25 x 20 x 17 with the gear, the battery under it, a loose lid in the deck over it) and the removable couch frame with its wall blocks', d: true, t: 'c' },
   { k: 'blkBOn', g: 'Take items out', l: 'The middle wall block for the couch frame (20 in; you said "maybe, if needed")', d: true, t: 'c' },
   { k: 'wallsOn', g: 'Take items out', l: 'Floor-to-ceiling walls: behind the dinette backs (at the closet end and behind the driver seat) and one on each side of the fridge', d: true, t: 'c' },
   { k: 'bedX0', g: 'Bed / couch', l: 'Rear end of the couch, along the wall from the back mark (5 since the nook behind the couch: the couch went from 74 to 69 in long, the front end stays at 74, at the gear cabinet and the closet)', d: 5, s: .5, a: 0, b: 30 },
@@ -52,8 +52,6 @@ const PD = [
   { k: 'chL', g: 'Charging gear', l: 'Shore charger (VEVOR 80 A): length, along the wall (you measured 9.5 x 4 x 7: 9.5 long, 7 wide, 4 thick)', d: 9.5, s: .1, a: 4, b: 20 },
   { k: 'chW', g: 'Charging gear', l: 'Shore charger: width, out from the wall', d: 7, s: .1, a: 3, b: 14 },
   { k: 'chH', g: 'Charging gear', l: 'Shore charger: height off the floor (its thickness)', d: 4, s: .1, a: 2, b: 10 },
-  { k: 'shG', g: 'Charging gear', l: 'Gear shelf: gap from the battery top (9 1/2 up) to the underside of the shelf, for the terminals, lugs and cable bends', d: 1, s: .25, a: .5, b: 4 },
-  { k: 'shT', g: 'Charging gear', l: 'Gear shelf: thickness of the plywood tray', d: .5, s: .125, a: .25, b: 1 },
   { k: 'winX', g: 'Side window', l: 'Window cutout (the slider frame): left edge, from the back (centered over the table at 101 3/4)', d: 101.75, s: .25, a: 60, b: 150 },
   { k: 'winZ', g: 'Side window', l: 'Window cutout: bottom edge (the sill), up from the floor', d: 39, s: .25, a: 25, b: 70 },
   { k: 'winCW', g: 'Side window', l: 'Window cutout: width (from your tape readings: 39 11/16)', d: 39.6875, s: .0625, a: 30, b: 50 },
@@ -551,33 +549,29 @@ function layout(P0) {
     for (let i = 0; i < 3; i++) { const x0 = c[0] + 0.125 + i * (w + 0.125); L.doors.push({ id: 'dc' + (ci * 3 + i), x0, x1: x0 + w, w, h: dh, z0, z1: z0 + dh }); }
   });
   L.batt = [L.c0 - 1 - 21, L.c0 - 1];
-  // the charging gear on ONE fixed shelf over the battery (y = out from the driver wall; reached from the top through a loose lid in the deck; the leaf hangs over the front):
-  // a 1/2 in plywood tray between two 3/4 in end rails on a ledger on the closet's end panel and one on a plywood divider west of the wheel well, 1 in over the battery top for the terminals and lugs;
-  // the tray runs from the front of the couch back over the battery (7 3/4 to 25 1/4 out).
-  // The units sit as on the user's real board (below). The battery stays on the floor under it.
-  { const hy = P.bedD - .75, sz0 = 9.5 + P.shG, sz1 = sz0 + P.shT, sx1 = L.c0 - .65, sxP = sx1 - (P.dcL + P.invL + 2.5), dd = Math.max(P.dcW, P.invW), ty0 = hy - (.75 + dd + .5 + P.chW + .25);
-    // YOUR REAL BOARD on the tray (user, 2026-11-29: 'redraw them to match my real board'; photo IMG_0143, scaled with the inverter and the shore charger as rulers, good to about 2 in): the inverter turned lengthwise across the tray, the red and black bus bars next to it, the DC-DC charger and the shore charger at the east end and the 100 A breaker at the DC-DC's input end. Along the wall, then out from the wall, then the height; the same numbers as TRAY_PARTS in elhub.js and BOARD in shelfdata.py, so change all three
-    const B = { inv: [47.5, 55.5, 9.75, 23.55, P.invH, 'the inverter', 'G1'], dc: [59.1, 70.3, 8.55, 15.15, P.dcH, 'the DC-DC charger', 'G2'], ch: [61.4, 71.7, 17.45, 25.05, P.chH, 'the shore charger', 'G3'], rb: [56.2, 58.4, 9.85, 14.65, 1.6, 'the red (+) bus bar', 'G4'], bb: [56.3, 58.1, 20.65, 24.95, 1.6, 'the black (-) bus bar', 'G5'], br: [70.3, 72.5, 7.75, 10.25, 3, 'the 100 A breaker', 'G6'] };
-    const mk = q => ({ x0: q[0], x1: q[1], y0: q[2], y1: q[3], z0: sz1, z1: sz1 + q[4], n: q[5], id: q[6] });
+  // THE GEAR BOX (user, 2026-11-30: 'The box with the gear has a top and two sides only that go under the top. Then the parts are on top and on the left side of it with the battery under. 25 wide x 20 deep x 17 high', 'the height includes the gear',
+  // '25in is only the box', 'the right side can fit against the outside wall of the closet', 'wheel well is under the back of the box'): a free-standing plywood box, a 3/4 in top plate on two 3/4 in sides, 25 wide x 20 deep, 17 up with the gear on it,
+  // its right side against the closet's outside wall (L.c0); the battery is under the plate; the units are on the plate and the TS-30, AC panel and fuse block on the west (left) face. The couch base does NOT rest on it (the deck is 20 1/4 up), it has its own posts,
+  // wall blocks and a cleat on the closet's side panel. Numbers the same as BOX_* in shelfdata.py.
+  { const boxD = 20, boxW = 25, bt = .75, boxH = 17, gearTall = Math.max(P.dcH, P.invH, P.chH), zt = boxH - gearTall, zb = zt - bt, bx0 = L.c0 - boxW, bx1 = L.c0;
+    // YOUR REAL BOARD (user, 2026-11-29: 'redraw them to match my real board'; photo IMG_0143, scaled with the inverter and the shore charger as rulers, good to about 2 in): the inverter turned lengthwise, the red and black bus bars next to it, the DC-DC charger and the shore charger at the east end and the 100 A breaker at the DC-DC's input end, now on the box's top plate (the old numbers moved 1 1/2 in along and 6 1/4 in toward the wall). Along the wall, then out from the wall, then the height; the same numbers as TRAY_PARTS in elhub.js and BOARD in shelfdata.py, so change all three
+    const B = { inv: [49, 57, 3.5, 17.3, P.invH, 'the inverter', 'G1'], dc: [60.6, 71.8, 2.3, 8.9, P.dcH, 'the DC-DC charger', 'G2'], ch: [62.9, 73.2, 11.2, 18.8, P.chH, 'the shore charger', 'G3'], rb: [57.7, 59.9, 3.6, 8.4, 1.6, 'the red (+) bus bar', 'G4'], bb: [57.8, 59.6, 14.4, 18.7, 1.6, 'the black (-) bus bar', 'G5'], br: [71.8, 74, 1.5, 4, 3, 'the 100 A breaker', 'G6'] };
+    const mk = q => ({ x0: q[0], x1: q[1], y0: q[2], y1: q[3], z0: zt, z1: zt + q[4], n: q[5], id: q[6] });
     const dc = mk(B.dc), inv = mk(B.inv), ch = mk(B.ch), rb = mk(B.rb), bb = mk(B.bb), br = mk(B.br);
-    // the tray is only as wide as the board needs (user, 2026-11-29: 'Make the tray narrower to fit my board'): 3/4 in rail + 1/2 in west of the inverter; the cabinet's west panel (sxP - 1.4, 38 5/8: the divider with the TS-30, the AC panel and the fuse block on its outer face) stays where it was, so the tray's west end rests on two short arms screwed to that panel
-    const sx0 = B.inv[0] - .5 - .75;
-    const sh = { x0: sx0, x1: sx1, y0: ty0, y1: hy, z0: sz0, z1: sz1, div: sxP - .65 - .75 };
-    L.gear = P.gearOn ? { inv, dc, ch, rb, bb, br, sh, hatchY: hy } : null;
-    // the loose lid in the deck over the tray (user, 2026-11-29: the shelf no longer pulls out; 'it can just be sitting on the base and can be lifted up and off'): 1 in smaller than the tray at each end, from 1 in behind its rear edge to 3/4 in past its front, with a finger slot at the front edge
-    if (L.gear) L.gear.lid = { x0: sh.x0 + 1, x1: sh.x1 - 1, y0: Math.max(1.5, sh.y0 - 1), y1: Math.min(P.bedD - P.hsW, sh.y1 + .75) };
-    // the gear cabinet: two 3/4 in plywood side panels standing on the floor, as deep as the couch (the west one is the shelf's slide divider, the east one the closet's end panel), from the floor to the underside of the deck.
-    // The couch is a separate removable frame: a 3/4 x 3 1/2 in back rail hung on wooden blocks screwed to the wall (blkA, blkB, blkC along the wall: each a 2x2 post 1 1/2 x 1 1/2 standing on the floor, tops at the rail's underside), a front rail and posts west of the cabinet, and the deck resting on the cabinet's panels.
-    const du = P.platform - .75, bz1 = du - 3.5, bz0 = bz1 - 3.5;
-    L.gcab = P.gcabOn ? { x0: sxP - .65 - .75, x1: L.c0, y1: P.bedD, z1: du } : null;
+    const sh = { x0: bx0, x1: bx1, y0: 0, y1: boxD, z0: zb, z1: zt, div: bx0 };       // the top plate (the old plan called it the tray)
+    L.gear = P.gearOn ? { inv, dc, ch, rb, bb, br, sh, hatchY: boxD } : null;
+    // the loose lid in the deck over the box: a hole in the middle of the deck plywood, 1 in bigger than the plate on every side but the back, with plywood left in front of it
+    if (L.gear) L.gear.lid = { x0: bx0 + 1, x1: L.c0 - 1.5, y0: 1.5, y1: boxD + 1.5 };
+    const du = P.platform - .75, bz1 = du - 3.5, fy = P.bedD - P.hsW;      // fy: the front face of the rails and posts, behind the hinge strip
+    L.gcab = P.gcabOn ? { x0: bx0, x1: bx1, y1: boxD, z1: zb, zt, h: boxH, t: bt, leftParts: 4.75, leftClear: 6 } : null;    // the box: z1 the sides' height, zt the plate top
     L.cblk = P.gcabOn ? [[P.blkA, 1], [P.blkB, P.blkBOn ? 1 : 0], [P.blkC, 1]].filter(b => b[1]).map(b => ({ x: b[0], x0: b[0] - .75, x1: b[0] + .75, y0: 0, y1: 1.5, z0: 0, z1: bz1 })) : [];
-    // the front rail across the cabinet: 3/4 x 1 on edge, glued and screwed to the deck's underside along the front edge between the panels (fh = its height; its bottom stays fz0 up, over the tallest unit)
-    const fh = 1, tall = L.gear ? Math.max(P.dcH, P.invH, P.chH) + sz1 : 0, fy = P.bedD - P.hsW;   // fy: the front face of the rails and posts, behind the hinge strip
-    L.cmod = P.gcabOn ? { du, rz0: bz1, beamX0: sxP - .65 - .75 + .75, beamX1: L.c0, west: sxP - .65 - .75, posts: [P.bedX0, sxP - .65 - .75 - 1.5], fy,
+    // the couch frame is a whole ladder that stands on its own: back and front rails the full length, an end rail at each end and two cross rails (3/4 x 3 1/2 on edge), on the wall blocks and two front posts, the east end on a cleat on the closet's side panel
+    L.cmod = P.gcabOn ? { du, rz0: bz1, west: bx0, posts: [P.bedX0, 41.5], postY: [fy - 1, fy + .5], fy,
       hs: { x0: P.bedX0, x1: L.c0, y0: fy, y1: P.bedD, z0: du, z1: P.platform, w: P.hsW },            // the hinge strip: the deck's front rim, 3/4 x hsW hardwood
       hinges: [5, 19.75, 34.5, 49.25, 63.75].map(v => P.bedX0 + .125 + v), hingeL: 3.5,                // the five hinge centers (leaf.py, C3: from the rear end of the leaf, which starts 1/8 in in), each 3 1/2 in long
-      ties: [50, 61.625], tieL: 3,                                                                     // two tie blocks under the strip over the lid's opening (shelfdata.py TB_C)
-      fr: { x0: sxP - .65 - .75 + .75, x1: L.c0, y0: fy - .75, y1: fy, z0: du - fh, z1: du, h: fh, tall } } : null; }
+      endX: [P.bedX0, L.c0 - .75], crossX: [26, 46],                                                   // the end rails (left edges) and the two cross rails, each 3/4 thick
+      cleat: { x0: L.c0 - .75, x1: L.c0, y0: 0, y1: fy, z0: bz1 - 1, z1: bz1 }, cleatDowels: [6, 18], ledges: [], ledgeT: .75 } : null;
+    if (L.cmod && L.gear) { const ld = L.gear.lid, t = L.cmod.ledgeT; L.cmod.ledges = [[ld.x0 - t, ld.x1 + t, ld.y0 - t, ld.y0 + t], [ld.x0 - t, ld.x1 + t, ld.y1 - t, ld.y1 + t], [ld.x0 - t, ld.x0 + t, ld.y0 + t, ld.y1 - t], [ld.x1 - t, ld.x1 + t, ld.y0 + t, ld.y1 - t]].map(r => ({ x0: r[0], x1: r[1], y0: r[2], y1: r[3], z0: du - t, z1: du })); } }
   // the side window over the dinette: the cutout (the slider frame's outline, what goes through the steel) and the glass (outside, glued over the stamping)
   { const cx0 = P.winX, cx1 = cx0 + P.winCW, cz0 = P.winZ, cz1 = cz0 + P.winCH, gx0 = cx0 - P.winOL, gz0 = cz0 - P.winOB;
     L.win = P.winOn ? { cx0, cx1, cz0, cz1, gx0, gx1: gx0 + P.winGW, gz0, gz1: gz0 + P.winGH, div: gx0 + 28.625 } : null; }

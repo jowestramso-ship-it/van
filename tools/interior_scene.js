@@ -74,7 +74,7 @@
     sky: new THREE.MeshBasicMaterial({ map: canvasTex(8, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#8fb6e0'); gr.addColorStop(.5, '#dbe9f6'); gr.addColorStop(.58, '#e9efe6'); gr.addColorStop(.6, '#8fa27c'); gr.addColorStop(1, '#6f8160'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }) }),
     ground: std({ color: 0x7d8a6e, roughness: 1 }),
   };
-  // THE LOOKS (user, 2026-11-14: 'Show me the dark modern look in 3D', one of three looks offered): the lower cabinets (couch base, gear shelf, dinette benches, fridge base, the counter run) have their own materials, so a look can colour them apart from the wood uppers; the plan keeps its colours
+  // THE LOOKS (user, 2026-11-14: 'Show me the dark modern look in 3D', one of three looks offered): the lower cabinets (couch base, gear box, dinette benches, fridge base, the counter run) have their own materials, so a look can colour them apart from the wood uppers; the plan keeps its colours
   MT.low = std({ map: MT.wood.map, roughness: .62 }); MT.lowH = std({ map: MT.woodH.map, roughness: .62 });
   const wallMats = [], ptLights = []; let hemiL = null, sunL = null;
   const add = m => { scene.add(m); return m; };
@@ -178,7 +178,7 @@
   L.cabs.forEach((c, i) => { if (P.cabToCeil) ceilBox(c[0], c[1], L.cabBots[i], P.cabDepth, MT.wood); else bx(c[0], c[1], L.cabBots[i], hw - .05, 0, P.cabDepth, MT.wood, 36); });
   L.doors.forEach(d => { const dz = P.cabDepth, y0 = d.z0, y1 = d.z1; bx(d.x0 - .2, d.x1 + .2, y0 - .2, y1 + .2, dz - .05, dz + .12, MT.gap, 8, { cast: false }); bx(d.x0, d.x1, y0, y1, dz + .1, dz + .75, MT.woodH, 36); handle((d.x0 + d.x1) / 2, y0 + 1.6, dz + .75, 4, false, 1); });
   // couch: the deck (with its leaf, legs and cushions) is lidG and the frame (back rail on the wall blocks, front rail and posts) is frameG; they are one piece and lift out together.
-  // With the gear shelf but no cabinet the base is the old open frame; without the shelf, a solid box.
+  // (old note) the base is the frame and the gear box is separate.
   const G = L.gear, SH = G && G.sh, DU = P.platform - .75, DT = P.platform, HY = P.bedD - .75, HZ = P.bedD, LWd = P.bedBack;
   let newC = true;   // the NEW COUCH IDEA (user, 2026-11-11: the leaf folds down over the front of the couch instead of lying back under the seat cushion; the gear shelf no longer pulls out, it is reached from the top): a proposal, not yet in the plan; the page has a button to switch it off
   const LHn = Math.min(LWd, DT - .75 - .25);   // the hanging leaf: hinged on the underside, so it can be at most the height of its hinge above the floor, less 1/4 in
@@ -186,28 +186,28 @@
   let deckOld = null;
   const into = (g, m) => { scene.remove(m); g.add(m); return m; };
   const bxIn = (g, ...a) => into(g, bx(...a));
+  const X0c = P.bedX0, X1c = L.c0;     // the couch runs from its rear end to the closet (plan x: 5 to 74)
   if (L.gcab) {
-    // the gear cabinet (two floor-mounted side panels, no front, back or top) and the removable couch: a deck lid, a back rail on the wall blocks, a front rail on two posts west of the cabinet, an end rail and a cross rail
-    const cb = L.gcab, cm = L.cmod, BH = 3.5;
-    deckOld = bxIn(lidG, 0, P.bedLen, DU, DT, 0, P.bedD, MT.low, 36);        // the deck lid
-    bxIn(frameG, 0, P.bedLen, DU - BH, DU, 0, .75, MT.low, 36);              // the back rail, full length, on the wall blocks
-    bxIn(frameG, 0, cm.west, DU - BH, DU, cm.fy - .75, cm.fy, MT.low, 36); // the front rail, west of the cabinet only, standing behind the hinge strip (the deck's front rim)
-    bxIn(frameG, 0, .75, DU - BH, DU, .75, cm.fy - .75, MT.low, 36); bxIn(frameG, cm.west / 2, cm.west / 2 + .75, DU - BH, DU, .75, cm.fy - .75, MT.low, 36);   // the end rail and the cross rail
-    cm.posts.forEach(px => { bxIn(frameG, px, px + 1.5, .6, DU - BH, cm.fy - 1.5, cm.fy, MT.low, 36); bxIn(frameG, px + .15, px + 1.35, 0, .6, cm.fy - 1.35, cm.fy - .15, MT.black, 6); });   // the posts with their screw-out feet
-    bxIn(frameG, cb.x0 + .75, cb.x1, DU - BH, DU, .75, 1.5, MT.low, 36);     // the back rail doubled over the cabinet
-    if (cm.fr) bxIn(frameG, cm.fr.x0, cm.fr.x1, cm.fr.z0, cm.fr.z1, cm.fr.y0, cm.fr.y1, MT.low, 36);   // the 3/4 in front rail across the cabinet's front, between the posts' rail and the closet's side
-    bx(cb.x0 + .75, cb.x0 + 1.5, DU - BH - 1.5, DU - BH, 0, 3, MT.low, 36); bx(cb.x1 - .75, cb.x1, DU - BH - 1.5, DU - BH, 0, 3, MT.low, 36);   // a ledger on each panel under the doubled part
-    bx(cb.x0, cb.x0 + .75, 0, DU, 0, P.bedD, MT.low, 36);                    // the cabinet's west panel
-    bx(cb.x0 - 1.5, cb.x0, 0, .75, 0, P.bedD, MT.low, 36);                   // its floor cleat
-    bx(cb.x1, cb.x1 + .75, 0, DU, P.closetD, P.bedD, MT.low, 36);            // the east panel is the closet's side, with a 1 in strip so it is 26 deep (the closet 25)
+    // THE GEAR BOX (a top plate on two sides, free-standing, 25 wide x 20 deep x 17 high with the gear; user, 2026-11-30) and the removable couch frame: a ladder that stands on its own (back and front rails the full length, an end rail at each end, two cross rails),
+    // on the wall blocks, two front posts and a cleat on the closet's side panel; the box does not hold it up
+    const cb = L.gcab, cm = L.cmod, BH = 3.5, rz0 = DU - BH;
+    deckOld = bxIn(lidG, X0c, X1c, DU, DT, 0, P.bedD, MT.low, 36);          // the deck lid
+    bxIn(frameG, X0c, X1c, rz0, DU, 0, .75, MT.low, 36);                    // the back rail, full length, on the wall blocks
+    bxIn(frameG, X0c, X1c, rz0, DU, cm.fy - .75, cm.fy, MT.low, 36);        // the front rail, full length, standing behind the hinge strip (the deck's front rim)
+    cm.endX.forEach(x => bxIn(frameG, x, x + .75, rz0, DU, .75, cm.fy - .75, MT.low, 36));         // an end rail at each end (the east one rests on the cleat)
+    cm.ledges.forEach(ld => bxIn(frameG, ld.x0, ld.x1, ld.z0, ld.z1, ld.y0, ld.y1, MT.lowH, 36));   // the four lid ledges, flat under the deck around the opening: the loose lid rests on them
+    cm.crossX.forEach(x => bxIn(frameG, x, x + .75, rz0, DU, .75, cm.fy - .75, MT.low, 36));       // the two cross rails
+    cm.posts.forEach(px => { bxIn(frameG, px, px + 1.5, .6, rz0, cm.postY[0], cm.postY[1], MT.low, 36); bxIn(frameG, px + .15, px + 1.35, 0, .6, cm.postY[0] + .15, cm.postY[1] - .15, MT.black, 6); });   // the posts with their screw-out feet
+    bx(cm.cleat.x0, cm.cleat.x1, cm.cleat.z0, cm.cleat.z1, cm.cleat.y0, cm.cleat.y1, MT.woodH, 36);   // the cleat on the closet's side panel
+    // the gear box: two sides (notched at the back bottom over the wheel well) and the top plate
+    const nY = 7.25, nZ = 7.75, W = cb.t;
+    [cb.x0, cb.x1 - W].forEach(x => { bx(x, x + W, nZ, cb.z1, 0, cb.y1, MT.low, 36); bx(x, x + W, 0, nZ, nY, cb.y1, MT.low, 36); });
     L.cblk.forEach(b => bx(b.x0, b.x1, b.z0, b.z1, 0, b.y1, MT.gap, 12));     // the wall blocks the back rail rests on
   } else if (G) {
-    bx(0, P.bedLen, DU, DT, 0, P.bedD, MT.low, 36);                         // the deck
-    bx(0, P.bedLen, DU - 1.5, DU, 0, 1.5, MT.low, 36);                      // the wall ledger
-    bx(L.c0, L.c0 + .75, 0, DU, P.closetD, P.bedD, MT.low, 36);             // a 1 in strip: the couch's end panel next to the closet is 26 deep, the closet 25
-    bx(SH.div, SH.div + .75, 0, DU, 0, P.bedD, MT.low, 36);                 // the slide divider, west of the wheel well
-    bx(0, SH.div, DU - 1.5, DU, HY, P.bedD, MT.low, 36);                   // the front rail west of the divider: nothing else covers the front under the deck
-  } else bx(0, P.bedLen, 0, P.platform, 0, P.bedD, MT.low, 36);
+    bx(X0c, X1c, DU, DT, 0, P.bedD, MT.low, 36);                            // the deck
+    bx(X0c, X1c, DU - 3.5, DU, 0, .75, MT.low, 36);                         // the back rail
+    bx(X0c, X1c, DU - 3.5, DU, P.bedD - P.hsW - .75, P.bedD - P.hsW, MT.low, 36);   // the front rail
+  } else bx(X0c, X1c, 0, P.platform, 0, P.bedD, MT.low, 36);
   // the leaf: hinged on the top faces of the deck's front edge; folded back on the deck face down by day (x), flipped over the edge level with the deck at night
   const leafG = new THREE.Group(); leafG.position.set(0, DT, HZ); lidG.add(leafG);
   { const m = bx(.3, P.bedLen - .3, DT, P.platform, HZ - LWd, HZ - .3, MT.lowH, 36); scene.remove(m); m.position.sub(leafG.position); leafG.add(m); }
@@ -218,12 +218,12 @@
       return { g, foot }; }); })();
   // THE NEW COUCH IDEA: the deck with a loose lid over the gear that just sits in its opening (lifted up and off after the seat cushion is lifted), and a leaf that hangs down over the front of the couch (hinged on its underside) and swings up level for the bed
   const deckN = new THREE.Group(); lidG.add(deckN); const hatchG = new THREE.Group();
-  { const q = SH || { x0: 24, x1: 46, y0: 8, y1: 25 }, hx0 = q.x0 + 1, hx1 = q.x1 - 1, hz0 = Math.max(1.5, q.y0 - 1), hz1 = Math.min(P.bedD - P.hsW, q.y1 + .75);   // the gear tray's depth runs y0 to y1 in the plan data (z is its height)
+  { const lid = G ? G.lid : { x0: 50, x1: 72.5, y0: 1.5, y1: 21.5 }, hx0 = lid.x0, hx1 = lid.x1, hz0 = lid.y0, hz1 = lid.y1;   // the hole for the gear lid, over the box top plate: 50 to 72 1/2 along, 1 1/2 to 21 1/2 out (the plan's L.gear.lid)
     const fyd = P.bedD - P.hsW;      // the plywood stops here; the hardwood hinge strip is the deck's front rim (user, 2026-11-30), the opening for the lid reaches it
-    [[0, hx0, 0, fyd], [hx1, P.bedLen, 0, fyd], [hx0, hx1, 0, hz0]].forEach(r => bxIn(deckN, r[0], r[1], DU, DT, r[2], r[3], MT.low, 36));
-    bxIn(deckN, 0, P.bedLen, DU, DT, fyd, P.bedD, MT.lowH, 36);                                   // the hinge strip
-    if (L.cmod) { L.cmod.hinges.forEach(hx => bxIn(deckN, hx - L.cmod.hingeL / 2, hx + L.cmod.hingeL / 2, DU - .12, DU, fyd, P.bedD, MT.black, 6)); L.cmod.ties.forEach(tx => bxIn(deckN, tx - L.cmod.tieL / 2, tx + L.cmod.tieL / 2, DU - .75, DU, fyd, P.bedD, MT.low, 36)); }   // the five hinge halves and the two tie blocks under it
-    bxIn(deckN, 13.625 - P.bedX0 - 2.5, 13.625 - P.bedX0 + 2.5, DT - .01, DT + .015, P.bedD - 4.75, P.bedD - 3.25, MT.black, 6);   // the hand slot in the west part of the deck (user, 2026-11-29): 1 1/2 x 5 in, 4 in back from the front edge; the lid's opening is the other handhold
+    [[X0c, hx0, 0, fyd], [hx1, X1c, 0, fyd], [hx0, hx1, 0, hz0], [hx0, hx1, hz1, fyd]].forEach(r => bxIn(deckN, r[0], r[1], DU, DT, r[2], r[3], MT.low, 36));   // the deck plywood with the hole for the lid in the middle
+    bxIn(deckN, X0c, X1c, DU, DT, fyd, P.bedD, MT.lowH, 36);                                   // the hinge strip
+    if (L.cmod) { L.cmod.hinges.forEach(hx => bxIn(deckN, hx - L.cmod.hingeL / 2, hx + L.cmod.hingeL / 2, DU - .12, DU, fyd, P.bedD, MT.black, 6)); }   // the five hinge halves under the strip
+    bxIn(deckN, 13.625 - 2.5, 13.625 + 2.5, DT - .01, DT + .015, P.bedD - 4.75, P.bedD - 3.25, MT.black, 6);   // the hand slot in the west part of the deck (user, 2026-11-29): 1 1/2 x 5 in, 4 in back from the front edge; the lid's opening is the other handhold
     hatchG.position.set(0, DT, hz0); hatchG.userData.z0 = hz0; deckN.add(hatchG);
     { const m = bx(hx0 + .06, hx1 - .06, DU, DT, hz0 + .06, hz1 - .06, MT.lowH, 36); scene.remove(m); m.position.sub(hatchG.position); hatchG.add(m);
       const f = bx((hx0 + hx1) / 2 - 3, (hx0 + hx1) / 2 + 3, DT, DT + .06, hz1 - 2.4, hz1 - 1.8, MT.black, 4, { cast: false }); scene.remove(f); f.position.sub(hatchG.position); hatchG.add(f); } }
@@ -282,7 +282,7 @@
     draw();
   }
   // the couch/bed frame, deck included, lifts straight up and out in one piece; the cabinet, the shelf and the battery stay
-  const LIFTCAPS = [[.15, '1. The seat cushion and the back cushion come off.'], [.4, '2. The five hinge pins are pulled (pliers) and the leaf, hanging over the front, lifts off its hinges: about 33 lb with its legs.'], [.55, '3. The leaf is carried out of the rear doors and the loose lid over the gear lifts off.'], [1.01, '4. Two people lift the frame and deck (about 46 lb): one hand through the slot in the west part of the deck, the other in the opening the lid left. Straight up off its dowels, then out end first through the rear doors. The cabinet, the gear shelf and the battery stay; setting it down is the same in reverse and it just sits over the cabinet.']];
+  const LIFTCAPS = [[.15, '1. The seat cushion and the back cushion come off.'], [.4, '2. The five hinge pins are pulled (pliers) and the leaf, hanging over the front, lifts off its hinges: about 33 lb with its legs.'], [.55, '3. The leaf is carried out of the rear doors and the loose lid over the gear lifts off.'], [1.01, '4. Two people lift the frame and deck (about 46 lb): one hand through the slot in the west part of the deck, the other in the opening the lid left. Straight up off its dowels, then out end first through the rear doors. The gear box, the gear and the battery stay; setting it down is the same in reverse and it just stands on the wall blocks, the two posts and the cleat on the closet.']];
   function applyLift(s) {
     applyBed(0); const c = cl3(s / .15), lf = ease3(cl3((s - .15) / .25)), lo = ease3(cl3((s - .4) / .15)), lid = ease3(cl3((s - .4) / .15)), up = ease3(cl3((s - .55) / .45));
     seatMat.opacity = backMat.opacity = 1 - c; seatG.visible = backG.visible = c < .99; pilG.visible = c < .01;
@@ -293,7 +293,7 @@
     const ls = document.getElementById('ls'); if (ls && +ls.value !== Math.round(s * 100)) ls.value = Math.round(s * 100);
     draw();
   }
-  /* ---------- under the couch: wheel well, battery and the gear shelf ---------- */
+  /* ---------- under the couch: wheel well, battery and the gear box ---------- */
   const shG = new THREE.Group(); scene.add(shG);
   const toG = (g, m) => { scene.remove(m); g.add(m); return m; };
   const bxg = (g, ...a) => toG(g, bx(...a));
@@ -305,12 +305,10 @@
       const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sp, { depth: 7, bevelEnabled: false }), MU.well); m.castShadow = true; m.receiveShadow = true; add(m); }
     if (L.chairs) { const c = L.chairs; bx(c.x0, c.x1, c.z0, c.z1, c.d0, c.d1, std({ color: 0x4f7c5a, roughness: .8 }), 12); bx(c.x0 + .5, c.x1 - .5, c.z0 + 2.6, c.z0 + 2.9, c.d0 + .5, c.d1 - .5, MT.black, 6, { cast: false }); }
     if (P.battOn) { bx(L.batt[0], L.batt[1], 0, 9.5, 7, 17, MU.batt, 20); [[L.batt[0] + 3, MU.red], [L.batt[0] + 5.5, MU.black]].forEach(p => { const c = new THREE.Mesh(new THREE.CylinderGeometry(.5, .5, .7, 14), p[1]); c.position.set(p[0], 9.85, 15.8); add(c); }); }
-    // the tray rests on a 3/4 x 1 in ledger on each cabinet panel (the shelf is fixed now: user, 2026-11-29)
-    { const GW = SH.div + .75, GE = L.c0; [SH.y0 + .5, SH.y1 - 1.25].forEach(y => bx(GW, SH.x0 + .75, SH.z0 - 2.5, SH.z0, y, y + .75, MT.low, 12)); bx(GE - 1.4, GE, SH.z0 - 1, SH.z0, SH.y0, SH.y1, MT.low, 12); }   // the tray's west rail rests on two arms from the west panel (the tray is narrower than the cabinet), its east rail on a ledger on the closet panel
-    // the shelf: tray, end rails, rear lip, the face with louvers and a finger slot, slide members, the three units
-    bxg(shG, SH.x0 + .75, SH.x1 - .75, SH.z0, SH.z1, SH.y0, SH.y1, MT.lowH, 24);
-    bxg(shG, SH.x0, SH.x0 + .75, SH.z0, SH.z0 + 2.5, SH.y0, SH.y1, MT.low, 24); bxg(shG, SH.x1 - .75, SH.x1, SH.z0, SH.z0 + 2.5, SH.y0, SH.y1, MT.low, 24);
-    bxg(shG, SH.x0 + .75, SH.x1 - .75, SH.z1, SH.z1 + .75, SH.y0, SH.y0 + .75, MT.low, 24);
+    // the top plate of the gear box carries the board (the box's sides are drawn with the couch frame, above)
+    bxg(shG, SH.x0, SH.x1, SH.z0, SH.z1, SH.y0, SH.y1, MT.lowH, 24);
+    // the parts on the box's west (left) face: the TS-30, the AC panel and the fuse block (sketch: sizes from the plan's parts list)
+    if (L.gcab) { const cb = L.gcab; bxg(shG, cb.x0 - 4.75, cb.x0, 3.5, 9.5, 4, 14, std({ color: 0x8a8f96, metalness: .5, roughness: .5 }), 12); bxg(shG, cb.x0 - 3.2, cb.x0, 2.5, 6, 15.5, 19, std({ color: 0x777c82, metalness: .5, roughness: .5 }), 12); }
     const U = u => [u.x0, u.x1, u.z0, u.z1, u.y0, u.y1];
     {   // YOUR REAL BOARD (the plan's gear data now: L.gear, from the photo IMG_0143): the inverter, the DC-DC charger, the shore charger, the two bus bars and the 100 A breaker, under the loose lid in the deck
       const BO = { inv: G.inv, dc: G.dc, ch: G.ch, rb: G.rb, bb: G.bb, br: G.br };
@@ -324,7 +322,7 @@
     { const l = new THREE.PointLight(0xfff0d8, .35, 55, 2); l.position.set((SH.x0 + SH.x1) / 2, 13, 12); scene.add(l); }
   }
   const ease = t => t * t * (3 - 2 * t), cl = v => Math.max(0, Math.min(1, v));
-  const CAPS = [[.001, 'The gear shelf is home: the cabinet has no front, so the battery and the face are in view, and nothing crosses the front under the couch.'], [.999, 'Pulling the shelf by its face: it slides out of the cabinet on two 18 in slides, and 18 in of travel puts the whole tray in the aisle, so every unit and terminal is open from above.'], [1.01, 'Fully out: the inverter, the DC-DC charger and the shore charger are all reachable; the battery stays on the floor under it.']];
+  const CAPS = [[.001, 'The gear box has no front and no back (a top plate on two sides), so the battery under it and the gear on it are in view from the aisle, and nothing crosses the front under the couch.'], [.999, 'Lifting the couch base off shows the whole box from above: every unit and terminal is open.'], [1.01, 'The inverter, the DC-DC charger and the shore charger are all reachable; the battery stays on the floor under the plate.']];
   function applyStep(s) {
     if (!G) return;
     shG.position.z = 0;      // the shelf is fixed (no pull-out)
@@ -473,7 +471,7 @@
     bath: { n: 'Wet bath', p: [8, 56, 30], t: [24, 36, 68] },
     valve: { n: 'Shower valve door', p: [17, 44, 36], t: [29.5, 37, 68], fov: 50 },
     fridge: { n: 'Fridge and microwave', p: [47, 50, 20], t: [47, 46, 68] },
-    rail: { n: 'Gear cabinet and shelf', p: [12, 36, 39], t: [58, 14, 24], fov: 66 },
+    rail: { n: 'Gear box', p: [12, 36, 39], t: [58, 14, 24], fov: 66 },
     under: { n: 'Under the couch', p: [26, 6, 46], t: [24, 9, 4], fov: 80 },
     bed: { n: 'Couch and bed', p: [-2, 46, 40], t: [44, 14, 14], fov: 70 },
     parts: { n: 'Parts: the couch base lifted out', p: [36, 73, 41], t: [38, 28, 8], fov: 74 },
@@ -493,7 +491,7 @@
   document.getElementById('fwd').onclick = () => mv(14); document.getElementById('back').onclick = () => mv(-14);
   { const rs = document.getElementById('rs'), pb = document.getElementById('rplay'); let playing = false, ps = 0;
     if (!G) { const b = document.getElementById('railbar'); if (b) b.style.display = 'none'; }
-    else if (rs && pb) {      // the pull-out slider is gone (the gear shelf is fixed: user, 2026-11-29)
+    else if (rs && pb) {      // the pull-out slider is gone (the gear box is fixed)
       rs.oninput = () => { ps = rs.value / 100; applyStep(ps); };
       pb.onclick = () => { if (playing) { playing = false; pb.textContent = 'Play'; return; } if (ps >= 1) ps = 0; playing = true; pb.textContent = 'Pause'; setView('rail'); const from = ps, t0 = performance.now(), dur = 9000 * (1 - from);
         (function tick(now) { if (!playing) return; ps = Math.min(1, from + (1 - from) * ((now - t0) / dur)); applyStep(ps); if (ps >= 1) { playing = false; pb.textContent = 'Play again'; return; } requestAnimationFrame(tick); })(t0); };

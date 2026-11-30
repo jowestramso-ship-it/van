@@ -1,6 +1,7 @@
-/* Builds ../tray3d.html: a 3D picture of the gear tray with the user's real board on it (section 1c of the electric page), the parts fixed on the closet's end
-   panel, and the TS-30, the AC panel and the fuse block on the divider panel (the cabinet's west panel, a few inches west of the tray), with the tray slid in or out. It is its own small page next to the interior 3D view
-   (interior.js, interior_scene.js, interior.html). The page loads three.js r128 from cdnjs. Units are inches: X along the wall from the back mark, Y up, Z out from the driver wall.
+/* Builds ../tray3d.html: a 3D picture of the gear box (user, 2026-11-30: a top plate on two sides, 25 wide x 20 deep x 17 high with the gear, the battery under it, its east side against the closet's
+   outside wall) with the user's real board on its top plate (section 1c of the electric page), the Class T holder and the shunt on the inner face of its east side, and the TS-30, the AC panel and the fuse
+   block on its west face. It is its own small page next to the interior 3D view (interior.js, interior_scene.js, interior.html). The file keeps its old name tray3d.html (the page was the pull-out tray).
+   The page loads three.js r128 from cdnjs. Units are inches: X along the wall from the back mark, Y up, Z out from the driver wall.
    Run:  node tools/tray3d.js     (with SC set it also writes SC/three3d/tray3d_local.html, which loads a local three.js for stills, and SC/tray3d/index.html for the artifact) */
 const fs = require('fs');
 const { TRAY_PARTS } = require('./elhub.js');
@@ -27,15 +28,15 @@ h1 { font-size: 24px; margin: 4px 0 2px; } .lead { color: var(--mut); margin: 4p
 `;
 
 const body = `<div class="wrap">
-  <h1>The gear tray in 3D</h1>
-  <p class="lead">The plan's gear tray with your real board on it, as in section 1c of the electrical page, and where the other parts go: the TS-30, the AC panel and the fuse block are on the divider panel behind the tray. Drag to look around, scroll or pinch to zoom. The tray is fixed now (user, 2026-11-29: the gear shelf no longer pulls out; it is reached from the top through a loose lid in the couch deck).</p>
+  <h1>The gear box in 3D</h1>
+  <p class="lead">The plan's gear box with your real board on its top plate, as in section 1c of the electrical page: a plywood top plate on two sides, 25 wide x 20 deep x 17 high with the gear, the battery under it and the wheel well under its back. The TS-30, the AC panel and the fuse block are on its west face, the Class T holder and the shunt inside, on its east side. Drag to look around, pinch or scroll to zoom.</p>
   <div class="bar">
-    <button data-v="aisle" type="button" class="on">From the aisle</button><button data-v="above" type="button">From above</button><button data-v="rear" type="button">From the rear doors</button><button data-v="close" type="button">Close up</button><button data-v="divider" type="button">The divider panel</button>
+    <button data-v="aisle" type="button" class="on">From the aisle</button><button data-v="above" type="button">From above</button><button data-v="rear" type="button">From the rear doors</button><button data-v="close" type="button">Close up</button><button data-v="divider" type="button">The west face</button>
   </div>
   <div class="bar"><label><input type="checkbox" id="cDeck"> couch deck</label><label><input type="checkbox" id="cCab" checked> cables</label><label><input type="checkbox" id="cLab" checked> labels</label></div>
   <div class="stage" id="stage"><canvas id="c"></canvas><div id="labels"></div></div>
-  <div class="key"><span><i class="sw" style="background:#e2c48a"></i>the tray (fixed, on a ledger on each side panel) and what is on it</span><span><i class="sw" style="background:#cbd0d6"></i>fixed on the closet's end panel</span><span><i class="sw" style="background:#6fa8dc"></i>fixed on the divider panel (the TS-30, the AC panel and the fuse block)</span><span><i class="sw" style="background:#2f3a46"></i>battery under the tray</span></div>
-  <p class="note">Positions of the parts on the tray are read from your photo (good to about 2 in). The Class T holder, shunt, AC panel and fuse block use typical sizes; the TS-30 is from its listing. The loops of the two battery cables are service slack now (the tray no longer slides), so they could be shorter. The TS-30, the AC panel and the fuse block are on the outer face of the divider panel (the cabinet's west panel, a few inches west of the tray), as in section 1b of the electrical page; look at it from the rear doors.</p>
+  <div class="key"><span><i class="sw" style="background:#e2c48a"></i>the gear box (a top plate on two sides) and what is on it</span><span><i class="sw" style="background:#cbd0d6"></i>the closet's side, which the box stands against</span><span><i class="sw" style="background:#6fa8dc"></i>the TS-30 and the other parts on the west face</span><span><i class="sw" style="background:#2f3a46"></i>the battery, on the floor under the plate</span></div>
+  <p class="note">Positions of the parts on the plate are read from your photo (good to about 2 in). The Class T holder, shunt, AC panel and fuse block use typical sizes and my choice of place (the box is new); the TS-30 is from its listing. The box does not move, so the two battery cables only need a short service loop. The couch base stands over it and does not touch it (tick "couch deck" to see the deck 3 1/4 in over the tallest unit).</p>
 </div>`;
 
 const script = `
@@ -59,50 +60,41 @@ const PARTS = ${JSON.stringify(TRAY_PARTS.map(q => ({ k: q.k, n: q.n, x0: q.x0, 
   box(42, 76, 0, 7.5, 0, 7, 0x8b8f94);
   const battery = box(52, 73, 0, 9.5, 7, 17, 0x2f3a46);
   cyl(71.4, 9.5, 10.5, 9.5, .7, 0xd93025); cyl(71.4, 9.5, 10.5, 14.5, .7, 0x1b1b1b);
-  box(38.65, 39.4, 0, 17, 0, 26, 0xcaa468); box(74, 74.75, 0, 17, 0, 26, 0xcaa468);
-  const deck = box(5, 74, 17, 18.5, 0, 26, 0xb98f5a, null, { transparent: true, opacity: .4 }); deck.visible = false;
-  box(39.4, 39.9, 10.2, 11.4, 7.5, 25.5, 0x6d737a); box(73.5, 74, 10.2, 11.4, 7.5, 25.5, 0x6d737a);
-  // the tray (it no longer slides out: user, 2026-11-29; the slide code stays but nothing moves it)
+  box(74, 75.5, 0, 24, 0, 25, 0xcaa468, null, { transparent: true, opacity: .55 });                          // the closet's side (the box stands against it)
+  const deck = box(5, 74, 20.25, 21, 0, 26, 0xb98f5a, null, { transparent: true, opacity: .4 }); deck.visible = false;     // the couch deck, 3 1/4 in over the tallest unit
+  // the gear box (it does not move): two 3/4 in sides under the top plate; each side is notched at its back bottom corner for the wheel well
   const tray = new THREE.Group(); scene.add(tray);
-  box(40.05, 73.35, 10.5, 11, 7.75, 25.25, 0xe2c48a, tray);
-  box(40.05, 40.8, 11, 13, 7.75, 25.25, 0xc9a56a, tray); box(72.6, 73.35, 11, 13, 7.75, 25.25, 0xc9a56a, tray);
-  box(39.9, 40.05, 10.2, 11.4, 8, 25.3, 0x40454b, tray); box(73.35, 73.5, 10.2, 11.4, 8, 25.3, 0x40454b, tray);
-  PARTS.forEach(q => box(q.x0, q.x1, 11, 11 + q.h, q.z0, q.z1, q.c, tray));
-  // parts fixed on the closet's end panel (above the wheel well)
-  box(71.4, 74, 9.6, 12.3, 1, 6.5, 0x30343a); box(72, 74, 12.8, 15.9, 1, 6.3, 0xc9803f);
-  // the TS-30, the AC panel and the fuse block on the divider panel's outer face (the face at x = 38.65 that looks toward the rear doors; the positions are those of section 1b, drawing EF3)
-  box(33.9, 38.65, 2.5, 12.15, 1.5, 8.78, 0x6fa8dc); box(35.65, 38.65, 6.4, 11.4, 10.5, 17.5, 0xbfc5cc); box(36.65, 38.65, 2.6, 6.1, 19, 25, 0x2a2d33);
+  [[49, 49.75], [73.25, 74]].forEach(r => { box(r[0], r[1], 0, 11.75, 7.25, 20, 0xcaa468, tray); box(r[0], r[1], 7.75, 11.75, 0, 7.25, 0xcaa468, tray); });
+  box(49, 74, 11.75, 12.5, 0, 20, 0xe2c48a, tray);
+  PARTS.forEach(q => box(q.x0, q.x1, 12.5, 12.5 + q.h, q.z0, q.z1, q.c, tray));
+  // the Class T holder (above the wheel well) and the shunt (in front of the battery) on the inner face of the east side
+  box(71.25, 73.25, 8.2, 10.7, .75, 6.25, 0x30343a); box(71.25, 73.25, 2.5, 7.5, 17.2, 19.8, 0xc9803f);
+  // the TS-30, the AC panel and the fuse block on the box's west face (the outer face of the west side, x = 49, that looks toward the rear doors; the positions are those of section 1b, drawing EF3)
+  box(44.25, 49, 1.5, 11.15, 12.6, 19.85, 0x6fa8dc); box(46, 49, 1.5, 8.5, 7.45, 12.4, 0xbfc5cc); box(47, 49, 8.05, 11.55, .5, 6.5, 0x2a2d33);
   // the two battery cables: battery post to the fixed part (Class T / shunt) to the bus bar on the tray, with the slack the tray needs
   const red = PARTS.find(q => q.k === 'rb'), blk = PARTS.find(q => q.k === 'bb');
   const cables = new THREE.Group(); scene.add(cables);
-  const L0 = (a, e0) => a.distanceTo(e0) + 26;                          // the cable length: the chord with the tray in, plus 26 in
-  const spec = [
-    { col: 0xd93025, fix: [new THREE.Vector3(71.4, 10.5, 9.5), new THREE.Vector3(72.6, 11.4, 6.6), new THREE.Vector3(72.3, 11.2, 4.2)], a: new THREE.Vector3(71.5, 11.2, 3.4), e: new THREE.Vector3((red.x0 + red.x1) / 2, 12.9, (red.z0 + red.z1) / 2) },
-    { col: 0x111111, fix: [new THREE.Vector3(71.4, 10.5, 14.5), new THREE.Vector3(72.8, 12.5, 12), new THREE.Vector3(72.6, 14.0, 5.0)], a: new THREE.Vector3(71.8, 14.3, 3.4), e: new THREE.Vector3((blk.x0 + blk.x1) / 2, 12.9, (blk.z0 + blk.z1) / 2) }];
-  spec.forEach(sp => { sp.L = L0(sp.a, sp.e); });
-  let slide = 0, slideTarget = 0;
+  const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+  const spec = [      // battery post, then the Class T holder (red) or the shunt (black), then up through a hole in the plate to the bus bar
+    { col: 0xd93025, pts: [V3(71.4, 10.5, 9.5), V3(72.3, 10.2, 6.6), V3(72.3, 9.5, 3.5), V3(66, 11.0, 3.4), V3((red.x0 + red.x1) / 2, 11.6, 6), V3((red.x0 + red.x1) / 2, 14.3, 6)] },
+    { col: 0x111111, pts: [V3(71.4, 10.5, 14.5), V3(72.3, 9.8, 17.0), V3(72.3, 6.0, 18.5), V3(66, 11.0, 17.4), V3((blk.x0 + blk.x1) / 2, 11.6, 16.6), V3((blk.x0 + blk.x1) / 2, 14.3, 16.6)] }];
   function buildCables() {
     while (cables.children.length) { const c = cables.children.pop(); c.geometry.dispose(); }
-    spec.forEach(sp => {
-      const e = sp.e.clone(); e.z += slide;
-      const chord = sp.a.distanceTo(e), slack = Math.max(0, sp.L - chord), amp = Math.min(5, slack * .32), pts = [];
-      for (let i = 0; i <= 8; i++) { const t = i / 8, p = sp.a.clone().lerp(e, t); p.y += amp * Math.sin(Math.PI * t); p.z += amp * .5 * Math.sin(2 * Math.PI * t); pts.push(p); }
-      const curve = new THREE.CatmullRomCurve3(sp.fix.concat(pts));
-      cables.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 90, .55, 8, false), mat(sp.col)));
-    });
+    spec.forEach(sp => cables.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(sp.pts), 90, .55, 8, false), mat(sp.col))));
   }
+  let slide = 0, slideTarget = 0;
   // labels
   const LAB = [
     ['BELTTT inverter', 'tray', () => cen('inv', 1), true], ['LiTime DC-DC', 'tray', () => cen('dc', 1), true], ['shore charger (VEVOR)', 'tray', () => cen('ch', 1), true],
     ['red bus bar', 'tray', () => cen('rb', 1.6), true], ['black bus bar', 'tray', () => cen('bb', 1.6), true], ['100 A breaker', 'tray', () => cen('br', 1), true],
-    ['battery (under the tray)', 'fixed', () => new THREE.Vector3(60, 4, 17.2), false], ['Class T fuse and shunt', 'fixed', () => new THREE.Vector3(73, 16.2, 3.6), false],
-    ['TS-30 transfer switch', 'wall', () => new THREE.Vector3(36.3, 13.1, 5.1), false], ['AC panel', 'wall', () => new THREE.Vector3(37.2, 12.3, 14), false], ['10-way fuse block', 'wall', () => new THREE.Vector3(37.6, 6.9, 22), false], ['divider panel', 'fixed', () => new THREE.Vector3(38.9, 17.6, 13), false],
-    ['closet end panel', 'fixed', () => new THREE.Vector3(74.4, 17.4, 24), false]
+    ['battery (under the plate)', 'fixed', () => new THREE.Vector3(60, 4, 17.2), false], ['Class T holder', 'fixed', () => new THREE.Vector3(72.3, 9.5, 3.5), false], ['shunt', 'fixed', () => new THREE.Vector3(72.3, 6.0, 18.5), false],
+    ['TS-30 transfer switch', 'wall', () => new THREE.Vector3(46.6, 12.9, 16.2), false], ['AC panel', 'wall', () => new THREE.Vector3(47.5, 8.8, 9.9), false], ['10-way fuse block', 'wall', () => new THREE.Vector3(48, 11.9, 3.5), false], ['gear box top plate', 'fixed', () => new THREE.Vector3(52, 12, 19), false],
+    ['closet', 'fixed', () => new THREE.Vector3(75, 24.5, 12), false]
   ].map(a => { const d = document.createElement('div'); d.className = 'lbl ' + a[1]; d.textContent = a[0]; labelsEl.appendChild(d); return { el: d, get: a[2], mv: a[3] }; });
-  function cen(k, up) { const q = PARTS.find(p => p.k === k); return new THREE.Vector3((q.x0 + q.x1) / 2, 11 + q.h + up, (q.z0 + q.z1) / 2); }
+  function cen(k, up) { const q = PARTS.find(p => p.k === k); return new THREE.Vector3((q.x0 + q.x1) / 2, 12.5 + q.h + up, (q.z0 + q.z1) / 2); }
   // camera: orbit around a target
   const view = { yaw: 0, pitch: 38, dist: 100, tx: 56, ty: 9, tz: 13 }, goal = Object.assign({}, view);
-  const PRESET = { aisle: { yaw: 0, pitch: 38, dist: 100, tx: 56, ty: 9, tz: 13 }, above: { yaw: 0, pitch: 84, dist: 100, tx: 56, ty: 6, tz: 13 }, rear: { yaw: -72, pitch: 28, dist: 100, tx: 56, ty: 9, tz: 13 }, close: { yaw: 14, pitch: 42, dist: 56, tx: 62, ty: 11, tz: 16 }, divider: { yaw: -68, pitch: 16, dist: 58, tx: 38, ty: 8, tz: 13 } };
+  const PRESET = { aisle: { yaw: 0, pitch: 38, dist: 100, tx: 56, ty: 9, tz: 13 }, above: { yaw: 0, pitch: 84, dist: 100, tx: 56, ty: 6, tz: 13 }, rear: { yaw: -72, pitch: 28, dist: 100, tx: 56, ty: 9, tz: 13 }, close: { yaw: 14, pitch: 42, dist: 56, tx: 62, ty: 11, tz: 16 }, divider: { yaw: -68, pitch: 16, dist: 50, tx: 48, ty: 8, tz: 12 } };
   function setCam() {
     const yaw = view.yaw * Math.PI / 180, pit = view.pitch * Math.PI / 180;
     camera.position.set(view.tx + view.dist * Math.cos(pit) * Math.sin(yaw), view.ty + view.dist * Math.sin(pit), view.tz + view.dist * Math.cos(pit) * Math.cos(yaw));
@@ -143,11 +135,11 @@ const PARTS = ${JSON.stringify(TRAY_PARTS.map(q => ({ k: q.k, n: q.n, x0: q.x0, 
   resize(); buildCables(); setCam(); frame();
 })();`;
 
-const page = three => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gear tray in 3D</title><style>${css}</style></head><body>${body}<script src="${three}"></script><script>${script}</script></body></html>`;
+const page = three => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gear Box in 3D</title><style>${css}</style></head><body>${body}<script src="${three}"></script><script>${script}</script></body></html>`;
 fs.writeFileSync(__dirname + '/../tray3d.html', page(CDN));
 console.log('tray3d.html', page(CDN).length);
 if (process.env.SC) {
   fs.mkdirSync(process.env.SC + '/three3d', { recursive: true }); fs.mkdirSync(process.env.SC + '/tray3d', { recursive: true });
   fs.writeFileSync(process.env.SC + '/three3d/tray3d_local.html', page('node_modules/three/build/three.min.js'));
-  fs.writeFileSync(process.env.SC + '/tray3d/index.html', `<meta name="claude:viewport-fit-sides" content="cover">\n<title>Gear Tray in 3D</title>\n<style>${css}</style>\n${body}\n<script src="${CDN}"></script>\n<script>${script}</script>\n`);
+  fs.writeFileSync(process.env.SC + '/tray3d/index.html', `<meta name="claude:viewport-fit-sides" content="cover">\n<title>Gear Box in 3D</title>\n<style>${css}</style>\n${body}\n<script src="${CDN}"></script>\n<script>${script}</script>\n`);
 }

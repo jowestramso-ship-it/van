@@ -46,62 +46,74 @@ VD_JAMB = (VD_X1, VD_X1 + 1.5)                       # the cab-side wood jamb (3
 VD_SCREWS = 4                                        # four stainless pan-head screws at the door's corners hold it shut (not latches: user, 'go ahead, screws')
 CUR_IN = 1.5                                         # the curtain rail runs this far inside the pan's edge at the rear end and along the front (the cab end is the wall W5; the rail ends 1/2 in short of it)
 TOILET_X = (PAN_W - CUR_IN - .5 - 14.5, PAN_W - CUR_IN - .5)    # the toilet's back half an inch short of the cab-end curtain
-SH_G, SH_T = 1.0, .5             # gap over the battery (9 1/2) and the tray's plywood
-SH_Z0 = 9.5 + SH_G; SH_Z1 = SH_Z0 + SH_T
-HATCH_Y = 26 - .75               # the tray's face, flush with the couch front (the removable louvered panel was here)
-SH_X1 = C0 - .65                 # outer face of the end rail, 1/2 in slide + 1/8 in clearance off the closet's end panel (74)
-BOARD = {'inv': (47.5, 55.5, 9.75, 23.55, 3.9), 'dc': (59.1, 70.3, 8.55, 15.15, 4.5), 'ch': (61.4, 71.7, 17.45, 25.05, 4), 'rb': (56.2, 58.4, 9.85, 14.65, 1.6), 'bb': (56.3, 58.1, 20.65, 24.95, 1.6), 'br': (70.3, 72.5, 7.75, 10.25, 3)}   # YOUR REAL BOARD (below)
-PAN_X0 = SH_X1 - (16 + 14.8 + 2.5)   # where the tray used to start (two 3/4 in rails + 1/4 in each side + 1/2 between the DC-DC charger and the inverter): the cabinet's west panel (the divider) stays 1.4 in west of it
-SH_X0 = BOARD['inv'][0] - .5 - .75    # the tray is only as wide as your board needs (user, 2026-11-29: 'Make the tray narrower to fit my board'): its west rail 3/4 in + 1/2 in west of the inverter, 46 1/4
-DD = max(9, 7.7)
-SH_Y0 = HATCH_Y - (.75 + DD + .5 + 7 + .25)   # the tray's rear edge, 7 3/4 in out (the tray is as deep as the first plan's two rows: 17 1/2 in)
-SH_Y1 = HATCH_Y
-# YOUR REAL BOARD on the tray (user, 2026-11-29: 'redraw them to match my real board'; photo IMG_0143 scaled with the inverter and the shore charger as rulers, good to about 2 in): x0, x1 along the wall, y0, y1 out from the wall, h the height; the same numbers as B in ia_core.js and TRAY_PARTS in elhub.js, so change all three
+# THE GEAR BOX (user, 2026-11-30: 'The box with the gear has a top and two sides only that go under the top. Then the parts are on top and on the left side of it with the battery under. The dimentions are 25 wide x 20 deep x 17 heigh',
+# 'sorry the height includes the gear', '25in is only the box', 'the right side can fit against the outside wall of the closet', 'wheel well is under the back of the box'; this REPLACES the gear cabinet of the earlier plan (two 26 deep panels
+# carrying the deck, a tray on ledgers, a lid): the box is a free-standing plywood piece, 25 wide x 20 deep, 17 in up with the gear on it, its right side against the closet's outside wall (74 in), the wheel well under its back; the couch
+# base no longer rests on it (the deck is 20 1/4 up, 3 1/4 in above the gear), it has its own posts, wall blocks and a cleat on the closet's side panel
+BOX_X0, BOX_X1, BOX_D, BOX_T, BOX_H = C0 - 25, C0, 20, .75, 17        # 49 to 74 along the wall, 20 out from it; the 17 includes the gear on the top plate
+GEAR_H = 4.5                                                          # the tallest unit (the DC-DC charger)
+BOX_ZT = BOX_H - GEAR_H                                               # the top of the top plate, 12 1/2 up (the tallest unit then reaches 17)
+BOX_ZB = BOX_ZT - BOX_T                                               # the plate's underside and the sides' height, 11 3/4
+WELL = (42, 76, 7, 7.5)                                               # the wheel well: from 42 to 76 along, sticks out 7, 7 1/2 up; it is under the back of the box, so the sides are notched there
+SIDE_NOTCH = (7.25, 7.75)                                             # out 7 1/4 and up 7 3/4 from the back bottom corner of each side
+LEFT_PARTS = 4.75                                                     # the parts on the box's left (west) face stick out about this far (the AC panel: from the photo, an estimate)
+LEFT_Z = (3.5, BOX_ZB - .5); LEFT_Y = (3.5, BOX_D - 1.5)           # the parts on the west face lie between 3 1/2 and 11 1/4 up and 3 1/2 and 18 1/2 out (an estimate from the photo)
+BAT_Y = (7, 17)                                                       # the battery's place out from the wall
+LEFT_CLEAR = 6                                                        # keep this much clear west of the left face: nothing of the couch base stands in it (43 to 49)
+SH_X0, SH_X1, SH_Y0, SH_Y1 = BOX_X0, BOX_X1, 0, BOX_D                 # the top plate, where the board sits (the names of the old tray, kept so the drawings keep working)
+SH_Z0, SH_Z1, SH_T = BOX_ZB, BOX_ZT, BOX_T
+HATCH_Y = 26 - .75               # (old: the tray's face) kept for the drawings that still mention it
+# YOUR REAL BOARD (user, 2026-11-29, from the photo IMG_0143 scaled with the inverter and the shore charger as rulers, good to about 2 in), now on the box's top plate: the old numbers shifted 1 1/2 in along and 6 1/4 in toward the wall,
+# so the 25 x 17 1/4 in board sits on the 25 x 20 in plate. x0, x1 along the wall, y0, y1 out from the wall, h the height; the same numbers as B in ia_core.js and TRAY_PARTS in elhub.js, so change all three
+_BD = {'inv': (47.5, 55.5, 9.75, 23.55, 3.9), 'dc': (59.1, 70.3, 8.55, 15.15, 4.5), 'ch': (61.4, 71.7, 17.45, 25.05, 4), 'rb': (56.2, 58.4, 9.85, 14.65, 1.6), 'bb': (56.3, 58.1, 20.65, 24.95, 1.6), 'br': (70.3, 72.5, 7.75, 10.25, 3)}
+BOARD = {k: (round(v[0] + 1.5, 3), round(v[1] + 1.5, 3), round(v[2] - 6.25, 3), round(v[3] - 6.25, 3), v[4]) for k, v in _BD.items()}
 def _bu(k): x0, x1, y0, y1, h = BOARD[k]; return dict(x0=x0, x1=x1, y0=y0, y1=y1, h=h)
 DC, INV, CHG, BUS_R, BUS_K, BRKR = (_bu(k) for k in ('dc', 'inv', 'ch', 'rb', 'bb', 'br'))
-SH_DIV = PAN_X0 - .65 - .75       # the cabinet's west panel (the divider), its west face: it stays at 38 5/8 (the TS-30, the AC panel and the fuse block are on its outer face)
-ARM_L = SH_X0 - SH_DIV            # the tray's west rail rests on two arms (3/4 x 2 1/2 on edge) screwed to the inside of that panel: from its inner face to under the rail, 7 5/8
-# the loose lid in the deck over the tray (user, 2026-11-29: the shelf no longer pulls out; 'it can just be sitting on the base and can be lifted up and off'): the same numbers as L.gear.lid in ia_core.js
-LID_X0, LID_X1 = SH_X0 + 1, SH_X1 - 1                  # 1 in smaller than the tray at each end
-LID_Y0, LID_Y1 = max(1.5, SH_Y0 - 1), min(26 - 1.5, SH_Y1 + .75)      # from 1 in behind the tray's rear edge to 3/4 in past its front
-LEDGE_Z = 1.0                                            # the tray rests on a 3/4 x 1 in ledger on the inner face of each panel, under the end rails
-# the shelf's plain face: 1/4 in under the deck's rails is no longer needed (the lift-out rail is dropped), but it stays 1 3/4 in under the deck so air reaches the units
-FACE_Z0, FACE_Z1 = 10.25, 14.25
-# the gear cabinet (user: 'I will need to build a cabinet for 7, 8, 10, 11. It will attach to the floor of the van. The top part will slide out'): two 3/4 in plywood side panels standing on the floor,
-# as deep as the couch, floor to the deck's underside; the west one is the slide divider, the east one the couch's end panel next to the closet. No front, back or top of its own.
-CB_X0, CB_X1, CB_T = SH_DIV, C0, .75
-CB_Y1 = HATCH_Y + .75            # 26: the couch front
-CB_H = DECK_U                    # 17
-# the removable couch frame (user: 'the couch/bed item to fit on top and will be removable ... blocks along the back wall by 3in and 41in, maybe even 20in'):
-# a full-length back rail hung on three wall blocks, a front rail, an end rail and a cross rail west of the cabinet on three posts, and a separate deck lid on top
+SH_DIV = BOX_X0                   # the box's west (left) side, its outer face: the TS-30, the AC panel and the fuse block are on it
+# the loose lid in the deck over the box (the gear is under it, 3 1/4 in below the deck): a hole in the middle of the deck plywood, 1 in bigger than the plate on every side but the back; the plywood is left in front of it
+LID_X0, LID_X1 = BOX_X0 + 1, C0 - 1.5                  # 50 to 72 1/2 along (the east edge is 3/4 in west of the east end rail's ledge, which stops at the end rail)
+LID_Y0, LID_Y1 = 1.5, BOX_D + 1.5                      # 1 1/2 to 21 1/2 out (the back edge is 3/4 in in front of the back rail's front face, so the ledge under it clears the rail)
+LEDGE_T, LEDGE_W = .75, 1.5                            # the lid rests on four ledges of 3/4 x 1 1/2 in hardwood glued flat under the deck, centered on the opening's edges (3/4 under the deck, 3/4 into the opening)
+# the gear box's sides (the plan's old name 'panels': CB_*): 3/4 in plywood, 20 deep, 11 3/4 tall, one at each end of the plate
+CB_X0, CB_X1, CB_T = BOX_X0, BOX_X1, BOX_T
+CB_Y1 = 26                       # the couch front (the deck's front edge)
+CB_H = BOX_ZB                    # the sides' height, 11 3/4 (it was the deck's underside when the deck rested on them)
+BAT = (52, 73)
+# the removable couch frame (user: 'the couch/bed item to fit on top and will be removable ... blocks along the back wall by 3in and 41in, maybe even 20in'), now a whole ladder that stands on its own (user, 2026-11-30: the gear box is too low to carry it):
+# a back rail and a front rail the whole 69 in, an end rail at each end and two cross rails between them (all 3/4 x 3 1/2 on edge, tops flush with the deck's underside), on three wall blocks and two posts at the front,
+# its east end resting on a cleat on the closet's side panel; the deck is glued and screwed on top
 BR_H = 3.5                       # the rails are 3/4 x 3 1/2 on edge
-BR_Z0 = DECK_U - BR_H            # 13 1/2
+BR_Z0 = DECK_U - BR_H            # 16 3/4
 BLK_X = (8, 20, 41)              # centers along the wall; the middle one 'if needed'; the rear one is 3 in in from the rear end of the couch (5)
 BLK_W, BLK_D = 1.5, 1.5          # a 2x2 (1 1/2 x 1 1/2 actual), standing on the floor against the wall (so they carry the back of the couch to the floor), tops at the rail's underside
-BLK_Z0, BLK_Z1 = 0, BR_Z0; BLK_H = BLK_Z1 - BLK_Z0   # 0 to 13 1/2: screwed through the planks into the furring rails S1 (3 up) and S2 (12 up)
-BEAM_T = 1.5                     # over the cabinet the back rail is doubled (two 3/4 x 3 1/2 on edge = 1 1/2 thick) and rests on a ledger on each panel
-LEDGE_L, LEDGE_H = 3, 1.5        # 3/4 x 1 1/2 x 3 in, top at the rail's underside
+BLK_Z0, BLK_Z1 = 0, BR_Z0; BLK_H = BLK_Z1 - BLK_Z0   # 0 to 16 3/4: screwed through the planks into the furring rails S1 (3 up) and S2 (12 up)
 POST = 1.5
-# the front rail across the cabinet (user: 'Can't we have that extend over the cabinet? I can make the couch higher if needed'): 3/4 x 1 hardwood on edge, glued AND screwed to the deck's underside along the front edge between the cabinet panels,
-# so rail and plywood work as one stiff T-beam; its bottom stays 1/2 in over the tallest unit (15 1/2). Without it the deck's free front edge (34 5/8 in) would sag 1/4 to 1 in under a person.
 # the hinge strip (user, 2026-11-30: 'Add a blocking strip under the deck edge for the hinges'; asked whether it goes under the deck, which lowers the hinge line and shortens the leaf, or into the deck edge: 'strip let into the deck edge'):
 # the front 1 1/2 in of the deck is a 3/4 x 1 1/2 in hardwood strip, glued edge to edge to the plywood, flush with it top and bottom, the whole 69 in; the hinge halves (about 1 1/2 in wide) screw up into it from below, so the hinge
-# line stays where it was (the deck's underside) and the leaf stays 20 in. Its back edge is the lid opening's front edge (24 1/2). The rails and posts under the deck stop behind it (their front face is FR_Y), so the hinge halves lie clear.
+# line stays where it was (the deck's underside) and the leaf stays 20 in. The rails and posts under the deck stop behind it (their front face is FR_Y), so the hinge halves lie clear.
 HS_W, HS_T = 1.5, .75
 HS_Y0 = CB_Y1 - HS_W             # 24 1/2: the strip's back edge
 FR_Y = HS_Y0                     # the front face of the rails and posts under the deck
 # where the leaf and its five 3 1/2 in hinges are along the wall (leaf.py, C3): the leaf is 68 3/4 long from 5 1/8, the hinge centers 5, 19 3/4, 34 1/2, 49 1/4 and 63 3/4 in from its rear end; a hinge half is about 1 1/2 in wide (HINGE_W), so it lies on the strip's underside
 LEAF_X0, LEAF_W = COUCH_X0 + .125, 68.75
 HINGE_C = tuple(LEAF_X0 + v for v in (5, 19.75, 34.5, 49.25, 63.75)); HINGE_L, HINGE_W = 3.5, 1.5
-# the strip over the gear lid's opening (25 in, from 47 1/4 to 72 3/8) is joined to the plywood only at its ends, so two tie blocks, 3/4 x 1 1/2 x 3 in, are glued under it between the hinges and against the rail's front face
-# (the rail behind it, 23 3/4 to 24 1/2, is what carries the front edge): at 50 and 61 5/8, clear of hinges 4 and 5 (52 5/8 to 56 1/8 and 67 1/8 to 70 5/8)
-TB_C = (50.0, 61.625); TB_L, TB_T = 3.0, .75
-RL_T, RL_H = .75, 1.0
-RL_Z0, RL_Z1 = DECK_U - RL_H, DECK_U          # 16 to 17
-RL_X0, RL_X1 = CB_X0 + CB_T, CB_X1          # between the panels
-RL_Y0, RL_Y1 = FR_Y - RL_T, FR_Y            # 23 3/4 to 24 1/2, just behind the hinge strip
-POST_X = (COUCH_X0, SH_DIV - POST)      # two posts (the rear one at the rear end of the couch, 5): they are 30 5/8 in apart clear, less than the 34 1/2 in lawn chairs, which go in from the rear doors along the wall (they sit behind the posts, under the rear rail)
-assert LID_Y1 <= HS_Y0 + 1e-9, 'the lid opening must stop at the hinge strip'
+END_X = (COUCH_X0, C0 - .75)                    # the two end rails: 5 to 5 3/4 and 73 1/4 to 74 (the east one rests on the closet cleat)
+CROSS_X = (26.0, 46.0)                          # the two cross rails (left edges): 26 and 46, so the spans are about 20 in and the lid's hole (50 to 73) lies between the second one and the east end rail
+POST_Y = (FR_Y - 1, FR_Y + .5)                  # a post is 1 1/2 square, 1/2 in proud of the front rail's face (23 1/2 to 25 out), so the lawn chairs (they reach 23.2 out) clear it
+POST_X = (COUCH_X0, 41.5)                       # two posts under the front rail: at the west end (5 to 6 1/2) and just west of the left-face parts (41 1/2 to 43); they are 35 in apart clear, more than a 34 1/2 in lawn chair, which goes in from the rear doors along the wall behind them
+# the cleat on the closet's side panel (user, 2026-11-30: 'use a cleat'): 3/4 x 1 1/2 in hardwood on the closet panel's west face, the whole depth of the couch (24 1/2 out), its top at the rails' underside; the east end rail and the ends of the back and front rails rest on it
+CLEAT_X0, CLEAT_T, CLEAT_H = C0 - .75, .75, 1                   # 3/4 x 1 (not 1 1/2: the 100 A breaker at the east end of the plate reaches 15 1/2 up and the cleat's underside is 15 3/4)
+CLEAT_Z1 = BR_Z0; CLEAT_Z0 = CLEAT_Z1 - CLEAT_H
+CLEAT_Y0, CLEAT_Y1 = 0, FR_Y
+CLEAT_DOWELS = (6.0, 18.0)                      # two dowels in its top, 6 and 18 in out from the wall
+assert LID_Y1 <= HS_Y0 - 3 + 1e-9, 'there must be plywood in front of the lid hole'
+# the lid ledges (my addition, 2026-11-30: with the rail across the old cabinet and the tray lip gone, nothing under the deck carried the lid): back and front ledges the opening's width plus 1 1/2, side ledges between them
+LEDGES = [(LID_X0 - LEDGE_T, LID_X1 + LEDGE_T, LID_Y0 - LEDGE_T, LID_Y0 + LEDGE_T), (LID_X0 - LEDGE_T, LID_X1 + LEDGE_T, LID_Y1 - LEDGE_T, LID_Y1 + LEDGE_T),
+          (LID_X0 - LEDGE_T, LID_X0 + LEDGE_T, LID_Y0 + LEDGE_T, LID_Y1 - LEDGE_T), (LID_X1 - LEDGE_T, LID_X1 + LEDGE_T, LID_Y0 + LEDGE_T, LID_Y1 - LEDGE_T)]      # (x0, x1, y0, y1); z DECK_U - LEDGE_T to DECK_U
+assert LID_Y0 - LEDGE_T >= .75 - 1e-9, 'the back ledge would hit the back rail'
+assert LID_X1 + LEDGE_T <= END_X[1] + 1e-9, 'the east ledge would hit the east end rail'
+assert LID_X0 - LEDGE_T >= CROSS_X[1] + .75 - 1e-9, 'the west ledge would hit the cross rail'
+assert LID_Y1 + LEDGE_T <= FR_Y - .75 + 1e-9, 'the front ledge would hit the front rail'
 # the wall cabinets: the bottom was 61, raised 2 in to 63 (user: 'make the wall cabinets be 2 in higher'); the top stays at the finished ceiling at the wall
 CAB_BOT = 63; CAB_TOP = 74.0625; DOOR_H = 10; DOOR_Z0 = CAB_BOT + .5; DOOR_Z1 = DOOR_Z0 + DOOR_H   # the dinette side cabinet (89 to 154)
 # the cabinet over the couch (0 to 74) is 2 in higher again (user, 2026-11-14: 'Raise the wall cabinets over the couch to 65'), so a seated head clears the taller couch (then 'Move the cabinet to 66 in', 2026-11-27): 8 1/16 tall, doors 8 in
