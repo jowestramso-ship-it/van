@@ -1124,7 +1124,7 @@ function drawDriver(L, V) {
     const c = L.gcab, m = L.cmod, W = .75, wood = { fill: '#8A6B4D', fo: .55, stroke: '#5A3A00', sw: 1.2 }, rz0 = m.rz0, du = m.du;
     o.push(GB('gcab', 'Gear cabinet and couch frame'));
     o.push(box(c.x0, c.x0 + W, 0, du, wood)); o.push(box(c.x1, c.x1 + W, 0, du, wood));
-    o.push(LBL(X(c.x0 + W / 2), Y(du - 2.2), 'Gear cabinet', `floor-mounted: two 3/4 in plywood side panels ${fmt(c.x0)} and ${fmt(c.x1)} in from the back, ${fmt(c.x1 - c.x0 - W)} in apart, ${fmt(c.y1)} deep, floor to the deck (${fmt(du)} up); the gear shelf is fixed in it and reached from the top through a loose lid in the deck; the leaf hangs over its front`, { size: 11, fill: '#5A3A00' }));
+    o.push(LBL(X(c.x0 + W / 2), Y(du - 2.2), 'Gear cabinet (permanent)', `it stays in the van when the couch base comes out (diagram C6); floor-mounted: two 3/4 in plywood side panels ${fmt(c.x0)} and ${fmt(c.x1)} in from the back, ${fmt(c.x1 - c.x0 - W)} in apart, ${fmt(c.y1)} deep, floor to the deck (${fmt(du)} up); the gear shelf is fixed in it and reached from the top through a loose lid in the deck; the leaf hangs over its front`, { size: 11, fill: '#5A3A00' }));
     // the couch frame: the front rail (3/4 x 3 1/2 on edge under the deck edge) and three posts; the back rail and the end rail are behind
     o.push(box(P.bedX0, m.west, rz0, du, { fill: COL.G, fo: .3, stroke: COL.G, sw: 1.2 }));
     m.posts.forEach(px => o.push(box(px, px + 1.5, 0, rz0, { fill: COL.G, fo: .35, stroke: COL.G, sw: 1.2 })));
@@ -1132,7 +1132,7 @@ function drawDriver(L, V) {
     // the front rail across the cabinet: 3/4 x 1 hardwood on edge, glued and screwed to the deck's underside, 1/2 in over the tallest unit
     o.push(box(m.fr.x0, m.fr.x1, m.fr.z0, m.fr.z1, { fill: '#B5833C', fo: .85, stroke: '#5A3A00', sw: 1.2 }));
     o.push(LBL(X((m.fr.x0 + m.fr.x1) / 2), Y(m.fr.z0 - .5), 'Front rail over the cabinet', `3/4 x ${fmt(m.fr.h)} in hardwood on edge, ${fmt(m.fr.x1 - m.fr.x0)} in long between the panels, glued and screwed to the underside of the deck so the rail and the plywood work as one stiff beam (a bare deck edge sags 1/4 to 1 in under a person); its bottom is ${fmt(m.fr.z0)} in up, ${m.fr.tall ? fmt(m.fr.z0 - m.fr.tall) + ' in over the tallest unit' : 'clear of the units'}`, { size: 10, fill: '#5A3A00', dy: 13 }));
-    o.push(LBL(X((P.bedX0 + m.west) / 2), Y(rz0 + 1.8), 'Couch frame (removable)', `front rail 3/4 x 3 1/2 in on edge, ${fmt(m.west)} long, on two 1 1/2 in posts with screw-out feet (the lawn chairs slide in between them); behind it a full-length back rail (dashed), a west end rail and a middle cross rail; the deck is part of the frame, which lifts out in one piece and rests on the cabinet's side panels east of ${fmt(c.x0)} in`, { size: 11, fill: COL.G }));
+    o.push(LBL(X((P.bedX0 + m.west) / 2), Y(rz0 + 1.8), 'Couch frame (the removable base)', `it sits on the permanent gear cabinet and the wall blocks and lifts out (diagram C6); front rail 3/4 x 3 1/2 in on edge, ${fmt(m.west)} long, on two 1 1/2 in posts with screw-out feet (the lawn chairs slide in between them); behind it a full-length back rail (dashed), a west end rail and a middle cross rail; the deck is part of the frame, which lifts out in one piece and rests on the cabinet's side panels east of ${fmt(c.x0)} in`, { size: 11, fill: COL.G }));
     o.push(GE());
   }
   if (L.cblk.length) {

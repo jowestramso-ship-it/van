@@ -473,10 +473,12 @@
     rail: { n: 'Gear cabinet and shelf', p: [12, 36, 39], t: [58, 14, 24], fov: 66 },
     under: { n: 'Under the couch', p: [26, 6, 46], t: [24, 9, 4], fov: 80 },
     bed: { n: 'Couch and bed', p: [-2, 46, 40], t: [44, 14, 14], fov: 70 },
+    parts: { n: 'Parts: the couch base lifted out', p: [36, 73, 41], t: [38, 28, 8], fov: 74 },
     lid: { n: 'Gear lid in the deck', p: [36, 66, 52], t: [36, 22, 10], fov: 62 },
   };
   let yaw = 0, pitch = 0, fov = 72, cur = 'rear';
-  function setView(k) { cur = k; const v = VIEWS[k], p = V(...v.p), t = V(...v.t), d = t.clone().sub(p); camera.position.copy(p); yaw = Math.atan2(d.z, d.x); pitch = Math.atan2(d.y, Math.hypot(d.x, d.z)); fov = v.fov || 72; draw(); document.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === k)); }
+  let liftOn = false;
+  function setView(k) { if (typeof applyLift === 'function' && G && L.gcab) { if (k === 'parts') { applyLift(.82); liftOn = true; } else if (liftOn) { applyLift(0); liftOn = false; } } cur = k; const v = VIEWS[k], p = V(...v.p), t = V(...v.t), d = t.clone().sub(p); camera.position.copy(p); yaw = Math.atan2(d.z, d.x); pitch = Math.atan2(d.y, Math.hypot(d.x, d.z)); fov = v.fov || 72; draw(); document.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === k)); }
   function draw() { camera.fov = fov; camera.rotation.order = 'YXZ'; camera.rotation.set(pitch, -yaw - Math.PI / 2, 0); camera.updateProjectionMatrix(); renderer.render(scene, camera); }
   function size() { const w = canvas.parentElement.clientWidth, h = Math.round(w * 9 / 16); renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.setSize(w, h, false); canvas.style.width = w + 'px'; canvas.style.height = h + 'px'; camera.aspect = 16 / 9; draw(); }
   let drag = null; canvas.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); });

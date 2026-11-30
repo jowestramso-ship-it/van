@@ -89,7 +89,8 @@ def pages(root):
     Bd = sec('<h3>B. Driver side: built items</h3>', '<h3>C. Driver side: bed and couch')
     C = sec('<h3>C. Driver side: bed and couch, side section</h3>', '<h3>C4. Driver side')
     C4 = sec('<h3>C4. Driver side', '<h3>C5. Driver side')
-    C5 = sec('<h3>C5. Driver side', '<h2>2. Passenger side</h2>')
+    C5 = sec('<h3>C5. Driver side', '<h3>C6. Driver side')
+    C6 = sec('<h3>C6. Driver side', '<h2>2. Passenger side</h2>')
     E = sec('<h3>E. Passenger side: built items</h3>', '<h3>E3. ')
     E3 = sec('<h3>E3. ', '<h2>3. Looking down')
     G = sec('<h2>4. The ceiling covering, seen from above (diagram G)</h2>', '<h2>Driver side photos</h2>')
@@ -167,9 +168,9 @@ def pages(root):
                '<b>The fresh water tank</b> on the floor at its place on the passenger side (see the table), then the hot water tank sitting on top of it (on a 3/4 in board that spreads its weight: it is very light empty), before the counter and the sink cabinet go up.',
                '<b>Then the gear cabinet</b> (next page), then the couch frame that sits on it, then the couch bed and cushions, then the counter and the drawers.'],
         blocks=[]))
-    P.append(dict(slug='gear-cabinet', nav='Gear cabinet', title='The gear cabinet and its fixed shelf',
+    P.append(dict(slug='gear-cabinet', nav='Gear cabinet', title='The two parts: the gear base (stays) and the couch base (lifts out); the gear cabinet and its fixed shelf',
         kick='Floor-mounted, after the battery is in; the couch frame rests on it afterwards.',
-        intro='<p>You asked for a cabinet for the battery and the three units, fixed to the floor (and, since 2026-11-29, a shelf that no longer pulls out: it is reached from the top). It is two plywood side panels on the floor with the gear shelf fixed between them on ledgers, a loose lid in the deck over it and the hanging leaf of the couch over its front.</p>', steps=[], blocks=[C4]))
+        intro='<p>You asked for a cabinet for the battery and the three units, fixed to the floor (and, since 2026-11-29, a shelf that no longer pulls out: it is reached from the top). It is two plywood side panels on the floor with the gear shelf fixed between them on ledgers, a loose lid in the deck over it and the hanging leaf of the couch over its front.</p>', steps=[], blocks=[C6, C4]))
     P.append(dict(slug='couch-frame', nav='Couch frame', title='The removable couch: frame, wall blocks and deck',
         kick='After the cabinet, because the deck rests on its panels.',
         intro='<p>The couch is a separate piece, built apart from the cabinet: a frame with its deck on top that rests on three wall blocks (8, 20 if needed, and 41 in from the back; the couch starts at 5 in) and over the cabinet, with nothing screwed, so, once its leaf and the gear lid are off, it lifts up and out of the van in one piece (about 36 lb: two people, one with a hand in the slot in the deck and one in the lid\'s opening) and just sits back over the cabinet. The next page has the leaf, legs and cushions that go on the deck.</p>', steps=[], blocks=[C5]))
