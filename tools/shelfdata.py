@@ -129,6 +129,13 @@ assert LID_Y1 <= HS_Y0 - 3 + 1e-9, 'there must be plywood in front of the lid ho
 # the lid ledges (my addition, 2026-11-30: with the rail across the old cabinet and the tray lip gone, nothing under the deck carried the lid): back and front ledges the opening's width plus 1 1/2, side ledges between them
 LEDGES = [(LID_X0 - LEDGE_T, LID_X1 + LEDGE_T, LID_Y0 - LEDGE_T, LID_Y0 + LEDGE_T), (LID_X0 - LEDGE_T, LID_X1 + LEDGE_T, LID_Y1 - LEDGE_T, LID_Y1 + LEDGE_T),
           (LID_X0 - LEDGE_T, LID_X0 + LEDGE_T, LID_Y0 + LEDGE_T, LID_Y1 - LEDGE_T), (LID_X1 - LEDGE_T, LID_X1 + LEDGE_T, LID_Y0 + LEDGE_T, LID_Y1 - LEDGE_T)]      # (x0, x1, y0, y1); z DECK_U - LEDGE_T to DECK_U
+# the finger slot in the gear lid (user, 2026-11-30: 'add the finger slot to the diagrams'; the size and the place are mine): a through-slot 1 1/2 x 5 in with rounded ends (the same as the hand slot in the deck), centered across the lid, its
+# front edge 1 5/8 in behind the lid's front edge. It is set back so the fingertips can hook under the lid's underside in front of it: the front ledge is only under the last 5/8 in of the lid (its back edge is 3/4 in inside the opening), leaving 1 in free.
+FSLOT_L, FSLOT_W, FSLOT_BACK = 5, 1.5, 1.625
+FSLOT_X0 = (LID_X0 + LID_X1) / 2 - FSLOT_L / 2; FSLOT_X1 = FSLOT_X0 + FSLOT_L
+FSLOT_Y1 = LID_Y1 - .125 - FSLOT_BACK; FSLOT_Y0 = FSLOT_Y1 - FSLOT_W
+FSLOT_HOOK = (LID_Y1 - LEDGE_T) - FSLOT_Y1       # lid underside in front of the slot that is not over the ledge: 1 in
+assert FSLOT_HOOK >= .75 - 1e-9, 'the fingertips would have no room under the lid in front of the slot'
 assert LID_Y0 - LEDGE_T >= .75 - 1e-9, 'the back ledge would hit the back rail'
 assert LID_X1 + LEDGE_T <= END_X[1] + 1e-9, 'the east ledge would hit the east end rail'
 assert LID_X0 - LEDGE_T >= CROSS_X[1] + .75 - 1e-9, 'the west ledge would hit the cross rail'

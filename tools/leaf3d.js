@@ -93,7 +93,7 @@ const script = `
   box(50, 72.5, DU, DT, 0, 1.5, DECK, frameG); box(50, 72.5, DU, DT, 21.5, FR, DECK, frameG);
   box(5, 74, DU, DT, FR, FRONT, HARD, frameG);                                                              // the hinge strip: 3/4 x 1 1/2 hardwood, the deck's front rim
   [[49.25, 73.25, .75, 2.25], [49.25, 73.25, 20.75, 22.25], [49.25, 50.75, 2.25, 20.75], [71.75, 73.25, 2.25, 20.75]].forEach(r => box(r[0], r[1], DU - .75, DU, r[2], r[3], HARD, frameG));   // the four lid ledges under the deck
-  box(50.125, 72.375, DU, DT, 1.625, 21.375, 0xf0e2bd, frameG);                                             // the gear lid
+  box(50.125, 72.375, DU, DT, 1.625, 21.375, 0xf0e2bd, frameG); box(58.75, 63.75, DT, DT + .02, 18.25, 19.75, 0x2b2d31, frameG);       // the finger slot in the lid: 1 1/2 x 5 in                                             // the gear lid
 
   // ---- the hinges: the deck half and its knuckles stay; the leaf half goes with the leaf
   const leafOuter = new THREE.Group(); scene.add(leafOuter);                    // lifts the leaf away

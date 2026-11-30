@@ -566,7 +566,8 @@ function layout(P0) {
     const sh = { x0: bx0, x1: bx1, y0: 0, y1: boxD, z0: zb, z1: zt, div: bx0 };       // the top plate (the old plan called it the tray)
     L.gear = P.gearOn ? { inv, dc, ch, rb, bb, br, sh, hatchY: boxD } : null;
     // the loose lid in the deck over the box: a hole in the middle of the deck plywood, 1 in bigger than the plate on every side but the back, with plywood left in front of it
-    if (L.gear) L.gear.lid = { x0: bx0 + 1, x1: L.c0 - 1.5, y0: 1.5, y1: boxD + 1.5 };
+    if (L.gear) { L.gear.lid = { x0: bx0 + 1, x1: L.c0 - 1.5, y0: 1.5, y1: boxD + 1.5 };
+      const ld = L.gear.lid, fx = (ld.x0 + ld.x1) / 2, fy1 = ld.y1 - .125 - 1.625; L.gear.lid.fs = { x0: fx - 2.5, x1: fx + 2.5, y0: fy1 - 1.5, y1: fy1, hook: (ld.y1 - .75) - fy1 }; }      // the finger slot in the lid: 1 1/2 x 5 in, its front edge 1 5/8 in behind the lid's front edge, so the fingertips can hook under the lid in front of it (1 in clear of the front ledge)
     const du = P.platform - .75, bz1 = du - 3.5, fy = P.bedD - P.hsW;      // fy: the front face of the rails and posts, behind the hinge strip
     L.gcab = P.gcabOn ? { x0: bx0, x1: bx1, y1: boxD, z1: zb, zt, h: boxH, t: bt, leftParts: 4.75, leftClear: 6 } : null;    // the box: z1 the sides' height, zt the plate top
     L.cblk = P.gcabOn ? [[P.blkA, 1], [P.blkB, P.blkBOn ? 1 : 0], [P.blkC, 1]].filter(b => b[1]).map(b => ({ x: b[0], x0: b[0] - .75, x1: b[0] + .75, y0: 0, y1: 1.5, z0: 0, z1: bz1 })) : [];

@@ -106,7 +106,8 @@ def _cs_scene(f, name, mode='n', dz=0, dy=0):
     elif name == 'deck':
         for x0, x1, y0, y1 in ((COUCH_X0, LID_X0, 0, HS_Y0), (LID_X1, C0, 0, HS_Y0), (LID_X0, LID_X1, 0, LID_Y0), (LID_X0, LID_X1, LID_Y1, HS_Y0)): b(x0, x1, y0, y1, DECK_U, DECK_T, fill=_CS_PLY)
     elif name == 'strip': b(COUCH_X0, C0, HS_Y0, CB_Y1, DECK_U, DECK_T, fill=_CS_HARD)
-    elif name == 'lid': b(LID_X0 + .125, LID_X1 - .125, LID_Y0 + .125, LID_Y1 - .125, DECK_U, DECK_T, fill='#F3E6C2')
+    elif name == 'lid':
+        b(LID_X0 + .125, LID_X1 - .125, LID_Y0 + .125, LID_Y1 - .125, DECK_U, DECK_T, fill='#F3E6C2'); b(FSLOT_X0, FSLOT_X1, FSLOT_Y0, FSLOT_Y1, DECK_T, DECK_T + .06, fill='#2B2D31')      # with its finger slot (a dark mark on top)
     elif name == 'ledges':
         for x0, x1, y0, y1 in LEDGES: b(x0, x1, y0, y1, DECK_U - LEDGE_T, DECK_U, fill='#9A6B3A')
     elif name == 'hinges':
@@ -210,7 +211,7 @@ def _cs_f_deck():
     """step 4: the deck blank from above, with the ledges and the hinge strip"""
     W, H = 940, 450; S = 10.2; X0, Y0 = 62, 70
     X = lambda x: X0 + S * (x - COUCH_X0); Y = lambda y: Y0 + S * y
-    o = [f'<svg viewBox="0 0 {W} {H}" role="img" xmlns="http://www.w3.org/2000/svg"><title>The deck from above: strip, opening, ledges, hand slot</title><rect width="{W}" height="{H}" fill="#fff"/>']
+    o = [f'<svg viewBox="0 0 {W} {H}" role="img" xmlns="http://www.w3.org/2000/svg"><title>The deck from above: strip, opening, ledges</title><rect width="{W}" height="{H}" fill="#fff"/>']
     o.append(_cs_t(X0, 28, 'The deck from above (the wall is at the top, the aisle at the bottom)', 13, _CS_INK, 'start', 700))
     o.append(_cs_l(X0 - 6, Y0 - 6, X(C0) + 6, Y0 - 6, _CS_INK, 4)); o.append(_cs_t(X(C0), Y0 - 12, 'wall', 11, _CS_MUT, 'end', 400))
     o.append(_cs_r(X(COUCH_X0), Y(0), S * COUCH_LEN, S * HS_Y0, _CS_PLY, _CS_INK, 1.4))
@@ -219,8 +220,6 @@ def _cs_f_deck():
     for lx0, lx1, ly0, ly1 in LEDGES: o.append(_cs_r(X(lx0), Y(ly0), S * (lx1 - lx0), S * (ly1 - ly0), '#9A6B3A', '#3E230B', 1, '', .55))
     o.append(_cs_t(X((LID_X0 + LID_X1) / 2), Y((LID_Y0 + LID_Y1) / 2), 'opening for the gear lid', 12.5, _CS_RED, 'middle', 700)); o.append(_cs_t(X((LID_X0 + LID_X1) / 2), Y((LID_Y0 + LID_Y1) / 2) + 17, f'{fr16(LID_X1 - LID_X0)} x {fr16(LID_Y1 - LID_Y0)}', 12, _CS_RED, 'middle', 400))
     o.append(_cs_t(X(LID_X0) - 6, Y(LID_Y0) - 6, 'brown: the 4 lid ledges, glued flat under the deck', 11, '#5A3A00', 'end', 600))
-    hx = 13.625
-    o.append(_cs_r(X(hx - 2.5), Y(22 - .75), S * 5, S * 1.5, '#fff', _CS_RED, 1.6, '', 1, 7)); o.append(_cs_t(X(hx), Y(22 - .75) - 6, 'hand slot 1 1/2 x 5', 11.5, _CS_RED, 'middle', 700))
     # biscuit marks along the whole strip
     xs = [COUCH_X0 + 3 + 6 * i for i in range(11)] + [73]
     for bx in xs: o.append(f'<ellipse cx="{X(bx):.1f}" cy="{Y(HS_Y0):.1f}" rx="{S * .7:.1f}" ry="3" fill="{_CS_INK}"/>')
@@ -228,7 +227,7 @@ def _cs_f_deck():
     o.append(_cs_t(X(COUCH_X0), Y(26) + 18, 'hinge strip RB15, 3/4 x 1 1/2 hardwood (orange), glued on after the opening is cut', 12, _CS_INK, 'start', 700))
     o.append(_cs_dim(X(COUCH_X0), Y(26), X(C0), Y(26), '69', 36, _CS_MUT)); o.append(_cs_dim(X(COUCH_X0), Y(0), X(COUCH_X0), Y(HS_Y0), '24 1/2', -16, _CS_MUT))
     o.append(_cs_dim(X(C0), Y(HS_Y0), X(C0), Y(26), '1 1/2', 14, _CS_MUT)); o.append(_cs_dim(X(COUCH_X0), Y(0), X(LID_X0), Y(0), '45 to the opening', -22, _CS_MUT))
-    o.append(_cs_t(X(COUCH_X0), Y(26) + 70, 'The hand slot is 22 in out from the wall and 13 5/8 in along. The opening is 1 1/2 in from the back edge and 3 in from the front edge of the plywood.', 12, _CS_INK, 'start', 400))
+    o.append(_cs_t(X(COUCH_X0), Y(26) + 70, 'There is no hand slot in the deck: the handholds go under your rear backboard. The opening is 1 1/2 in from the back edge and 3 in from the front edge of the plywood.', 12, _CS_INK, 'start', 400))
     o.append('</svg>')
     return ''.join(o)
 
@@ -272,9 +271,9 @@ def _cs_f_lid():
     f.parts(['back', 'end', 'cross', 'front', 'posts', 'deck', 'strip', 'ledges'])
     f.parts(['lid'], hl=('lid',), dz={'lid': 9})
     f.line(((LID_X0 + LID_X1) / 2, (LID_Y0 + LID_Y1) / 2, DECK_U + 9), ((LID_X0 + LID_X1) / 2, (LID_Y0 + LID_Y1) / 2, DECK_U + .3), _CS_BLU, 1.4, '5 4', under=True)
-    f.label(LID_X0 + 4, LID_Y1, DECK_T + 9, 'gear lid RB8: 1/8 in clearance|all round, a finger slot at the front edge', dx=-100, dy=-46)
-    f.note(40, 480, 'Cut the lid from the piece that came out of the opening: trim 1/8 in off every edge, ease the edges, cut a finger slot in the front edge,', 12, _CS_INK, 'start', 400)
-    f.note(40, 496, 'and finish it like the deck. It must lie flat on the four ledges under the deck, flush with the deck, and not rock.', 12, _CS_INK, 'start', 400)
+    f.label(LID_X0 + 4, LID_Y1, DECK_T + 9, 'gear lid RB8: 1/8 in clearance all round,|finger slot 1 1/2 x 5 near the front edge', dx=-100, dy=-46)
+    f.note(40, 480, 'Cut the lid from the piece that came out of the opening: trim 1/8 in off every edge, ease the edges, cut the finger slot (1 1/2 x 5 in, rounded ends, centered across the lid,', 12, _CS_INK, 'start', 400)
+    f.note(40, 496, 'its front edge 1 5/8 in behind the lid\'s front edge) and finish it like the deck. It must lie flat on the four ledges under the deck, flush with the deck, and not rock.', 12, _CS_INK, 'start', 400)
     return f.render('The gear lid in its opening')
 
 
@@ -432,9 +431,9 @@ def _cs_steps():
             'Drill a 1/4 in hole in the bottom end of each post, tap in a 1/4-20 T-nut and screw in a leveling foot. The foot adds about 1 in, so post and foot together reach the floor from the underside of the rails (16 3/4 in up).',
             f'Stand the first post under the corner where the west end rail meets the front rail (5 to 6 1/2 in along). Stand the second under the front rail at 41 1/2 to 43 in along. Each stands 1/2 in proud of the front rail\'s face (23 1/2 to 25 in out from the wall), so the lawn chairs clear it. The posts are fixed permanently (user, 2026-11-30: "the deck can be put on permanent to the legs"): glue each post to the rail bottom and fix it with two pocket-hole screws (#8 x 1 1/4 in, fine thread for hardwood) drilled up from the post\'s back face into the rail\'s bottom edge (my suggestion: it makes the joint real; the plan only said glued and screwed). They are not removable legs: only the screw-out feet turn.',
             'Stand the frame on its feet and turn the feet until the tops of all the rails are level.']),
-        ('Cut the deck: hand slot, lid opening, lid ledges and hinge strip', _cs_f_deck(), [
+        ('Cut the deck: lid opening, lid ledges and hinge strip', _cs_f_deck(), [
             'The deck is the 69 x 24 1/2 in blank. The plan draws it as four plywood pieces around the lid opening; cutting the opening out of the middle of one blank gives the same thing (my suggestion), and the piece that falls out is the lid.',
-            '<b>Hand slot:</b> 1 1/2 x 5 in, centered 22 in out from the wall and 13 5/8 in along. Drill a 1 1/2 in hole at each end, join them with a jigsaw and ease the top edge with a 1/4 in roundover. It is the handhold you lift the base by; the seat cushion covers it.',
+            '<b>No hand slot:</b> the plan no longer has one in the deck (user, 2026-11-30: "I don\'t need the hand slot. I will have a piece of plywood at the end by the back door that will be like a backboard for the couch and the hand slots will be under that."). The handholds for lifting the base go under your rear backboard, which you make yourself: it is not drawn here and its size and fixing were not given. The gear lid opening is the other handhold.',
             f'<b>Lid opening:</b> {fr16(LID_X1 - LID_X0)} x {fr16(LID_Y1 - LID_Y0)} in, from {fr16(LID_X0)} to {fr16(LID_X1)} in along and from {fr16(LID_Y0)} to {fr16(LID_Y1)} in out. Drill a hole in each corner, then cut the four sides with a jigsaw or a track saw plunged in. The piece that falls out is the lid blank (step 7).',
             f'<b>Lid ledges (RB17):</b> glue and screw the four 3/4 x 1 1/2 in ledges flat under the plywood, centered on the opening\'s edges: 3/4 in under the plywood and 3/4 in into the opening, the two 24 in ones along the back and front edges and the two 18 1/2 in ones between them on the sides. #8 x 1 1/4 in screws every 6 in up from below, in pilot holes. The opening is placed so they clear the back rail, the east end rail, the first cross rail and the front rail. They are what the loose lid rests on.',
             '<b>Hinge strip (RB15):</b> cut #20 biscuit slots every 6 in in the front edge of the plywood and in the strip, along the whole 69 in. Glue, clamp the strip flush with the plywood top and bottom and flush at both ends, and wipe the squeeze-out off the underside before it sets. The deck is now 69 x 26 in.']),
@@ -449,8 +448,8 @@ def _cs_steps():
             'Drill a 3/8 in hole, 3/4 in deep, at every mark: in the underside of the back rail over each wall block and in the underside of the east end rail over the cleat. Use a depth stop, and drill from below.',
             '<b>Check:</b> lowered again, the base drops onto the dowels and sits flat; the lid opening is over the gear box\'s plate; the deck is 3 1/4 in over the tallest unit and touches nothing of the box; nothing is screwed.']),
         ('Make the gear lid', _cs_f_lid(), [
-            'Take the lid blank that fell out of the opening and cut it 1/8 in smaller on every edge, so it lies in the opening with 1/8 in clearance all round. Ease the edges, cut a finger slot in the front edge, and finish the lid like the deck.',
-            '<b>Check:</b> the lid lies flat on the four ledges, flush with the deck, and does not rock; lift it out with a finger; it comes straight up.']),
+            'Take the lid blank that fell out of the opening and cut it 1/8 in smaller on every edge, so it lies in the opening with 1/8 in clearance all round. Ease the edges and finish the lid like the deck. <b>Finger slot:</b> a through-slot 1 1/2 x 5 in with rounded ends (drill a 1 1/2 in hole at each end and join them with a jigsaw), centered across the lid (' + fr16(FSLOT_X0) + ' to ' + fr16(FSLOT_X1) + ' in along the wall), with its front edge 1 5/8 in behind the lid\'s front edge (' + fr16(FSLOT_Y0) + ' to ' + fr16(FSLOT_Y1) + ' in out from the wall): set back like that, the front ledge is under only the last 5/8 in of the lid, so there is 1 in of the lid\'s underside in front of the slot for your fingertips to hook under (my size and place). Ease the slot\'s top edge with a 1/4 in roundover.',
+            '<b>Check:</b> the lid lies flat on the four ledges, flush with the deck, and does not rock; hook your fingers in the slot, pull straight up, and it comes out with no prying (the seat cushion covers the slot).']),
         ('Make the leaf: slots, vent and hinge positions', _cs_f_leaf(), [
             'Cut four leg slots through the leaf, each 1 1/2 in wide and 13 in long, centered 1 3/4, 23 1/2, 45 1/4 and 67 in from the rear end (1 in in from each end and evenly between, about 22 in apart). Start each slot about 4 in down from the hinge edge so about 4 in of solid plywood is left there. Drill a 1 1/2 in hole at each end and join them with a jigsaw.',
             f'<b>Vent (RB18, user, 2026-11-30: "The vent in the leaf"):</b> a {fr16(VENT_W)} x {fr16(VENT_H)} in opening for the louvered 4 x 14 in grille, {fr16(VENT_X0 - LEAF_X0)} to {fr16(VENT_X1 - LEAF_X0)} in along the leaf from its rear end (53 to 67 in along the wall) and {fr8(VENT_DROP)} to {fr8(VENT_DROP + VENT_H)} in down from the hinge edge: between the third and fourth slots, leaving {fr8(VENT_DROP)} in of solid plywood at the hinges. Drill a 1/2 in hole in each corner and join them with a jigsaw (or round the corners to match the grille), keeping to the lines.',
@@ -473,10 +472,10 @@ def _cs_steps():
             'Set the base on the gear base so the dowels find their holes, put the lid on its ledges and hang the leaf. Check the top of the deck is level along its length.',
             '<b>Test the front edge:</b> before the cushions go on, put a person on the front edge of the deck over the gear box (the longest span between supports is about 32 in, from the second post to the cleat). It should feel solid with no more than about 1/16 in of give (a rough hand figure, not a measurement). If it springs more, glue a second 3/4 x 3 1/2 rail under the deck beside the front rail.',
             'The base only sits, so it can slide or lift in a hard stop. Tie it down with two cam-buckle straps over the deck to two eye bolts in the floor in front of it (my suggestion: the plan leaves the exact fitting to you). Nothing is screwed to the van or the gear box.',
-            'Last, the cushions: the seat cushion (5 in, 26 x 69) lies on the deck and covers the hand slot; the back cushion (5 in, 20 x 69) leans against the wall.']),
+            'Last, the cushions: the seat cushion (5 in, 26 x 69) lies on the deck; the back cushion (5 in, 20 x 69) leans against the wall.']),
         ('Taking it out and putting it back', _cs_f_out(), [
             'Take the cushions and the hold-downs off. Pull the five hinge pins with pliers and lift the leaf off (about 33 lb with its legs; one person can, two is easier). Lift the gear lid out (about 10 lb).',
-            'Then two people lift the base straight up off its dowels, one with a hand through the slot in the deck and the other through the lid opening (about 40 lb), and carry it out end first through the rear doors. The gear, the battery, the gear box, the cleat and the wall blocks stay.',
+            'Then two people lift the base straight up off its dowels, one with a hand in the handhold under the rear backboard (your own plywood piece, not drawn) and the other through the lid opening (about 40 lb), and carry it out end first through the rear doors. The gear, the battery, the gear box, the cleat and the wall blocks stay.',
             'Put it back the other way round: base on the dowels, lid in, leaf on its hinges, pins in.']),
     ]
 

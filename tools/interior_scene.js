@@ -223,10 +223,9 @@
     [[X0c, hx0, 0, fyd], [hx1, X1c, 0, fyd], [hx0, hx1, 0, hz0], [hx0, hx1, hz1, fyd]].forEach(r => bxIn(deckN, r[0], r[1], DU, DT, r[2], r[3], MT.low, 36));   // the deck plywood with the hole for the lid in the middle
     bxIn(deckN, X0c, X1c, DU, DT, fyd, P.bedD, MT.lowH, 36);                                   // the hinge strip
     if (L.cmod) { L.cmod.hinges.forEach(hx => bxIn(deckN, hx - L.cmod.hingeL / 2, hx + L.cmod.hingeL / 2, DU - .12, DU, fyd, P.bedD, MT.black, 6)); }   // the five hinge halves under the strip
-    bxIn(deckN, 13.625 - 2.5, 13.625 + 2.5, DT - .01, DT + .015, P.bedD - 4.75, P.bedD - 3.25, MT.black, 6);   // the hand slot in the west part of the deck (user, 2026-11-29): 1 1/2 x 5 in, 4 in back from the front edge; the lid's opening is the other handhold
     hatchG.position.set(0, DT, hz0); hatchG.userData.z0 = hz0; deckN.add(hatchG);
     { const m = bx(hx0 + .06, hx1 - .06, DU, DT, hz0 + .06, hz1 - .06, MT.lowH, 36); scene.remove(m); m.position.sub(hatchG.position); hatchG.add(m);
-      const f = bx((hx0 + hx1) / 2 - 3, (hx0 + hx1) / 2 + 3, DT, DT + .06, hz1 - 2.4, hz1 - 1.8, MT.black, 4, { cast: false }); scene.remove(f); f.position.sub(hatchG.position); hatchG.add(f); } }
+      const fs = lid.fs || { x0: (hx0 + hx1) / 2 - 2.5, x1: (hx0 + hx1) / 2 + 2.5, y0: hz1 - 3.4, y1: hz1 - 1.9 }, f = bx(fs.x0, fs.x1, DT, DT + .06, fs.y0, fs.y1, MT.black, 4, { cast: false });   // the finger slot in the lid: 1 1/2 x 5 in scene.remove(f); f.position.sub(hatchG.position); hatchG.add(f); } }
   const leafN = new THREE.Group(); leafN.position.set(0, DT - .75, HZ); lidG.add(leafN);
   const XBc = P.bedX0;      // the couch's rear end: the leaf, its legs and the cushions run from XB to XBc + bedLen (they were drawn 5 in too far toward the rear doors since the nook moved the couch's rear end to 5)
   { const m = bx(XBc + .3, XBc + P.bedLen - .3, DT - .75, DT, HZ, HZ + LHn, MT.lowH, 36); scene.remove(m); m.position.sub(leafN.position); leafN.add(m); }
@@ -286,7 +285,7 @@
     draw();
   }
   // the couch/bed frame, deck included, lifts straight up and out in one piece; the cabinet, the shelf and the battery stay
-  const LIFTCAPS = [[.15, '1. The seat cushion and the back cushion come off.'], [.4, '2. The five hinge pins are pulled (pliers) and the leaf, hanging over the front, lifts off its hinges: about 33 lb with its legs.'], [.55, '3. The leaf is carried out of the rear doors and the loose lid over the gear lifts off.'], [1.01, '4. Two people lift the frame and deck (about 46 lb): one hand through the slot in the west part of the deck, the other in the opening the lid left. Straight up off its dowels, then out end first through the rear doors. The gear box, the gear and the battery stay; setting it down is the same in reverse and it just stands on the wall blocks, the two posts and the cleat on the closet.']];
+  const LIFTCAPS = [[.15, '1. The seat cushion and the back cushion come off.'], [.4, '2. The five hinge pins are pulled (pliers) and the leaf, hanging over the front, lifts off its hinges: about 33 lb with its legs.'], [.55, '3. The leaf is carried out of the rear doors and the loose lid over the gear lifts off.'], [1.01, '4. Two people lift the frame and deck (about 46 lb): one hand in the handhold under your rear backboard (not drawn), the other in the opening the lid left. Straight up off its dowels, then out end first through the rear doors. The gear box, the gear and the battery stay; setting it down is the same in reverse and it just stands on the wall blocks, the two posts and the cleat on the closet.']];
   function applyLift(s) {
     applyBed(0); const c = cl3(s / .15), lf = ease3(cl3((s - .15) / .25)), lo = ease3(cl3((s - .4) / .15)), lid = ease3(cl3((s - .4) / .15)), up = ease3(cl3((s - .55) / .45));
     seatMat.opacity = backMat.opacity = 1 - c; seatG.visible = backG.visible = c < .99; pilG.visible = c < .01;

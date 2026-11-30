@@ -61,6 +61,7 @@ _c6_parts = [
  ('RB7', 'rem', LID_X0, LID_X1, LID_Y1, HS_Y0, DECK_U, DECK_T, '#9DBBE0', _C6_DECK_DZ, 0, None),
  ('RB15', 'rem', COUCH_X0, C0, HS_Y0, CB_Y1, DECK_U, DECK_T, '#6C93C4', _C6_DECK_DZ, 0, (-42, 8)),      # the hinge strip, the front rim of the deck
  ('RB8', 'rem', LID_X0, LID_X1, LID_Y0, LID_Y1, DECK_U, DECK_T, '#C5D8EE', _C6_LID_DZ, 0, (0, -8)),
+ ('', 'rem', FSLOT_X0, FSLOT_X1, FSLOT_Y0, FSLOT_Y1, DECK_T, DECK_T + .06, '#2B2D31', _C6_LID_DZ, 0, None),      # the finger slot in the lid (drawn as a dark mark on its top)
  ('RB11', 'ghost', LEAF_X0, LEAF_X0 + LEAF_W, CB_Y1, CB_Y1 + .75, .25, DECK_U, '#6F96C8', 0, 0, (-18, 8)),
  ('RB18', 'rem', VENT_X0, VENT_X1, CB_Y1 + .12, CB_Y1 + .5, VENT_Z0, VENT_Z1, '#2B2D31', 0, 0, (20, 30)),
 ]
@@ -135,8 +136,8 @@ _C6_REM_ROWS = [
  ('RB4', 'End rails and cross rails', '3/4 x 3 1/2 in, on edge', f'{fr8(FR_Y - 1.5)} long', '4', f'between the back and front rails: an end rail at each end and a cross rail at {CROSS_X[0]:g} and {CROSS_X[1]:g} in; the east end rail rests on GB18'),
  ('RB5', 'Posts', '1 1/2 x 1 1/2 in hardwood, with a T-nut and a leveling foot', f'{fr8(BR_Z0 - 1)} long', '2', f'under the front rail at {COUCH_X0} and {fr16(POST_X[1])} in, {fr8(POST_Y[1] - FR_Y)} in proud of its face'),
  ('RB6', 'retired', 'the 3/4 x 1 rail across the old cabinet', '', '', 'the number is not reused'),
- ('RB7', 'Deck', '3/4 in plywood', f'{COUCH_LEN} x {fr8(HS_Y0)}', '4 pieces', f'around the {fr16(LID_X1 - LID_X0)} x {fr16(LID_Y1 - LID_Y0)} opening for the lid, with the hinge strip RB15 in front; glued and screwed to the rails; one 1 1/2 x 5 in hand slot in the west part'),
- ('RB8', 'Gear lid', '3/4 in plywood', f'{fr16(LID_X1 - LID_X0)} x {fr16(LID_Y1 - LID_Y0)}', '1', 'just sits in its opening, with a finger slot at the front edge; about 10 lb'),
+ ('RB7', 'Deck', '3/4 in plywood', f'{COUCH_LEN} x {fr8(HS_Y0)}', '4 pieces', f'around the {fr16(LID_X1 - LID_X0)} x {fr16(LID_Y1 - LID_Y0)} opening for the lid, with the hinge strip RB15 in front; glued and screwed to the rails'),
+ ('RB8', 'Gear lid', '3/4 in plywood', f'{fr16(LID_X1 - LID_X0)} x {fr16(LID_Y1 - LID_Y0)}', '1', 'just sits on the four ledges RB17 in its opening, with a finger slot through it (1 1/2 x 5 in, its front edge 1 5/8 in behind the lid\'s front edge); about 10 lb'),
  ('RB9', 'Hold-downs', 'cam-buckle straps over the deck to floor eye bolts (my suggestion)', '', '2', 'the frame only sits, so two straps hold it while driving; not decided (they were turn buttons on the old cabinet\'s panels)'),
  ('RB10', 'Cushions', 'foam, 5 in', 'seat 26 x 69; back 20 x 69', '2 (+ 2 pillows)', 'the seat cushion sits on the deck, the back cushion leans 12 degrees into the nook'),
  ('RB11', 'Leaf (hanging)', '3/4 in birch plywood', '20 x 68 3/4', '1', 'about 24 lb; hangs from the hinges under the hinge strip, stops 1/4 in off the floor; 4 leg slots'),
@@ -217,7 +218,7 @@ def _c6_html():
      '<h4>The hardware (HW)</h4>\n<p>Sizes are the plan\'s (the C4 and C5 steps and the leaf paragraph); counts are worked out from the part sizes, so they are about, and ten percent spare is sensible. Rows marked \'my suggestion\' are not in the plan: check them against the real parts.</p>\n<table><tr><th>Tag</th><th>Item and size</th><th>Where</th><th>Qty</th><th>Goes with</th><th>Notes</th></tr>' + ''.join(f'<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td><td>{d}</td><td>{e}</td><td>{f}</td></tr>' for a, b, c, d, e, f in _C6_HW_ROWS) + '</table>\n'
      '<h4>What to buy: the hardware by size</h4>\n<table><tr><th>Size</th><th>Gear base (stays)</th><th>Couch base (lifts out)</th><th>Total</th></tr>' + ''.join(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{_c6tot(b, c)}</td></tr>' for a, b, c in _C6_HW_TOTALS) + '</table>\n'
      '<h4>How the two parts meet</h4>\n<table><tr><th>Joint</th><th>How</th></tr>' + ''.join(f'<tr><td>{a}</td><td>{b}</td></tr>' for a, b in _C6_JOINTS) + '</table>\n'
-     '<p><b>Taking the couch base out:</b> unhook the hold-down straps, take the cushions off, pull the five hinge pins and lift the leaf off (about 33 lb), lift the lid out (about 10 lb), then two people lift the frame and deck (about 40 lb) straight up and out of the rear doors, one with a hand in the slot in the west part of the deck and the other in the lid opening. Setting it back is the same in reverse.</p>\n')
+     '<p><b>Taking the couch base out:</b> unhook the hold-down straps, take the cushions off, pull the five hinge pins and lift the leaf off (about 33 lb), lift the lid out (about 10 lb), then two people lift the frame and deck (about 40 lb) straight up and out of the rear doors, one with a hand in the handhold under your rear backboard (not drawn) and the other in the lid opening. Setting it back is the same in reverse.</p>\n')
 
 _h = open((ROOT + '/sides.html')).read()
 assert '<h2>2. Passenger side</h2>' in _h
