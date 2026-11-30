@@ -97,6 +97,17 @@ FR_Y = HS_Y0                     # the front face of the rails and posts under t
 # where the leaf and its five 3 1/2 in hinges are along the wall (leaf.py, C3): the leaf is 68 3/4 long from 5 1/8, the hinge centers 5, 19 3/4, 34 1/2, 49 1/4 and 63 3/4 in from its rear end; a hinge half is about 1 1/2 in wide (HINGE_W), so it lies on the strip's underside
 LEAF_X0, LEAF_W = COUCH_X0 + .125, 68.75
 HINGE_C = tuple(LEAF_X0 + v for v in (5, 19.75, 34.5, 49.25, 63.75)); HINGE_L, HINGE_W = 3.5, 1.5
+# the vent in the hanging leaf (user, 2026-11-30: 'The vent in the leaf.'): the leaf closes the front of the couch 6 in in front of the gear box, so the gear needs air. One 4 x 14 in louvered grille (a standard
+# 4 x 14 register, opening 4 x 14) in the leaf high up in front of the gear, as an exhaust (the hot air collects under the deck above the gear), with the 1/4 in gap along the bottom of the leaf as the intake.
+# It sits between the third and fourth leg slots, 53 to 67 along (centered 60, in front of the DC-DC charger and the east end of the inverter), its top 3 in under the hinge line (so 3 in of solid plywood is left at the hinges),
+# 13 1/4 to 17 1/4 up when the leaf hangs. The same numbers as ventW, ventH, ventX, ventDrop in ia_core.js (L.vent), so change both.
+VENT_W, VENT_H, VENT_CX, VENT_DROP = 14, 4, 60, 3
+VENT_X0, VENT_X1 = VENT_CX - VENT_W / 2, VENT_CX + VENT_W / 2
+VENT_Z1 = DECK_U - VENT_DROP; VENT_Z0 = VENT_Z1 - VENT_H
+VENT_OPEN = .6                     # about 60 percent of a louvered grille's opening is open (my estimate)
+_SLOT_C = [LEAF_X0 + v for v in (1.75, 23.5, 45.25, 67)]      # the four leg slots (1 1/2 wide) in the leaf
+assert all(VENT_X1 + .75 <= c - .75 or VENT_X0 - .75 >= c + .75 for c in _SLOT_C), 'the vent would hit a leg slot'
+assert all(h - HINGE_L / 2 >= VENT_X1 or h + HINGE_L / 2 <= VENT_X0 or VENT_DROP >= HINGE_W + 1 for h in HINGE_C), 'the vent would hit a hinge half'
 END_X = (COUCH_X0, C0 - .75)                    # the two end rails: 5 to 5 3/4 and 73 1/4 to 74 (the east one rests on the closet cleat)
 CROSS_X = (26.0, 46.0)                          # the two cross rails (left edges): 26 and 46, so the spans are about 20 in and the lid's hole (50 to 73) lies between the second one and the east end rail
 POST_Y = (FR_Y - 1, FR_Y + .5)                  # a post is 1 1/2 square, 1/2 in proud of the front rail's face (23 1/2 to 25 out), so the lawn chairs (they reach 23.2 out) clear it

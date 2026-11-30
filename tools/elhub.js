@@ -1,7 +1,7 @@
 /* The hub board space (section 1b of the electric page). Two views: (1) the gear box's west face (the outside of its west side), where the TS-30, the AC panel and the fuse block go;
    (2) the inner face of the gear box's east side (against the closet's outside wall, at 73 1/4 in), seen from the battery side, with the Class T holder and the shunt.
    The box (user, 2026-11-30): a top plate on two sides, 25 wide x 20 deep x 17 high with the gear, 49 to 74 in along the wall; the battery under it, the wheel well under its back.
-   The plan's sizes come from the plan (pl); the TS-30 is from its listing (9.65 x 7.28 x 4.75 in); the other parts use typical sizes and are drawn dashed until the real ones are known. x = along the wall from the back mark, y = out from the driver wall, z = up. */
+   The plan's sizes come from the plan (pl); the TS-30 is from its listing (9.65 x 7.28 x 4.75 in); the AC panel and the fuse block are accepted at the sizes drawn (user, 2026-11-30: 'The AC panel and fuse block are fine, no need to measure'); the Class T holder and the shunt use typical sizes and are drawn dashed. x = along the wall from the back mark, y = out from the driver wall, z = up. */
 const INK = '#1b1a17';
 function hubSVG(pl, esc) {
   const g = pl.gear, s = 21, W = 1070, H = 1140, o = [];
@@ -22,12 +22,12 @@ function hubSVG(pl, esc) {
     // the parts
     const part = (y0, y1, z0, z1, lines, real, col) => { o.push(rect(y0, y1, z0, z1, `fill="${col}" fill-opacity=".95" stroke="${INK}" stroke-width="${real ? 2.4 : 1.6}"${real ? '' : ' stroke-dasharray="5 3"'}`)); o.push(ctr(y0, y1, z0, z1, lines)); };
     part(12.6, 19.85, 1.5, 11.15, ['TS-30', 'transfer switch', '7 1/4 x 9 5/8', '4 3/4 deep', 'on end'], true, '#DCEBFA');
-    part(7.45, 12.4, 1.5, 8.5, ['AC panel', '5 x 7 (typical,', 'turned on end)', '3 deep'], false, '#EDEDED');
-    part(.5, 6.5, 8.05, 11.55, ['10-way fuse block', '6 x 3 1/2', '(typical)', '2 deep'], false, '#EDEDED');
+    part(7.45, 12.4, 1.5, 8.5, ['AC panel', '5 x 7, turned', 'on end', '3 deep'], true, '#EDEDED');
+    part(.5, 6.5, 8.05, 11.55, ['10-way fuse block', '6 x 3 1/2', '2 deep'], true, '#EDEDED');
     for (let y = 0; y <= 20; y += 5) o.push(`<line x1="${PX(y)}" y1="${Z0}" x2="${PX(y)}" y2="${Z0 + 6}" stroke="${INK}"/>` + txt(PX(y) - 5, Z0 + 20, String(y)));
     o.push(txt(PX(3), Z0 + 38, 'inches out from the driver wall (left) toward the aisle (right)', 'fill:#5F5E5A'));
     for (let z = 0; z <= 10; z += 5) o.push(`<line x1="${X0 - 6}" y1="${PZ(z)}" x2="${X0}" y2="${PZ(z)}" stroke="${INK}"/>` + txt(X0 - 30, PZ(z) + 4, String(z)));
-    ['Why here: your words, the parts are on the left side of the box. They stick out about 4 3/4 in (the TS-30), so 6 in west of', 'this face (43 to 49 in along) is kept clear. It is right beside the board: the inverter is at the west edge of the plate, so its', 'AC out goes over the plate edge to the TS-30 (a few inches), and the shore charger’s AC in comes from the AC panel the same way.', 'The face is nearly full with these sizes (the TS-30 and the AC panel side by side take 12 3/4 of the 12 3/4 in in front of the', 'notch): the AC panel and the fuse block are typical sizes, send me the real ones. The shore inlet (9 in along, 15 3/4 up) is about', '35 in away. The 12 V circuits leave from the fuse block and the 120 V ones from the AC panel, up past the plate edge to the', 'free band above S2 (13 3/4 to 19 1/2 up).'].forEach((t, i) => o.push(txt(24, Z0 + 62 + i * 15, t, 'font-size:11px')));
+    ['Why here: your words, the parts are on the left side of the box. They stick out about 4 3/4 in (the TS-30), so 6 in west of', 'this face (43 to 49 in along) is kept clear. It is right beside the board: the inverter is at the west edge of the plate, so its', 'AC out goes over the plate edge to the TS-30 (a few inches), and the shore charger’s AC in comes from the AC panel the same way.', 'The face is nearly full (the TS-30 and the AC panel side by side take 12 3/4 of the 12 3/4 in in front of the notch): the AC panel and the fuse', 'block are accepted at the sizes drawn (user, 2026-11-30: no need to measure). The shore inlet (9 in along, 15 3/4 up) is about', '35 in away. The 12 V circuits leave from the fuse block and the 120 V ones from the AC panel, up past the plate edge to the', 'free band above S2 (13 3/4 to 19 1/2 up).'].forEach((t, i) => o.push(txt(24, Z0 + 62 + i * 15, t, 'font-size:11px')));
   }
   // ---------------------------------------------------------------- view 2: the inner face of the gear box's east side, seen from the battery side
   { const X0 = 60, Z0 = 1040, PX = y => X0 + s * y, PZ = z => Z0 - s * z;
@@ -49,7 +49,7 @@ function hubSVG(pl, esc) {
     for (let z = 0; z <= 10; z += 5) o.push(`<line x1="54" y1="${PZ(z)}" x2="60" y2="${PZ(z)}" stroke="${INK}"/>` + txt(24, PZ(z) + 4, String(z)));
     const side = ['Why not one big board here:', 'the face is only 20 x 11 3/4 in and the battery', 'stands 1/4 in off it, so only the corner above', 'the wheel well (7 1/4 x 4, the Class T holder)', 'and the strip in front of the battery (the shunt,', 'on end) are free. The Class T stays within 7 in', 'of the battery post. The bus bars are on the plate', 'above, the TS-30, the AC panel and the fuse', 'block on the west face (EF3).', '', 'Both parts here are my choice of place and typical', 'sizes: the box is new (2026-11-30) and the old', 'closet panel they were on is now behind its side.'];
     side.forEach((t, i) => o.push(txt(640, 665 + i * 15, t, i === 0 ? 'font-weight:700' : 'font-size:11px')));
-    o.push(txt(24, 1108, 'Dashed parts use typical sizes (the TS-30 is from its listing): send me the real ones.', 'font-size:10.5px;fill:#5F5E5A'));
+    o.push(txt(24, 1108, 'Dashed parts use typical sizes (my choice of place too). The TS-30 is from its listing; the AC panel and the fuse block (EF3) are accepted at the sizes drawn.', 'font-size:10.5px;fill:#5F5E5A'));
   }
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Hub board space: a bigger board on the driver wall under the couch, and the closet end panel with its free zones"><style>text{font-family:-apple-system,"Segoe UI",sans-serif}</style>${o.join('')}</svg>`;
 }
@@ -104,7 +104,7 @@ function trayTopSVG(pl, esc) {
     '    (with its 100 A breaker), the shore AC to the shore charger, the inverter AC out, the 12 V feed (WR13) and the remote cable.',
     '    The inverter is at the west edge of the plate, so its AC out goes over the edge to the TS-30 a few inches away.',
     '5. To check: the board size (measure it), the real size of the DC-DC (the plan had 16 x 9, the photo looks closer to 11 x 6 1/2),',
-    '    the cable (the photo shows 1/0 where the plan has 2/0), and the real sizes of the TS-30 side parts (the AC panel and the fuse block are typical).'];
+    '    the cable (the photo shows 1/0 where the plan has 2/0), and the real size of the Class T holder and the shunt (typical sizes). The AC panel and the fuse block are accepted at the sizes drawn.'];
   notes.forEach((t, i) => o.push(txt(24, 690 + i * 16, t, i === 0 ? 'font-weight:700;font-size:13px' : 'font-size:11.5px')));
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Your real board on the gear box top plate, seen from above"><style>text{font-family:-apple-system,"Segoe UI",sans-serif}</style>${o.join('')}</svg>`;
 }

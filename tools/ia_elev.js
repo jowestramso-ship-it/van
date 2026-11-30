@@ -133,13 +133,14 @@ function drawDriver(L, V) {
     }
     const lf = zr(0, LW, 0, lt);
     g += box(P.bedX0, P.bedX1, lf[0], Math.max(lf[1], lf[0] + .3), { fill: '#B07A2A', fo: .55 + .3 * bs.lift, stroke: '#5A3A00', sw: 1.2 });
+    if (L.vent && bs.lift < .5) { const vz = zr(L.vent.r0, L.vent.r1, 0, lt); g += box(L.vent.x0, L.vent.x1, vz[0], Math.max(vz[1], vz[0] + .3), { fill: '#2B2D31', fo: .55, stroke: '#2B2D31', sw: 1.2 }); }   // the vent grille in the leaf (4 x 14 in), seen from the aisle while the leaf hangs
     g += box(P.bedX0, P.bedX1, deck, bt, { fill: COL.P, fo: .12, stroke: COL.P, sw: 1.4, rx: 3 });
     if (bs.back > .02) g += box(P.bedX0, P.bedX1, bt, bt + LW * bs.back, { fill: COL.P, fo: .1, stroke: COL.P, sw: 1.4, rx: 3 });
     if (bs.flat > .02) g += box(P.bedX0, P.bedX1, deck, deck + P.mattress, { fill: COL.P, fo: .2 * bs.flat, stroke: COL.P, sw: 2.2, rx: 3, so: bs.flat });
     if (s < .3) {
       g += LBL(X((P.bedX0 + P.bedX1) / 2), Y(deck + P.mattress / 2 - 0.4), 'Seat cushion', `on the deck, top at ${fmt(bt)} in`, { size: 12.5, fill: COL.P, op: 1 - s / .3 });
       if (LW * bs.back > 9) g += LBL(X((P.bedX0 + P.bedX1) / 2), Y(bt + LW * bs.back / 2), 'Back cushion', `upright, ${fmt(LW)} tall`, { size: 12.5, fill: COL.P, op: 1 - s / .3 });
-      g += LBL(X((P.bedX0 + P.bedX1) / 2), Y(pz - LW * cs / 2), 'Leaf, hanging', `${fmt(LW)} in of 3/4 in plywood hinged on the underside of the deck's front edge (${fmt(pz)} up); it closes the front of the couch; click to swing it up and make the bed`, { size: 12.5, fill: '#5A3A00', op: 1 - s / .3 });
+      g += LBL(X((P.bedX0 + P.bedX1) / 2), Y(pz - LW * cs / 2), 'Leaf, hanging', `${fmt(LW)} in of 3/4 in plywood hinged on the underside of the deck's front edge (${fmt(pz)} up); it closes the front of the couch${L.vent ? `; the dark rectangle is the vent grille for the gear (${fmt(L.vent.w)} x ${fmt(L.vent.h)} in, ${fmt(L.vent.x0)} to ${fmt(L.vent.x1)} along, ${fmt(L.vent.z0)} to ${fmt(L.vent.z1)} up)` : ''}; click to swing it up and make the bed`, { size: 12.5, fill: '#5A3A00', op: 1 - s / .3 });
     }
     if (s > .85) g += LBL(X((P.bedX0 + P.bedX1) / 2), Y(deck + P.mattress / 2 - 0.4), 'Bed made up', `${fmt(P.bedD + LW)} wide, top at ${fmt(deck + P.mattress)} in, leaf on 4 legs`, { size: 12.5, fill: COL.P, op: (s - .85) / .15 });
     else if (s >= .3) g += T(X((P.bedX0 + P.bedX1) / 2), Y(bt + 6), s < .5 ? 'the leaf swings up (the seat cushion stays)' : 'the legs fold down, then the back cushion lies on the leaf', { size: 11, fill: '#5A3A00', op: Math.min(1, (s - .3) * 4) * (s > .75 ? (.85 - s) * 10 : 1) });

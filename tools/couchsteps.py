@@ -1,5 +1,5 @@
 """The Couch base steps page of the build guide (user, 2026-11-30: 'create step by step instructions for building the couch base and use illustrations'):
-the removable couch base (diagram C6, parts RB1 to RB17 and hardware HW) built in order, one drawing for each step, from the plan's own numbers.
+the removable couch base (diagram C6, parts RB1 to RB18 and hardware HW) built in order, one drawing for each step, from the plan's own numbers.
 Used by buildguide.py (the page 'Couch base steps', after the couch bed); run on its own it writes ../couch-base-steps.html for a quick look.
 The numbers are shelfdata.py's (the same as ia_core.js); the drawings are made here with a small oblique-projection helper (_CSFig, same projection as C6 in twoparts.py).
 Nothing here is new design: it is C5, C3 and C6 put in building order with a picture for each step. Where the steps add something the plan had not said (the order, the tips, the tools),
@@ -150,7 +150,7 @@ def _cs_f_cut():
     o.append(_cs_t(X0 + (dk + 1.5) * S, Y0 + 40, 'the opening is cut out of the middle', 11.5, _CS_MUT, 'start', 400)); o.append(_cs_t(X0 + (dk + 1.5) * S, Y0 + 55, 'of the blank (plunge cut)', 11.5, _CS_MUT, 'start', 400))
     kerf = .5
     o.append(_cs_r(X0, Y0 + (dh + kerf) * S, lf * S, 20 * S, _CS_HIF, _CS_HI, 2)); o.append(_cs_t(X0 + 8, Y0 + (dh + kerf) * S + 20, 'RB11  leaf  68 3/4 x 20', 13, _CS_INK, 'start', 700))
-    o.append(_cs_t(X0 + 8, Y0 + (dh + kerf) * S + 38, '(slots, hinge holes and edge banding come later: steps 8 to 10)', 11.5, _CS_MUT, 'start', 400))
+    o.append(_cs_t(X0 + 8, Y0 + (dh + kerf) * S + 38, '(slots, vent opening, hinge holes and edge banding come later: steps 8 to 10)', 11.5, _CS_MUT, 'start', 400))
     o.append(_cs_t(X0 + 96 * S - 10, Y0 + 48 * S - 8, 'scrap', 11.5, _CS_MUT, 'end', 400))
     o.append(_cs_dim(X0, Y0 + 48 * S, X0 + 96 * S, Y0 + 48 * S, '96', 18, _CS_MUT)); o.append(_cs_dim(X0 + 96 * S, Y0, X0 + 96 * S, Y0 + 48 * S, '48', -18, _CS_MUT))
     # the boards
@@ -289,6 +289,9 @@ def _cs_f_leaf():
         o.append(_cs_r(X(hc - 1.75), Y(0), S * 3.5, S * 1.5, '#55595F', '#111', 1.2)); o.append(_cs_t(X(hc), Y(0) - 8, f'hinge {k + 1}', 11, _CS_INK, 'middle', 600))
     for c in (1.75, 23.5, 45.25, 67):
         o.append(_cs_r(X(c - .75), Y(4.08), S * 1.5, S * 13, '#fff', _CS_RED, 1.6)); o.append(f'<circle cx="{X(c):.1f}" cy="{Y(17):.1f}" r="4" fill="{_CS_INK}"/>')
+    vv0, vv1 = VENT_X0 - LEAF_X0, VENT_X1 - LEAF_X0
+    o.append(_cs_r(X(vv0), Y(VENT_DROP), S * (vv1 - vv0), S * VENT_H, '#fff', _CS_RED, 1.6, '', 1, 6)); o.append(_cs_t(X((vv0 + vv1) / 2), Y(VENT_DROP + VENT_H / 2) + 4, 'vent opening 4 x 14', 12, _CS_RED, 'middle', 700))
+    o.append(_cs_t(X((vv0 + vv1) / 2), Y(VENT_DROP + VENT_H) + 15, '14 wide, top 3 in under the hinge edge', 11, _CS_MUT, 'middle', 400))
     o.append(_cs_t(X(23.5) + 12, Y(10), 'leg slot 1 1/2 x 13', 12, _CS_RED, 'start', 700)); o.append(_cs_t(X(23.5) + 12, Y(10) + 15, 'through the plywood', 11.5, _CS_RED, 'start', 400))
     o.append(_cs_t(X(23.5) + 18, Y(17) + 4, 'leg pin, 3 in from the free edge', 11.5, _CS_INK, 'start', 600))
     o.append(_cs_dim(X(0), Y(20), X(LEAF_W), Y(20), '68 3/4', 18, _CS_MUT)); o.append(_cs_dim(X(LEAF_W), Y(0), X(LEAF_W), Y(20), '20', 26, _CS_MUT))
@@ -447,9 +450,10 @@ def _cs_steps():
         ('Make the gear lid', _cs_f_lid(), [
             'Take the lid blank that fell out of the opening and cut it 1/8 in smaller on every edge, so it lies in the opening with 1/8 in clearance all round. Ease the edges, cut a finger slot in the front edge, and finish the lid like the deck.',
             '<b>Check:</b> the lid lies flat on the four ledges, flush with the deck, and does not rock; lift it out with a finger; it comes straight up.']),
-        ('Make the leaf: slots and hinge positions', _cs_f_leaf(), [
+        ('Make the leaf: slots, vent and hinge positions', _cs_f_leaf(), [
             'Cut four leg slots through the leaf, each 1 1/2 in wide and 13 in long, centered 1 3/4, 23 1/2, 45 1/4 and 67 in from the rear end (1 in in from each end and evenly between, about 22 in apart). Start each slot about 4 in down from the hinge edge so about 4 in of solid plywood is left there. Drill a 1 1/2 in hole at each end and join them with a jigsaw.',
-            'Band the edges (iron-on birch banding; my suggestion), sand, and finish the leaf the same as the deck and the lid before the hardware goes on.',
+            f'<b>Vent (RB18, user, 2026-11-30: "The vent in the leaf"):</b> a {fr16(VENT_W)} x {fr16(VENT_H)} in opening for the louvered 4 x 14 in grille, {fr16(VENT_X0 - LEAF_X0)} to {fr16(VENT_X1 - LEAF_X0)} in along the leaf from its rear end (53 to 67 in along the wall) and {fr8(VENT_DROP)} to {fr8(VENT_DROP + VENT_H)} in down from the hinge edge: between the third and fourth slots, leaving {fr8(VENT_DROP)} in of solid plywood at the hinges. Drill a 1/2 in hole in each corner and join them with a jigsaw (or round the corners to match the grille), keeping to the lines.',
+            'Band the edges (iron-on birch banding; my suggestion) round the vent opening as well, sand, and finish the leaf the same as the deck and the lid before the hardware goes on. Fit the grille from the inside face of the leaf (the face toward the gear) with four #6 x 5/8 in pan head screws in pilot holes (my suggestion): the flange is then on the underside of the bed and nothing is proud on the sleeping surface.',
             'The five hinge positions are marked on the hinge (top) edge: 5, 19 3/4, 34 1/2, 49 1/4 and 63 3/4 in from the rear end.']),
         ('Fit the legs', _cs_f_leg(), [
             'Each leg is a 3/8 x 1 1/4 in aluminum bar, 12 5/8 in long, with a screw-out foot (about 7 3/4 in of travel) so the leg reaches the floor with the leaf level. It lies in its slot, on a 1/4 in stainless pin through the plywood either side of the slot, 3 in from the free edge, so it lands 43 in out from the wall.',
@@ -479,9 +483,9 @@ def _cs_steps():
 def couchsteps_html():
     steps = _cs_steps()
     o = ['<h3>Building the couch base, step by step</h3>',
-         '<p>The couch base is the part that lifts out of the van (diagram C6, parts RB1 to RB17): the frame (a ladder of rails), the deck with its hinge strip, lid ledges and gear lid, and the hanging leaf with its legs and hinges. It stands on its own on the wall blocks, two posts and the cleat on the closet\'s side panel (built on the earlier pages) and is held by five dowels, with nothing screwed; it does not touch the gear box. Build it on the bench in this order: the frame (steps 2 and 3), the deck (4 and 5), the lid (7), the leaf and legs (8 and 9), then the hinges (10 and 11). Step 6 needs the gear box, the wall blocks and the cleat in the van; steps 1 to 5 and 7 to 10 can be done before.</p>',
+         '<p>The couch base is the part that lifts out of the van (diagram C6, parts RB1 to RB17): the frame (a ladder of rails), the deck with its hinge strip, lid ledges and gear lid, and the hanging leaf with its legs, vent grille and hinges. It stands on its own on the wall blocks, two posts and the cleat on the closet\'s side panel (built on the earlier pages) and is held by five dowels, with nothing screwed; it does not touch the gear box. Build it on the bench in this order: the frame (steps 2 and 3), the deck (4 and 5), the lid (7), the leaf, its vent and legs (8 and 9), then the hinges (10 and 11). Step 6 needs the gear box, the wall blocks and the cleat in the van; steps 1 to 5 and 7 to 10 can be done before.</p>',
          '<p><b>Tools:</b> a saw that cuts square (a track saw, table saw or circular saw with a guide), a jigsaw, a drill/driver with countersink, 1/4 in, 3/8 in and 1 1/2 in bits, a biscuit joiner (or 3/8 in dowels and a doweling jig), 6 or more clamps at least 3 ft long, a square, a tape, a straightedge, a hammer, pliers, and a router with a 1/4 in roundover bit (or sandpaper). A pocket-hole jig is optional.</p>',
-         '<p><b>What is the plan\'s and what is not:</b> the sizes, the order of parts and the hardware are the plan\'s (diagrams C3, C5 and C6 and the hardware table). Anything marked <i>my suggestion</i> is not in the plan: check it against the real parts. The lid ledges (RB17) are my addition (2026-11-30), because with the old cabinet\'s rail and tray gone nothing under the deck carried the lid. The shopping list is a separate page.</p>']
+         '<p><b>What is the plan\'s and what is not:</b> the sizes, the order of parts and the hardware are the plan\'s (diagrams C3, C5 and C6 and the hardware table). Anything marked <i>my suggestion</i> is not in the plan: check it against the real parts. The lid ledges (RB17) are my addition (2026-11-30), because with the old cabinet\'s rail and tray gone nothing under the deck carried the lid, and so are the size and the place of the vent grille (RB18). The shopping list is a separate page.</p>']
     for n, (title, svg, texts) in enumerate(steps, 1):
         o.append(f'<h3>{n}. {title}</h3>')
         o.append('<div class="wide">' + svg + '</div>')

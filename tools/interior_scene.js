@@ -228,8 +228,12 @@
     { const m = bx(hx0 + .06, hx1 - .06, DU, DT, hz0 + .06, hz1 - .06, MT.lowH, 36); scene.remove(m); m.position.sub(hatchG.position); hatchG.add(m);
       const f = bx((hx0 + hx1) / 2 - 3, (hx0 + hx1) / 2 + 3, DT, DT + .06, hz1 - 2.4, hz1 - 1.8, MT.black, 4, { cast: false }); scene.remove(f); f.position.sub(hatchG.position); hatchG.add(f); } }
   const leafN = new THREE.Group(); leafN.position.set(0, DT - .75, HZ); lidG.add(leafN);
-  { const m = bx(.3, P.bedLen - .3, DT - .75, DT, HZ, HZ + LHn, MT.lowH, 36); scene.remove(m); m.position.sub(leafN.position); leafN.add(m); }
-  const legsN = (() => { const k = (P.bedLen - 3.25) / 3, xs = [1, 1 + k, 1 + 2 * k, P.bedLen - 2.25];
+  const XBc = P.bedX0;      // the couch's rear end: the leaf, its legs and the cushions run from XB to XBc + bedLen (they were drawn 5 in too far toward the rear doors since the nook moved the couch's rear end to 5)
+  { const m = bx(XBc + .3, XBc + P.bedLen - .3, DT - .75, DT, HZ, HZ + LHn, MT.lowH, 36); scene.remove(m); m.position.sub(leafN.position); leafN.add(m); }
+  if (L.vent) { const v = L.vent, mk = (x0, x1, y0, y1, z0, z1, mat) => { const m = bx(x0, x1, y0, y1, z0, z1, mat, 6, { cast: false }); scene.remove(m); m.position.sub(new THREE.Vector3(0, DT - .75, HZ)); leafN.add(m); };      // the vent grille in the leaf: the opening (dark) on the face that hangs toward the aisle (the top face of the level leaf), set back from inside, with five louvers; leaf coordinates: z is down from the hinge line
+    mk(v.x0, v.x1, DT - .75 + .746, DT - .75 + .752, HZ + v.r0, HZ + v.r1, MT.black);
+    for (let k = 0; k < 5; k++) { const z = HZ + v.r0 + (k + .5) * v.h / 5; mk(v.x0 + .15, v.x1 - .15, DT - .75 + .752, DT - .75 + .78, z - .12, z + .12, MT.steel); } }
+  const legsN = (() => { const k = (P.bedLen - 3.25) / 3, xs = [XBc + 1, XBc + 1 + k, XBc + 1 + 2 * k, XBc + P.bedLen - 2.25];
     return xs.map(lx => { const g = new THREE.Group(); g.position.set(lx + .625, 0, LHn - 3); leafN.add(g);
       const bar = new THREE.Mesh(new THREE.BoxGeometry(1.25, .375, 12.625), MT.steel); bar.position.set(0, -.19, -6.3125); bar.castShadow = true; g.add(bar);
       const FL = Math.max(2, DT - .75 - .375 - 12.625 + .2), foot = new THREE.Mesh(new THREE.CylinderGeometry(.5, .5, FL, 14), MT.black); foot.rotation.x = Math.PI / 2; foot.position.set(0, -.19, -12.625 - FL / 2); foot.visible = false; g.add(foot);
@@ -238,8 +242,8 @@
   const seatMat = MT.fabric.clone(), backMat = MT.fabric.clone(); seatMat.transparent = backMat.transparent = true;
   const seatG = new THREE.Group(), backG = new THREE.Group(), pilG = new THREE.Group(); lidG.add(seatG, backG, pilG);
   const yb = P.platform + P.mattress;
-  bxIn(seatG, .3, P.bedLen - .3, P.platform, yb, .6, P.bedD - .3, seatMat, 24);
-  { const m = bx(.3, P.bedLen - .3, yb, yb + P.bedBack, .3, .3 + P.mattress, backMat, 24); scene.remove(m); m.position.sub(new THREE.Vector3(0, yb, .3)); backG.add(m); backG.position.set(0, yb, .3); }
+  bxIn(seatG, XBc + .3, XBc + P.bedLen - .3, P.platform, yb, .6, P.bedD - .3, seatMat, 24);
+  { const m = bx(XBc + .3, XBc + P.bedLen - .3, yb, yb + P.bedBack, .3, .3 + P.mattress, backMat, 24); scene.remove(m); m.position.sub(new THREE.Vector3(0, yb, .3)); backG.add(m); backG.position.set(0, yb, .3); }
   [[12, 18, MT.pillow, .3], [60, 17, MT.pillow2, -.25]].forEach(p => { const m = bx(p[0] - 8, p[0] + 8, yb, yb + 15, 8, 12.5, p[2], 12); m.position.set(p[0], yb + 7.7, 9.2); m.rotation.set(-.18, p[3], .0); into(pilG, m); });
   const ease3 = t => t * t * (3 - 2 * t), cl3 = v => Math.max(0, Math.min(1, v));
   // the bed makes up in four moves: the cushions come off, the leaf flips over the front edge, the legs fold down, the cushions go back (seat on the deck, back lying on the leaf: 26 + 20 = 46 in wide)
@@ -475,6 +479,7 @@
     under: { n: 'Under the couch', p: [26, 6, 46], t: [24, 9, 4], fov: 80 },
     bed: { n: 'Couch and bed', p: [-2, 46, 40], t: [44, 14, 14], fov: 70 },
     parts: { n: 'Parts: the couch base lifted out', p: [36, 73, 41], t: [38, 28, 8], fov: 74 },
+    vent: { n: 'Vent in the leaf', p: [38, 22, 44], t: [60, 14, 26], fov: 60 },
     lid: { n: 'Gear lid in the deck', p: [36, 66, 52], t: [36, 22, 10], fov: 62 },
   };
   let yaw = 0, pitch = 0, fov = 72, cur = 'rear';

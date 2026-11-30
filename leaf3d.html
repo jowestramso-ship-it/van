@@ -104,9 +104,14 @@ h1 { font-size: 24px; margin: 4px 0 2px; } .lead { color: var(--mut); margin: 4p
   function lbox(x0, x1, dy0, dy1, c) {   // a piece of the leaf in leaf coordinates (dy is up from the hinge axis, so the leaf hangs at -19.88 to 0)
     const g = new THREE.BoxGeometry(x1 - x0, dy1 - dy0, LT), m = new THREE.Mesh(g, mat(c)); m.position.set((x0 + x1) / 2, (dy0 + dy1) / 2, LZ + LT / 2); edges(m, g, .45); leafG.add(m); return m;
   }
+  // the vent (user, 2026-11-30: 'The vent in the leaf'): a 4 x 14 in opening, 53 to 67 along, its top 3 in under the hinge line, between the third and fourth slots (shelfdata.py VENT_*; ia_core.js L.vent)
+  const VX0 = 53, VX1 = 67, VDROP = 3, VH = 4;
+  const span = (a, b) => { if (VX0 > a && VX1 < b) { lbox(a, VX0, -LH, 0, LEAFC); lbox(VX1, b, -LH, 0, LEAFC); lbox(VX0, VX1, -LH, -(VDROP + VH), LEAFC); lbox(VX0, VX1, -VDROP, 0, LEAFC); } else lbox(a, b, -LH, 0, LEAFC); };
   let xp = LX0;
-  SLOTC.forEach(sc => { lbox(xp, sc - SW / 2, -LH, 0, LEAFC); lbox(sc - SW / 2, sc + SW / 2, -LH, SLOT0, LEAFC); lbox(sc - SW / 2, sc + SW / 2, SLOT1, 0, LEAFC); xp = sc + SW / 2; });
-  lbox(xp, LX0 + LW, -LH, 0, LEAFC);
+  SLOTC.forEach(sc => { span(xp, sc - SW / 2); lbox(sc - SW / 2, sc + SW / 2, -LH, SLOT0, LEAFC); lbox(sc - SW / 2, sc + SW / 2, SLOT1, 0, LEAFC); xp = sc + SW / 2; });
+  span(xp, LX0 + LW);
+  { const gm = new THREE.Mesh(new THREE.BoxGeometry(VX1 - VX0, VH, .02), mat(0x2b2d31)); gm.position.set((VX0 + VX1) / 2, -VDROP - VH / 2, LZ + LT / 2 + .02); leafG.add(gm);       // the grille's opening, set back (it is fitted from the inside face)
+    for (let k = 0; k < 5; k++) { const lv = new THREE.Mesh(new THREE.BoxGeometry(VX1 - VX0 - .3, .22, .05), mat(0x9aa1a8)); lv.position.set((VX0 + VX1) / 2, -VDROP - (k + .5) * VH / 5, LZ + LT / 2 + .04); lv.rotation.x = .35; leafG.add(lv); } }
   // legs: a dark bar lying in each slot, pivoting on a pin 3 in from the free edge; folded it points up toward the hinge, unfolded it points out of the underside of the level leaf (down to the floor)
   const legs = SLOTC.map(sc => {
     const g = new THREE.Group(); g.position.set(sc, -(LH - PIN3), LZ + LT / 2); leafG.add(g);

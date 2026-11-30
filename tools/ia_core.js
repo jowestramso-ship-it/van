@@ -23,12 +23,17 @@ const PD = [
   { k: 'gearOn', g: 'Take items out', l: 'Charging gear on the top plate of the gear box over the battery under the couch (reached from the top, through a loose lid in the deck): the BELTTT inverter, the LiTime DC-DC charger and the VEVOR shore charger', d: true, t: 'c' },
   { k: 'cnOn', g: 'Take items out', l: 'Nook in the wall behind the couch, where the back cushion tilts into the pans (31 to 57 in up) with furring rail S5 cut away there', d: true, t: 'c' },
   { k: 'gcabOn', g: 'Take items out', l: 'Gear box under the east end of the couch (a top plate on two sides, 25 x 20 x 17 with the gear, the battery under it, a loose lid in the deck over it) and the removable couch frame with its wall blocks', d: true, t: 'c' },
+  { k: 'ventOn', g: 'Take items out', l: 'The vent in the hanging leaf in front of the gear (user, 2026-11-30: a 4 x 14 in louvered grille, high up, between the third and fourth leg slots)', d: true, t: 'c' },
   { k: 'blkBOn', g: 'Take items out', l: 'The middle wall block for the couch frame (20 in; you said "maybe, if needed")', d: true, t: 'c' },
   { k: 'wallsOn', g: 'Take items out', l: 'Floor-to-ceiling walls: behind the dinette backs (at the closet end and behind the driver seat) and one on each side of the fridge', d: true, t: 'c' },
   { k: 'bedX0', g: 'Bed / couch', l: 'Rear end of the couch, along the wall from the back mark (5 since the nook behind the couch: the couch went from 74 to 69 in long, the front end stays at 74, at the gear cabinet and the closet)', d: 5, s: .5, a: 0, b: 30 },
   { k: 'bedLen', g: 'Bed / couch', l: 'Length (69: it was 74, the rear end moved forward 5 in)', d: 69, s: .5, a: 40, b: 120 },
   { k: 'bedD', g: 'Bed / couch', l: 'Depth, closed (the couch on its base, the leaf hanging on the front)', d: 26, s: .5, a: 15, b: 40 },
   { k: 'hsW', g: 'Bed / couch', l: 'Hinge strip width: the front rim of the deck is a 3/4 x this hardwood strip, glued edge to edge to the plywood, that the leaf\'s five hinge halves (about 1 1/2 in wide) screw up into (user, 2026-11-30); the rails and posts under the deck stand behind it and the gear lid\'s opening stops at it', d: 1.5, s: .25, a: 1.5, b: 3 },
+  { k: 'ventW', g: 'Bed / couch', l: 'Vent in the leaf: grille width along the wall (a standard 4 x 14 in register)', d: 14, s: .5, a: 6, b: 18 },
+  { k: 'ventH', g: 'Bed / couch', l: 'Vent in the leaf: grille height', d: 4, s: .5, a: 2, b: 6 },
+  { k: 'ventX', g: 'Bed / couch', l: 'Vent in the leaf: its center along the wall from the back mark (60 is in front of the DC-DC charger and the east end of the inverter)', d: 60, s: .5, a: 8, b: 72 },
+  { k: 'ventDrop', g: 'Bed / couch', l: 'Vent in the leaf: how far its top is under the hinge line (3 leaves 3 in of solid plywood at the hinges)', d: 3, s: .25, a: 1, b: 10 },
   { k: 'bedBack', g: 'Bed / couch', l: 'Leaf width (it hangs down over the front of the couch from a hinge under the deck edge and swings up for the bed; = back cushion length; the hinge is as high as the leaf is long, so the deck underside is this + 1/4 in up)', d: 20, s: .5, a: 0, b: 40 },
   { k: 'platform', g: 'Bed / couch', l: 'Seat base: the top of the deck (the seat cushion sits straight on it; the leaf hangs from the underside of its front edge, so the deck underside is 3/4 in lower and 20 in off the floor for a 20 in leaf: user, 2026-11-29: the hanging leaf is the design). It was 18 1/2 (deck top 17 3/4) with the leaf folded back on the deck', d: 21, s: .5, a: 6, b: 30 },
   { k: 'mattress', g: 'Bed / couch', l: 'Seat and back cushion thickness (5 since the couch was raised 3 1/2 in, to keep a seated head under the wall cabinets)', d: 5, s: .5, a: 2, b: 12 },
@@ -571,6 +576,8 @@ function layout(P0) {
       hinges: [5, 19.75, 34.5, 49.25, 63.75].map(v => P.bedX0 + .125 + v), hingeL: 3.5,                // the five hinge centers (leaf.py, C3: from the rear end of the leaf, which starts 1/8 in in), each 3 1/2 in long
       endX: [P.bedX0, L.c0 - .75], crossX: [26, 46],                                                   // the end rails (left edges) and the two cross rails, each 3/4 thick
       cleat: { x0: L.c0 - .75, x1: L.c0, y0: 0, y1: fy, z0: bz1 - 1, z1: bz1 }, cleatDowels: [6, 18], ledges: [], ledgeT: .75 } : null;
+    // the vent in the hanging leaf: a grille, x0..x1 along the wall, zUp0..zUp1 up from the floor when the leaf hangs, r0..r1 down from the hinge line (leaf coordinates)
+    L.vent = P.ventOn && P.gearOn ? (() => { const x0 = P.ventX - P.ventW / 2, x1 = P.ventX + P.ventW / 2, zt = du - P.ventDrop; return { x0, x1, w: P.ventW, h: P.ventH, z1: zt, z0: zt - P.ventH, r0: P.ventDrop, r1: P.ventDrop + P.ventH, open: .6 }; })() : null;
     if (L.cmod && L.gear) { const ld = L.gear.lid, t = L.cmod.ledgeT; L.cmod.ledges = [[ld.x0 - t, ld.x1 + t, ld.y0 - t, ld.y0 + t], [ld.x0 - t, ld.x1 + t, ld.y1 - t, ld.y1 + t], [ld.x0 - t, ld.x0 + t, ld.y0 + t, ld.y1 - t], [ld.x1 - t, ld.x1 + t, ld.y0 + t, ld.y1 - t]].map(r => ({ x0: r[0], x1: r[1], y0: r[2], y1: r[3], z0: du - t, z1: du })); } }
   // the side window over the dinette: the cutout (the slider frame's outline, what goes through the steel) and the glass (outside, glued over the stamping)
   { const cx0 = P.winX, cx1 = cx0 + P.winCW, cz0 = P.winZ, cz1 = cz0 + P.winCH, gx0 = cx0 - P.winOL, gz0 = cz0 - P.winOB;
