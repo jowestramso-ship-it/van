@@ -554,23 +554,25 @@ function layout(P0) {
   // a 1/2 in plywood tray between two 3/4 in end rails on a ledger on the closet's end panel and one on a plywood divider west of the wheel well, 1 in over the battery top for the terminals and lugs;
   // the tray runs from the front of the couch back over the battery (7 3/4 to 25 1/4 out).
   // The units sit as on the user's real board (below). The battery stays on the floor under it.
-  { const hy = P.bedD - .75, sz0 = 9.5 + P.shG, sz1 = sz0 + P.shT, sx1 = L.c0 - .65, sx0 = sx1 - (P.dcL + P.invL + 2.5), dd = Math.max(P.dcW, P.invW), ty0 = hy - (.75 + dd + .5 + P.chW + .25);
+  { const hy = P.bedD - .75, sz0 = 9.5 + P.shG, sz1 = sz0 + P.shT, sx1 = L.c0 - .65, sxP = sx1 - (P.dcL + P.invL + 2.5), dd = Math.max(P.dcW, P.invW), ty0 = hy - (.75 + dd + .5 + P.chW + .25);
     // YOUR REAL BOARD on the tray (user, 2026-11-29: 'redraw them to match my real board'; photo IMG_0143, scaled with the inverter and the shore charger as rulers, good to about 2 in): the inverter turned lengthwise across the tray, the red and black bus bars next to it, the DC-DC charger and the shore charger at the east end and the 100 A breaker at the DC-DC's input end. Along the wall, then out from the wall, then the height; the same numbers as TRAY_PARTS in elhub.js and BOARD in shelfdata.py, so change all three
     const B = { inv: [47.5, 55.5, 9.75, 23.55, P.invH, 'the inverter', 'G1'], dc: [59.1, 70.3, 8.55, 15.15, P.dcH, 'the DC-DC charger', 'G2'], ch: [61.4, 71.7, 17.45, 25.05, P.chH, 'the shore charger', 'G3'], rb: [56.2, 58.4, 9.85, 14.65, 1.6, 'the red (+) bus bar', 'G4'], bb: [56.3, 58.1, 20.65, 24.95, 1.6, 'the black (-) bus bar', 'G5'], br: [70.3, 72.5, 7.75, 10.25, 3, 'the 100 A breaker', 'G6'] };
     const mk = q => ({ x0: q[0], x1: q[1], y0: q[2], y1: q[3], z0: sz1, z1: sz1 + q[4], n: q[5], id: q[6] });
     const dc = mk(B.dc), inv = mk(B.inv), ch = mk(B.ch), rb = mk(B.rb), bb = mk(B.bb), br = mk(B.br);
-    const sh = { x0: sx0, x1: sx1, y0: ty0, y1: hy, z0: sz0, z1: sz1, div: sx0 - .65 - .75 };
+    // the tray is only as wide as the board needs (user, 2026-11-29: 'Make the tray narrower to fit my board'): 3/4 in rail + 1/2 in west of the inverter; the cabinet's west panel (sxP - 1.4, 38 5/8: the divider with the TS-30, the AC panel and the fuse block on its outer face) stays where it was, so the tray's west end rests on two short arms screwed to that panel
+    const sx0 = B.inv[0] - .5 - .75;
+    const sh = { x0: sx0, x1: sx1, y0: ty0, y1: hy, z0: sz0, z1: sz1, div: sxP - .65 - .75 };
     L.gear = P.gearOn ? { inv, dc, ch, rb, bb, br, sh, hatchY: hy } : null;
     // the loose lid in the deck over the tray (user, 2026-11-29: the shelf no longer pulls out; 'it can just be sitting on the base and can be lifted up and off'): 1 in smaller than the tray at each end, from 1 in behind its rear edge to 3/4 in past its front, with a finger slot at the front edge
     if (L.gear) L.gear.lid = { x0: sh.x0 + 1, x1: sh.x1 - 1, y0: Math.max(1.5, sh.y0 - 1), y1: Math.min(P.bedD - 1.5, sh.y1 + .75) };
     // the gear cabinet: two 3/4 in plywood side panels standing on the floor, as deep as the couch (the west one is the shelf's slide divider, the east one the closet's end panel), from the floor to the underside of the deck.
     // The couch is a separate removable frame: a 3/4 x 3 1/2 in back rail hung on wooden blocks screwed to the wall (blkA, blkB, blkC along the wall: each a 2x2 post 1 1/2 x 1 1/2 standing on the floor, tops at the rail's underside), a front rail and posts west of the cabinet, and the deck resting on the cabinet's panels.
     const du = P.platform - .75, bz1 = du - 3.5, bz0 = bz1 - 3.5;
-    L.gcab = P.gcabOn ? { x0: sx0 - .65 - .75, x1: L.c0, y1: P.bedD, z1: du } : null;
+    L.gcab = P.gcabOn ? { x0: sxP - .65 - .75, x1: L.c0, y1: P.bedD, z1: du } : null;
     L.cblk = P.gcabOn ? [[P.blkA, 1], [P.blkB, P.blkBOn ? 1 : 0], [P.blkC, 1]].filter(b => b[1]).map(b => ({ x: b[0], x0: b[0] - .75, x1: b[0] + .75, y0: 0, y1: 1.5, z0: 0, z1: bz1 })) : [];
     // the front rail across the cabinet: 3/4 x 1 on edge, glued and screwed to the deck's underside along the front edge between the panels (fh = its height; its bottom stays fz0 up, over the tallest unit)
     const fh = 1, tall = L.gear ? Math.max(P.dcH, P.invH, P.chH) + sz1 : 0;
-    L.cmod = P.gcabOn ? { du, rz0: bz1, beamX0: sx0 - .65 - .75 + .75, beamX1: L.c0, west: sx0 - .65 - .75, posts: [P.bedX0, sx0 - .65 - .75 - 1.5], fr: { x0: sx0 - .65 - .75 + .75, x1: L.c0, y0: P.bedD - .75, y1: P.bedD, z0: du - fh, z1: du, h: fh, tall } } : null; }
+    L.cmod = P.gcabOn ? { du, rz0: bz1, beamX0: sxP - .65 - .75 + .75, beamX1: L.c0, west: sxP - .65 - .75, posts: [P.bedX0, sxP - .65 - .75 - 1.5], fr: { x0: sxP - .65 - .75 + .75, x1: L.c0, y0: P.bedD - .75, y1: P.bedD, z0: du - fh, z1: du, h: fh, tall } } : null; }
   // the side window over the dinette: the cutout (the slider frame's outline, what goes through the steel) and the glass (outside, glued over the stamping)
   { const cx0 = P.winX, cx1 = cx0 + P.winCW, cz0 = P.winZ, cz1 = cz0 + P.winCH, gx0 = cx0 - P.winOL, gz0 = cz0 - P.winOB;
     L.win = P.winOn ? { cx0, cx1, cz0, cz1, gx0, gx1: gx0 + P.winGW, gz0, gz1: gz0 + P.winGH, div: gx0 + 28.625 } : null; }

@@ -50,15 +50,17 @@ SH_G, SH_T = 1.0, .5             # gap over the battery (9 1/2) and the tray's p
 SH_Z0 = 9.5 + SH_G; SH_Z1 = SH_Z0 + SH_T
 HATCH_Y = 26 - .75               # the tray's face, flush with the couch front (the removable louvered panel was here)
 SH_X1 = C0 - .65                 # outer face of the end rail, 1/2 in slide + 1/8 in clearance off the closet's end panel (74)
-SH_X0 = SH_X1 - (16 + 14.8 + 2.5)   # two 3/4 in rails + 1/4 in each side + 1/2 between the DC-DC charger and the inverter
+BOARD = {'inv': (47.5, 55.5, 9.75, 23.55, 3.9), 'dc': (59.1, 70.3, 8.55, 15.15, 4.5), 'ch': (61.4, 71.7, 17.45, 25.05, 4), 'rb': (56.2, 58.4, 9.85, 14.65, 1.6), 'bb': (56.3, 58.1, 20.65, 24.95, 1.6), 'br': (70.3, 72.5, 7.75, 10.25, 3)}   # YOUR REAL BOARD (below)
+PAN_X0 = SH_X1 - (16 + 14.8 + 2.5)   # where the tray used to start (two 3/4 in rails + 1/4 in each side + 1/2 between the DC-DC charger and the inverter): the cabinet's west panel (the divider) stays 1.4 in west of it
+SH_X0 = BOARD['inv'][0] - .5 - .75    # the tray is only as wide as your board needs (user, 2026-11-29: 'Make the tray narrower to fit my board'): its west rail 3/4 in + 1/2 in west of the inverter, 46 1/4
 DD = max(9, 7.7)
 SH_Y0 = HATCH_Y - (.75 + DD + .5 + 7 + .25)   # the tray's rear edge, 7 3/4 in out (the tray is as deep as the first plan's two rows: 17 1/2 in)
 SH_Y1 = HATCH_Y
 # YOUR REAL BOARD on the tray (user, 2026-11-29: 'redraw them to match my real board'; photo IMG_0143 scaled with the inverter and the shore charger as rulers, good to about 2 in): x0, x1 along the wall, y0, y1 out from the wall, h the height; the same numbers as B in ia_core.js and TRAY_PARTS in elhub.js, so change all three
-BOARD = {'inv': (47.5, 55.5, 9.75, 23.55, 3.9), 'dc': (59.1, 70.3, 8.55, 15.15, 4.5), 'ch': (61.4, 71.7, 17.45, 25.05, 4), 'rb': (56.2, 58.4, 9.85, 14.65, 1.6), 'bb': (56.3, 58.1, 20.65, 24.95, 1.6), 'br': (70.3, 72.5, 7.75, 10.25, 3)}
 def _bu(k): x0, x1, y0, y1, h = BOARD[k]; return dict(x0=x0, x1=x1, y0=y0, y1=y1, h=h)
 DC, INV, CHG, BUS_R, BUS_K, BRKR = (_bu(k) for k in ('dc', 'inv', 'ch', 'rb', 'bb', 'br'))
-SH_DIV = SH_X0 - .65 - .75       # the slide divider's west face
+SH_DIV = PAN_X0 - .65 - .75       # the cabinet's west panel (the divider), its west face: it stays at 38 5/8 (the TS-30, the AC panel and the fuse block are on its outer face)
+ARM_L = SH_X0 - SH_DIV            # the tray's west rail rests on two arms (3/4 x 2 1/2 on edge) screwed to the inside of that panel: from its inner face to under the rail, 7 5/8
 # the loose lid in the deck over the tray (user, 2026-11-29: the shelf no longer pulls out; 'it can just be sitting on the base and can be lifted up and off'): the same numbers as L.gear.lid in ia_core.js
 LID_X0, LID_X1 = SH_X0 + 1, SH_X1 - 1                  # 1 in smaller than the tray at each end
 LID_Y0, LID_Y1 = max(1.5, SH_Y0 - 1), min(26 - 1.5, SH_Y1 + .75)      # from 1 in behind the tray's rear edge to 3/4 in past its front

@@ -1,5 +1,5 @@
 /* Builds ../tray3d.html: a 3D picture of the gear tray with the user's real board on it (section 1c of the electric page), the parts fixed on the closet's end
-   panel, and the TS-30, the AC panel and the fuse block on the divider panel (the tray's rear side wall), with the tray slid in or out. It is its own small page next to the interior 3D view
+   panel, and the TS-30, the AC panel and the fuse block on the divider panel (the cabinet's west panel, a few inches west of the tray), with the tray slid in or out. It is its own small page next to the interior 3D view
    (interior.js, interior_scene.js, interior.html). The page loads three.js r128 from cdnjs. Units are inches: X along the wall from the back mark, Y up, Z out from the driver wall.
    Run:  node tools/tray3d.js     (with SC set it also writes SC/three3d/tray3d_local.html, which loads a local three.js for stills, and SC/tray3d/index.html for the artifact) */
 const fs = require('fs');
@@ -35,7 +35,7 @@ const body = `<div class="wrap">
   <div class="bar"><label><input type="checkbox" id="cDeck"> couch deck</label><label><input type="checkbox" id="cCab" checked> cables</label><label><input type="checkbox" id="cLab" checked> labels</label></div>
   <div class="stage" id="stage"><canvas id="c"></canvas><div id="labels"></div></div>
   <div class="key"><span><i class="sw" style="background:#e2c48a"></i>the tray (fixed, on a ledger on each side panel) and what is on it</span><span><i class="sw" style="background:#cbd0d6"></i>fixed on the closet's end panel</span><span><i class="sw" style="background:#6fa8dc"></i>fixed on the divider panel (the TS-30, the AC panel and the fuse block)</span><span><i class="sw" style="background:#2f3a46"></i>battery under the tray</span></div>
-  <p class="note">Positions of the parts on the tray are read from your photo (good to about 2 in). The Class T holder, shunt, AC panel and fuse block use typical sizes; the TS-30 is from its listing. The loops of the two battery cables are service slack now (the tray no longer slides), so they could be shorter. The TS-30, the AC panel and the fuse block are on the outer face of the divider panel (the tray's rear side wall), as in section 1b of the electrical page; look at it from the rear doors.</p>
+  <p class="note">Positions of the parts on the tray are read from your photo (good to about 2 in). The Class T holder, shunt, AC panel and fuse block use typical sizes; the TS-30 is from its listing. The loops of the two battery cables are service slack now (the tray no longer slides), so they could be shorter. The TS-30, the AC panel and the fuse block are on the outer face of the divider panel (the cabinet's west panel, a few inches west of the tray), as in section 1b of the electrical page; look at it from the rear doors.</p>
 </div>`;
 
 const script = `

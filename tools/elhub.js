@@ -1,4 +1,4 @@
-/* The hub board space (section 1b of the electric page). Two views: (1) the divider panel (the tray's rear side wall), its outer face, where the TS-30, the AC panel and the fuse block go;
+/* The hub board space (section 1b of the electric page). Two views: (1) the divider panel (the cabinet's west panel), its outer face, where the TS-30, the AC panel and the fuse block go;
    (2) the closet's end panel (the east side of the gear cabinet, at 74 in along the wall) seen from the battery side, with what stands in front of it and the free zones.
    The plan's sizes (battery, gear, shelf, couch post blocks) come from the plan (pl); the TS-30 is from its listing (9.65 x 7.28 x 4.75 in); the other parts use typical sizes and are
    drawn dashed until the real ones are known. x = along the wall from the back mark, y = out from the driver wall, z = up. */
@@ -8,12 +8,12 @@ function hubSVG(pl, esc) {
   const txt = (x, y, t, st = '') => `<text x="${x}" y="${y}" style="font-size:11.5px;fill:${INK};${st}">${esc(t)}</text>`;
   const defs = `<defs><pattern id="hubhat" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#9a9a94" stroke-width="2"/></pattern></defs>`;
   o.push(defs);
-  // ---------------------------------------------------------------- view 1: the divider panel (the tray's rear side wall), its outer face, seen from the rear doors
+  // ---------------------------------------------------------------- view 1: the divider panel (the cabinet's west panel), its outer face, seen from the rear doors
   { const X0 = 120, Z0 = 450, PX = y => X0 + s * y, PZ = z => Z0 - s * z;       // y = out from the driver wall (left to right), z = up
     const rect = (y0, y1, z0, z1, a) => `<rect x="${PX(y0)}" y="${PZ(z1)}" width="${s * (y1 - y0)}" height="${s * (z1 - z0)}" ${a}/>`;
     const ctr = (y0, y1, z0, z1, lines, st = '') => lines.map((t, i) => `<text x="${PX((y0 + y1) / 2)}" y="${PZ((z0 + z1) / 2) + 4 + (i - (lines.length - 1) / 2) * 13}" text-anchor="middle" style="font-size:11px;font-weight:${i ? 400 : 700};fill:${INK};${st}">${esc(t)}</text>`).join('');
-    o.push(txt(24, 30, 'EF3 · The TS-30, the AC panel and the fuse block go on the divider panel, the tray’s rear side wall: its outer face, seen from the rear doors (driver wall on the left)', 'font-weight:700;font-size:13px'));
-    o.push(txt(24, 48, 'The divider is 26 in wide and 17 in tall (floor to the couch deck), the board the tray’s rear side wall is. Its outer face looks into open space under the couch.', 'fill:#5F5E5A'));
+    o.push(txt(24, 30, 'EF3 · The TS-30, the AC panel and the fuse block go on the divider panel, the cabinet’s west panel: its outer face, seen from the rear doors (driver wall on the left)', 'font-weight:700;font-size:13px'));
+    o.push(txt(24, 48, 'The divider is 26 in wide and 17 in tall (floor to the couch deck), the board the cabinet’s west panel is. Its outer face looks into open space under the couch.', 'fill:#5F5E5A'));
     o.push(rect(0, 26, 0, 17, 'fill="#D9B47A" stroke="#8a6a3a" stroke-width="2.4"'));
     o.push(txt(PX(0.4), PZ(17) - 6, 'the divider (3/4 in plywood), outer face. The tray rests on a ledger on its other face, so screws here must not go through.', 'font-size:10.5px;fill:#5a3a10'));
     // the parts
@@ -83,7 +83,7 @@ function trayTopSVG(pl, esc) {
   o.push(rect(38.65, 39.4, 0, 26, 'fill="#8a5a2b"')); o.push(txt(PX(38.65) - 4, PY(26) + 16, 'divider', 'font-size:10.5px;fill:#6b3a00'));
   o.push(rect(74, 74.8, 0, 26, 'fill="#8a5a2b"')); o.push(txt(PX(72), PY(26) + 16, 'closet end panel', 'font-size:10.5px;fill:#6b3a00'));
   o.push(rect(g.sh.x0, g.sh.x1, g.sh.y0, g.sh.y1, 'fill="#E7D3A8" fill-opacity=".6" stroke="#8a6a3a" stroke-width="2.2" stroke-dasharray="7 4"'));
-  o.push(txt(PX(40.3), PY(g.sh.y1) + 14, 'the tray (a 1/2 in plywood tray, fixed on a ledger on each panel): 33 x 17 1/2 in, 7 3/4 to 25 1/4 in out', 'font-size:10.5px;font-weight:700;fill:#6b3a00'));
+  o.push(txt(PX(g.sh.x0 + .25), PY(g.sh.y1) + 14, 'the tray (a 1/2 in plywood tray, fixed on a ledger and two arms): ' + (g.sh.x1 - g.sh.x0).toFixed(1) + ' x ' + (g.sh.y1 - g.sh.y0).toFixed(1) + ' in, ' + g.sh.x0.toFixed(1) + ' to ' + g.sh.x1.toFixed(1) + ' along, 7 3/4 to 25 1/4 in out', 'font-size:10.5px;font-weight:700;fill:#6b3a00'));
   // the parts, mapped from the photo (van x = 48.6 + board x, van y = 9.05 + board y: moved back 0.8 in for the tray's end rail)
   TRAY_PARTS.forEach(q => { o.push(rect(q.x0, q.x1, q.z0, q.z1, `fill="${q.col}" fill-opacity=".93" stroke="#1b1a17" stroke-width="2"`)); o.push(ctr(q.x0, q.x1, q.z0, q.z1, q.short)); });
   o.push(rect(40.8, 47.2, 7.75, 25.25, 'fill="#2E7D32" fill-opacity=".08" stroke="#2E7D32" stroke-width="2" stroke-dasharray="8 4"')); o.push(ctr(40.8, 47.2, 7.75, 25.25, ['spare', '6 1/2 x', '17 1/2 in']));
@@ -103,7 +103,7 @@ function trayTopSVG(pl, esc) {
     '    with about 6 1/2 in spare at the rear end after the end rails. Mount the parts on the tray itself (cut your plywood down to it).',
     '2. The red bus bar lands over the battery, so the battery cables are a few inches long, as the plan wanted (the tray is 1 in over the battery top).',
     '3. Not on the tray: the Class T fuse and the shunt (fixed on the end panel by the battery, so the Class T stays within 7 in of the post);',
-    '    the TS-30, the AC panel and the fuse block (on the divider, the tray\u2019s rear side wall, right beside the tray).',
+    '    the TS-30, the AC panel and the fuse block (on the divider, the cabinet\u2019s west panel, a few inches west of the tray).',
     '4. Everything that runs to the tray keeps a slack loop of about 24 in (the tray no longer slides, so it is only for service and can be shorter): the two battery cables, the starter battery cable',
     '    (with its 100 A breaker), the shore AC to the shore charger, the inverter AC out, the 12 V feed (WR13) and the remote cable.',
     '    The bus bars are on the tray, so the two battery cables need the most slack to lift it out.',

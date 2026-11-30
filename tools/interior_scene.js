@@ -303,7 +303,7 @@
     if (L.chairs) { const c = L.chairs; bx(c.x0, c.x1, c.z0, c.z1, c.d0, c.d1, std({ color: 0x4f7c5a, roughness: .8 }), 12); bx(c.x0 + .5, c.x1 - .5, c.z0 + 2.6, c.z0 + 2.9, c.d0 + .5, c.d1 - .5, MT.black, 6, { cast: false }); }
     if (P.battOn) { bx(L.batt[0], L.batt[1], 0, 9.5, 7, 17, MU.batt, 20); [[L.batt[0] + 3, MU.red], [L.batt[0] + 5.5, MU.black]].forEach(p => { const c = new THREE.Mesh(new THREE.CylinderGeometry(.5, .5, .7, 14), p[1]); c.position.set(p[0], 9.85, 15.8); add(c); }); }
     // the tray rests on a 3/4 x 1 in ledger on each cabinet panel (the shelf is fixed now: user, 2026-11-29)
-    { const GW = SH.div + .75, GE = L.c0; bx(GW, GW + 1.4, SH.z0 - 1, SH.z0, SH.y0, SH.y1, MT.low, 12); bx(GE - 1.4, GE, SH.z0 - 1, SH.z0, SH.y0, SH.y1, MT.low, 12); }
+    { const GW = SH.div + .75, GE = L.c0; [SH.y0 + .5, SH.y1 - 1.25].forEach(y => bx(GW, SH.x0 + .75, SH.z0 - 2.5, SH.z0, y, y + .75, MT.low, 12)); bx(GE - 1.4, GE, SH.z0 - 1, SH.z0, SH.y0, SH.y1, MT.low, 12); }   // the tray's west rail rests on two arms from the west panel (the tray is narrower than the cabinet), its east rail on a ledger on the closet panel
     // the shelf: tray, end rails, rear lip, the face with louvers and a finger slot, slide members, the three units
     bxg(shG, SH.x0 + .75, SH.x1 - .75, SH.z0, SH.z1, SH.y0, SH.y1, MT.lowH, 24);
     bxg(shG, SH.x0, SH.x0 + .75, SH.z0, SH.z0 + 2.5, SH.y0, SH.y1, MT.low, 24); bxg(shG, SH.x1 - .75, SH.x1, SH.z0, SH.z0 + 2.5, SH.y0, SH.y1, MT.low, 24);
