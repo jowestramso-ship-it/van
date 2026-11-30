@@ -150,7 +150,7 @@ function drawDriver(L, V) {
     const g = L.gear, sh = g.sh, s = 0;
     o.push(GB('gear', 'Charging gear on the shelf over the battery'));
     let gg = box(sh.x0, sh.x1, sh.z0, sh.z1, { fill: '#8A6B4D', fo: .5, stroke: '#5A3A00', sw: 1.2 });
-    gg += [[g.inv, 1, 'Inverter', 'BELTTT 2000 W'], [g.dc, 7.5, 'DC-DC charger', 'LiTime 60 A'], [g.ch, .8, 'Charger', 'VEVOR 80 A']].map(r => { const u = r[0];
+    gg += [[g.inv, 1, 'Inverter', 'BELTTT 2000 W'], [g.dc, 3.5, 'DC-DC charger', 'LiTime 60 A'], [g.ch, 1, 'Shore charger', 'VEVOR 80 A'], [g.rb, 0, 'Red bus bar', 'DC +'], [g.bb, 0, 'Black bus bar', 'DC -'], [g.br, 0, '100 A breaker', 'the DC-DC input']].map(r => { const u = r[0];
       return box(u.x0, u.x1, u.z0, u.z1, { fill: '#B45309', fo: .16 + s * .1, stroke: '#B45309', sw: 1.4, rx: 2, dash: s > .01 ? null : '4 3' }) +
         LBL(X(u.x0 + r[1]), Y((u.z0 + u.z1) / 2), r[2], `${r[3]}: ${fmt(u.x1 - u.x0)} x ${fmt(u.y1 - u.y0)} x ${fmt(u.z1 - u.z0)} in, on the gear shelf (${fmt(sh.z1)} up), ${fmt(u.y0)} to ${fmt(u.y1)} in out from the wall`, { size: 9.5, fill: '#B45309' }); }).join('');
     gg += NOTE(X((sh.x0 + sh.x1) / 2), Y(sh.z1 + 7.6), 'gear shelf over the battery (fixed; lift the seat cushion and the loose lid in the deck to reach it)', { size: 9.5, fill: '#5A3A00' });

@@ -553,13 +553,14 @@ function layout(P0) {
   // the charging gear on ONE fixed shelf over the battery (y = out from the driver wall; reached from the top through a loose lid in the deck; the leaf hangs over the front):
   // a 1/2 in plywood tray between two 3/4 in end rails on a ledger on the closet's end panel and one on a plywood divider west of the wheel well, 1 in over the battery top for the terminals and lugs;
   // the tray runs from the front of the couch back over the battery (7 3/4 to 25 1/4 out).
-  // Row 1 (rear): the DC-DC charger, then the inverter; row 2 (front): the shore charger. The battery stays on the floor under it.
+  // The units sit as on the user's real board (below). The battery stays on the floor under it.
   { const hy = P.bedD - .75, sz0 = 9.5 + P.shG, sz1 = sz0 + P.shT, sx1 = L.c0 - .65, sx0 = sx1 - (P.dcL + P.invL + 2.5), dd = Math.max(P.dcW, P.invW), ty0 = hy - (.75 + dd + .5 + P.chW + .25);
-    const dc = { x0: sx0 + 1, x1: sx0 + 1 + P.dcL, y0: ty0 + .75, y1: ty0 + .75 + P.dcW, z0: sz1, z1: sz1 + P.dcH, n: 'the DC-DC charger', id: 'G2' };
-    const inv = { x0: dc.x1 + .5, x1: dc.x1 + .5 + P.invL, y0: ty0 + .75, y1: ty0 + .75 + P.invW, z0: sz1, z1: sz1 + P.invH, n: 'the inverter', id: 'G1' };
-    const ch = { x0: dc.x0, x1: dc.x0 + P.chL, y0: ty0 + .75 + dd + .5, y1: ty0 + .75 + dd + .5 + P.chW, z0: sz1, z1: sz1 + P.chH, n: 'the shore charger', id: 'G3' };
+    // YOUR REAL BOARD on the tray (user, 2026-11-29: 'redraw them to match my real board'; photo IMG_0143, scaled with the inverter and the shore charger as rulers, good to about 2 in): the inverter turned lengthwise across the tray, the red and black bus bars next to it, the DC-DC charger and the shore charger at the east end and the 100 A breaker at the DC-DC's input end. Along the wall, then out from the wall, then the height; the same numbers as TRAY_PARTS in elhub.js and BOARD in shelfdata.py, so change all three
+    const B = { inv: [47.5, 55.5, 9.75, 23.55, P.invH, 'the inverter', 'G1'], dc: [59.1, 70.3, 8.55, 15.15, P.dcH, 'the DC-DC charger', 'G2'], ch: [61.4, 71.7, 17.45, 25.05, P.chH, 'the shore charger', 'G3'], rb: [56.2, 58.4, 9.85, 14.65, 1.6, 'the red (+) bus bar', 'G4'], bb: [56.3, 58.1, 20.65, 24.95, 1.6, 'the black (-) bus bar', 'G5'], br: [70.3, 72.5, 7.75, 10.25, 3, 'the 100 A breaker', 'G6'] };
+    const mk = q => ({ x0: q[0], x1: q[1], y0: q[2], y1: q[3], z0: sz1, z1: sz1 + q[4], n: q[5], id: q[6] });
+    const dc = mk(B.dc), inv = mk(B.inv), ch = mk(B.ch), rb = mk(B.rb), bb = mk(B.bb), br = mk(B.br);
     const sh = { x0: sx0, x1: sx1, y0: ty0, y1: hy, z0: sz0, z1: sz1, div: sx0 - .65 - .75 };
-    L.gear = P.gearOn ? { inv, dc, ch, sh, hatchY: hy } : null;
+    L.gear = P.gearOn ? { inv, dc, ch, rb, bb, br, sh, hatchY: hy } : null;
     // the loose lid in the deck over the tray (user, 2026-11-29: the shelf no longer pulls out; 'it can just be sitting on the base and can be lifted up and off'): 1 in smaller than the tray at each end, from 1 in behind its rear edge to 3/4 in past its front, with a finger slot at the front edge
     if (L.gear) L.gear.lid = { x0: sh.x0 + 1, x1: sh.x1 - 1, y0: Math.max(1.5, sh.y0 - 1), y1: Math.min(P.bedD - 1.5, sh.y1 + .75) };
     // the gear cabinet: two 3/4 in plywood side panels standing on the floor, as deep as the couch (the west one is the shelf's slide divider, the east one the closet's end panel), from the floor to the underside of the deck.

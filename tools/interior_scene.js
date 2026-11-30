@@ -309,18 +309,14 @@
     bxg(shG, SH.x0, SH.x0 + .75, SH.z0, SH.z0 + 2.5, SH.y0, SH.y1, MT.low, 24); bxg(shG, SH.x1 - .75, SH.x1, SH.z0, SH.z0 + 2.5, SH.y0, SH.y1, MT.low, 24);
     bxg(shG, SH.x0 + .75, SH.x1 - .75, SH.z1, SH.z1 + .75, SH.y0, SH.y0 + .75, MT.low, 24);
     const U = u => [u.x0, u.x1, u.z0, u.z1, u.y0, u.y1];
-    if (D.board) {   // YOUR REAL BOARD (photo IMG_0143, TRAY_PARTS in elhub.js): the inverter, the DC-DC charger, the shore charger, the two bus bars and the 100 A breaker, under the loose lid in the deck
-      const BO = {}; D.board.forEach(q => { BO[q.k] = q; });
+    {   // YOUR REAL BOARD (the plan's gear data now: L.gear, from the photo IMG_0143): the inverter, the DC-DC charger, the shore charger, the two bus bars and the 100 A breaker, under the loose lid in the deck
+      const BO = { inv: G.inv, dc: G.dc, ch: G.ch, rb: G.rb, bb: G.bb, br: G.br };
       const col = { inv: MU.inv, dc: MU.dc, ch: MU.chg, rb: std({ color: 0xc23b2a, metalness: .4, roughness: .5 }), bb: std({ color: 0x2a2a2a, metalness: .4, roughness: .5 }), br: std({ color: 0x7a3fb0, roughness: .5 }) };
-      D.board.forEach(q => bxg(shG, q.x0, q.x1, SH.z1, SH.z1 + q.h, q.y0, q.y1, col[q.k], 12));
-      { const q = BO.inv, f = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.4, .12, 24), MT.black); f.rotation.x = Math.PI / 2; f.position.set((q.x0 + q.x1) / 2, SH.z1 + q.h / 2, q.y1 + .02); toG(shG, f); }
-      { const q = BO.dc; for (let i = 0; i < 8; i++) bxg(shG, q.x0 + .6 + i * 1.3, q.x0 + .8 + i * 1.3, SH.z1 + q.h, SH.z1 + q.h + .3, q.y0 + .4, q.y1 - .4, MT.black, 4, { cast: false }); }
-      { const q = BO.ch; bxg(shG, q.x0 + .8, q.x0 + 1.6, SH.z1 + q.h, SH.z1 + q.h + .05, q.y1 - 1, q.y1 - .6, MU.led, 4, { cast: false }); }
-      { const q = BO.br; bxg(shG, (q.x0 + q.x1) / 2 - .3, (q.x0 + q.x1) / 2 + .3, SH.z1 + q.h, SH.z1 + q.h + .7, (q.y0 + q.y1) / 2 - .5, (q.y0 + q.y1) / 2 + .5, MT.black, 4, { cast: false }); }
-    } else {
-    bxg(shG, ...U(G.dc), MU.dc, 12); for (let i = 0; i < 12; i++) bxg(shG, G.dc.x0 + .6 + i * 1.28, G.dc.x0 + .8 + i * 1.28, G.dc.z1, G.dc.z1 + .3, G.dc.y0 + .4, G.dc.y1 - .4, MT.black, 4, { cast: false });
-    bxg(shG, ...U(G.inv), MU.inv, 12);
-    bxg(shG, ...U(G.ch), MU.chg, 12);
+      Object.keys(BO).forEach(k => { const q = BO[k]; bxg(shG, q.x0, q.x1, q.z0, q.z1, q.y0, q.y1, col[k], 12); });
+      { const q = BO.inv, f = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.4, .12, 24), MT.black); f.rotation.x = Math.PI / 2; f.position.set((q.x0 + q.x1) / 2, (q.z0 + q.z1) / 2, q.y1 + .02); toG(shG, f); }
+      { const q = BO.dc; for (let i = 0; i < 8; i++) bxg(shG, q.x0 + .6 + i * 1.3, q.x0 + .8 + i * 1.3, q.z1, q.z1 + .3, q.y0 + .4, q.y1 - .4, MT.black, 4, { cast: false }); }
+      { const q = BO.ch; bxg(shG, q.x0 + .8, q.x0 + 1.6, q.z1, q.z1 + .05, q.y1 - 1, q.y1 - .6, MU.led, 4, { cast: false }); }
+      { const q = BO.br; bxg(shG, (q.x0 + q.x1) / 2 - .3, (q.x0 + q.x1) / 2 + .3, q.z1, q.z1 + .7, (q.y0 + q.y1) / 2 - .5, (q.y0 + q.y1) / 2 + .5, MT.black, 4, { cast: false }); }
     }
     { const l = new THREE.PointLight(0xfff0d8, .35, 55, 2); l.position.set((SH.x0 + SH.x1) / 2, 13, 12); scene.add(l); }
   }

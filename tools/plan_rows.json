@@ -450,25 +450,33 @@
 [
 "Driver",
 "Inverter (BELTTT 2000 W)",
-"57 9/16 to 72 3/8",
-"14.8 x 7.7 x 3.9 (from its listing)",
-"on the gear shelf, rear row, 8 1/2 to 16 3/16 in out from the wall",
-"inverter only: no charger and no transfer switch (so a 30 A transfer switch on the hub board); 2/0 AWG to the battery bus with a loop for the shelf; its remote has a 23 ft cable"
+"47 1/2 to 55 1/2",
+"14.8 x 7.7 x 3.9 (from its listing), turned lengthwise across the tray on your board",
+"on the gear shelf as on your real board, 9 3/4 to 23 9/16 in out from the wall",
+"inverter only: no charger and no transfer switch (so a 30 A transfer switch on the hub board); 2/0 AWG to the battery bus with a service loop (the shelf is fixed now); its remote has a 23 ft cable"
 ],
 [
 "Driver",
 "DC-DC charger (LiTime 60 A)",
-"41 1/16 to 57 1/16",
-"16 x 9 x 4.5 (measured by you)",
-"on the gear shelf, rear row, 8 1/2 to 17 1/2 in out from the wall, over the battery",
-"2 AWG from the starter battery (about 15 ft), 80 A fuses at both ends; the starter cable needs a loop for the shelf"
+"59 1/8 to 70 5/16",
+"about 11 1/4 x 6 5/8 x 4.5 on your board (the plan had 16 x 9 as measured: check it)",
+"on the gear shelf as on your real board, 8 9/16 to 15 1/8 in out from the wall, over the battery",
+"2 AWG from the starter battery (about 15 ft), 80 A fuses at both ends; the starter cable keeps a service loop (the shelf is fixed now)"
+],
+[
+"Driver",
+"Bus bars and the 100 A breaker",
+"red bus 56 3/16 to 58 3/8, black bus 56 5/16 to 58 1/8, breaker 70 5/16 to 72 1/2",
+"red bus 2 1/4 x 4 3/4, black bus 1 3/4 x 4 1/4, breaker 2 1/4 x 2 1/2 x 3 (from your photo, good to about 2 in)",
+"on the gear shelf as on your real board: red bus 9 7/8 to 14 5/8 out, black bus 20 5/8 to 24 15/16, breaker 7 3/4 to 10 1/4",
+"the two DC bus bars and the 100 A breaker (the DC-DC's input) as in section 1c of the electrical page; the Class T fuse and the shunt are on the closet end panel"
 ],
 [
 "Driver",
 "Shore charger (VEVOR 80 A)",
-"41 1/16 to 50 9/16",
-"9.5 x 7 x 4 (measured by you: 9.5 x 4 x 7)",
-"on the gear shelf, front row, 18 to 25 in out from the wall",
+"61 3/8 to 71 11/16",
+"10 1/4 x 7 5/8 x 4 on your board (the plan had 9.5 x 7: check it)",
+"on the gear shelf as on your real board, 17 7/16 to 25 1/16 in out from the wall",
 "14.6 V lithium charger; AC from the shore side only, on its own 15 A breaker; 2 AWG and a 100 A fuse to the battery bus"
 ],
 [

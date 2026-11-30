@@ -38,7 +38,10 @@ def _front():
     a(_r(X(SH_X0),Z(SH_Z0+2.5),S*.75,S*2.5,PLY,INK,1.3,'',1)); a(_r(X(SH_X1-.75),Z(SH_Z0+2.5),S*.75,S*2.5,PLY,INK,1.3,'',1))
     a(_r(X(SH_X0+.75),Z(SH_Z1),S*(SH_X1-SH_X0-1.5),S*SH_T,PLY,INK,1.3,'',1))
     for u,nm,dm in (( INV,'Inverter','3 7/8 tall'),(DC,'DC-DC','4 1/2 tall')):
-        a(_r(X(u['x0']),Z(SH_Z1+u['h']),S*(u['x1']-u['x0']),S*u['h'],'#F6C28B',AMB,1.6,'',.7)); a(_t(X((u['x0']+u['x1'])/2+(5 if u is DC else 0)),Z(SH_Z1+u['h']/2)+3,f'{nm}, {dm}',9.5,'#5A2A00','middle',700))
+        a(_r(X(u['x0']),Z(SH_Z1+u['h']),S*(u['x1']-u['x0']),S*u['h'],'#F6C28B',AMB,1.6,'',.7)); a(_t(X((u['x0']+u['x1'])/2),Z(SH_Z1+u['h'])-4 if u is DC else Z(SH_Z1+u['h']/2)+3,f'{nm}, {dm}',9.5,'#5A2A00','middle',700))
+    for u,nm in ((BUS_R,'+ bus'),(BUS_K,'- bus')):
+        a(_r(X(u['x0']),Z(SH_Z1+u['h']),S*(u['x1']-u['x0']),S*u['h'],'#D93025' if u is BUS_R else '#555',INK,1.2,'',.9)); a(_t(X((u['x0']+u['x1'])/2),Z(SH_Z1+u['h'])-3,nm,8.5,INK,'middle',700))
+    a(_r(X(BRKR['x0']),Z(SH_Z1+BRKR['h']),S*(BRKR['x1']-BRKR['x0']),S*BRKR['h'],'#9C4FD0',INK,1.2,'',.85)); a(_t(X((BRKR['x0']+BRKR['x1'])/2),Z(SH_Z1+BRKR['h'])-3,'100 A breaker',8.5,INK,'middle',700))
     a(_r(X(CHG['x0']),Z(SH_Z1+CHG['h']),S*(CHG['x1']-CHG['x0']),S*CHG['h'],'#F6C28B',AMB,1.8,'',.9)); a(_t(X((CHG['x0']+CHG['x1'])/2),Z(SH_Z1+CHG['h']/2)+3,'Shore 4 tall',9,'#5A2A00','middle',700))
     # the only thing across the opening under the deck: the 3/4 x 1 hardwood rail glued to its front edge (it also carries the leaf's hinge)
     a(_r(X(RL_X0),Z(RL_Z1),S*(RL_X1-RL_X0),S*RL_H,'#C9A263',INK,1.5,'',1))
@@ -70,6 +73,8 @@ def _plan():
     a(_r(X(SH_X0),Y(SH_Y0),S*.75,S*(SH_Y1-SH_Y0),'#C9A263',INK,1,'',.9)); a(_r(X(SH_X1-.75),Y(SH_Y0),S*.75,S*(SH_Y1-SH_Y0),'#C9A263',INK,1,'',.9))
     for u,nm in ((DC,'DC-DC'),(INV,'Inverter'),(CHG,'Charger')):
         a(_r(X(u['x0']),Y(u['y0']),S*(u['x1']-u['x0']),S*(u['y1']-u['y0']),'#F6C28B',AMB,1.5,'',.75)); a(_t(X((u['x0']+u['x1'])/2),Y((u['y0']+u['y1'])/2)+3,nm,9.5,'#5A2A00','middle',700))
+    for u,nm,col in ((BUS_R,'+','#D93025'),(BUS_K,'-','#555'),(BRKR,'100 A','#9C4FD0')):
+        a(_r(X(u['x0']),Y(u['y0']),S*(u['x1']-u['x0']),S*(u['y1']-u['y0']),col,INK,1.2,'',.85)); a(_t(X((u['x0']+u['x1'])/2),Y((u['y0']+u['y1'])/2)+3,nm,8,'#fff' if u is not BRKR else INK,'middle',700))
     a(_r(X(LID_X0),Y(LID_Y0),S*(LID_X1-LID_X0),S*(LID_Y1-LID_Y0),'none',RED,1.8,'6 3',1)); a(_t(X((LID_X0+LID_X1)/2),Y(LID_Y1)+13,f'loose lid in the deck: {fr16(LID_X1-LID_X0)} x {fr16(LID_Y1-LID_Y0)}',10,RED,'middle',700))
     return '\n'.join(o)
 
@@ -96,9 +101,9 @@ def _section(OX,label,ymax,lifted):
     # tray on a ledger on the panel (edge-on, the ledger is behind), gear
     a(_r(Y(SH_Y0),Z(SH_Z1),S*(SH_Y1-SH_Y0),S*SH_T,PLY,INK,1.3,'',1)); a(_r(Y(SH_Y0),Z(SH_Z1+.75),S*.75,S*.75,PLY,INK,1.1,'',1))
     a(_r(Y(SH_Y0),Z(SH_Z0+2.5),S*(SH_Y1-SH_Y0),S*2.5,'none',BRN,1,'3 3',1))
-    for u,nm in ((DC,'DC-DC + inverter'),(CHG,'charger')):
-        a(_r(Y(u['y0']),Z(SH_Z1+u['h']),S*(u['y1']-u['y0']),S*u['h'],'#F6C28B',AMB,1.5,'',.75))
-        a(_t(Y((u['y0']+u['y1'])/2),Z(SH_Z1+u['h']/2)+3,nm,9 if u is DC else 8.5,'#5A2A00','middle',700))
+    for u,nm,dy in ((INV,'inv.',0),(DC,'DC-DC',-9),(CHG,'chg.',0)):
+        a(_r(Y(u['y0']),Z(SH_Z1+u['h']),S*(u['y1']-u['y0']),S*u['h'],'#F6C28B',AMB,1.5,'',.6))
+        a(_t(Y((u['y0']+u['y1'])/2),Z(SH_Z1+u['h']/2)+3+dy,nm,8,'#5A2A00','middle',700))
     return '\n'.join(o)
 
 def _c4_svg():
@@ -128,7 +133,7 @@ _STEPS=[
  f'<b>Stand the panels.</b> Set each on its marks, plumb, with the cleat screwed to the floor (#10 x 2 in about every 5 in, or bolted to a floor anchor); then check parallel and square again. Do not fix anything to the wall: the cabinet stands on the floor, and the couch frame (diagram C5) rests on its tops and ties them together.',
  f'<b>Fix the ledgers.</b> Each is 3/4 x 1 in, glued and screwed to the inner face of its panel with its top {fr8(SH_Z0)} in up (1 in over the battery top, for the terminals and lugs), its front end flush with the front of the cabinet, both at the same height (use a story stick, and check across with a straightedge and a level).',
  f'<b>Build the tray.</b> Cut the plywood and the two rails, glue and screw the rails to the ends of the tray with the bottoms flush, glue on the rear lip, and check the diagonals match to 1/16 in. The tray with its rails is {fr16(SH_X1-SH_X0)} wide, so it leaves {fr16(74-SH_X1)} in each side beside the panels; set it on the ledgers and screw each rail down into its ledger (#8 x 1 1/4).',
- f'<b>Set the gear on the tray.</b> Rear row: the DC-DC charger at {fr16(DC["x0"])} to {fr16(DC["x1"])} in along the wall and the inverter at {fr16(INV["x0"])} to {fr16(INV["x1"])}; front row: the shore charger at {fr16(CHG["x0"])} to {fr16(CHG["x1"])}; 1/2 in between the units, 1/4 in from the rails and the front. Hold each down through its mounting ears (the 4 1/2 in DC-DC leaves {fr8(AIR)} in under the deck). Keep the inverter\'s fan side facing the front, where the leaf hangs: the leaf needs a vent in front of the fans (see the plan\'s amber check).',
+ f'<b>Set the gear on the tray as on your real board.</b> The inverter lengthwise across the tray at {fr16(INV["x0"])} to {fr16(INV["x1"])} in along the wall and {fr16(INV["y0"])} to {fr16(INV["y1"])} out; the red bus bar at {fr16(BUS_R["x0"])} to {fr16(BUS_R["x1"])} and the black one at {fr16(BUS_K["x0"])} to {fr16(BUS_K["x1"])} beside it; the DC-DC charger at {fr16(DC["x0"])} to {fr16(DC["x1"])} in, {fr16(DC["y0"])} to {fr16(DC["y1"])} out, with the 100 A breaker at its end ({fr16(BRKR["x0"])} to {fr16(BRKR["x1"])}); the shore charger at {fr16(CHG["x0"])} to {fr16(CHG["x1"])} in, {fr16(CHG["y0"])} to {fr16(CHG["y1"])} out (from your photo, good to about 2 in: re-measure the real board before you cut anything). The board is about {fr8(INV["x0"]-SH_X0-.75)} in narrower than the tray at its west end. Hold each unit down through its mounting ears (the 4 1/2 in DC-DC leaves {fr8(AIR)} in under the deck). Keep the inverter\'s fan side facing the front, where the leaf hangs: the leaf needs a vent in front of the fans (see the plan\'s amber check).',
  'Wire it as fixed runs: the shelf does not move, so every cable from the battery and the starter battery, the chargers\' AC inputs and the inverter\'s AC output can be a fixed run (2/0 and 2 AWG cable bends about 4 in tight, so leave the bends room), tied down along the east panel and the tray rail with clamps. Leave a loop of about 6 in at each unit so that the tray can be lifted out for service. Fuses stay fixed on the battery side: the Class T within 7 in of the post.',
  f'<b>Cut the lid\'s opening</b> in the deck ({fr16(LID_X1-LID_X0)} x {fr16(LID_Y1-LID_Y0)} in, see C5) and make the lid with 1/8 in clearance all round and a finger slot at its front edge. Test it: lift the seat cushion off, lift the lid out, reach every unit and every terminal from above, put the lid back; it should not rock or catch.']
 def _c4_html():

@@ -52,11 +52,12 @@ HATCH_Y = 26 - .75               # the tray's face, flush with the couch front (
 SH_X1 = C0 - .65                 # outer face of the end rail, 1/2 in slide + 1/8 in clearance off the closet's end panel (74)
 SH_X0 = SH_X1 - (16 + 14.8 + 2.5)   # two 3/4 in rails + 1/4 in each side + 1/2 between the DC-DC charger and the inverter
 DD = max(9, 7.7)
-SH_Y0 = HATCH_Y - (.75 + DD + .5 + 7 + .25)   # the rear lip, the first row, 1/2 in, the front row (7), 1/4 in to the face
+SH_Y0 = HATCH_Y - (.75 + DD + .5 + 7 + .25)   # the tray's rear edge, 7 3/4 in out (the tray is as deep as the first plan's two rows: 17 1/2 in)
 SH_Y1 = HATCH_Y
-DC = dict(x0=SH_X0 + 1, x1=SH_X0 + 1 + 16, y0=SH_Y0 + .75, y1=SH_Y0 + .75 + 9, h=4.5)
-INV = dict(x0=DC['x1'] + .5, x1=DC['x1'] + .5 + 14.8, y0=SH_Y0 + .75, y1=SH_Y0 + .75 + 7.7, h=3.9)
-CHG = dict(x0=DC['x0'], x1=DC['x0'] + 9.5, y0=SH_Y0 + .75 + DD + .5, y1=SH_Y0 + .75 + DD + .5 + 7, h=4)
+# YOUR REAL BOARD on the tray (user, 2026-11-29: 'redraw them to match my real board'; photo IMG_0143 scaled with the inverter and the shore charger as rulers, good to about 2 in): x0, x1 along the wall, y0, y1 out from the wall, h the height; the same numbers as B in ia_core.js and TRAY_PARTS in elhub.js, so change all three
+BOARD = {'inv': (47.5, 55.5, 9.75, 23.55, 3.9), 'dc': (59.1, 70.3, 8.55, 15.15, 4.5), 'ch': (61.4, 71.7, 17.45, 25.05, 4), 'rb': (56.2, 58.4, 9.85, 14.65, 1.6), 'bb': (56.3, 58.1, 20.65, 24.95, 1.6), 'br': (70.3, 72.5, 7.75, 10.25, 3)}
+def _bu(k): x0, x1, y0, y1, h = BOARD[k]; return dict(x0=x0, x1=x1, y0=y0, y1=y1, h=h)
+DC, INV, CHG, BUS_R, BUS_K, BRKR = (_bu(k) for k in ('dc', 'inv', 'ch', 'rb', 'bb', 'br'))
 SH_DIV = SH_X0 - .65 - .75       # the slide divider's west face
 # the loose lid in the deck over the tray (user, 2026-11-29: the shelf no longer pulls out; 'it can just be sitting on the base and can be lifted up and off'): the same numbers as L.gear.lid in ia_core.js
 LID_X0, LID_X1 = SH_X0 + 1, SH_X1 - 1                  # 1 in smaller than the tray at each end
