@@ -55,6 +55,7 @@ WALL_TRIM = '''<h3>Covering the corners and the edges of 3/8 in plywood</h3>
 def pages(root):
     TR = {}; exec(_read(os.path.join(root, 'tools', 'trim.py')), TR)   # the eight drawings of the trim details
     PN = {}; exec(_read(os.path.join(root, 'tools', 'shelfdata.py')), PN); exec(_read(os.path.join(root, 'tools', 'panpage.py')), PN)
+    CSN = {}; exec(_read(os.path.join(root, 'tools', 'shelfdata.py')), CSN); exec(_read(os.path.join(root, 'tools', 'couchsteps.py')), CSN)   # the Couch base steps page: fifteen drawings and the steps
     BM = {}; exec(_read(os.path.join(root, 'tools', 'blockmap.py')), BM)   # the chart of where every spacer block goes   # the Shower pan page: six drawings, the parts and the steps
     FD = {}
     exec(_read(os.path.join(root, 'tools', 'shelfdata.py')), FD); exec(_read(os.path.join(root, 'tools', 'furring.py')), FD)   # the window's place and the furring counts
@@ -183,6 +184,11 @@ def pages(root):
                '<b>Latches:</b> two turn buttons or magnetic catches hold the hanging leaf against the front of the couch while driving.',
                '<b>Cushions:</b> the seat cushion 5 in thick, and the back cushion 5 in thick and 20 in tall in one piece, leaning back 12 degrees into the nook behind the couch, with its base about 1 1/4 in out from the wall (the seat is then about 20 in deep); check the seated headroom (3 in under the wall cabinets over the couch, which are at 66 in up). The seat cushion stays on the deck all the time; only the back cushion moves for the bed.'],
         blocks=[C, Bd]))
+    P.append(dict(slug='couch-base', nav='Couch base steps', title='Building the couch base, step by step',
+        kick='The whole couch base in building order, one drawing for each step (user, 2026-11-30).',
+        desc='The removable couch base built step by step with a drawing for each step: the frame, the deck, the hinge strip, the lid, the leaf, the legs and the hinges.',
+        intro='<p>The couch frame, deck, lid, leaf, legs and hinges on the earlier pages, put in the order you build them, with a picture for each step.</p>', steps=[],
+        blocks=[CSN['couchsteps_html']()]))
     P.append(dict(slug='pan', nav='Shower pan', title='Shower pan: set it, drain it, line the stall',
         kick='Passenger side, rear end: after the walls are framed and the subfloor is down, before the toilet, the curtains and the nook.',
         intro='<p>You bought the pan (36 x 24 in), so this page is about setting it, not building it: bed it, drain it through the floor at the rear-door end, test it, then line the back wall of the stall (the plywood on the passenger wall, and the shower nook) with ONE solid 4 x 8 ft sheet of PVC paneling, with no joints, and seal every edge with flexible sealant. The shower valve is mounted on a small hinged door in the sheet, held shut by four stainless screws, so that its back, its two elbows and the lines can be reached for a leak without taking the wall apart. Only the back wall is lined: the cab end of the stall is the wall W5 (it stands just past the pan, 36 to 36 3/4 in, so the sheet stops against its face with a 1/16 in gap and a sealant line) and the other two sides, the rear end and the front, are curtains, so there is no corner to line. The lining is PVC paneling, as you chose. Two things are still guesses until you measure: how far out from the wall the drain hole is (5 in from the rear end is yours; 12 out, the middle, is mine) and how tall the pan\'s lip is against the wall; and the thickness of the sheet (5/16 in is a placeholder: a 4 x 8 sheet is often thinner). Change them in the plan\'s sizes and the drawings and checks follow.</p>' + table(['Shower \\(fixed pan', 'Shower wall paneling', 'Shower valve door']),
