@@ -3,8 +3,8 @@
    Numbers are the plan's (shelfdata.py, leaf.py, couchmod.py, twoparts.py): deck 20 1/4 to 21 up, 26 deep, the hanging leaf 3/4 in plywood x 20 x 68 3/4, five 3 1/2 in loose-pin butt hinges
    with centers 5, 19 3/4, 34 1/2, 49 1/4 and 63 3/4 in from the rear end of the leaf, four legs (12 5/8 in bar + 7 3/4 in screw-out foot) in 1 1/2 x 13 in slots 1 in from each end and evenly
    between, the pin of each leg 3 in from the free edge. So change both if those numbers change.
-   ONE thing here is not in the plan: the front rails are drawn set back 1 3/4 in from the deck's front edge, so the hinge half has plywood under the deck edge to screw into (the plan only says
-   'on the underside of the deck's front edge', and its rails are flush with the edge, which leaves no room for the hinge half). The page says so.
+   The deck's front 1 1/2 in is the hardwood hinge strip the hinge halves screw up into (user, 2026-11-30: 'Add a blocking strip under the deck edge for the hinges'; it is let into the deck edge, so the
+   hinge line and the 20 in leaf do not change), the rails and posts stand behind it, and two tie blocks under it hold it to the rail over the lid's opening (shelfdata.py HS_*, TB_*; ia_core.js L.cmod).
    Units are inches. Scene X runs along the wall like the plan's x (the rear doors at 0, the closet at 74), Y is up, Z is out from the wall into the aisle (the plan's y).
    Run:  node tools/leaf3d.js     (with SC set it also writes SC/three3d/leaf3d_local.html, which loads a local three.js for stills, and SC/leaf3d/index.html for the artifact) */
 const fs = require('fs');
@@ -49,7 +49,7 @@ const body = `<div class="wrap">
   <div class="stage" id="stage"><canvas id="c"></canvas><div id="labels"></div></div>
   <div class="step" id="stepText"></div>
   <div class="key"><span><i class="sw" style="background:#e0a94b"></i>the leaf (goes with you when it comes off)</span><span><i class="sw" style="background:#9aa1a8"></i>hinge halves: the half on the deck stays, the half on the leaf goes</span><span><i class="sw" style="background:#d93025"></i>pins and their clips</span><span><i class="sw" style="background:#2b2d31"></i>the four legs</span><span><i class="sw" style="background:#d9bf86"></i>the deck and frame (they stay until the couch base is lifted out)</span></div>
-  <p class="note">Drawn from the plan: the 3/4 in leaf is 20 x 68 3/4 in and hangs 1/4 in off the floor; the five 3 1/2 in hinges are 14 3/4 in apart (centers 5, 19 3/4, 34 1/2, 49 1/4 and 63 3/4 in from the rear end of the leaf); the four legs are 12 5/8 in bars with a 7 3/4 in screw-out foot, each on a pin 3 in from the free edge, folded into a 1 1/2 x 13 in slot in the leaf. The hinge opens from 90 degrees (hanging) to 180 (level). The hinge shown is a simple one: the real knuckle sizes depend on the hinge you buy. <b>One detail is mine, not the plan's:</b> the front rails are drawn set back 1 3/4 in from the deck's front edge so the hinge half lies on bare plywood under the deck edge; the plan has the rails flush with the edge, which leaves nothing for the hinge half to be screwed to, so check this when you build. Also, the third hinge (centered 39 5/8 in along) lands right over the west cabinet panel (38 5/8 to 39 3/8 in), whose front top corner needs a shallow notch or a cut-back for the hinge half. The leaf weighs about 33 lb with its legs (an estimate).</p>
+  <p class="note">Drawn from the plan: the 3/4 in leaf is 20 x 68 3/4 in and hangs 1/4 in off the floor; the five 3 1/2 in hinges are 14 3/4 in apart (centers 5, 19 3/4, 34 1/2, 49 1/4 and 63 3/4 in from the rear end of the leaf); the four legs are 12 5/8 in bars with a 7 3/4 in screw-out foot, each on a pin 3 in from the free edge, folded into a 1 1/2 x 13 in slot in the leaf. The hinge opens from 90 degrees (hanging) to 180 (level). The hinge shown is a simple one: the real knuckle sizes depend on the hinge you buy. <b>The hinge strip</b> (your idea: a blocking strip for the hinges) is a 3/4 x 1 1/2 in hardwood board that forms the front rim of the deck, glued edge to edge to the plywood and flush with it, so the hinge line stays where it was and the leaf stays 20 in; the hinge halves screw up into it, the front rails and posts stand 1 1/2 in behind it so the halves lie on bare strip, and two tie blocks under it (over the gear lid's opening, where there is no plywood behind it) hold it to the rail. The third hinge (centered 39 5/8 in along) lands right over the west cabinet panel (38 5/8 to 39 3/8 in), whose front top corner needs a shallow notch for the hinge half. The leaf weighs about 33 lb with its legs (an estimate).</p>
 </div>`;
 
 const script = `
@@ -68,9 +68,9 @@ const script = `
   }
   function cylX(x0, x1, y, z, r, c, parent, seg) { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, Math.abs(x1 - x0), seg || 14), mat(c)); m.rotation.z = Math.PI / 2; m.position.set((x0 + x1) / 2, y, z); (parent || scene).add(m); return m; }
 
-  const WOOD = 0xd9bf86, WOOD2 = 0xc9a468, DECK = 0xe6d2a4, LEAFC = 0xe0a94b, STEEL = 0x9aa1a8, DARK = 0x2b2d31, RED = 0xd93025;
+  const WOOD = 0xd9bf86, WOOD2 = 0xc9a468, HARD = 0xc79a52, DECK = 0xe6d2a4, LEAFC = 0xe0a94b, STEEL = 0x9aa1a8, DARK = 0x2b2d31, RED = 0xd93025;
   // ---- the plan's numbers
-  const DU = 20.25, DT = 21, FRONT = 26, SET = 1.75, FR = FRONT - SET;         // deck underside and top, the front edge, the rails' front face (set back, see the note)
+  const DU = 20.25, DT = 21, FRONT = 26, SET = 1.5, FR = FRONT - SET;          // deck underside and top, the front edge, the rails' front face (behind the 1 1/2 in hinge strip)
   const YB = DU - .12, ZB = FRONT;                                               // the hinge axis: at the front edge, a hair under the deck
   const LX0 = 5.125, LW = 68.75, LH = 19.88, LT = .75, LZ = .12;                 // the leaf: x from its rear end, 3/4 thick, its inner face .12 out from the axis
   const HC = [5, 19.75, 34.5, 49.25, 63.75].map(v => LX0 + v), HL = 3.5;         // the hinge centers
@@ -87,16 +87,18 @@ const script = `
   box(5, 38.65, 16.75, DU, FR - .75, FR, WOOD, frameG); box(39.4, 74, 19.25, DU, FR - .75, FR, WOOD2, frameG);   // front rail, and the 3/4 x 1 hardwood rail across the cabinet
   box(5, 6.5, 0, 16.75, FR - 1.5, FR, WOOD2, frameG); box(37.15, 38.65, 0, 16.75, FR - 1.5, FR, WOOD2, frameG);    // the two posts
   box(38.65, 39.4, 0, DU, 0, FRONT, WOOD2, frameG); box(74, 74.75, 0, DU, 0, FRONT, WOOD2, frameG);        // the cabinet's two panels
-  box(5, 47.25, DU, DT, 0, FRONT, DECK, frameG); box(72.35, 74, DU, DT, 0, FRONT, DECK, frameG);           // the deck, four pieces around the lid
-  box(47.25, 72.35, DU, DT, 0, 6.75, DECK, frameG); box(47.25, 72.35, DU, DT, 24.5, FRONT, DECK, frameG);
-  box(47.25, 72.35, DU, DT, 6.75, 24.5, 0xf0e2bd, frameG);                                                 // the gear lid
+  box(5, 47.25, DU, DT, 0, FR, DECK, frameG); box(72.35, 74, DU, DT, 0, FR, DECK, frameG);                  // the deck plywood, three pieces around the lid
+  box(47.25, 72.35, DU, DT, 0, 6.75, DECK, frameG);
+  box(5, 74, DU, DT, FR, FRONT, HARD, frameG);                                                              // the hinge strip: 3/4 x 1 1/2 hardwood, the deck's front rim
+  [50, 61.625].forEach(t => box(t - 1.5, t + 1.5, DU - .75, DU, FR, FRONT, HARD, frameG));                  // two tie blocks under it over the lid's opening, against the rail
+  box(47.25, 72.35, DU, DT, 6.75, FR, 0xf0e2bd, frameG);                                                    // the gear lid
 
   // ---- the hinges: the deck half and its knuckles stay; the leaf half goes with the leaf
   const leafOuter = new THREE.Group(); scene.add(leafOuter);                    // lifts the leaf away
   const leafG = new THREE.Group(); leafG.position.set(0, YB, ZB); leafOuter.add(leafG);   // swings about the hinge axis (rotation.x: 0 hanging, -pi/2 level)
   const pinGs = [], clipGs = [];
   HC.forEach((xc, i) => {
-    box(xc - HL / 2, xc + HL / 2, DU - .1, DU, FRONT - 1.6, FRONT, STEEL, null);                               // the deck half: a plate on the underside of the deck edge
+    box(xc - HL / 2, xc + HL / 2, DU - .1, DU, FRONT - 1.5, FRONT, STEEL, null);                               // the deck half: a plate screwed up into the underside of the hinge strip
     const lp = new THREE.Mesh(new THREE.BoxGeometry(HL, 1.6, .1), mat(STEEL)); lp.position.set(xc, -.8, LZ - .05); edges(lp, lp.geometry); leafG.add(lp);   // the leaf half: a plate on the leaf's inner face
     for (let j = 0; j < 5; j++) {                                                                               // five knuckles, the 1st, 3rd and 5th on the deck half, the 2nd and 4th on the leaf half
       const x0 = xc - HL / 2 + j * (HL / 5), x1 = x0 + HL / 5 - .03;
@@ -182,8 +184,9 @@ const script = `
     ['deck: 3/4 in plywood on the frame', 'fix', () => V(12, DT + .1, 10), () => true, ['front', 'wide', 'side', 'above'], 0, -8],
     ['gear lid (sits in its opening)', 'fix', () => V(60, DT + .1, 14), () => true, ['front', 'wide', 'above'], 0, -8],
     ['cabinet panel (stays)', 'fix', () => V(74.4, 11, FRONT), () => true, ['front', 'wide'], 44, 0],
-    ['front rail: drawn set back 1 3/4 in (mine: the plan has it flush)', 'fix', () => V(14, 17.5, FR), () => true, ['side', 'wide'], -80, 70],
-    ['hinge half on the deck edge: it stays', 'hng', () => V(HC[1], DU - .25, FRONT - .8), () => true, ['close'], -70, -50],
+    ['front rail: 1 1/2 in behind the hinge strip', 'fix', () => V(14, 17.5, FR), () => true, ['side', 'wide'], -80, 70],
+    ['hinge strip: the deck\\'s hardwood front rim, 3/4 x 1 1/2', 'hng', () => V(30, DT, FRONT - .75), () => true, ['side', 'wide', 'front'], 0, 24],
+    ['hinge half screwed up into the strip: it stays', 'hng', () => V(HC[1], DU - .25, FRONT - .8), () => true, ['close'], -70, -50],
     ['hinge half on the leaf: it goes with the leaf', 'hng', () => wp(leafG, HC[1], -1.0, LZ), () => P.swing < .5 && P.lift < .5, ['close'], 40, 56],
     ['hinge half on the leaf: it goes with the leaf', 'hng', () => wp(leafG, HC[1], -1.0, LZ), () => P.lift >= .5, ['close', 'wide', 'front'], 40, 20],
     ['loose pin: head toward the rear doors', 'pin', () => pinGs[1].localToWorld(V(HC[1] - 1.9, 0, 0)), () => P.pins < .3, ['close'], -40, -34],

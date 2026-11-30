@@ -198,6 +198,7 @@ for _px in (SH_DIV,C0): BA(box(_px,_px+CB_T,0,CB_H,'fill="#8A6B4D" fill-opacity=
 BA(box(0,SH_DIV,BR_Z0,DECK_U,f'fill="{G}" fill-opacity="0.3" stroke="{G}" stroke-width="1.2"'))
 BA(box(RL_X0,RL_X1,RL_Z0,RL_Z1,'fill="#C9A263" fill-opacity="0.95" stroke="#5A3A00" stroke-width="1.3"'))   # the 3/4 x 1 hardwood rail glued under the deck front across the cabinet
 BA(box(0,C0,BR_Z0,DECK_U,f'fill="none" stroke="{G}" stroke-width="1" stroke-dasharray="4 3"'))
+BA(box(COUCH_X0,C0,DECK_U,DECK_T,'fill="#C9A263" fill-opacity="0.95" stroke="#5A3A00" stroke-width="1.3"'))   # the hinge strip: seen from the aisle the deck's front face, 3/4 x 1 1/2 hardwood, the whole 69 in (user, 2026-11-30)
 for _px in POST_X: BA(box(_px,_px+POST,0,BR_Z0,f'fill="{G}" fill-opacity="0.35" stroke="{G}" stroke-width="1.2"'))
 for _bx in BLK_X: BA(box(_bx-BLK_W/2,_bx+BLK_W/2,BLK_Z0,BLK_Z1,'fill="#5A2E0A" fill-opacity="0.8" stroke="#3E230B" stroke-width="1.2"'))
 BA(f'<text class="ts" x="{X(SH_DIV/2)}" y="{Y(4.4)}" text-anchor="middle" style="fill:#5A2E0A;font-size:9.5px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:3px">couch frame (lifts out): front rail on 2 posts,</text><text class="ts" x="{X(SH_DIV/2)}" y="{Y(4.4)+11}" text-anchor="middle" style="fill:#5A2E0A;font-size:9.5px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:3px">back rail on wall blocks at 3, 20 and 41 in</text>')

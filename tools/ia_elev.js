@@ -167,10 +167,14 @@ function drawDriver(L, V) {
     o.push(box(P.bedX0, m.west, rz0, du, { fill: COL.G, fo: .3, stroke: COL.G, sw: 1.2 }));
     m.posts.forEach(px => o.push(box(px, px + 1.5, 0, rz0, { fill: COL.G, fo: .35, stroke: COL.G, sw: 1.2 })));
     o.push(box(P.bedX0, c.x1, rz0, du, { stroke: COL.G, sw: .9, dash: '4 3', so: .6 }));
+    // the hinge strip (user, 2026-11-30): seen from the aisle it is the deck's front face, 3/4 x 1 1/2 hardwood, the whole length; the five hinge halves are on its underside
+    o.push(box(m.hs.x0, m.hs.x1, m.hs.z0, m.hs.z1, { fill: '#C9A263', fo: .95, stroke: '#5A3A00', sw: 1.2 }));
+    m.hinges.forEach(hx => o.push(box(hx - m.hingeL / 2, hx + m.hingeL / 2, du - .3, du, { fill: '#55595F', fo: 1, stroke: '#222', sw: .8 })));
+    o.push(LBL(X(m.hs.x0 + 6), Y(m.hs.z1 + .4), 'Hinge strip (the deck\'s front rim)', `3/4 x ${fmt(m.hs.w)} in hardwood, ${fmt(m.hs.x1 - m.hs.x0)} in long, glued edge to edge to the plywood and flush with it, so the hinge line stays at the deck\'s underside and the leaf stays ${fmt(P.bedBack)} in; the leaf\'s five 3 1/2 in hinge halves (dark) are screwed up into its underside; the rails and posts stand ${fmt(m.hs.w)} in behind it, and two tie blocks under it hold it to the rail over the gear lid's opening; hinge 3 lies over the west cabinet panel, whose front top corner needs a 1/8 in notch (diagrams C3 and C5, 3D page Leaf 3D)`));
     // the front rail across the cabinet: 3/4 x 1 hardwood on edge, glued and screwed to the deck's underside, 1/2 in over the tallest unit
     o.push(box(m.fr.x0, m.fr.x1, m.fr.z0, m.fr.z1, { fill: '#B5833C', fo: .85, stroke: '#5A3A00', sw: 1.2 }));
     o.push(LBL(X((m.fr.x0 + m.fr.x1) / 2), Y(m.fr.z0 - .5), 'Front rail over the cabinet', `3/4 x ${fmt(m.fr.h)} in hardwood on edge, ${fmt(m.fr.x1 - m.fr.x0)} in long between the panels, glued and screwed to the underside of the deck so the rail and the plywood work as one stiff beam (a bare deck edge sags 1/4 to 1 in under a person); its bottom is ${fmt(m.fr.z0)} in up, ${m.fr.tall ? fmt(m.fr.z0 - m.fr.tall) + ' in over the tallest unit' : 'clear of the units'}`, { size: 10, fill: '#5A3A00', dy: 13 }));
-    o.push(LBL(X((P.bedX0 + m.west) / 2), Y(rz0 + 1.8), 'Couch frame (the removable base)', `it sits on the permanent gear cabinet and the wall blocks and lifts out (diagram C6); front rail 3/4 x 3 1/2 in on edge, ${fmt(m.west)} long, on two 1 1/2 in posts with screw-out feet (the lawn chairs slide in between them); behind it a full-length back rail (dashed), a west end rail and a middle cross rail; the deck is part of the frame, which lifts out in one piece and rests on the cabinet's side panels east of ${fmt(c.x0)} in`, { size: 11, fill: COL.G }));
+    o.push(LBL(X((P.bedX0 + m.west) / 2), Y(rz0 + 1.8), 'Couch frame (the removable base)', `it sits on the permanent gear cabinet and the wall blocks and lifts out (diagram C6); front rail 3/4 x 3 1/2 in on edge, ${fmt(m.west)} long, standing ${fmt(m.hs.w)} in back from the front edge (behind the hinge strip), on two 1 1/2 in posts with screw-out feet (the lawn chairs slide in between them); behind it a full-length back rail (dashed), a west end rail and a middle cross rail; the deck is part of the frame, which lifts out in one piece and rests on the cabinet's side panels east of ${fmt(c.x0)} in`, { size: 11, fill: COL.G }));
     o.push(GE());
   }
   if (L.cblk.length) {
@@ -708,7 +712,7 @@ function drawBedEnd(L, V) {
   const bx = (y0, y1, z0, z1, o) => R(xx(y0), yy(z1), S * (y1 - y0), S * (z1 - z0), o);
   const o = [];
   o.push(T(X0, 22, 'The bed seen from the rear doors, cut across the couch: wall on the left, aisle on the right.', { anchor: 'start', size: 14, fill: '#5F5E5A', halo: false }));
-  o.push(T(X0, 40, 'Click the couch to make up the bed. The leaf hangs down over the front from a hinge under the deck edge and swings up level; the legs lie in slots in it.', { anchor: 'start', size: 12, fill: '#5F5E5A', halo: false }));
+  o.push(T(X0, 40, 'Click the couch to make up the bed. The leaf hangs down over the front from a hinge on the hinge strip (the deck\'s front rim) and swings up level; the legs lie in slots in it.', { anchor: 'start', size: 12, fill: '#5F5E5A', halo: false }));
   o.push(GB('grid', 'Grid and rulers'));
   for (let y = 0; y <= yMax; y += 10) { o.push(Ln(xx(y), yy(zMax), xx(y), FL, { stroke: '#3F3E3A', so: .35, sw: .9, dash: '3 3' })); o.push(T(xx(y), FL + 18, y + '→', { size: 11, fill: '#185FA5', w: 700, halo: false })); }
   for (let z = 0; z <= zMax; z += 10) { o.push(Ln(xx(0), yy(z), xx(yMax), yy(z), { stroke: '#3F3E3A', so: .35, sw: .9, dash: '3 3' })); o.push(T(xx(0) - 6, yy(z) + 4, z + '↑', { anchor: 'end', size: 11, fill: '#8A4B0F', w: 700, halo: false })); }
@@ -736,10 +740,14 @@ function drawBedEnd(L, V) {
   o.push(GE());
   // the base: a front rail under the deck edge and the deck itself (the ends and the wall ledger are behind the cut)
   o.push(GB('base', 'Bed base and front rail'));
-  o.push(bx(0, P.bedD, deck - lt, deck, { fill: COL.G, fo: .3, stroke: COL.G, sw: 1.2 }));
-  o.push(bx(P.bedD - .75, P.bedD, deck - lt - 3.5, deck - lt, { fill: COL.G, fo: .2, stroke: COL.G, sw: 1, dash: '4 3' }));
-  if (L.cmod) o.push(bx(P.bedD - .75, P.bedD, deck - lt - L.cmod.fr.h, deck - lt, { fill: '#B5833C', fo: .85, stroke: '#5A3A00', sw: 1.2 }));
-  o.push(T(xx(P.bedD + 1.2), yy(deck - lt - 2.8), 'front rail under the deck edge: 3/4 x 3 1/2 west of the cabinet', { anchor: 'start', size: 10, fill: COL.G, halo: false, op: bs.ang < .2 ? 1 : 0 }));
+  const fyE = P.bedD - P.hsW;   // the rails stand behind the hinge strip, the deck's hardwood front rim (user, 2026-11-30)
+  o.push(bx(0, fyE, deck - lt, deck, { fill: COL.G, fo: .3, stroke: COL.G, sw: 1.2 }));
+  o.push(bx(fyE, P.bedD, deck - lt, deck, { fill: '#C9A263', fo: .95, stroke: '#5A3A00', sw: 1.3 }));
+  o.push(bx(fyE, P.bedD, deck - lt - .12, deck - lt, { fill: '#55595F', fo: 1, stroke: '#222', sw: .8 }));
+  o.push(bx(fyE - .75, fyE, deck - lt - 3.5, deck - lt, { fill: COL.G, fo: .2, stroke: COL.G, sw: 1, dash: '4 3' }));
+  if (L.cmod) o.push(bx(fyE - .75, fyE, deck - lt - L.cmod.fr.h, deck - lt, { fill: '#B5833C', fo: .85, stroke: '#5A3A00', sw: 1.2 }));
+  o.push(T(xx(P.bedD + 1.5), yy(pz + 4.2), `hinge strip ${fmt(P.hsW)} in: the deck's hardwood front rim`, { anchor: 'start', size: 10, fill: '#5A3A00', halo: false, op: bs.ang < .2 ? 1 : 0 }));
+  o.push(T(xx(P.bedD + 1.2), yy(deck - lt - 2.8), 'front rail under the deck: 3/4 x 3 1/2 west of the cabinet', { anchor: 'start', size: 10, fill: COL.G, halo: false, op: bs.ang < .2 ? 1 : 0 }));
   if (L.cmod) o.push(T(xx(P.bedD + 1.2), yy(deck - lt - .5), `(solid) 3/4 x ${fmt(L.cmod.fr.h)} glued to the deck over the cabinet`, { anchor: 'start', size: 10, fill: '#5A3A00', halo: false, op: bs.ang < .2 ? 1 : 0 }));
   o.push(GE());
   // the leaf: hinged on the underside of the deck's front edge (y = bedD, z = deck - lt); ang: 0 hanging down over the front, pi/2 swung up level with the deck
@@ -754,7 +762,7 @@ function drawBedEnd(L, V) {
   if (bs.legs < .01) { const p1 = pt(rp - LG, tp); o.push(Ln(p0[0], p0[1], p1[0], p1[1], { stroke: '#2C2C2A', sw: 3.75, cap: 'round' })); }
   else { const tipY = hy + rp - LG * Math.cos(psi), tipZ = pz + tp - LG * Math.sin(psi); o.push(Ln(p0[0], p0[1], xx(tipY), yy(tipZ), { stroke: COL.G, sw: 3.75, cap: 'round' })); if (bs.legs > .9) { o.push(bx(tipY - .7, tipY + .7, 0, .25, { fill: COL.G })); o.push(T(xx(tipY - 1.4), yy(5.5), `legs land ${fmt(hy + rp)} in out`, { anchor: 'end', size: 10, fill: COL.G, halo: false })); } }
   const hp = pt(0, 0); o.push(`<circle cx="${f1(hp[0])}" cy="${f1(hp[1])}" r="3.6" fill="#2C2C2A"/>`);
-  o.push(T(xx(P.bedD + 1.5), yy(pz + 2.4), 'hinge under the deck edge', { anchor: 'start', size: 10, fill: '#5A3A00', halo: false, op: bs.ang < .2 ? 1 : 0 }));
+  o.push(T(xx(P.bedD + 1.5), yy(pz + 2.4), 'hinge halves screw up into the strip', { anchor: 'start', size: 10, fill: '#5A3A00', halo: false, op: bs.ang < .2 ? 1 : 0 }));
   o.push(GE());
   // cushions: the seat cushion sits on the deck all the time (top at deck + mattress); the back cushion stands against the wall, then lies on the leaf
   o.push(GB('cushions', 'Cushions'));

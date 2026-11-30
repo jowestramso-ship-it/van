@@ -37,7 +37,7 @@ a(f'<rect x="{xx(front):.1f}" y="{yy(DECK_U):.1f}" width="{SC*0.75:.1f}" height=
 a(f'<rect x="{xx(front+.19):.1f}" y="{yy(3.25+12.625):.1f}" width="{SC*0.375:.1f}" height="{SC*12.625:.1f}" fill="#2C2C2A" fill-opacity="0.8"/>')
 a(f'<circle cx="{xx(front):.1f}" cy="{yy(DECK_U):.1f}" r="3.2" fill="#2C2C2A"/>')
 a(f'<text class="ts" x="{xx(front)+10:.1f}" y="{yy(17):.1f}" style="font-size:10px;fill:#5A3A00">leaf, hanging</text><text class="ts" x="{xx(front)+10:.1f}" y="{yy(17)+12:.1f}" style="font-size:10px;fill:#5A3A00">(hinged under</text><text class="ts" x="{xx(front)+10:.1f}" y="{yy(17)+24:.1f}" style="font-size:10px;fill:#5A3A00">the deck edge)</text>')
-a(f'<text class="ts" x="{xx(front)+8:.1f}" y="{yy(DECK_U+2.2)+3:.1f}" style="font-size:10px;fill:#444441">front rail (west of the cabinet only)</text>')
+a(f'<text class="ts" x="{xx(front)+8:.1f}" y="{yy(DECK_U+2.2)+3:.1f}" style="font-size:10px;fill:#444441">front rail, 1 1/2 in behind the front edge (west of the cabinet only)</text>')
 a(f'<rect x="{xx(fx):.1f}" y="{yy(ST):.1f}" width="{SC*26:.1f}" height="{SC*CUSH:.1f}" fill="#534AB7" fill-opacity="0.18" stroke="#534AB7" stroke-width="1.6"/>')
 a(f'<text class="th" x="{xx(fx+13):.1f}" y="{yy((PLAT+SEAT_T)/2)+4}" text-anchor="middle" style="font-size:11px;fill:#534AB7">Seat cushion {CUSH} in, top at {fr8(SEAT_T)}</text>')
 a(f'<text class="ts" x="{xx(fx+13):.1f}" y="{yy(6)}" text-anchor="middle" style="font-size:10px">space under the deck,</text><text class="ts" x="{xx(fx+13):.1f}" y="{yy(6)+12}" text-anchor="middle" style="font-size:10px">behind the leaf, 20 in tall</text>')

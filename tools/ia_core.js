@@ -28,6 +28,7 @@ const PD = [
   { k: 'bedX0', g: 'Bed / couch', l: 'Rear end of the couch, along the wall from the back mark (5 since the nook behind the couch: the couch went from 74 to 69 in long, the front end stays at 74, at the gear cabinet and the closet)', d: 5, s: .5, a: 0, b: 30 },
   { k: 'bedLen', g: 'Bed / couch', l: 'Length (69: it was 74, the rear end moved forward 5 in)', d: 69, s: .5, a: 40, b: 120 },
   { k: 'bedD', g: 'Bed / couch', l: 'Depth, closed (the couch on its base, the leaf hanging on the front)', d: 26, s: .5, a: 15, b: 40 },
+  { k: 'hsW', g: 'Bed / couch', l: 'Hinge strip width: the front rim of the deck is a 3/4 x this hardwood strip, glued edge to edge to the plywood, that the leaf\'s five hinge halves (about 1 1/2 in wide) screw up into (user, 2026-11-30); the rails and posts under the deck stand behind it and the gear lid\'s opening stops at it', d: 1.5, s: .25, a: 1.5, b: 3 },
   { k: 'bedBack', g: 'Bed / couch', l: 'Leaf width (it hangs down over the front of the couch from a hinge under the deck edge and swings up for the bed; = back cushion length; the hinge is as high as the leaf is long, so the deck underside is this + 1/4 in up)', d: 20, s: .5, a: 0, b: 40 },
   { k: 'platform', g: 'Bed / couch', l: 'Seat base: the top of the deck (the seat cushion sits straight on it; the leaf hangs from the underside of its front edge, so the deck underside is 3/4 in lower and 20 in off the floor for a 20 in leaf: user, 2026-11-29: the hanging leaf is the design). It was 18 1/2 (deck top 17 3/4) with the leaf folded back on the deck', d: 21, s: .5, a: 6, b: 30 },
   { k: 'mattress', g: 'Bed / couch', l: 'Seat and back cushion thickness (5 since the couch was raised 3 1/2 in, to keep a seated head under the wall cabinets)', d: 5, s: .5, a: 2, b: 12 },
@@ -564,15 +565,19 @@ function layout(P0) {
     const sh = { x0: sx0, x1: sx1, y0: ty0, y1: hy, z0: sz0, z1: sz1, div: sxP - .65 - .75 };
     L.gear = P.gearOn ? { inv, dc, ch, rb, bb, br, sh, hatchY: hy } : null;
     // the loose lid in the deck over the tray (user, 2026-11-29: the shelf no longer pulls out; 'it can just be sitting on the base and can be lifted up and off'): 1 in smaller than the tray at each end, from 1 in behind its rear edge to 3/4 in past its front, with a finger slot at the front edge
-    if (L.gear) L.gear.lid = { x0: sh.x0 + 1, x1: sh.x1 - 1, y0: Math.max(1.5, sh.y0 - 1), y1: Math.min(P.bedD - 1.5, sh.y1 + .75) };
+    if (L.gear) L.gear.lid = { x0: sh.x0 + 1, x1: sh.x1 - 1, y0: Math.max(1.5, sh.y0 - 1), y1: Math.min(P.bedD - P.hsW, sh.y1 + .75) };
     // the gear cabinet: two 3/4 in plywood side panels standing on the floor, as deep as the couch (the west one is the shelf's slide divider, the east one the closet's end panel), from the floor to the underside of the deck.
     // The couch is a separate removable frame: a 3/4 x 3 1/2 in back rail hung on wooden blocks screwed to the wall (blkA, blkB, blkC along the wall: each a 2x2 post 1 1/2 x 1 1/2 standing on the floor, tops at the rail's underside), a front rail and posts west of the cabinet, and the deck resting on the cabinet's panels.
     const du = P.platform - .75, bz1 = du - 3.5, bz0 = bz1 - 3.5;
     L.gcab = P.gcabOn ? { x0: sxP - .65 - .75, x1: L.c0, y1: P.bedD, z1: du } : null;
     L.cblk = P.gcabOn ? [[P.blkA, 1], [P.blkB, P.blkBOn ? 1 : 0], [P.blkC, 1]].filter(b => b[1]).map(b => ({ x: b[0], x0: b[0] - .75, x1: b[0] + .75, y0: 0, y1: 1.5, z0: 0, z1: bz1 })) : [];
     // the front rail across the cabinet: 3/4 x 1 on edge, glued and screwed to the deck's underside along the front edge between the panels (fh = its height; its bottom stays fz0 up, over the tallest unit)
-    const fh = 1, tall = L.gear ? Math.max(P.dcH, P.invH, P.chH) + sz1 : 0;
-    L.cmod = P.gcabOn ? { du, rz0: bz1, beamX0: sxP - .65 - .75 + .75, beamX1: L.c0, west: sxP - .65 - .75, posts: [P.bedX0, sxP - .65 - .75 - 1.5], fr: { x0: sxP - .65 - .75 + .75, x1: L.c0, y0: P.bedD - .75, y1: P.bedD, z0: du - fh, z1: du, h: fh, tall } } : null; }
+    const fh = 1, tall = L.gear ? Math.max(P.dcH, P.invH, P.chH) + sz1 : 0, fy = P.bedD - P.hsW;   // fy: the front face of the rails and posts, behind the hinge strip
+    L.cmod = P.gcabOn ? { du, rz0: bz1, beamX0: sxP - .65 - .75 + .75, beamX1: L.c0, west: sxP - .65 - .75, posts: [P.bedX0, sxP - .65 - .75 - 1.5], fy,
+      hs: { x0: P.bedX0, x1: L.c0, y0: fy, y1: P.bedD, z0: du, z1: P.platform, w: P.hsW },            // the hinge strip: the deck's front rim, 3/4 x hsW hardwood
+      hinges: [5, 19.75, 34.5, 49.25, 63.75].map(v => P.bedX0 + .125 + v), hingeL: 3.5,                // the five hinge centers (leaf.py, C3: from the rear end of the leaf, which starts 1/8 in in), each 3 1/2 in long
+      ties: [50, 61.625], tieL: 3,                                                                     // two tie blocks under the strip over the lid's opening (shelfdata.py TB_C)
+      fr: { x0: sxP - .65 - .75 + .75, x1: L.c0, y0: fy - .75, y1: fy, z0: du - fh, z1: du, h: fh, tall } } : null; }
   // the side window over the dinette: the cutout (the slider frame's outline, what goes through the steel) and the glass (outside, glued over the stamping)
   { const cx0 = P.winX, cx1 = cx0 + P.winCW, cz0 = P.winZ, cz1 = cz0 + P.winCH, gx0 = cx0 - P.winOL, gz0 = cz0 - P.winOB;
     L.win = P.winOn ? { cx0, cx1, cz0, cz1, gx0, gx1: gx0 + P.winGW, gz0, gz1: gz0 + P.winGH, div: gx0 + 28.625 } : null; }

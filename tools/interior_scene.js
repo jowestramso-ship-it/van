@@ -191,9 +191,9 @@
     const cb = L.gcab, cm = L.cmod, BH = 3.5;
     deckOld = bxIn(lidG, 0, P.bedLen, DU, DT, 0, P.bedD, MT.low, 36);        // the deck lid
     bxIn(frameG, 0, P.bedLen, DU - BH, DU, 0, .75, MT.low, 36);              // the back rail, full length, on the wall blocks
-    bxIn(frameG, 0, cm.west, DU - BH, DU, P.bedD - .75, P.bedD, MT.low, 36); // the front rail, west of the cabinet only
-    bxIn(frameG, 0, .75, DU - BH, DU, .75, P.bedD - .75, MT.low, 36); bxIn(frameG, cm.west / 2, cm.west / 2 + .75, DU - BH, DU, .75, P.bedD - .75, MT.low, 36);   // the end rail and the cross rail
-    cm.posts.forEach(px => { bxIn(frameG, px, px + 1.5, .6, DU - BH, P.bedD - 1.5, P.bedD, MT.low, 36); bxIn(frameG, px + .15, px + 1.35, 0, .6, P.bedD - 1.35, P.bedD - .15, MT.black, 6); });   // the posts with their screw-out feet
+    bxIn(frameG, 0, cm.west, DU - BH, DU, cm.fy - .75, cm.fy, MT.low, 36); // the front rail, west of the cabinet only, standing behind the hinge strip (the deck's front rim)
+    bxIn(frameG, 0, .75, DU - BH, DU, .75, cm.fy - .75, MT.low, 36); bxIn(frameG, cm.west / 2, cm.west / 2 + .75, DU - BH, DU, .75, cm.fy - .75, MT.low, 36);   // the end rail and the cross rail
+    cm.posts.forEach(px => { bxIn(frameG, px, px + 1.5, .6, DU - BH, cm.fy - 1.5, cm.fy, MT.low, 36); bxIn(frameG, px + .15, px + 1.35, 0, .6, cm.fy - 1.35, cm.fy - .15, MT.black, 6); });   // the posts with their screw-out feet
     bxIn(frameG, cb.x0 + .75, cb.x1, DU - BH, DU, .75, 1.5, MT.low, 36);     // the back rail doubled over the cabinet
     if (cm.fr) bxIn(frameG, cm.fr.x0, cm.fr.x1, cm.fr.z0, cm.fr.z1, cm.fr.y0, cm.fr.y1, MT.low, 36);   // the 3/4 in front rail across the cabinet's front, between the posts' rail and the closet's side
     bx(cb.x0 + .75, cb.x0 + 1.5, DU - BH - 1.5, DU - BH, 0, 3, MT.low, 36); bx(cb.x1 - .75, cb.x1, DU - BH - 1.5, DU - BH, 0, 3, MT.low, 36);   // a ledger on each panel under the doubled part
@@ -218,8 +218,11 @@
       return { g, foot }; }); })();
   // THE NEW COUCH IDEA: the deck with a loose lid over the gear that just sits in its opening (lifted up and off after the seat cushion is lifted), and a leaf that hangs down over the front of the couch (hinged on its underside) and swings up level for the bed
   const deckN = new THREE.Group(); lidG.add(deckN); const hatchG = new THREE.Group();
-  { const q = SH || { x0: 24, x1: 46, y0: 8, y1: 25 }, hx0 = q.x0 + 1, hx1 = q.x1 - 1, hz0 = Math.max(1.5, q.y0 - 1), hz1 = Math.min(P.bedD - 1.5, q.y1 + .75);   // the gear tray's depth runs y0 to y1 in the plan data (z is its height)
-    [[0, hx0, 0, P.bedD], [hx1, P.bedLen, 0, P.bedD], [hx0, hx1, 0, hz0], [hx0, hx1, hz1, P.bedD]].forEach(r => bxIn(deckN, r[0], r[1], DU, DT, r[2], r[3], MT.low, 36));
+  { const q = SH || { x0: 24, x1: 46, y0: 8, y1: 25 }, hx0 = q.x0 + 1, hx1 = q.x1 - 1, hz0 = Math.max(1.5, q.y0 - 1), hz1 = Math.min(P.bedD - P.hsW, q.y1 + .75);   // the gear tray's depth runs y0 to y1 in the plan data (z is its height)
+    const fyd = P.bedD - P.hsW;      // the plywood stops here; the hardwood hinge strip is the deck's front rim (user, 2026-11-30), the opening for the lid reaches it
+    [[0, hx0, 0, fyd], [hx1, P.bedLen, 0, fyd], [hx0, hx1, 0, hz0]].forEach(r => bxIn(deckN, r[0], r[1], DU, DT, r[2], r[3], MT.low, 36));
+    bxIn(deckN, 0, P.bedLen, DU, DT, fyd, P.bedD, MT.lowH, 36);                                   // the hinge strip
+    if (L.cmod) { L.cmod.hinges.forEach(hx => bxIn(deckN, hx - L.cmod.hingeL / 2, hx + L.cmod.hingeL / 2, DU - .12, DU, fyd, P.bedD, MT.black, 6)); L.cmod.ties.forEach(tx => bxIn(deckN, tx - L.cmod.tieL / 2, tx + L.cmod.tieL / 2, DU - .75, DU, fyd, P.bedD, MT.low, 36)); }   // the five hinge halves and the two tie blocks under it
     bxIn(deckN, 13.625 - P.bedX0 - 2.5, 13.625 - P.bedX0 + 2.5, DT - .01, DT + .015, P.bedD - 4.75, P.bedD - 3.25, MT.black, 6);   // the hand slot in the west part of the deck (user, 2026-11-29): 1 1/2 x 5 in, 4 in back from the front edge; the lid's opening is the other handhold
     hatchG.position.set(0, DT, hz0); hatchG.userData.z0 = hz0; deckN.add(hatchG);
     { const m = bx(hx0 + .06, hx1 - .06, DU, DT, hz0 + .06, hz1 - .06, MT.lowH, 36); scene.remove(m); m.position.sub(hatchG.position); hatchG.add(m);

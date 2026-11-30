@@ -43,9 +43,9 @@ def _front():
         a(_r(X(u['x0']),Z(SH_Z1+u['h']),S*(u['x1']-u['x0']),S*u['h'],'#D93025' if u is BUS_R else '#555',INK,1.2,'',.9)); a(_t(X((u['x0']+u['x1'])/2),Z(SH_Z1+u['h'])-3,nm,8.5,INK,'middle',700))
     a(_r(X(BRKR['x0']),Z(SH_Z1+BRKR['h']),S*(BRKR['x1']-BRKR['x0']),S*BRKR['h'],'#9C4FD0',INK,1.2,'',.85)); a(_t(X((BRKR['x0']+BRKR['x1'])/2),Z(SH_Z1+BRKR['h'])-3,'100 A breaker',8.5,INK,'middle',700))
     a(_r(X(CHG['x0']),Z(SH_Z1+CHG['h']),S*(CHG['x1']-CHG['x0']),S*CHG['h'],'#F6C28B',AMB,1.8,'',.9)); a(_t(X((CHG['x0']+CHG['x1'])/2),Z(SH_Z1+CHG['h']/2)+3,'Shore 4 tall',9,'#5A2A00','middle',700))
-    # the only thing across the opening under the deck: the 3/4 x 1 hardwood rail glued to its front edge (it also carries the leaf's hinge)
+    # the only thing across the opening under the deck: the 3/4 x 1 hardwood rail glued under it, 1 1/2 in behind the front edge (the hinge strip, the deck's front rim, carries the leaf's hinges)
     a(_r(X(RL_X0),Z(RL_Z1),S*(RL_X1-RL_X0),S*RL_H,'#C9A263',INK,1.5,'',1))
-    a(_t(X(SH_X0-4),Z(DECK_T)+28,f'front rail 3/4 x {fr8(RL_H)}, glued under the deck edge (it carries the leaf hinge too), {fr8(RL_Z0-SH_Z1-DC["h"])} in over the tallest unit',9.5,INK,'start',700)); a(_l(X(SH_X0+4),Z(DECK_T)+18,X(SH_X0+4),Z(RL_Z0+.5),INK,1,'3 2'))
+    a(_t(X(SH_X0-4),Z(DECK_T)+28,f'front rail 3/4 x {fr8(RL_H)}, glued under the deck 1 1/2 in behind the hinge strip, {fr8(RL_Z0-SH_Z1-DC["h"])} in over the tallest unit',9.5,INK,'start',700)); a(_l(X(SH_X0+4),Z(DECK_T)+18,X(SH_X0+4),Z(RL_Z0+.5),INK,1,'3 2'))
     a(_t(X(SH_X0-.3),Z(SH_Z0)+14,'rail 3/4 x 2 1/2',9.5,INK,'start'))
     a(_t(X(55),Z(SH_Z1)+S*SH_T+13,'tray: 1/2 in ply',9.5,INK,'middle'))
     # the height stack, right of the closet
@@ -126,7 +126,7 @@ _PARTS=[
  ('6','West side panel','3/4 in plywood',f'{fr8(CB_H)} x {fr8(CB_Y1)}','1',f'stands on the floor from the wall to the cabinet front (26 deep) at {fr16(SH_DIV)} to {fr16(SH_DIV+.75)} in; west of the wheel well (42 in) and 4 in past the lawn chairs; two 3/8 in dowels in its top edge locate the couch deck'),
  ('7','East side panel','3/4 in plywood',f'{fr8(CB_H)} x {fr8(CB_Y1)}','1','the couch\'s end panel next to the closet at 74 in (the closet is 25 deep, so a 1 in strip on its front makes the panel 26); the closet\'s own side; two 3/8 in dowels in its top edge'),
  ('8','Floor cleats','3/4 x 1 1/2 in hardwood',f'{fr8(CB_Y1)} long','2','one on the outer side of each panel (west of the west panel, on the closet side of the east one), glued and screwed to the panel (#8 x 1 1/4 every 6 in) and screwed to the floor (#10 x 2 in, about 5 each, into the subfloor; use bolts into the van\'s floor anchors or crossmembers where you can find them, because the cabinet carries a 60 lb battery and 28 lb of gear)'),
- ('9','Hardware','','','','all the sizes and counts are in the hardware table of diagram C6 (HW1 to HW19): #8 x 1 1/4 for the rails, the ledgers and the cleats, #10 x 2 for the floor, #10 pan head screws and washers through the units\' mounting ears, the 3/8 x 1 in dowels, wood glue, cable clamps, adhesive-lined heat shrink'),
+ ('9','Hardware','','','','all the sizes and counts are in the hardware table of diagram C6 (HW1 to HW20): #8 x 1 1/4 for the rails, the ledgers and the cleats, #10 x 2 for the floor, #10 pan head screws and washers through the units\' mounting ears, the 3/8 x 1 in dowels, wood glue, cable clamps, adhesive-lined heat shrink'),
 ]
 _STEPS=[
  f'<b>Mark the cabinet on the floor</b> after the subfloor is down and the battery is placed (the battery stays on the floor between the panels, 52 to 73 in from the back, 1 in from the east panel): the west panel at {fr16(SH_DIV)} to {fr16(SH_DIV+.75)} in from the back, the east panel at 74 in, both 26 in out from the wall. Check the panels will be parallel within 1/16 in over their length, because the tray sits across them.',

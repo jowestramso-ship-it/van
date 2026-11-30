@@ -53,22 +53,22 @@ _c6_parts = [
  # ---- the couch base: lifted
  ('RB1', 'rem', COUCH_X0, C0, 0, .75, BR_Z0, DECK_U, _C6_REM, _C6_FRAME_DZ, 0, (-12, -4)),
  ('RB2', 'rem', CB_X0 + CB_T, C0, .75, 1.5, BR_Z0, DECK_U, _C6_REM, _C6_FRAME_DZ, 0, (22, 20)),
- ('RB3', 'rem', COUCH_X0, SH_DIV, CB_Y1 - .75, CB_Y1, BR_Z0, DECK_U, _C6_REM, _C6_FRAME_DZ, 0, (20, 18)),
- ('RB4', 'rem', COUCH_X0, COUCH_X0 + .75, .75, CB_Y1 - .75, BR_Z0, DECK_U, _C6_REM, _C6_FRAME_DZ, 0, (-24, 12)),
- ('RB4', 'rem', (COUCH_X0 + SH_DIV) / 2, (COUCH_X0 + SH_DIV) / 2 + .75, .75, CB_Y1 - .75, BR_Z0, DECK_U, _C6_REM, _C6_FRAME_DZ, 0, None),
- ('RB5', 'rem', POST_X[0], POST_X[0] + POST, CB_Y1 - POST, CB_Y1, 0, BR_Z0, '#5F86B8', _C6_FRAME_DZ, 0, (-22, 16)),
- ('RB5', 'rem', POST_X[1], POST_X[1] + POST, CB_Y1 - POST, CB_Y1, 0, BR_Z0, '#5F86B8', _C6_FRAME_DZ, 0, None),
+ ('RB3', 'rem', COUCH_X0, SH_DIV, FR_Y - .75, FR_Y, BR_Z0, DECK_U, _C6_REM, _C6_FRAME_DZ, 0, (20, 18)),
+ ('RB4', 'rem', COUCH_X0, COUCH_X0 + .75, .75, FR_Y - .75, BR_Z0, DECK_U, _C6_REM, _C6_FRAME_DZ, 0, (-24, 12)),
+ ('RB4', 'rem', (COUCH_X0 + SH_DIV) / 2, (COUCH_X0 + SH_DIV) / 2 + .75, .75, FR_Y - .75, BR_Z0, DECK_U, _C6_REM, _C6_FRAME_DZ, 0, None),
+ ('RB5', 'rem', POST_X[0], POST_X[0] + POST, FR_Y - POST, FR_Y, 0, BR_Z0, '#5F86B8', _C6_FRAME_DZ, 0, (-22, 16)),
+ ('RB5', 'rem', POST_X[1], POST_X[1] + POST, FR_Y - POST, FR_Y, 0, BR_Z0, '#5F86B8', _C6_FRAME_DZ, 0, None),
  ('RB6', 'rem', RL_X0, RL_X1, RL_Y0, RL_Y1, RL_Z0, RL_Z1, '#4F7FB8', _C6_FRAME_DZ, 0, (0, 16)),
- ('RB7', 'rem', COUCH_X0, LID_X0, 0, CB_Y1, DECK_U, DECK_T, '#9DBBE0', _C6_FRAME_DZ, 0, (-20, -4)),
- ('RB7', 'rem', LID_X1, C0, 0, CB_Y1, DECK_U, DECK_T, '#9DBBE0', _C6_FRAME_DZ, 0, None),
+ ('RB7', 'rem', COUCH_X0, LID_X0, 0, HS_Y0, DECK_U, DECK_T, '#9DBBE0', _C6_FRAME_DZ, 0, (-20, -4)),
+ ('RB7', 'rem', LID_X1, C0, 0, HS_Y0, DECK_U, DECK_T, '#9DBBE0', _C6_FRAME_DZ, 0, None),
  ('RB7', 'rem', LID_X0, LID_X1, 0, LID_Y0, DECK_U, DECK_T, '#9DBBE0', _C6_FRAME_DZ, 0, None),
- ('RB7', 'rem', LID_X0, LID_X1, LID_Y1, CB_Y1, DECK_U, DECK_T, '#9DBBE0', _C6_FRAME_DZ, 0, None),
+ ('RB15', 'rem', COUCH_X0, C0, HS_Y0, CB_Y1, DECK_U, DECK_T, '#6C93C4', _C6_FRAME_DZ, 0, (58, 38)),      # the hinge strip, the front rim of the deck
  ('RB8', 'rem', LID_X0, LID_X1, LID_Y0, LID_Y1, DECK_U, DECK_T, '#C5D8EE', _C6_LID_DZ, 0, (0, -8)),
- ('RB11', 'ghost', COUCH_X0 + .3, C0 - .3, CB_Y1, CB_Y1 + .75, .25, DECK_U, '#6F96C8', 0, 0, (-18, 8)),
+ ('RB11', 'ghost', LEAF_X0, LEAF_X0 + LEAF_W, CB_Y1, CB_Y1 + .75, .25, DECK_U, '#6F96C8', 0, 0, (-18, 8)),
 ]
 for _i in range(5):      # the five loose-pin hinges, on the underside of the deck edge (they go with the leaf)
-    _hx = COUCH_X0 + .3 + (5, 19.75, 34.5, 49.25, 63.75)[_i]
-    _c6_parts.append(('RB12', 'rem', _hx - 1.75, _hx + 1.75, CB_Y1 - 1.3, CB_Y1 + .1, DECK_U - .35, DECK_U + .05, '#2F2F2F', _C6_FRAME_DZ, 0, (0, 0) if _i == 2 else None))
+    _hx = HINGE_C[_i]
+    _c6_parts.append(('RB12', 'rem', _hx - HINGE_L / 2, _hx + HINGE_L / 2, HS_Y0, CB_Y1 + .1, DECK_U - .35, DECK_U + .05, '#2F2F2F', _C6_FRAME_DZ, 0, (0, 0) if _i == 2 else None))
 
 def _c6_svg():
     W, H = 1000, 790
@@ -90,7 +90,7 @@ def _c6_svg():
     for bx in BLK_X:
         a, b = _c6p(bx, .75, BR_Z0), _c6p(bx, .75, BR_Z0 + _C6_FRAME_DZ); gl.append(f'<line x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}" stroke="#2F5E9F" stroke-width="1.1" stroke-dasharray="5 4"/>')
     for px in POST_X:
-        a, b = _c6p(px + .75, CB_Y1 - .75, 0), _c6p(px + .75, CB_Y1 - .75, _C6_FRAME_DZ); gl.append(f'<line x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}" stroke="#2F5E9F" stroke-width="1.1" stroke-dasharray="5 4"/>')
+        a, b = _c6p(px + .75, FR_Y - .75, 0), _c6p(px + .75, FR_Y - .75, _C6_FRAME_DZ); gl.append(f'<line x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}" stroke="#2F5E9F" stroke-width="1.1" stroke-dasharray="5 4"/>')
     a, b = _c6p((LID_X0 + LID_X1) / 2, (LID_Y0 + LID_Y1) / 2, DECK_T + _C6_FRAME_DZ), _c6p((LID_X0 + LID_X1) / 2, (LID_Y0 + LID_Y1) / 2, DECK_T + _C6_LID_DZ); gl.append(f'<line x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}" stroke="#2F5E9F" stroke-width="1.1" stroke-dasharray="5 4"/>')
     o.extend(gl)
     # the parts, far to near
@@ -134,18 +134,20 @@ _C6_PERM_ROWS = [
 _C6_REM_ROWS = [
  ('RB1', 'Back rail', '3/4 x 3 1/2 in hardwood or plywood', f'{fr8(COUCH_LEN)} long', '1', f'full length, {fr8(BR_Z0)} to {fr8(DECK_U)} in up, on the wall blocks'),
  ('RB2', 'Back beam (doubler)', '3/4 x 3 1/2 in', f'{fr16(C0 - CB_X0 - CB_T)} long', '1', 'glued to the front of RB1 over the cabinet; its ends rest on GB9'),
- ('RB3', 'Front rail', '3/4 x 3 1/2 in, on edge', f'{fr16(SH_DIV - COUCH_X0)} long', '1', 'west of the cabinet, under the deck edge'),
- ('RB4', 'End rail and cross rail', '3/4 x 3 1/2 in, on edge', f'{fr16(CB_Y1 - 1.5)} long', '2', 'between the back and front rails'),
+ ('RB3', 'Front rail', '3/4 x 3 1/2 in, on edge', f'{fr16(SH_DIV - COUCH_X0)} long', '1', 'west of the cabinet, under the deck, 1 1/2 in behind its front edge'),
+ ('RB4', 'End rail and cross rail', '3/4 x 3 1/2 in, on edge', f'{fr16(FR_Y - 1.5)} long', '2', 'between the back and front rails'),
  ('RB5', 'Posts', '1 1/2 x 1 1/2 in hardwood, with a T-nut and a leveling foot', f'{fr8(BR_Z0 - 1)} long', '2', f'at the front corners ({COUCH_X0} and {fr16(POST_X[1])} in)'),
- ('RB6', 'Front rail across the cabinet', '3/4 x 1 in hardwood', f'{fr16(RL_X1 - RL_X0)} long', '1', 'glued and screwed under the deck edge; it carries the leaf\'s hinge too'),
- ('RB7', 'Deck', '3/4 in plywood', f'{COUCH_LEN} x 26 overall', '4 pieces', f'around the {fr16(LID_X1 - LID_X0)} x {fr16(LID_Y1 - LID_Y0)} opening for the lid; glued and screwed to the rails; one 1 1/2 x 5 in hand slot in the west part'),
+ ('RB6', 'Front rail across the cabinet', '3/4 x 1 in hardwood', f'{fr16(RL_X1 - RL_X0)} long', '1', 'glued and screwed under the deck, 1 1/2 in behind its front edge, against the back of the hinge strip RB15'),
+ ('RB7', 'Deck', '3/4 in plywood', f'{COUCH_LEN} x {fr8(HS_Y0)}', '3 pieces', f'around the {fr16(LID_X1 - LID_X0)} x {fr16(LID_Y1 - LID_Y0)} opening for the lid (it reaches the plywood\'s front edge, where the hinge strip RB15 closes it); glued and screwed to the rails; one 1 1/2 x 5 in hand slot in the west part'),
  ('RB8', 'Gear lid', '3/4 in plywood', f'{fr16(LID_X1 - LID_X0)} x {fr16(LID_Y1 - LID_Y0)}', '1', 'just sits in its opening, with a finger slot at the front edge; about 10 lb'),
  ('RB9', 'Hold-downs', 'turn buttons (or a strap)', '', '2', 'on the cabinet panels, swing over the deck while driving'),
  ('RB10', 'Cushions', 'foam, 5 in', 'seat 26 x 69; back 20 x 69', '2 (+ 2 pillows)', 'the seat cushion sits on the deck, the back cushion leans 12 degrees into the nook'),
- ('RB11', 'Leaf (hanging)', '3/4 in birch plywood', '20 x 68 3/4', '1', 'about 24 lb; hangs from the underside of the deck edge, stops 1/4 in off the floor; 4 leg slots'),
- ('RB12', 'Hinges', '3 1/2 in loose-pin butts, stainless', '', '5', 'pull the pins and the leaf lifts off'),
+ ('RB11', 'Leaf (hanging)', '3/4 in birch plywood', '20 x 68 3/4', '1', 'about 24 lb; hangs from the hinges under the hinge strip, stops 1/4 in off the floor; 4 leg slots'),
+ ('RB12', 'Hinges', '3 1/2 in loose-pin butts, stainless', '', '5', 'one half screwed up into the underside of the hinge strip RB15, the other to the leaf; pull the pins and the leaf lifts off'),
  ('RB13', 'Legs', '3/8 x 1 1/4 in bar, 12 5/8 long, with a 7 3/4 in screw-out foot', '', '4', 'fold into the leaf\'s slots'),
  ('RB14', 'Leaf catches', 'turn buttons or magnets', '', '2', 'hold the leaf against the front while driving'),
+ ('RB15', 'Hinge strip', '3/4 x 1 1/2 in hardwood', f'{COUCH_LEN} long', '1', f'the front rim of the deck (user, 2026-11-30: a blocking strip for the hinges), glued edge to edge to the plywood at {fr8(HS_Y0)} in out with biscuits, flush top and bottom; the five hinge halves screw up into it (#8 x 5/8 in); the leaf stays 20 in because the hinge line stays at the deck\'s underside'),
+ ('RB16', 'Tie blocks', '3/4 x 1 1/2 x 3 in hardwood', '3 long', '2', f'under the hinge strip over the lid opening, at {TB_C[0]:g} and {fr16(TB_C[1])} in along: glued to the strip and to the front face of the rail RB6, screwed up into the strip; they hold the strip where there is no plywood behind it'),
 ]
 # ---- the hardware (user, 2026-11-29: 'add the hardware sizes'): the sizes come from the plan's own text (the C4 and C5 steps and the leaf paragraph); the counts are worked out from the part sizes above (about, buy 10 percent spare); the sizes marked 'my suggestion' are not in the plan
 _c6c = lambda n: _m6.ceil(n)
@@ -155,21 +157,23 @@ _hw_ledger_e = _c6c((SH_Y1 - SH_Y0) / 4)
 _hw_arms = 6; _hw_gb9 = 4
 _hw_cleat_panel = _c6c(CB_Y1 / 6) * 2; _hw_cleat_floor = 5 * 2
 _hw_blocks = 4 * 3
-_hw_deck = _c6c((COUCH_LEN + (SH_DIV - COUCH_X0) + 2 * (CB_Y1 - 1.5)) / 8) + _c6c((C0 - CB_X0 - CB_T) / 8)
+_hw_tie = 4                                       # two #8 x 1 1/4 in up through each tie block into the hinge strip
+_hw_bisc = _c6c(((LID_X0 - COUCH_X0) + (C0 - LID_X1)) / 6)      # #20 biscuits every 6 in where the hinge strip meets plywood (not across the lid opening)
+_hw_deck = _c6c((COUCH_LEN + (SH_DIV - COUCH_X0) + 2 * (FR_Y - 1.5)) / 8) + _c6c((C0 - CB_X0 - CB_T) / 8) + _hw_tie
 _hw_rl = _c6c((RL_X1 - RL_X0) / 6)
 _hw_s8_114_stays = _hw_tray_rails + _hw_rail_to_ledger + _hw_ledger_e + _hw_arms + _hw_gb9 + _hw_cleat_panel + 8   # + 8 for the four turn buttons (2 screws each)
 _C6_HW_ROWS = [
  ('HW1', 'Wood screw #8 x 3 in', 'wall blocks into the furring rails', f'{_hw_blocks}', 'stays', 'my estimate, 4 a block (two into S1 and two into S2) through the block and the planks, in pilot holes; 8 if the middle block is left out'),
  ('HW2', 'Wood screw #10 x 2 in', 'floor cleats into the subfloor', f'{_hw_cleat_floor}', 'stays', 'my estimate, about 5 for each cleat; bolts into the van\'s floor anchors or crossmembers are stronger where you can find them'),
  ('HW3', 'Wood screw #8 x 1 1/4 in', 'gear base joints and turn buttons', f'{_hw_s8_114_stays}', 'stays', f'cleats to panels {_hw_cleat_panel} (every 6 in), tray rails to the tray {_hw_tray_rails} (every 3 in), rails down into the ledger and arms {_hw_rail_to_ledger}, east ledger to the panel {_hw_ledger_e} (every 4 in), the west arms {_hw_arms} (3 each), the beam ledgers GB9 {_hw_gb9} (2 each), the four turn buttons 8'),
- ('HW4', 'Wood screw #8 x 1 1/4 in', 'deck to the rails', f'{_hw_deck}', 'lifts out', 'every 8 in along the back, front, end and cross rails and the beam'),
+ ('HW4', 'Wood screw #8 x 1 1/4 in', 'deck to the rails', f'{_hw_deck}', 'lifts out', 'every 8 in along the back, front, end and cross rails and the beam, and two up through each of the two tie blocks into the hinge strip'),
  ('HW5', 'Wood screw #8 x 1 1/2 in', 'hardwood rail up into the deck', f'{_hw_rl}', 'lifts out', 'RB6, every 6 in, in pilot holes; they stop 1/4 in short of the top face; glued too'),
  ('HW6', 'Wood screw #8 x 2 1/2 in', 'end and cross rail joints', '8', 'lifts out', 'two at each end of RB4 (or pocket screws), with glue'),
  ('HW7', 'Wood screw #8 x 2 in (my suggestion)', 'posts to the front rail', '4', 'lifts out', 'two into each post, with glue (the plan only says glued and screwed)'),
  ('HW8', 'Pan head screw #10 x 3/4 in with washer (my suggestion)', 'gear units down through their mounting ears', '12', 'stays', 'about 4 for each of the inverter, the DC-DC charger and the shore charger; the real length depends on the ears and the 1/2 in tray; bus bars and breaker take their own standoffs'),
  ('HW9', 'Dowel 3/8 x 1 in', 'locating the couch base', '7', 'stays', 'glued into the tops of the three wall blocks and the two panels (two in each panel top), 1/2 in proud; the holes (3/8 in, 3/4 in deep) are in the underside of the couch base'),
  ('HW10', 'T-nut 1/4-20 and leveling foot 1/4-20', 'the two posts', '2 + 2', 'lifts out', 'the foot adds about 1 in below the post and screws out a little more to level'),
- ('HW11', 'Loose-pin butt hinge 3 1/2 x 3 1/2 in, stainless', 'the leaf', '5', 'lifts out', 'one leaf on the underside of the deck\'s front edge, the other on the leaf; 14 3/4 in apart, centers 5, 19 3/4, 34 1/2, 49 1/4 and 63 3/4 in from the rear end of the leaf (diagram C3); the leaf stops 1/4 in off the floor'),
+ ('HW11', 'Loose-pin butt hinge 3 1/2 x 3 1/2 in, stainless', 'the leaf', '5', 'lifts out', 'one half screwed up into the underside of the hinge strip RB15, the other on the leaf; 14 3/4 in apart, centers 5, 19 3/4, 34 1/2, 49 1/4 and 63 3/4 in from the rear end of the leaf (diagram C3); the leaf stops 1/4 in off the floor'),
  ('HW12', 'Wood screw #8 x 5/8 in', 'hinge screws', '40', 'lifts out', 'in every hole, four a hinge leaf (5 hinges x 2 leaves x 4)'),
  ('HW13', 'Hairpin clip or set screw', 'one for each hinge pin', '5', 'lifts out', 'so a pin cannot walk out while driving'),
  ('HW14', 'Stainless pin 1/4 in, about 3 in long (my suggestion)', 'the leg pivots', '4', 'lifts out', 'through the leaf either side of each 1 1/2 in slot, 3 in from the free edge (the plan puts the pivot there); 3 in long = the slot plus the 3/4 in plywood either side: check against the real slot'),
@@ -178,12 +182,13 @@ _C6_HW_ROWS = [
  ('HW17', 'Turn button (about 1 1/2 in, my suggestion)', 'two hold-downs and two leaf catches', '4', 'stays', 'on the cabinet panels; a strap and two floor eye bolts do the hold-down instead if you prefer'),
  ('HW18', 'Wood glue (waterproof) and construction adhesive', 'glued joints; the wall blocks', '1 bottle + 1 tube', 'both', 'glue on every rail and ledger joint, the doubler and the hardwood rail; a bead of adhesive on the back of each wall block'),
  ('HW19', 'Cable clamps and adhesive-lined heat shrink', 'the gear and battery cables', 'as needed', 'stays', 'tied along the east panel and the tray rail; the battery cables keep a service loop'),
+ ('HW20', 'Biscuit #20 (my suggestion)', 'the joint of the hinge strip to the deck plywood', f'{_hw_bisc}', 'lifts out', 'every 6 in along the 43 7/8 in where the strip meets plywood (west of the lid opening and east of it); with waterproof glue; dowels 3/8 x 1 1/2 in do the same job'),
 ]
 _C6_HW_TOTALS = [
  ('#8 x 3 in', f'{_hw_blocks}', '0'), ('#10 x 2 in', f'{_hw_cleat_floor}', '0'), ('#8 x 1 1/4 in', f'{_hw_s8_114_stays}', f'{_hw_deck}'), ('#8 x 1 1/2 in', '0', f'{_hw_rl}'),
  ('#8 x 2 1/2 in', '0', '8'), ('#8 x 2 in', '0', '4'), ('#8 x 5/8 in', '0', '40'), ('#10 x 3/4 in pan head with washer', '12', '0'),
  ('dowel 3/8 x 1 in', '7', '0'), ('1/4-20 T-nut', '0', '2'), ('1/4-20 leveling foot', '0', '2'), ('3 1/2 in loose-pin hinge', '0', '5'), ('hairpin clip or set screw', '0', '5'),
- ('1/4 in stainless pin, 3 in', '0', '4'), ('7 3/4 in threaded foot with pad', '0', '4'), ('ball catch or magnet', '0', '4'), ('turn button', '4', '0'),
+ ('1/4 in stainless pin, 3 in', '0', '4'), ('7 3/4 in threaded foot with pad', '0', '4'), ('ball catch or magnet', '0', '4'), ('turn button', '4', '0'), ('#20 biscuit', '0', f'{_hw_bisc}'),
 ]
 _C6_JOINTS = [
  ('the back rail RB1 on the wall blocks GB10', 'rests on their tops; a dowel in each block top fits a hole in the rail'),

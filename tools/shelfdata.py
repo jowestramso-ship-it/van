@@ -84,11 +84,24 @@ LEDGE_L, LEDGE_H = 3, 1.5        # 3/4 x 1 1/2 x 3 in, top at the rail's undersi
 POST = 1.5
 # the front rail across the cabinet (user: 'Can't we have that extend over the cabinet? I can make the couch higher if needed'): 3/4 x 1 hardwood on edge, glued AND screwed to the deck's underside along the front edge between the cabinet panels,
 # so rail and plywood work as one stiff T-beam; its bottom stays 1/2 in over the tallest unit (15 1/2). Without it the deck's free front edge (34 5/8 in) would sag 1/4 to 1 in under a person.
+# the hinge strip (user, 2026-11-30: 'Add a blocking strip under the deck edge for the hinges'; asked whether it goes under the deck, which lowers the hinge line and shortens the leaf, or into the deck edge: 'strip let into the deck edge'):
+# the front 1 1/2 in of the deck is a 3/4 x 1 1/2 in hardwood strip, glued edge to edge to the plywood, flush with it top and bottom, the whole 69 in; the hinge halves (about 1 1/2 in wide) screw up into it from below, so the hinge
+# line stays where it was (the deck's underside) and the leaf stays 20 in. Its back edge is the lid opening's front edge (24 1/2). The rails and posts under the deck stop behind it (their front face is FR_Y), so the hinge halves lie clear.
+HS_W, HS_T = 1.5, .75
+HS_Y0 = CB_Y1 - HS_W             # 24 1/2: the strip's back edge
+FR_Y = HS_Y0                     # the front face of the rails and posts under the deck
+# where the leaf and its five 3 1/2 in hinges are along the wall (leaf.py, C3): the leaf is 68 3/4 long from 5 1/8, the hinge centers 5, 19 3/4, 34 1/2, 49 1/4 and 63 3/4 in from its rear end; a hinge half is about 1 1/2 in wide (HINGE_W), so it lies on the strip's underside
+LEAF_X0, LEAF_W = COUCH_X0 + .125, 68.75
+HINGE_C = tuple(LEAF_X0 + v for v in (5, 19.75, 34.5, 49.25, 63.75)); HINGE_L, HINGE_W = 3.5, 1.5
+# the strip over the gear lid's opening (25 in, from 47 1/4 to 72 3/8) is joined to the plywood only at its ends, so two tie blocks, 3/4 x 1 1/2 x 3 in, are glued under it between the hinges and against the rail's front face
+# (the rail behind it, 23 3/4 to 24 1/2, is what carries the front edge): at 50 and 61 5/8, clear of hinges 4 and 5 (52 5/8 to 56 1/8 and 67 1/8 to 70 5/8)
+TB_C = (50.0, 61.625); TB_L, TB_T = 3.0, .75
 RL_T, RL_H = .75, 1.0
 RL_Z0, RL_Z1 = DECK_U - RL_H, DECK_U          # 16 to 17
 RL_X0, RL_X1 = CB_X0 + CB_T, CB_X1          # between the panels
-RL_Y0, RL_Y1 = CB_Y1 - RL_T, CB_Y1
+RL_Y0, RL_Y1 = FR_Y - RL_T, FR_Y            # 23 3/4 to 24 1/2, just behind the hinge strip
 POST_X = (COUCH_X0, SH_DIV - POST)      # two posts (the rear one at the rear end of the couch, 5): they are 30 5/8 in apart clear, less than the 34 1/2 in lawn chairs, which go in from the rear doors along the wall (they sit behind the posts, under the rear rail)
+assert LID_Y1 <= HS_Y0 + 1e-9, 'the lid opening must stop at the hinge strip'
 # the wall cabinets: the bottom was 61, raised 2 in to 63 (user: 'make the wall cabinets be 2 in higher'); the top stays at the finished ceiling at the wall
 CAB_BOT = 63; CAB_TOP = 74.0625; DOOR_H = 10; DOOR_Z0 = CAB_BOT + .5; DOOR_Z1 = DOOR_Z0 + DOOR_H   # the dinette side cabinet (89 to 154)
 # the cabinet over the couch (0 to 74) is 2 in higher again (user, 2026-11-14: 'Raise the wall cabinets over the couch to 65'), so a seated head clears the taller couch (then 'Move the cabinet to 66 in', 2026-11-27): 8 1/16 tall, doors 8 in
