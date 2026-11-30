@@ -147,6 +147,44 @@ _C6_REM_ROWS = [
  ('RB13', 'Legs', '3/8 x 1 1/4 in bar, 12 5/8 long, with a 7 3/4 in screw-out foot', '', '4', 'fold into the leaf\'s slots'),
  ('RB14', 'Leaf catches', 'turn buttons or magnets', '', '2', 'hold the leaf against the front while driving'),
 ]
+# ---- the hardware (user, 2026-11-29: 'add the hardware sizes'): the sizes come from the plan's own text (the C4 and C5 steps and the leaf paragraph); the counts are worked out from the part sizes above (about, buy 10 percent spare); the sizes marked 'my suggestion' are not in the plan
+_c6c = lambda n: _m6.ceil(n)
+_hw_tray_rails = _c6c((SH_Y1 - SH_Y0) / 3) * 2
+_hw_rail_to_ledger = 5
+_hw_ledger_e = _c6c((SH_Y1 - SH_Y0) / 4)
+_hw_arms = 6; _hw_gb9 = 4
+_hw_cleat_panel = _c6c(CB_Y1 / 6) * 2; _hw_cleat_floor = 5 * 2
+_hw_blocks = 4 * 3
+_hw_deck = _c6c((COUCH_LEN + (SH_DIV - COUCH_X0) + 2 * (CB_Y1 - 1.5)) / 8) + _c6c((C0 - CB_X0 - CB_T) / 8)
+_hw_rl = _c6c((RL_X1 - RL_X0) / 6)
+_hw_s8_114_stays = _hw_tray_rails + _hw_rail_to_ledger + _hw_ledger_e + _hw_arms + _hw_gb9 + _hw_cleat_panel + 8   # + 8 for the four turn buttons (2 screws each)
+_C6_HW_ROWS = [
+ ('HW1', 'Wood screw #8 x 3 in', 'wall blocks into the furring rails', f'{_hw_blocks}', 'stays', 'my estimate, 4 a block (two into S1 and two into S2) through the block and the planks, in pilot holes; 8 if the middle block is left out'),
+ ('HW2', 'Wood screw #10 x 2 in', 'floor cleats into the subfloor', f'{_hw_cleat_floor}', 'stays', 'my estimate, about 5 for each cleat; bolts into the van\'s floor anchors or crossmembers are stronger where you can find them'),
+ ('HW3', 'Wood screw #8 x 1 1/4 in', 'gear base joints and turn buttons', f'{_hw_s8_114_stays}', 'stays', f'cleats to panels {_hw_cleat_panel} (every 6 in), tray rails to the tray {_hw_tray_rails} (every 3 in), rails down into the ledger and arms {_hw_rail_to_ledger}, east ledger to the panel {_hw_ledger_e} (every 4 in), the west arms {_hw_arms} (3 each), the beam ledgers GB9 {_hw_gb9} (2 each), the four turn buttons 8'),
+ ('HW4', 'Wood screw #8 x 1 1/4 in', 'deck to the rails', f'{_hw_deck}', 'lifts out', 'every 8 in along the back, front, end and cross rails and the beam'),
+ ('HW5', 'Wood screw #8 x 1 1/2 in', 'hardwood rail up into the deck', f'{_hw_rl}', 'lifts out', 'RB6, every 6 in, in pilot holes; they stop 1/4 in short of the top face; glued too'),
+ ('HW6', 'Wood screw #8 x 2 1/2 in', 'end and cross rail joints', '8', 'lifts out', 'two at each end of RB4 (or pocket screws), with glue'),
+ ('HW7', 'Wood screw #8 x 2 in (my suggestion)', 'posts to the front rail', '4', 'lifts out', 'two into each post, with glue (the plan only says glued and screwed)'),
+ ('HW8', 'Pan head screw #10 x 3/4 in with washer (my suggestion)', 'gear units down through their mounting ears', '12', 'stays', 'about 4 for each of the inverter, the DC-DC charger and the shore charger; the real length depends on the ears and the 1/2 in tray; bus bars and breaker take their own standoffs'),
+ ('HW9', 'Dowel 3/8 x 1 in', 'locating the couch base', '7', 'stays', 'glued into the tops of the three wall blocks and the two panels (two in each panel top), 1/2 in proud; the holes (3/8 in, 3/4 in deep) are in the underside of the couch base'),
+ ('HW10', 'T-nut 1/4-20 and leveling foot 1/4-20', 'the two posts', '2 + 2', 'lifts out', 'the foot adds about 1 in below the post and screws out a little more to level'),
+ ('HW11', 'Loose-pin butt hinge 3 1/2 x 3 1/2 in, stainless', 'the leaf', '5', 'lifts out', 'one leaf on the underside of the deck\'s front edge, the other on the leaf; spaced evenly along the 69 in edge (the plan does not fix the spacing yet), stops 1/4 in off the floor'),
+ ('HW12', 'Wood screw #8 x 5/8 in', 'hinge screws', '40', 'lifts out', 'in every hole, four a hinge leaf (5 hinges x 2 leaves x 4)'),
+ ('HW13', 'Hairpin clip or set screw', 'one for each hinge pin', '5', 'lifts out', 'so a pin cannot walk out while driving'),
+ ('HW14', 'Stainless pin 1/4 in, about 3 in long (my suggestion)', 'the leg pivots', '4', 'lifts out', 'through the leaf either side of each 1 1/2 in slot, 3 in from the free edge (the plan puts the pivot there); 3 in long = the slot plus the 3/4 in plywood either side: check against the real slot'),
+ ('HW15', 'Threaded foot: 3/8 in stud, 7 3/4 in screw-out, with a rubber pad', 'the four legs', '4', 'lifts out', 'the stud screws into the end of the 3/8 x 1 1/4 in bar; longer than a usual leveling foot turns out (about 5 in): a threaded rod with a pad, or a two-piece leg'),
+ ('HW16', 'Ball catch or magnet', 'holds each leg up in its slot', '4', 'lifts out', 'with a stop at the slot end so the leg cannot pass vertical'),
+ ('HW17', 'Turn button (about 1 1/2 in, my suggestion)', 'two hold-downs and two leaf catches', '4', 'stays', 'on the cabinet panels; a strap and two floor eye bolts do the hold-down instead if you prefer'),
+ ('HW18', 'Wood glue (waterproof) and construction adhesive', 'glued joints; the wall blocks', '1 bottle + 1 tube', 'both', 'glue on every rail and ledger joint, the doubler and the hardwood rail; a bead of adhesive on the back of each wall block'),
+ ('HW19', 'Cable clamps and adhesive-lined heat shrink', 'the gear and battery cables', 'as needed', 'stays', 'tied along the east panel and the tray rail; the battery cables keep a service loop'),
+]
+_C6_HW_TOTALS = [
+ ('#8 x 3 in', f'{_hw_blocks}', '0'), ('#10 x 2 in', f'{_hw_cleat_floor}', '0'), ('#8 x 1 1/4 in', f'{_hw_s8_114_stays}', f'{_hw_deck}'), ('#8 x 1 1/2 in', '0', f'{_hw_rl}'),
+ ('#8 x 2 1/2 in', '0', '8'), ('#8 x 2 in', '0', '4'), ('#8 x 5/8 in', '0', '40'), ('#10 x 3/4 in pan head with washer', '12', '0'),
+ ('dowel 3/8 x 1 in', '7', '0'), ('1/4-20 T-nut', '0', '2'), ('1/4-20 leveling foot', '0', '2'), ('3 1/2 in loose-pin hinge', '0', '5'), ('hairpin clip or set screw', '0', '5'),
+ ('1/4 in stainless pin, 3 in', '0', '4'), ('7 3/4 in threaded foot with pad', '0', '4'), ('ball catch or magnet', '0', '4'), ('turn button', '4', '0'),
+]
 _C6_JOINTS = [
  ('the back rail RB1 on the wall blocks GB10', 'rests on their tops; a dowel in each block top fits a hole in the rail'),
  ('the doubled beam RB2 on the ledgers GB9', 'rests on them'),
@@ -156,6 +194,9 @@ _C6_JOINTS = [
  ('the leaf RB11 on the deck', 'five loose-pin hinges RB12: pull the pins to take it off'),
  ('held down for driving', 'two turn buttons RB9 on the panels over the deck; nothing is screwed'),
 ]
+def _c6tot(b, c):
+    try: return str(int(b) + int(c))
+    except ValueError: return f'{b} and {c}'
 def _c6_rows(rows):
     return ''.join(f'<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td><td>{d}</td><td>{e}</td><td>{f}</td></tr>' for a, b, c, d, e, f in rows)
 def _c6_html():
@@ -164,6 +205,8 @@ def _c6_html():
      '<p>The part with the gear on it or under it is <b>permanent</b> (user, 2026-11-29): the two cabinet panels, the tray with the inverter, the bus bars, the DC-DC charger, the shore charger and the breaker, the battery on the floor and the three wall blocks. It stays in the van whatever happens to the couch. The <b>couch base</b> sits on top of it and is <b>removable</b>: the frame, the deck with the gear lid in it, the hanging leaf and its hinges, and the cushions. Nothing joins the two parts: the base only rests on the panel tops, the wall blocks and the ledgers (dowels stop it sliding), so it lifts straight up. With the base out, the whole gear base is open from above; with it in, the gear is reached through the lid in the deck. The drawing is made from the plan\'s own numbers: the base is lifted '+str(_C6_FRAME_DZ)+' in, the lid '+str(_C6_LID_DZ)+' in, and the hanging leaf is drawn see-through where it hangs (it comes off first); dashed lines show where each part goes back. The parts of the gear base are numbered GB1 to GB13 and the parts of the couch base RB1 to RB14 (new prefixes, so a bare number still means a distance); the detail drawings are C4 (the gear base) and C5 (the couch base), and C2 and C3 (the leaf).</p>\n'
      '<h4>The gear base: stays in the van (GB)</h4>\n<table>' + th + _c6_rows(_C6_PERM_ROWS) + '</table>\n'
      '<h4>The couch base: lifts out (RB)</h4>\n<table>' + th + _c6_rows(_C6_REM_ROWS) + '</table>\n'
+     '<h4>The hardware (HW)</h4>\n<p>Sizes are the plan\'s (the C4 and C5 steps and the leaf paragraph); counts are worked out from the part sizes, so they are about, and ten percent spare is sensible. Rows marked \'my suggestion\' are not in the plan: check them against the real parts.</p>\n<table><tr><th>Tag</th><th>Item and size</th><th>Where</th><th>Qty</th><th>Goes with</th><th>Notes</th></tr>' + ''.join(f'<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td><td>{d}</td><td>{e}</td><td>{f}</td></tr>' for a, b, c, d, e, f in _C6_HW_ROWS) + '</table>\n'
+     '<h4>What to buy: the hardware by size</h4>\n<table><tr><th>Size</th><th>Gear base (stays)</th><th>Couch base (lifts out)</th><th>Total</th></tr>' + ''.join(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{_c6tot(b, c)}</td></tr>' for a, b, c in _C6_HW_TOTALS) + '</table>\n'
      '<h4>How the two parts meet</h4>\n<table><tr><th>Joint</th><th>How</th></tr>' + ''.join(f'<tr><td>{a}</td><td>{b}</td></tr>' for a, b in _C6_JOINTS) + '</table>\n'
      '<p><b>Taking the couch base out:</b> turn the hold-downs aside, take the cushions off, pull the five hinge pins and lift the leaf off (about 33 lb), lift the lid out (about 10 lb), then two people lift the frame and deck (about 36 lb) straight up and out of the rear doors, one with a hand in the slot in the west part of the deck and the other in the lid opening. Setting it back is the same in reverse.</p>\n')
 
