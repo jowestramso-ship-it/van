@@ -171,11 +171,21 @@ function drawDriver(L, V) {
     o.push(box(P.bedX0, L.c0, rz0, du, { fill: COL.G, fo: .3, stroke: COL.G, sw: 1.2 }));
     m.posts.forEach(px => o.push(box(px, px + 1.5, 0, rz0, { fill: COL.G, fo: .35, stroke: COL.G, sw: 1.2 })));
     o.push(box(m.cleat.x0, m.cleat.x1, m.cleat.z0, m.cleat.z1, { fill: '#B5833C', fo: .9, stroke: '#5A3A00', sw: 1.2 }));
-    o.push(LBL(X(m.cleat.x0), Y(m.cleat.z0 - .6), 'Cleat on the closet panel', `3/4 x 1 in hardwood, ${fmt(m.cleat.y1)} in long (the couch's depth), glued and screwed to the closet's side panel (${m.cleatScrews} #8 x 1 1/4 in screws, about ${fmt(m.cleatPitch)} in apart) with its top at ${fmt(m.cleat.z1)} in up: the east end rail of the couch frame (and the ends of the back and front rails) rest on it; two dowels in its top, ${m.cleatDowels.map(fmt).join(' and ')} in out from the wall`, { size: 10, fill: '#5A3A00', dy: 15 }));
+    o.push(LBL(X(m.cleat.x0), Y(m.cleat.z0 - .6), 'Cleat on the closet panel', `3/4 x 1 in hardwood, ${fmt(m.cleat.y1)} in long (the couch's depth), glued and screwed to the closet's side panel (waterproof glue and ${m.cleatScrews} #8 x 1 in screws, about ${fmt(m.cleatPitch)} in apart, 1/4 in into the 1/2 in panel) with its top at ${fmt(m.cleat.z1)} in up: the east end rail of the couch frame (and the ends of the back and front rails) rest on it; two dowels in its top, ${m.cleatDowels.map(fmt).join(' and ')} in out from the wall`, { size: 10, fill: '#5A3A00', dy: 15 }));
     // the hinge strip (user, 2026-11-30): seen from the aisle it is the deck's front face, 3/4 x 1 1/2 hardwood, the whole length; the five hinge halves are on its underside
     o.push(box(m.hs.x0, m.hs.x1, m.hs.z0, m.hs.z1, { fill: '#C9A263', fo: .95, stroke: '#5A3A00', sw: 1.2 }));
     m.hinges.forEach(hx => o.push(box(hx - m.hingeL / 2, hx + m.hingeL / 2, du - .3, du, { fill: '#55595F', fo: 1, stroke: '#222', sw: .8 })));
     o.push(LBL(X(m.hs.x0 + 6), Y(m.hs.z1 + .4), 'Hinge strip (the deck\'s front rim)', `3/4 x ${fmt(m.hs.w)} in hardwood, ${fmt(m.hs.x1 - m.hs.x0)} in long, glued edge to edge to the plywood and flush with it, so the hinge line stays at the deck\'s underside and the leaf stays ${fmt(P.bedBack)} in; the leaf\'s five 3 1/2 in hinge halves (dark) are screwed up into its underside; the rails and posts stand ${fmt(m.hs.w)} in behind it; hinge 3 lies over nothing now (the box is at ${fmt(c.x0)} to ${fmt(c.x1)} in) (diagrams C3 and C5, 3D page Leaf 3D)`, { size: 10, fill: '#5A3A00' }));
+    if (m.bb) {      // the backboard (user, 2026-11-30: half moon): seen from the aisle along the wall it is its 3/4 in edge, from the deck up to the middle of the arc
+      const b = m.bb;
+      o.push(box(b.x0, b.x1, b.z0, b.z1, { fill: '#C9A263', fo: .9, stroke: '#5A3A00', sw: 1.2 }));
+      o.push(LBL(X(b.x1 + .3), Y(b.z1 + .4), 'Backboard (half moon)', `a half disc of 3/4 in plywood standing on the deck at the rear end of the couch (${fmt(b.x0)} to ${fmt(b.x1)} in along, over the west end rail), as wide as the deck (${fmt(b.y1 - b.y0)} in, wall to front edge), so ${fmt(b.r)} in high at the middle (${fmt(b.z1)} in up, ${fmt(b.z1 - (P.platform + P.mattress))} in over the seat cushion): the pillow cannot fall between the couch and the rear doors. Glued to the deck and held by two steel mending plates on its rear face (the door side); its size and fixing are my suggestion, the handholds you will cut under it are not drawn`, { size: 10, fill: '#5A3A00', w: 700 }));
+    }
+    if (m.straps) {      // the two hold-down straps (user, 2026-11-30: 'show me'; mine): seen from the aisle they run down the outside of the hanging leaf from the deck's front edge to the floor rings
+      const st = m.straps;
+      st.x.forEach(sx => { o.push(box(sx - st.w / 2, sx + st.w / 2, st.pts[3][1], st.pts[1][1], { fill: '#2F6B4F', fo: .9, stroke: '#173D2B', sw: 1 })); o.push(box(sx - .6, sx + .6, 0, .5, { fill: '#173D2B', fo: 1 })); });
+      o.push(LBL(X(st.x[0] + 1.2), Y(9), 'Hold-down straps (RB9)', `two cam-buckle straps ${fmt(st.w)} in wide at ${st.x.map(fmt).join(' and ')} in along (between the hinges, clear of the leg slots, the vent and the lid): each runs from a low-profile pad eye on the wall (${fmt(st.eyeZ)} up, screwed through the plank into furring rail S3) across the deck under the seat cushion, over the deck's front edge and down the outside of the hanging leaf to a flush floor ring ${fmt(st.ringY)} in out from the wall. They are the first thing undone when the couch comes out (my suggestion: user 2026-11-30, 'show me')`, { size: 10, fill: '#2F6B4F', w: 700 }));
+    }
     o.push(LBL(X((P.bedX0 + c.x0 - c.leftClear) / 2), Y(rz0 + 1.8), 'Couch frame (the removable base)', `it stands on its own: a ladder of 3/4 x 3 1/2 in rails (a back rail and a front rail ${fmt(P.bedLen)} long, an end rail at each end and two cross rails), on ${m.posts.length} front posts (${m.posts.map(fmt).join(' and ')} in along) with screw-out feet, the wall blocks at the back and the cleat at the east end, and lifts out (diagram C6); the front rail stands ${fmt(m.hs.w)} in back from the front edge (behind the hinge strip); the deck is part of the frame, which lifts out with it`, { size: 11, fill: COL.G }));
     o.push(GE());
   }
@@ -777,6 +787,21 @@ function drawBedEnd(L, V) {
     o.push(T(xx((P.bedD + LW) / 2), yy(deck + P.mattress + 4) - 6, `bed ${fmt(P.bedD)} + ${fmt(LW)} = ${fmt(P.bedD + LW)} wide, top at ${fmt(deck + P.mattress)}`, { size: 11.5, fill: '#A32D2D', w: 500, op: bs.flat }));
   } else if (bs.ang < .05) o.push(T(xx(P.bedD / 2), yy(deck + P.mattress / 2) + 4, `seat cushion, top at ${fmt(bt)}`, { size: 11, fill: COL.P }));
   o.push(GE());
+  if (L.cmod && L.cmod.straps) {      // a hold-down strap in section: pad eye on the wall, across the deck under the cushion, over the strip's corner, down the leaf, floor ring
+    const st = L.cmod.straps, pp = st.pts.map(p => [xx(p[0]), yy(p[1])]);
+    o.push(GB('straps', 'Hold-down strap'));
+    for (let i = 0; i < 3; i++) o.push(Ln(pp[i][0], pp[i][1], pp[i + 1][0], pp[i + 1][1], { stroke: '#2F6B4F', sw: 4, so: bs.ang < .2 ? 1 : .25, cap: 'round' }));
+    o.push(`<circle cx="${f1(pp[0][0])}" cy="${f1(pp[0][1])}" r="4" fill="#173D2B" opacity="${bs.ang < .2 ? 1 : .25}"/><circle cx="${f1(pp[3][0])}" cy="${f1(pp[3][1])}" r="4" fill="#173D2B" opacity="${bs.ang < .2 ? 1 : .25}"/>`);
+    o.push(T(xx(st.ringY + 1.2), yy(8), 'hold-down strap (taken off to make the bed)', { anchor: 'start', size: 10, fill: '#2F6B4F', halo: false, op: bs.ang < .2 ? 1 : 0 }));
+    o.push(GE());
+  }
+  if (L.cmod && L.cmod.bb) {      // the backboard at the rear end of the couch, between the viewer and the cut (see-through, dashed)
+    const bb = L.cmod.bb, pts = []; for (let i = 0; i <= 24; i++) { const a = Math.PI * i / 24; pts.push([xx(bb.cy + bb.r * Math.cos(a)), yy(bb.z0 + bb.r * Math.sin(a))]); }
+    o.push(GB('bb', 'Backboard (half moon)'));
+    o.push(Poly(pts, { fill: '#C9A263', fo: .3, stroke: '#5A3A00', sw: 1.4, dash: '5 3' }));
+    o.push(T(xx(bb.cy), yy(bb.z1) - 6, `backboard at the rear end (half moon, ${fmt(bb.z1)} up)`, { size: 10, fill: '#5A3A00', halo: false }));
+    o.push(GE());
+  }
   o.push(MV('bed', '', HITR(xx(0), yy(bt + LW), S * (P.bedD + LW), S * (bt + LW))));
   return { w: xx(yMax) + 60, h: FL + 70, body: o.join('') };
 }

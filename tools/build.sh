@@ -13,6 +13,10 @@
 #   site/             = the copy for posting (make-site.py), with the build guide in site/build/ (tools/buildguide.py: one page per part of the build, in order, from sides.html, install.html, window.html, the plan table (tools/plan_rows.json), tools/build_steps.json and furring-cut-list.md)
 set -e
 cd "$(dirname "$0")"
+# stop at once if a script that makes a page has a syntax error (a statement swallowed by a // comment once broke the 3D page without any message)
+for f in interior_scene.js interior.js leaf3d.js tray3d.js valve3d.js wallmap.js electric.js elhub.js elwires.js elcards.js wirecheat.js buildsteps.js; do
+  if [ -f "$f" ] && ! node --check "$f" 2>/dev/null; then echo "syntax error in $f"; node --check "$f"; exit 1; fi
+done
 cat ia_head.html zoom.js ia_core.js ia_elev.js ia_plan.js ia_ui.js > ../interactive.html
 node buildsteps.js 2>/dev/null || echo 'build_steps.json not rebuilt (node + playwright needed)'
 python3 gen2.py

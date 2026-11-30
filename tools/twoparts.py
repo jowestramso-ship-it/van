@@ -23,6 +23,14 @@ def _c6txt(x, y, s, sz=11, col='#2C2C2A', anchor='middle', w=400):
 def _c6tag(x, y, t, col):
     return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="11" fill="#fff" stroke="{col}" stroke-width="1.6"/>' + f'<text x="{x:.1f}" y="{y + 3.5:.1f}" text-anchor="middle" style="font-size:9.5px;font-weight:700;fill:#2C2C2A">{t}</text>'
 
+def _c6disc(x0, x1, cy, r, z0, fill, dz=0):
+    # the half-moon backboard: a half disc standing in the plane x = const (flat edge down on z0), 3/4 in thick; seen from the right (x1) side, with the arc's top strip
+    P = _c6p; n = 28; z0 += dz
+    arc = lambda x: [P(x, cy + r * _m6.cos(_m6.pi * i / n), z0 + r * _m6.sin(_m6.pi * i / n)) for i in range(n + 1)]
+    a0, a1 = arc(x0), arc(x1)
+    poly = lambda pts, col: '<polygon points="' + ' '.join(f'{a:.1f},{b:.1f}' for a, b in pts) + f'" fill="{col}" stroke="#2C2C2A" stroke-width="0.9" stroke-linejoin="round"/>'
+    out = ''.join(poly([a0[i], a1[i], a1[i + 1], a0[i + 1]], _c6shade(fill, 1.25)) for i in range(n))
+    return out + poly(a1, fill)
 _C6_PERM = '#B98A57'; _C6_REM = '#7FA6D6'; _C6_GEAR = '#E9A04B'; _C6_BLK = '#6B3C14'; _C6_BAT = '#4A6A8A'
 _G = lambda k: BOARD[k]
 _C6_FIRST = {'GB13'}          # drawn before the gear box's sides (it stands between them)
@@ -64,6 +72,15 @@ _c6_parts = [
  ('', 'rem', FSLOT_X0, FSLOT_X1, FSLOT_Y0, FSLOT_Y1, DECK_T, DECK_T + .06, '#2B2D31', _C6_LID_DZ, 0, None),      # the finger slot in the lid (drawn as a dark mark on its top)
  ('RB11', 'ghost', LEAF_X0, LEAF_X0 + LEAF_W, CB_Y1, CB_Y1 + .75, .25, DECK_U, '#6F96C8', 0, 0, (-18, 8)),
  ('RB18', 'rem', VENT_X0, VENT_X1, CB_Y1 + .12, CB_Y1 + .5, VENT_Z0, VENT_Z1, '#2B2D31', 0, 0, (20, 30)),
+ ('RB19', 'disc', BB_X0, BB_X1, BB_Y0, BB_Y1, BB_Z0, BB_Z1, '#8DB1DC', _C6_DECK_DZ, 0, (-26, -26)),      # the half-moon backboard, glued to the deck at its rear end
+ ('GB19', 'perm', STRAP_X[0] - .5, STRAP_X[0] + .5, STRAP_RING_Y - .5, STRAP_RING_Y + .5, 0, .5, '#2F6B4F', 0, 0, (30, 16)),       # the two floor rings (stay in the van)
+ ('GB19', 'perm', STRAP_X[1] - .5, STRAP_X[1] + .5, STRAP_RING_Y - .5, STRAP_RING_Y + .5, 0, .5, '#2F6B4F', 0, 0, None),
+ ('GB20', 'perm', STRAP_X[0] - .5, STRAP_X[0] + .5, 0, 1, STRAP_EYE_Z - .5, STRAP_EYE_Z + .3, '#2F6B4F', 0, 0, (-26, -18)),        # the two wall pad eyes on S3 (stay in the van)
+ ('GB20', 'perm', STRAP_X[1] - .5, STRAP_X[1] + .5, 0, 1, STRAP_EYE_Z - .5, STRAP_EYE_Z + .3, '#2F6B4F', 0, 0, None),
+ ('RB9', 'rem', STRAP_X[0] - STRAP_W / 2, STRAP_X[0] + STRAP_W / 2, 1, CB_Y1, DECK_T, DECK_T + .12, '#2F6B4F', _C6_DECK_DZ, 0, (-34, 30)),      # the two hold-down straps, unhooked: they ride up with the deck
+ ('RB9', 'rem', STRAP_X[1] - STRAP_W / 2, STRAP_X[1] + STRAP_W / 2, 1, CB_Y1, DECK_T, DECK_T + .12, '#2F6B4F', _C6_DECK_DZ, 0, None),
+ ('RB9', 'rem', STRAP_X[0] - STRAP_W / 2, STRAP_X[0] + STRAP_W / 2, CB_Y1 + .75, CB_Y1 + .87, .4, DECK_U, '#2F6B4F', _C6_DECK_DZ, 0, None),
+ ('RB9', 'rem', STRAP_X[1] - STRAP_W / 2, STRAP_X[1] + STRAP_W / 2, CB_Y1 + .75, CB_Y1 + .87, .4, DECK_U, '#2F6B4F', _C6_DECK_DZ, 0, None),
 ]
 for _k, (_lx0, _lx1, _ly0, _ly1) in enumerate(LEDGES):      # the four lid ledges, flat under the deck round the opening (they go with the deck)
     _c6_parts.append(('RB17', 'rem', _lx0, _lx1, _ly0, _ly1, DECK_U - LEDGE_T, DECK_U, '#9A6B3A', _C6_DECK_DZ, 0, (40, 40) if _k == 0 else None))
@@ -98,20 +115,21 @@ def _c6_svg():
     order = sorted(range(len(_c6_parts)), key=lambda i: (0 if _c6_parts[i][0] in _C6_FIRST else 1, (_c6_parts[i][4] + _c6_parts[i][5]) / 2 + (_c6_parts[i][10] if _c6_parts[i][10] else 0), _c6_parts[i][6] + _c6_parts[i][9], _c6_parts[i][2]))
     for i in order:
         t, g, x0, x1, y0, y1, z0, z1, fill, dz, dy, lab = _c6_parts[i]
-        if g != 'ghost': o.append(_c6box(x0, x1, y0, y1, z0, z1, fill, dz, dy))
+        if g == 'disc': o.append(_c6disc(x0, x1, BB_CY, BB_R, z0, fill, dz))
+        elif g != 'ghost': o.append(_c6box(x0, x1, y0, y1, z0, z1, fill, dz, dy))
     for i in order:       # the leaf: drawn where it hangs, see-through, so it does not hide the box (it is the first thing to come off)
         t, g, x0, x1, y0, y1, z0, z1, fill, dz, dy, lab = _c6_parts[i]
         if g == 'ghost': o.append(_c6box(x0, x1, y0, y1, z0, z1, fill, dz, dy, True))
     # the tags
     for t, g, x0, x1, y0, y1, z0, z1, fill, dz, dy, lab in _c6_parts:
         if lab is None: continue
-        ax, ay = _c6p(x0, y1 + dy, z1 + dz); tx, ty = ax + lab[0], ay + lab[1]
-        col = '#2F5E9F' if g in ('rem', 'ghost') else '#7A4A1E'
+        ax, ay = _c6p(x1, BB_CY, z1 + dz) if g == 'disc' else _c6p(x0, y1 + dy, z1 + dz); tx, ty = ax + lab[0], ay + lab[1]
+        col = '#2F5E9F' if g in ('rem', 'ghost', 'disc') else '#7A4A1E'
         o.append(f'<line x1="{ax:.1f}" y1="{ay:.1f}" x2="{tx:.1f}" y2="{ty:.1f}" stroke="{col}" stroke-width="1"/><circle cx="{ax:.1f}" cy="{ay:.1f}" r="2.2" fill="{col}"/>')
         o.append(_c6tag(tx, ty, t, col))
     # the group captions
-    o.append(_c6txt(300, 40, 'THE COUCH BASE: lifts straight up and out (nothing screwed)', 14, '#2F5E9F', 'middle', 700))
-    o.append(_c6txt(300, 58, 'the frame, the deck with its gear lid, the hanging leaf (dashed: it comes off first) and the hinges', 11, '#2F5E9F', 'middle', 400))
+    o.append(_c6txt(640, 40, 'THE COUCH BASE: lifts straight up and out (nothing screwed)', 14, '#2F5E9F', 'middle', 700))
+    o.append(_c6txt(640, 58, 'the frame, the deck with its backboard and gear lid, the hold-down straps, the hanging leaf (dashed: it comes off first) and the hinges', 11, '#2F5E9F', 'middle', 400))
     o.append(_c6txt(520, 750, 'THE GEAR BASE: stays in the van (the gear box and the gear on it, the battery under it, the wall blocks, the cleat on the closet)', 14, '#7A4A1E', 'middle', 700))
     o.append(_c6txt(520, 768, 'when the couch base is out, the gear and the battery are open from above', 11, '#7A4A1E', 'middle', 400))
     o.append('</svg>')
@@ -126,8 +144,10 @@ _C6_PERM_ROWS = [
  ('GB14', 'Gear box top plate', '3/4 in plywood', f'{fr8(BOX_X1 - BOX_X0)} x {fr8(BOX_D)}', '1', f'{fr8(BOX_X0)} to {fr8(BOX_X1)} in along the wall, {fr8(BOX_ZB)} to {fr8(BOX_ZT)} in up; the board sits on it'),
  ('GB15', 'Gear box sides', '3/4 in plywood', f'{fr8(BOX_D)} x {fr8(BOX_ZB)}, with a {fr8(SIDE_NOTCH[0])} x {fr8(SIDE_NOTCH[1])} notch', '2', 'one under each end of the plate; the notch clears the wheel well; the east one stands against the closet\'s outside wall'),
  ('GB16', 'Corner strips', '3/4 x 3/4 in hardwood', f'{fr8(BOX_D)} long', '2', 'in the two inside corners where the sides meet the plate; not shown in the drawing; my suggestion'),
- ('GB17', 'Floor cleat', '3/4 x 1 1/2 in hardwood', f'{fr8(BOX_D)} long', '1', f'against the outside of the west side ({fr8(BOX_X0 - 1.5)} to {fr8(BOX_X0)} in), screwed to the side and to the floor; my suggestion'),
- ('GB18', 'Cleat on the closet panel', '3/4 x 1 in hardwood', f'{fr8(CLEAT_Y1)} long', '1', f'on the closet\'s west face, its top {fr8(CLEAT_Z1)} in up; the east end of the couch base rests on it (two dowels in its top); glued and screwed to the closet\'s side panel with {CLEAT_SCREWS} #8 x 1 1/4 in screws every {CLEAT_SCREW_PITCH} in (HW3), 1/2 in into the panel (assumed 3/4 in plywood: not measured), stopping short of the third drawer\'s slides inside'),
+ ('GB17', 'Floor cleat', '3/4 x 1 1/2 in hardwood', f'{fr8(BOX_D)} long', '1', f'against the outside of the west side ({fr8(BOX_X0 - 1.5)} to {fr8(BOX_X0)} in), screwed to the side and down into the floor\'s ribs (user, 2026-11-30: "screwed to ribs"; find the ribs first)'),
+ ('GB18', 'Cleat on the closet panel', '3/4 x 1 in hardwood', f'{fr8(CLEAT_Y1)} long', '1', f'on the closet\'s west face, its top {fr8(CLEAT_Z1)} in up; the east end of the couch base rests on it (two dowels in its top); glued (waterproof) and screwed to the closet\'s side panel with {CLEAT_SCREWS} #8 x 1 in screws every {CLEAT_SCREW_PITCH} in (HW25), 1/4 in into the panel, which is 1/2 in plywood (user, 2026-11-30), stopping short of the third drawer\'s slides inside; the glue line ({CLEAT_GLUE_SQIN:g} sq in) carries the load, the screws clamp it'),
+ ('GB19', 'Floor rings for the hold-down straps', 'flush-mount recessed tie-down ring, 3/8 in, with a backing plate (my suggestion)', '', '2', f'in the floor {fr8(STRAP_RING_Y)} in out from the wall at {STRAP_X[0]:g} and {STRAP_X[1]:g} in along, just in front of the hanging leaf; bolted through the floor and the steel with a backing plate under it (HW26)'),
+ ('GB20', 'Wall pad eyes for the hold-down straps', 'low-profile pad eye or D-ring, 3/8 in (my suggestion)', '', '2', f'on the driver wall {fr8(STRAP_EYE_Z)} in up at {STRAP_X[0]:g} and {STRAP_X[1]:g} in along, screwed through the plank into furring rail S3 (19 1/2 to 23 up) with two #10 x 2 in screws each (HW27); the seat cushion\'s back edge covers them'),
 ]
 _C6_REM_ROWS = [
  ('RB1', 'Back rail', '3/4 x 3 1/2 in hardwood or plywood', f'{fr8(COUCH_LEN)} long', '1', f'full length, {fr8(BR_Z0)} to {fr8(DECK_U)} in up, on the wall blocks'),
@@ -138,7 +158,7 @@ _C6_REM_ROWS = [
  ('RB6', 'retired', 'the 3/4 x 1 rail across the old cabinet', '', '', 'the number is not reused'),
  ('RB7', 'Deck', '3/4 in plywood', f'{COUCH_LEN} x {fr8(HS_Y0)}', '4 pieces', f'around the {fr16(LID_X1 - LID_X0)} x {fr16(LID_Y1 - LID_Y0)} opening for the lid, with the hinge strip RB15 in front; glued and screwed to the rails'),
  ('RB8', 'Gear lid', '3/4 in plywood', f'{fr16(LID_X1 - LID_X0)} x {fr16(LID_Y1 - LID_Y0)}', '1', 'just sits on the four ledges RB17 in its opening, with a finger slot through it (1 1/2 x 5 in, its front edge 1 5/8 in behind the lid\'s front edge); about 10 lb'),
- ('RB9', 'Hold-downs', 'cam-buckle straps over the deck to floor eye bolts (my suggestion)', '', '2', 'the frame only sits, so two straps hold it while driving; not decided (they were turn buttons on the old cabinet\'s panels)'),
+ ('RB9', 'Hold-down straps', 'cam-buckle strap 1 in wide with a hook at each end', f'about {_m6.ceil(STRAP_LEN + 18)} in long', '2', f'user, 2026-11-30: "show me". The frame only sits, so two straps hold it while driving: each hooks to a wall pad eye GB20 ({fr8(STRAP_EYE_Z)} up), runs across the deck under the seat cushion, over the deck\'s front edge and down the outside of the hanging leaf to a floor ring GB19; at {STRAP_X[0]:g} and {STRAP_X[1]:g} in along, between the hinges and clear of the leg slots, the vent and the lid. Undo them first when the couch comes out (they cannot stay on while the leaf comes off). My suggestion: places, sizes and hardware'),
  ('RB10', 'Cushions', 'foam, 5 in', 'seat 26 x 69; back 20 x 69', '2 (+ 2 pillows)', 'the seat cushion sits on the deck, the back cushion leans 12 degrees into the nook'),
  ('RB11', 'Leaf (hanging)', '3/4 in birch plywood', '20 x 68 3/4', '1', 'about 24 lb; hangs from the hinges under the hinge strip, stops 1/4 in off the floor; 4 leg slots'),
  ('RB12', 'Hinges', '3 1/2 in loose-pin butts, stainless', '', '5', 'one half screwed up into the underside of the hinge strip RB15, the other to the leaf; pull the pins and the leaf lifts off'),
@@ -148,14 +168,16 @@ _C6_REM_ROWS = [
  ('RB16', 'retired', 'the two tie blocks under the strip over the old lid opening', '', '', 'the number is not reused: the front rail now runs the whole length behind the strip'),
  ('RB17', 'Lid ledges', '3/4 x 1 1/2 in hardwood, flat', f'two {fr8(LID_X1 - LID_X0 + 2 * LEDGE_T)} long, two {fr8(LID_Y1 - LID_Y0 - 2 * LEDGE_T)} long', '4', f'glued and screwed flat under the deck, centered on the lid opening\'s edges (3/4 in under the plywood, 3/4 in into the opening): the loose lid RB8 rests on them (my addition, 2026-11-30)'),
  ('RB18', 'Vent grille (in the leaf)', 'louvered register, 4 x 14 in opening, steel or aluminum', '4 x 14 opening (about 5 x 15 flange)', '1', f'in a {fr16(VENT_W)} x {fr16(VENT_H)} in opening in the leaf RB11, {fr16(VENT_X0)} to {fr16(VENT_X1)} in along and {fr16(VENT_Z0)} to {fr16(VENT_Z1)} up while it hangs ({fr8(VENT_DROP)} in under the hinge line), fitted from the inside face of the leaf (user, 2026-11-30: "The vent in the leaf"; the size and the place are mine)'),
+ ('RB19', 'Backboard (half moon)', '3/4 in plywood, a half disc', f'{fr8(BB_Y1 - BB_Y0)} wide x {fr8(BB_R)} high', '1', f'user, 2026-11-30: "the backboard is half moon and prevents a pillow from falling between the couch and back door". Stands on the deck at its rear end ({fr8(BB_X0)} to {fr8(BB_X1)} in along, over the west end rail), as wide as the deck, flat edge down, so its top is {fr8(BB_Z1)} in up ({fr8(BB_ABOVE)} in over the seat cushion); glued to the deck and held by two steel mending plates HW24 on its rear face. Size, place and fixing are my suggestion; the cushions end against its face, so they are 3/4 in shorter; the handholds you will cut under it are not drawn'),
 ]
 # ---- the hardware (user, 2026-11-29: 'add the hardware sizes'): the sizes come from the plan's own text (the C4 and C5 steps and the leaf paragraph); the counts are worked out from the part sizes above (about, buy 10 percent spare); the sizes marked 'my suggestion' are not in the plan
 _c6c = lambda n: _m6.ceil(n)
 _hw_strips = _c6c(BOX_D / 4) * 2                  # the two corner strips, a screw every 4 in
 _hw_cleatbox = _c6c(BOX_D / 6)                    # the floor cleat to the west side, every 6 in
 _hw_cleat_closet = CLEAT_SCREWS                   # the cleat on the closet panel, every 3 in (shelfdata.py)
-_hw_east = 3                                      # the box's east side to the closet's panel from inside the box: #8 x 1 1/4 (a 1 5/8 screw would come out inside the closet)
-_hw_s8_114_stays = _hw_strips + _hw_cleatbox + _hw_cleat_closet + _hw_east
+_hw_east = 3                                      # the box's east side to the closet's 1/2 in panel from inside the box: #8 x 1 in (3/4 in side + 1 in = 1/4 in into the panel; anything longer would come out inside the closet)
+_hw_s8_114_stays = _hw_strips + _hw_cleatbox
+_hw_s8_1 = _hw_cleat_closet + _hw_east                  # #8 x 1 in into the closet's 1/2 in panel: the cleat's nine and the box's east side's three
 _hw_box = _c6c(BOX_D / 4) * 2                     # plate down into the two sides every 4 in (#8 x 1 5/8, into the 3/4 in side's top edge)
 _hw_floor = 5                                     # the box's floor cleat into the subfloor
 _hw_blocks = 4 * 3
@@ -164,8 +186,8 @@ _hw_deck = _c6c(COUCH_LEN / 8) * 2 + _c6c((FR_Y - 1.5) / 8) * 4 + _c6c(2 * ((LID
 _hw_rails = 4 * 2 * 2                             # two #8 x 2 1/2 in at each end of the four short rails
 _C6_HW_ROWS = [
  ('HW1', 'Wood screw #8 x 3 in', 'wall blocks into the furring rails', f'{_hw_blocks}', 'stays', 'my estimate, 4 a block (two into S1 and two into S2) through the block and the planks, in pilot holes; 8 if the middle block is left out'),
- ('HW2', 'Wood screw #10 x 2 in', 'the box\'s floor cleat into the subfloor', f'{_hw_floor}', 'stays', 'my estimate, about 5; bolts into the van\'s floor anchors or crossmembers are stronger where you can find them'),
- ('HW3', 'Wood screw #8 x 1 1/4 in', 'gear base joints', f'{_hw_s8_114_stays}', 'stays', f'the two corner strips {_hw_strips} (every 4 in), the floor cleat to the west side {_hw_cleatbox} (every 6 in) the cleat on the closet panel {_hw_cleat_closet} (every {CLEAT_SCREW_PITCH} in, 1/2 in into the closet\'s side panel, assumed 3/4 in plywood, countersunk, with waterproof glue) and the three through the box\'s east side into the same panel {_hw_east} (3/4 in side + 1 1/4 in screw = 1/2 in into the panel; a 1 5/8 in screw would come out inside the closet)'),
+ ('HW2', 'Wood screw #10 x 2 in', 'the box\'s floor cleat down into the floor\'s ribs', f'{_hw_floor}', 'stays', 'user, 2026-11-30: "screwed to ribs"; about 5, my estimate: find the ribs first (a stud finder or a test hole); if they are bare steel use self-tapping or self-drilling screws of the same size through the floor, with a little sealant in each hole'),
+ ('HW3', 'Wood screw #8 x 1 1/4 in', 'gear base joints', f'{_hw_s8_114_stays}', 'stays', f'the two corner strips {_hw_strips} (every 4 in) and the floor cleat to the west side {_hw_cleatbox} (every 6 in); the screws into the closet\'s panel are #8 x 1 in (HW25)'),
  ('HW4', 'Wood screw #8 x 1 1/4 in', 'deck to the rails, and the lid ledges to the deck', f'{_hw_deck}', 'lifts out', 'every 8 in down into the back and front rails and the four short rails, and every 6 in up through the four lid ledges RB17 into the deck'),
  ('HW5', 'retired', 'the screws of the old 3/4 x 1 rail under the deck', '', '', 'the number is not reused'),
  ('HW6', 'Wood screw #8 x 2 1/2 in', 'end and cross rail joints', f'{_hw_rails}', 'lifts out', 'two at each end of each of the four short rails RB4 (or pocket screws), with glue'),
@@ -183,16 +205,20 @@ _C6_HW_ROWS = [
  ('HW18', 'Wood glue (waterproof) and construction adhesive', 'glued joints; the wall blocks', '1 bottle + 1 tube', 'both', 'glue on every rail joint, the corner strips and the hinge strip; a bead of adhesive on the back of each wall block'),
  ('HW19', 'Cable clamps and adhesive-lined heat shrink', 'the gear and battery cables', 'as needed', 'stays', 'tied along the plate and the sides; the battery cables keep a service loop'),
  ('HW20', 'Biscuit #20 (my suggestion)', 'the joint of the hinge strip to the deck plywood', f'{_hw_bisc}', 'lifts out', f'every 6 in along the {COUCH_LEN} in strip (it meets plywood the whole way; the front piece of the deck is in front of the lid opening); with waterproof glue; dowels 3/8 x 1 1/2 in do the same job'),
- ('HW21', 'Cam-buckle strap 1 in x about 8 ft and floor eye bolt 3/8 in with a backing plate (my suggestion)', 'the hold-down', '2 + 2', 'both', 'a strap over the deck to an eye bolt in the floor in front of the couch, at each end; not decided'),
+ ('HW21', 'Cam-buckle strap 1 in x about 6 ft, with a hook at each end (my suggestion)', 'the two hold-down straps RB9', '2', 'lifts out', f'about {_m6.ceil(STRAP_LEN)} in between the hooks (wall pad eye to floor ring, over the deck and down the leaf), so a 6 ft strap leaves the buckle and a tail; they unhook from GB20 and GB19 first when the couch comes out'),
  ('HW22', 'Wood screw #8 x 1 5/8 in', 'the gear box', f'{_hw_box}', 'stays', f'down through the 3/4 in plate into the top edge of each side every 4 in ({_c6c(BOX_D / 4) * 2}); the three that fix the east side to the closet\'s panel are #8 x 1 1/4 (HW3)'),
  ('HW23', 'Pan head screw #6 x 5/8 in (my suggestion)', 'the vent grille in the leaf', '4', 'lifts out', 'through the grille\'s flange holes into the inside face of the leaf (3/4 in plywood), in pilot holes; the flange is on the inside face, so no screw shows from the aisle'),
+ ('HW24', 'Flat steel mending plate 1 1/2 x 6 in, zinc, with eight #8 x 5/8 in screws (my suggestion)', 'the backboard RB19', '2', 'lifts out', f'on its rear (door side) face at {BB_PLATE_Y[0]:g} and {BB_PLATE_Y[1]:g} in out from the wall, each straddling the joint with the west end rail: 4 screws, two into the plywood above the deck (22 1/4 and 23 1/4 up) and two into the rail\'s face below (18 3/4 and 19 3/4 up); the screws are counted with the #8 x 5/8 in of HW12'),
+ ('HW25', 'Wood screw #8 x 1 in', 'the cleat on the closet\'s panel, and the box\'s east side to it', f'{_hw_s8_1}', 'stays', f'{_hw_cleat_closet} through the cleat every {CLEAT_SCREW_PITCH} in and {_hw_east} through the box\'s east side (user, 2026-11-30: the closet\'s side panel is 1/2 in plywood): 3/4 in wood + 1 in screw = 1/4 in into the panel, stopping 1/4 in short of its inside face; countersunk, in pilot holes; the glue (HW18) carries the load'),
+ ('HW26', 'Flush-mount recessed tie-down ring 3/8 in, with a backing plate and two 1/4 in bolts (my suggestion)', 'the two floor rings GB19', '2', 'stays', 'bolted through the floor and the steel with the backing plate under it; the ring folds flat so nothing stands up in the aisle'),
+ ('HW27', 'Low-profile pad eye 3/8 in, or a D-ring with a base, and two #10 x 2 in screws each (my suggestion)', 'the two wall pad eyes GB20', '2 + 4', 'stays', 'screwed through the plank into furring rail S3 (19 1/2 to 23 up), the heads of the screws in the rail\'s middle; the strap\'s hook closes on it'),
 ]
 _C6_HW_TOTALS = [
- ('#8 x 3 in', f'{_hw_blocks}', '0'), ('#10 x 2 in', f'{_hw_floor}', '0'), ('#8 x 1 1/4 in', f'{_hw_s8_114_stays}', f'{_hw_deck}'), ('#8 x 1 5/8 in', f'{_hw_box}', '0'),
- ('#8 x 2 1/2 in', '0', f'{_hw_rails}'), ('#8 x 1 1/4 in pocket-hole, fine thread', '0', '4'), ('#8 x 5/8 in', '0', '40'), ('#10 x 3/4 in pan head with washer', '12', '0'),
+ ('#8 x 3 in', f'{_hw_blocks}', '0'), ('#10 x 2 in', f'{_hw_floor}', '0'), ('#8 x 1 1/4 in', f'{_hw_s8_114_stays}', f'{_hw_deck}'), ('#8 x 1 in', f'{_hw_s8_1}', '0'), ('#8 x 1 5/8 in', f'{_hw_box}', '0'),
+ ('#8 x 2 1/2 in', '0', f'{_hw_rails}'), ('#8 x 1 1/4 in pocket-hole, fine thread', '0', '4'), ('#8 x 5/8 in', '0', '48'), ('#10 x 3/4 in pan head with washer', '12', '0'),
  ('dowel 3/8 x 1 in', '5', '0'), ('1/4-20 T-nut', '0', '2'), ('1/4-20 leveling foot', '0', '2'), ('3 1/2 in loose-pin hinge', '0', '5'), ('hairpin clip or set screw', '0', '5'),
  ('1/4 in stainless pin, 3 in', '0', '4'), ('7 3/4 in threaded foot with pad', '0', '4'), ('ball catch or magnet', '0', '4'), ('turn button', '0', '2'), ('#6 x 5/8 in pan head', '0', '4'), ('4 x 14 in louvered grille (RB18)', '0', '1'), ('#20 biscuit', '0', f'{_hw_bisc}'),
- ('cam-buckle strap 1 in x 8 ft', '0', '2'), ('floor eye bolt 3/8 in with backing plate', '2', '0'),
+ ('cam-buckle strap 1 in x 6 ft with hooks', '0', '2'), ('recessed floor ring 3/8 in with backing plate', '2', '0'), ('wall pad eye 3/8 in (and 4 #10 x 2 in)', '2', '0'), ('mending plate 1 1/2 x 6 in', '0', '2'),
 ]
 _C6_JOINTS = [
  ('the back rail RB1 on the wall blocks GB10', 'rests on their tops; a dowel in each block top fits a hole in the rail'),
@@ -202,7 +228,8 @@ _C6_JOINTS = [
  ('the couch base and the gear box GB14 to GB17', 'they do not touch: the deck is 3 1/4 in over the tallest unit'),
  ('the lid RB8 in the deck', 'sits in its opening, 1/8 in clear all round, on the four ledges RB17 under the deck'),
  ('the leaf RB11 on the deck', 'five loose-pin hinges RB12: pull the pins to take it off'),
- ('held down for driving', 'two straps RB9 over the deck to floor eye bolts; nothing is screwed'),
+ ('held down for driving', 'two cam-buckle straps RB9: wall pad eye GB20, across the deck, down the leaf, floor ring GB19; nothing is screwed to the base'),
+ ('the backboard RB19 on the deck', 'glued to the deck over the west end rail and held by two mending plates HW24 on its rear face: it is part of the one piece that lifts out'),
 ]
 def _c6tot(b, c):
     try: return str(int(b) + int(c))
@@ -218,7 +245,7 @@ def _c6_html():
      '<h4>The hardware (HW)</h4>\n<p>Sizes are the plan\'s (the C4 and C5 steps and the leaf paragraph); counts are worked out from the part sizes, so they are about, and ten percent spare is sensible. Rows marked \'my suggestion\' are not in the plan: check them against the real parts.</p>\n<table><tr><th>Tag</th><th>Item and size</th><th>Where</th><th>Qty</th><th>Goes with</th><th>Notes</th></tr>' + ''.join(f'<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td><td>{d}</td><td>{e}</td><td>{f}</td></tr>' for a, b, c, d, e, f in _C6_HW_ROWS) + '</table>\n'
      '<h4>What to buy: the hardware by size</h4>\n<table><tr><th>Size</th><th>Gear base (stays)</th><th>Couch base (lifts out)</th><th>Total</th></tr>' + ''.join(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{_c6tot(b, c)}</td></tr>' for a, b, c in _C6_HW_TOTALS) + '</table>\n'
      '<h4>How the two parts meet</h4>\n<table><tr><th>Joint</th><th>How</th></tr>' + ''.join(f'<tr><td>{a}</td><td>{b}</td></tr>' for a, b in _C6_JOINTS) + '</table>\n'
-     '<p><b>Taking the couch base out:</b> unhook the hold-down straps, take the cushions off, pull the five hinge pins and lift the leaf off (about 33 lb), lift the lid out (about 10 lb), then two people lift the frame and deck (about 40 lb) straight up and out of the rear doors, one with a hand in the handhold under your rear backboard (not drawn) and the other in the lid opening. Setting it back is the same in reverse.</p>\n')
+     '<p><b>Taking the couch base out:</b> unhook the two hold-down straps, take the cushions off, pull the five hinge pins and lift the leaf off (about 33 lb), lift the lid out (about 10 lb), then two people lift the whole couch base (the frame, the deck and the half-moon backboard, about 40 lb) straight up and out of the rear doors, one with a hand in the handhold under the backboard (the handholds are not drawn) and the other in the lid opening. Setting it back is the same in reverse.</p>\n')
 
 _h = open((ROOT + '/sides.html')).read()
 assert '<h2>2. Passenger side</h2>' in _h

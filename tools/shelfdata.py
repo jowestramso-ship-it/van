@@ -117,14 +117,17 @@ CLEAT_X0, CLEAT_T, CLEAT_H = C0 - .75, .75, 1                   # 3/4 x 1 (not 1
 CLEAT_Z1 = BR_Z0; CLEAT_Z0 = CLEAT_Z1 - CLEAT_H
 CLEAT_Y0, CLEAT_Y1 = 0, FR_Y
 CLEAT_DOWELS = (6.0, 18.0)                      # two dowels in its top, 6 and 18 in out from the wall
-# how the cleat is fixed to the closet's panel (user, 2026-11-30: 'The cleat on the closet panel.'; the method is mine): glued with waterproof glue and screwed to the closet's west face (the outside of its 3/4 in plywood side panel,
-# ASSUMED 3/4 in: the plan does not give the closet's own panel thickness) with #8 x 1 1/4 in screws every 3 in, countersunk in pilot holes: 3/4 in cleat + 1 1/4 in screw = 1/2 in into the panel, stopping 1/4 in short of its inside face.
-# Behind it, inside the closet, is the side of the third drawer from the floor (15.8 to 23.1 up): its slides screw to the inside face, so the cleat's screws must not go through; if one lands on a slide screw, shift it 1 in.
-CLOSET_PANEL_T = .75
+# how the cleat is fixed to the closet's panel (user, 2026-11-30: 'The cleat on the closet panel.'; the method is mine): glued with waterproof glue and screwed to the closet's west face (the outside of its side panel) every 3 in, countersunk in pilot holes.
+# The panel is 1/2 in (user, 2026-11-30: 'The closet side panel's real thickness - 1/2 in'; I had assumed 3/4 in and #8 x 1 1/4 in screws, which would now come out through the inside face): so the screws are #8 x 1 in, 3/4 in cleat + 1 in screw = 1/4 in into the panel,
+# stopping 1/4 in short of its inside face, where the slides of the closet's third drawer from the floor (15.8 to 23.1 up) are screwed (if a cleat screw lands on a slide screw, shift it 1 in). A 1/4 in bite is short, so the GLUE carries the load (24 sq in of glue line) and the screws clamp it and are the backup.
+CLOSET_PANEL_T = .5
+CLEAT_SCREW_LEN = 1
+CLEAT_BITE = CLEAT_SCREW_LEN - CLEAT_T                    # 1/4 in into the panel
 CLEAT_SCREW_PITCH = 3
 CLEAT_SCREWS = _m.ceil(CLEAT_Y1 / CLEAT_SCREW_PITCH)       # 9: 2, 5, 8 ... 23 in out from the wall (about 3 in apart, staggered 1/4 in up and down)
-assert CLOSET_PANEL_T - (1.25 - CLEAT_T) >= .25 - 1e-9, 'the cleat screws would go through the closet panel'
-CLEAT_LOAD_LB, CLEAT_SCREW_LB = 250, 70          # my rough worst case on the east end (a person on the end of the couch plus the base) and my rough lateral value of one #8 screw 1/2 in into 3/4 in plywood: 9 screws carry about 630 lb, a factor of about 2.5 before the glue
+assert CLOSET_PANEL_T - CLEAT_BITE >= .25 - 1e-9, 'the cleat screws would go through the closet panel'
+CLEAT_LOAD_LB, CLEAT_SCREW_LB = 250, 25          # my rough worst case on the east end (a person on the end of the couch plus the base) and my rough lateral value of one #8 screw 1/4 in into 1/2 in plywood: 9 screws carry only about 225 lb, a little under the worst case, so the glue is what holds it
+CLEAT_GLUE_SQIN = CLEAT_H * CLEAT_Y1                       # about 24 sq in of glue line
 assert LID_Y1 <= HS_Y0 - 3 + 1e-9, 'there must be plywood in front of the lid hole'
 # the lid ledges (my addition, 2026-11-30: with the rail across the old cabinet and the tray lip gone, nothing under the deck carried the lid): back and front ledges the opening's width plus 1 1/2, side ledges between them
 LEDGES = [(LID_X0 - LEDGE_T, LID_X1 + LEDGE_T, LID_Y0 - LEDGE_T, LID_Y0 + LEDGE_T), (LID_X0 - LEDGE_T, LID_X1 + LEDGE_T, LID_Y1 - LEDGE_T, LID_Y1 + LEDGE_T),
@@ -140,6 +143,37 @@ assert LID_Y0 - LEDGE_T >= .75 - 1e-9, 'the back ledge would hit the back rail'
 assert LID_X1 + LEDGE_T <= END_X[1] + 1e-9, 'the east ledge would hit the east end rail'
 assert LID_X0 - LEDGE_T >= CROSS_X[1] + .75 - 1e-9, 'the west ledge would hit the cross rail'
 assert LID_Y1 + LEDGE_T <= FR_Y - .75 + 1e-9, 'the front ledge would hit the front rail'
+# the backboard (user, 2026-11-30: 'I will have a piece of plywood at the end by the back door that will be like a backboard for the couch', then 'the backboard is half moon and prevents a pillow from falling between the couch and back door';
+# the size, the place and the fixing are mine, none was given): a half disc of 3/4 in plywood, its flat edge down on the deck at the rear end of the couch (5 to 5 3/4 in along, over the west end rail), as wide as the deck (the wall to the front edge, 26 in),
+# so its radius is 13 in and its top is 13 in above the deck (34 in up, 8 in over the seat cushion), where the pillow stops. It is glued to the deck and held by two flat steel mending plates on its rear (door side) face, each straddling the joint with the end rail
+# (screws into the plywood above and into the rail below), so nothing shows on the cushion side. The seat and back cushions end against its face. The handholds the user will cut 'under' it are not drawn (where and how big is not given).
+# The same numbers as L.cmod.bb in ia_core.js, so change both.
+BB_T = .75
+BB_X0, BB_X1 = COUCH_X0, COUCH_X0 + BB_T
+BB_Y0, BB_Y1 = 0, CB_Y1
+BB_R = (BB_Y1 - BB_Y0) / 2; BB_CY = (BB_Y0 + BB_Y1) / 2
+BB_Z0 = PLAT; BB_Z1 = PLAT + BB_R                # 21 to 34
+BB_ABOVE = BB_Z1 - SEAT_T                        # 8 in over the seat cushion at the middle
+BB_PLATE_Y = (5.0, 21.0)                         # the two mending plates' centers, out from the wall
+BB_PLATE_W, BB_PLATE_L = 1.5, 6                  # 1 1/2 x 6 in, 2 in up the board and 4 in down over the rail's face (18 to 24 up); the screws are #8 x 5/8
+BB_PLATE_Z0 = PLAT - 3; BB_PLATE_Z1 = BB_PLATE_Z0 + BB_PLATE_L
+assert BB_X1 <= END_X[0] + .75 + 1e-9, 'the backboard must stand over the west end rail'
+assert BB_PLATE_Z0 + .75 >= BR_Z0 + .5 and BB_PLATE_Z0 + 1.75 <= DECK_U - .25 + 1e-9, 'the two lower screws of a plate must land on the end rail\'s face (16 3/4 to 20 1/4 up)'
+# the hold-down straps (user, 2026-11-30: 'The hold-down straps, which were my suggestion. - show me'; the places and sizes are mine): two cam-buckle straps 1 in wide hold the couch base down for driving. Each runs from a low-profile pad eye on the wall (screwed through the plank into
+# the furring rail S3, 19 1/2 to 23 up) across the deck, under the seat cushion, over the deck's front edge and down the outside of the hanging leaf to a flush floor ring in front of the couch. They are at 14 and 44 in along (between the hinges, clear of the leg slots, the vent and
+# the lid opening) and cannot be left on while the leaf comes off, so they are the first thing undone. The same numbers as L.cmod.straps in ia_core.js, so change both.
+STRAP_X = (14.0, 44.0); STRAP_W = 1.0
+STRAP_EYE_Z = 21.6                               # the wall pad eye, 1/2 in over the deck top (21), inside S3 (19 1/2 to 23 up)
+STRAP_RING_Y = 27.75                             # the floor ring, out from the wall: the leaf's outside face is at 26 3/4
+STRAP_TURN = (CB_Y1, DECK_T + .05)               # where the strap leaves the deck: over the hinge strip's top front corner
+STRAP_PTS = [(0, STRAP_EYE_Z), (CB_Y1, DECK_T + .06), (CB_Y1 + .75, DECK_U + .06), (STRAP_RING_Y, .4)]       # (out, up): eye, over the strip's corner, the leaf's top outer corner, the floor ring
+STRAP_LEN = sum(_m.hypot(STRAP_PTS[i + 1][0] - STRAP_PTS[i][0], STRAP_PTS[i + 1][1] - STRAP_PTS[i][1]) for i in range(3))       # about 49 in of strap between the hooks
+assert all(HINGE_C[k] + HINGE_L / 2 < STRAP_X[0] - STRAP_W / 2 or HINGE_C[k] - HINGE_L / 2 > STRAP_X[0] + STRAP_W / 2 for k in range(5)), 'the first strap would cross a hinge'
+assert all(HINGE_C[k] + HINGE_L / 2 < STRAP_X[1] - STRAP_W / 2 or HINGE_C[k] - HINGE_L / 2 > STRAP_X[1] + STRAP_W / 2 for k in range(5)), 'the second strap would cross a hinge'
+assert all(abs(STRAP_X[i] - c) > .75 + STRAP_W / 2 for i in range(2) for c in _SLOT_C), 'a strap would cross a leg slot'
+assert all(not (VENT_X0 - .5 < STRAP_X[i] < VENT_X1 + .5) for i in range(2)), 'a strap would cross the vent'
+assert all(not (LID_X0 - LEDGE_T - .5 < STRAP_X[i] < LID_X1 + LEDGE_T + .5) for i in range(2)), 'a strap would cross the lid opening'
+assert 19.5 < STRAP_EYE_Z < 23, 'the wall eye must be in furring rail S3'
 # the wall cabinets: the bottom was 61, raised 2 in to 63 (user: 'make the wall cabinets be 2 in higher'); the top stays at the finished ceiling at the wall
 CAB_BOT = 63; CAB_TOP = 74.0625; DOOR_H = 10; DOOR_Z0 = CAB_BOT + .5; DOOR_Z1 = DOOR_Z0 + DOOR_H   # the dinette side cabinet (89 to 154)
 # the cabinet over the couch (0 to 74) is 2 in higher again (user, 2026-11-14: 'Raise the wall cabinets over the couch to 65'), so a seated head clears the taller couch (then 'Move the cabinet to 66 in', 2026-11-27): 8 1/16 tall, doors 8 in
@@ -149,6 +183,7 @@ CAB_TOP_W = CAB_TOP_PROFILE[0][1]; CAB_TOP_F = CAB_TOP_PROFILE[-1][1]      # at 
 # the closet goes up to the plywood too (user, 2026-11-29): 25 deep, so its front is 78.94 up (the plywood underside at 25 in out), and its door goes up to 78.69
 CLO_TOP_F = 78.94; CLO_DOOR_TOP = 78.69
 CAB_BOT_C = 66; DOOR_H_C = 7; DOOR_Z0_C = CAB_BOT_C + .5; DOOR_Z1_C = DOOR_Z0_C + DOOR_H_C
+assert BB_Z1 + .5 <= CAB_BOT_C, 'the backboard must clear the wall cabinet'
 # the side window over the dinette: Van Windows Direct TL201-SE, driver side forward slider (the numbers of window.py and wtemplate.py)
 WIN_CX0, WIN_CZ0 = 101.75, 39.0       # the cutout's left edge from the back, and its bottom edge up from the floor (centered on the table, sill 1 in over the backrests)
 WIN_CW, WIN_CH = 39.6875, 22.625      # the cutout (the slider frame's outline)

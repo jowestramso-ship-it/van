@@ -156,8 +156,17 @@ function drawPlan(L, V) {
     m.ledges.forEach(ld => o.push(it(ld.x0, ld.x1, ld.y0, ld.y1, '#C9A263', '', null, { fo: .7 })));      // the four lid ledges under the deck around the opening
     o.push(it(m.hs.x0, m.hs.x1, m.hs.y0, m.hs.y1, '#C9A263', '', null, { fo: .5 }));      // the hinge strip, the deck's front rim
     m.hinges.forEach(hx => o.push(it(hx - m.hingeL / 2, hx + m.hingeL / 2, m.hs.y0, m.hs.y1, '#55595F', '', null, { fo: .8 })));
+    if (m.straps) m.straps.x.forEach(sx => {      // the hold-down straps: across the deck from the wall eye to the front edge, then down the leaf to the floor ring in front
+      o.push(it(sx - m.straps.w / 2, sx + m.straps.w / 2, 0, m.straps.ringY, '#2F6B4F', '', null, { fo: .8 }));
+      o.push(it(sx - .6, sx + .6, m.straps.ringY - .4, m.straps.ringY + .8, '#173D2B', '', null, { fo: 1 }));
+    });
+    if (m.bb) {      // the backboard, seen from above: its 3/4 in top edge across the deck at the rear end; the two mending plates on its rear face
+      const b = m.bb;
+      o.push(it(b.x0, b.x1, b.y0, b.y1, '#C9A263', '', null, { fo: .95 }));
+      b.plateY.forEach(py => o.push(it(b.x0 - .12, b.x0, py - b.plateW / 2, py + b.plateW / 2, '#55595F', '', null, { fo: 1 })));
+    }
     L.cblk.forEach(b => o.push(it(b.x0, b.x1, b.y0, b.y1, '#5A2E0A', '', null, { fo: .85 })));
-    o.push(T(xx(c.x0 - c.leftClear - .6), yy(c.y1 + 2.6), 'gear box (top plate and two sides), left-face parts (grey) and the clear zone (red dashes), cleat, posts, lid ledges, hinge strip, wall blocks', { anchor: 'end', size: 9, fill: '#5A3A00' }));
+    o.push(T(xx(c.x0 - c.leftClear - .6), yy(c.y1 + 2.6), 'gear box (top plate and two sides), left-face parts (grey) and the clear zone (red dashes), cleat, posts, lid ledges, hinge strip, backboard, hold-down straps (green), wall blocks', { anchor: 'end', size: 9, fill: '#5A3A00' }));
     o.push(GE());
   }
   if (L.chairs) {

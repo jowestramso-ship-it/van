@@ -187,6 +187,7 @@
   const into = (g, m) => { scene.remove(m); g.add(m); return m; };
   const bxIn = (g, ...a) => into(g, bx(...a));
   const X0c = P.bedX0, X1c = L.c0;     // the couch runs from its rear end to the closet (plan x: 5 to 74)
+  const strapsG = new THREE.Group(); scene.add(strapsG); MT.strap = std({ color: 0x2f6b4f, roughness: .8 });
   if (L.gcab) {
     // THE GEAR BOX (a top plate on two sides, free-standing, 25 wide x 20 deep x 17 high with the gear; user, 2026-11-30) and the removable couch frame: a ladder that stands on its own (back and front rails the full length, an end rail at each end, two cross rails),
     // on the wall blocks, two front posts and a cleat on the closet's side panel; the box does not hold it up
@@ -199,6 +200,20 @@
     cm.crossX.forEach(x => bxIn(frameG, x, x + .75, rz0, DU, .75, cm.fy - .75, MT.low, 36));       // the two cross rails
     cm.posts.forEach(px => { bxIn(frameG, px, px + 1.5, .6, rz0, cm.postY[0], cm.postY[1], MT.low, 36); bxIn(frameG, px + .15, px + 1.35, 0, .6, cm.postY[0] + .15, cm.postY[1] - .15, MT.black, 6); });   // the posts with their screw-out feet
     bx(cm.cleat.x0, cm.cleat.x1, cm.cleat.z0, cm.cleat.z1, cm.cleat.y0, cm.cleat.y1, MT.woodH, 36);   // the cleat on the closet's side panel
+    if (cm.bb) {      // the backboard (user, 2026-11-30: half moon): a half disc of 3/4 in plywood standing on the deck at the rear end of the couch, flat edge down; it lifts out with the frame (it is glued to the deck)
+      const b = cm.bb, sh = new THREE.Shape(); sh.moveTo(-b.r, 0); sh.absarc(0, 0, b.r, Math.PI, 0, true); sh.lineTo(-b.r, 0);
+      const g = new THREE.ExtrudeGeometry(sh, { depth: b.x1 - b.x0, bevelEnabled: false, curveSegments: 40 }); g.rotateY(-Math.PI / 2);
+      const m = new THREE.Mesh(g, MT.lowH); m.position.set(b.x1, b.z0, b.cy); m.castShadow = m.receiveShadow = true; into(frameG, add(m));
+      b.plateY.forEach(py => bxIn(frameG, b.x0 - .12, b.x0, b.plateZ0, b.plateZ0 + b.plateL, py - b.plateW / 2, py + b.plateW / 2, MT.steel, 6));   // the two steel mending plates on its rear face
+    }
+    if (cm.straps) {      // the two hold-down straps (my suggestion, user 2026-11-30: 'show me'): pad eye on the wall, along the deck under the cushion, over the strip's corner, down the leaf's face to a flush floor ring; they are taken off first (strapsG)
+      const st = cm.straps; st.x.forEach(sx => {
+        const seg = (p, q) => { const dy = q[0] - p[0], dz = q[1] - p[1], len = Math.hypot(dy, dz), m = new THREE.Mesh(new THREE.BoxGeometry(st.w, .12, len), MT.strap); m.position.set(sx, (p[1] + q[1]) / 2, (p[0] + q[0]) / 2); m.rotation.x = Math.atan2(dz, dy) * -1; m.castShadow = true; strapsG.add(m); };
+        for (let i = 0; i < 3; i++) seg(st.pts[i], st.pts[i + 1]);
+        const eye = new THREE.Mesh(new THREE.TorusGeometry(.5, .12, 8, 16), MT.black); eye.position.set(sx, st.eyeZ, .35); eye.rotation.y = Math.PI / 2; add(eye);
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(.55, .12, 8, 16), MT.black); ring.position.set(sx, .15, st.ringY); ring.rotation.x = Math.PI / 2; add(ring);
+      });
+    }
     // the gear box: two sides (notched at the back bottom over the wheel well) and the top plate
     const nY = 7.25, nZ = 7.75, W = cb.t;
     [cb.x0, cb.x1 - W].forEach(x => { bx(x, x + W, nZ, cb.z1, 0, cb.y1, MT.low, 36); bx(x, x + W, 0, nZ, nY, cb.y1, MT.low, 36); });
@@ -225,7 +240,7 @@
     if (L.cmod) { L.cmod.hinges.forEach(hx => bxIn(deckN, hx - L.cmod.hingeL / 2, hx + L.cmod.hingeL / 2, DU - .12, DU, fyd, P.bedD, MT.black, 6)); }   // the five hinge halves under the strip
     hatchG.position.set(0, DT, hz0); hatchG.userData.z0 = hz0; deckN.add(hatchG);
     { const m = bx(hx0 + .06, hx1 - .06, DU, DT, hz0 + .06, hz1 - .06, MT.lowH, 36); scene.remove(m); m.position.sub(hatchG.position); hatchG.add(m);
-      const fs = lid.fs || { x0: (hx0 + hx1) / 2 - 2.5, x1: (hx0 + hx1) / 2 + 2.5, y0: hz1 - 3.4, y1: hz1 - 1.9 }, f = bx(fs.x0, fs.x1, DT, DT + .06, fs.y0, fs.y1, MT.black, 4, { cast: false });   // the finger slot in the lid: 1 1/2 x 5 in scene.remove(f); f.position.sub(hatchG.position); hatchG.add(f); } }
+      const fs = lid.fs || { x0: (hx0 + hx1) / 2 - 2.5, x1: (hx0 + hx1) / 2 + 2.5, y0: hz1 - 3.4, y1: hz1 - 1.9 }, f = bx(fs.x0, fs.x1, DT, DT + .06, fs.y0, fs.y1, MT.black, 4, { cast: false }); scene.remove(f); f.position.sub(hatchG.position); hatchG.add(f); } }      // the finger slot in the lid: 1 1/2 x 5 in (a dark mark on its top, it goes with the lid)
   const leafN = new THREE.Group(); leafN.position.set(0, DT - .75, HZ); lidG.add(leafN);
   const XBc = P.bedX0;      // the couch's rear end: the leaf, its legs and the cushions run from XB to XBc + bedLen (they were drawn 5 in too far toward the rear doors since the nook moved the couch's rear end to 5)
   { const m = bx(XBc + .3, XBc + P.bedLen - .3, DT - .75, DT, HZ, HZ + LHn, MT.lowH, 36); scene.remove(m); m.position.sub(leafN.position); leafN.add(m); }
@@ -241,15 +256,17 @@
   const seatMat = MT.fabric.clone(), backMat = MT.fabric.clone(); seatMat.transparent = backMat.transparent = true;
   const seatG = new THREE.Group(), backG = new THREE.Group(), pilG = new THREE.Group(); lidG.add(seatG, backG, pilG);
   const yb = P.platform + P.mattress;
-  bxIn(seatG, XBc + .3, XBc + P.bedLen - .3, P.platform, yb, .6, P.bedD - .3, seatMat, 24);
-  { const m = bx(XBc + .3, XBc + P.bedLen - .3, yb, yb + P.bedBack, .3, .3 + P.mattress, backMat, 24); scene.remove(m); m.position.sub(new THREE.Vector3(0, yb, .3)); backG.add(m); backG.position.set(0, yb, .3); }
-  [[12, 18, MT.pillow, .3], [60, 17, MT.pillow2, -.25]].forEach(p => { const m = bx(p[0] - 8, p[0] + 8, yb, yb + 15, 8, 12.5, p[2], 12); m.position.set(p[0], yb + 7.7, 9.2); m.rotation.set(-.18, p[3], .0); into(pilG, m); });
+  const CX0 = XBc + (L.cmod && L.cmod.bb ? .85 : .3);      // the cushions end against the backboard's face
+  bxIn(seatG, CX0, XBc + P.bedLen - .3, P.platform, yb, .6, P.bedD - .3, seatMat, 24);
+  { const m = bx(CX0, XBc + P.bedLen - .3, yb, yb + P.bedBack, .3, .3 + P.mattress, backMat, 24); scene.remove(m); m.position.sub(new THREE.Vector3(0, yb, .3)); backG.add(m); backG.position.set(0, yb, .3); }
+  [[15, 18, MT.pillow, .3], [60, 17, MT.pillow2, -.25]].forEach(p => { const m = bx(p[0] - 8, p[0] + 8, yb, yb + 15, 8, 12.5, p[2], 12); m.position.set(p[0], yb + 7.7, 9.2); m.rotation.set(-.18, p[3], .0); into(pilG, m); });
   const ease3 = t => t * t * (3 - 2 * t), cl3 = v => Math.max(0, Math.min(1, v));
   // the bed makes up in four moves: the cushions come off, the leaf flips over the front edge, the legs fold down, the cushions go back (seat on the deck, back lying on the leaf: 26 + 20 = 46 in wide)
   const BEDCAPS = [[.2, '1. The seat cushion and the back cushion come off.'], [.62, '2. The leaf flips forward over the deck\'s front edge, level with the deck.'], [.82, '3. The four legs fold down out of their slots in the leaf and their feet screw out to the floor.'], [1.01, '4. The seat cushion goes back on the deck and the back cushion lies on the leaf: a 46 in wide bed.']];
   const BEDCAPS_N = [[.5, '1. The leaf, hanging down over the front of the couch, swings up on its hinge until it is level with the deck. The seat cushion stays where it is.'], [.72, '2. The four legs fold down out of the leaf and their feet screw out to the floor.'], [1.01, '3. The back cushion comes off the wall and lies on the leaf: the bed is 26 + ' + (Math.round(LHn * 4) / 4) + ' in wide, ' + (P.bedBack - LHn > .05 ? 'and the ' + P.bedBack + ' in back cushion hangs over the leaf\'s edge by ' + (Math.round((P.bedBack - LHn) * 4) / 4) + ' in.' : 'the back cushion lies on it edge to edge.')]];
   const lerp3 = (a, b, t) => a + (b - a) * t;
   function applyBedN(s) {
+    strapsG.visible = s < .02;      // the hold-down straps are off while the bed is made up
     const ph = (Math.PI / 2) * (1 - ease3(cl3(s / .5))), psi = (Math.PI / 2) * ease3(cl3((s - .45) / .25)), t = ease3(cl3((s - .72) / .28));
     leafN.position.set(0, DT - .75, HZ); leafN.rotation.x = ph; legsN.forEach(l => { l.g.rotation.x = -psi; l.foot.visible = psi > 1.3; });
     seatMat.opacity = backMat.opacity = 1; seatG.visible = backG.visible = true; seatG.position.y = 0; pilG.visible = s < .72; pilG.position.y = 0;
@@ -285,9 +302,9 @@
     draw();
   }
   // the couch/bed frame, deck included, lifts straight up and out in one piece; the cabinet, the shelf and the battery stay
-  const LIFTCAPS = [[.15, '1. The seat cushion and the back cushion come off.'], [.4, '2. The five hinge pins are pulled (pliers) and the leaf, hanging over the front, lifts off its hinges: about 33 lb with its legs.'], [.55, '3. The leaf is carried out of the rear doors and the loose lid over the gear lifts off.'], [1.01, '4. Two people lift the frame and deck (about 46 lb): one hand in the handhold under your rear backboard (not drawn), the other in the opening the lid left. Straight up off its dowels, then out end first through the rear doors. The gear box, the gear and the battery stay; setting it down is the same in reverse and it just stands on the wall blocks, the two posts and the cleat on the closet.']];
+  const LIFTCAPS = [[.06, '1. Unhook the two hold-down straps (green): each is a cam buckle and a hook at each end, from the wall eye to the floor ring.'], [.18, '2. The seat cushion and the back cushion come off.'], [.4, '3. The five hinge pins are pulled (pliers) and the leaf, hanging over the front, lifts off its hinges: about 33 lb with its legs.'], [.55, '4. The leaf is carried out of the rear doors and the loose lid over the gear lifts off.'], [1.01, '5. Two people lift the whole couch base (the frame, the deck and the half-moon backboard, about 46 lb): one hand in the handhold under the backboard (not drawn), the other in the opening the lid left. Straight up off its dowels, then out end first through the rear doors. The gear box, the gear and the battery stay; setting it down is the same in reverse and it just stands on the wall blocks, the two posts and the cleat on the closet.']];
   function applyLift(s) {
-    applyBed(0); const c = cl3(s / .15), lf = ease3(cl3((s - .15) / .25)), lo = ease3(cl3((s - .4) / .15)), lid = ease3(cl3((s - .4) / .15)), up = ease3(cl3((s - .55) / .45));
+    applyBed(0); strapsG.visible = s < .05; const c = cl3((s - .06) / .12), lf = ease3(cl3((s - .18) / .22)), lo = ease3(cl3((s - .4) / .15)), lid = ease3(cl3((s - .4) / .15)), up = ease3(cl3((s - .55) / .45));
     seatMat.opacity = backMat.opacity = 1 - c; seatG.visible = backG.visible = c < .99; pilG.visible = c < .01;
     lidG.position.y = frameG.position.y = 34 * up;
     leafN.position.y = DT - .75 + 30 * lf - 34 * up; leafN.position.x = -90 * lo; leafG.position.y = DT + 30 * lf - 34 * up; leafG.position.x = -90 * lo;      // the leaf lifts off its hinges, is carried out of the way (it stays put in the world while the frame lifts)
@@ -479,6 +496,8 @@
     bed: { n: 'Couch and bed', p: [-2, 46, 40], t: [44, 14, 14], fov: 70 },
     parts: { n: 'Parts: the couch base lifted out', p: [36, 73, 41], t: [38, 28, 8], fov: 74 },
     vent: { n: 'Vent in the leaf', p: [38, 22, 44], t: [60, 14, 26], fov: 60 },
+    straps: { n: 'Hold-down straps', p: [8, 30, 44], t: [34, 14, 22], fov: 68 },
+    backboard: { n: 'Backboard (half moon)', p: [-2, 42, 44], t: [12, 28, 10], fov: 70 },
     lid: { n: 'Gear lid in the deck', p: [36, 66, 52], t: [36, 22, 10], fov: 62 },
   };
   let yaw = 0, pitch = 0, fov = 72, cur = 'rear';
@@ -526,6 +545,6 @@
   document.querySelectorAll('[data-look]').forEach(b => { b.onclick = () => setLook(b.dataset.look); });
   window.__look = setLook;
   { const nb = document.getElementById('newc'); if (nb) nb.onclick = () => setNew(!newC); }
-  window.addEventListener('resize', size); window.__setView = setView; window.__step = applyStep; window.__bed = applyBed; window.__lift = applyLift; window.__gear = applyGear; window.__newc = setNew; setNew(true); window.__ready = true;
+  window.addEventListener('resize', size); window.__setView = setView; window.__cam = (pp, tt, ff) => { const p = V(...pp), t = V(...tt), d = t.clone().sub(p); camera.position.copy(p); yaw = Math.atan2(d.z, d.x); pitch = Math.atan2(d.y, Math.hypot(d.x, d.z)); fov = ff || 72; draw(); }; window.__step = applyStep; window.__bed = applyBed; window.__lift = applyLift; window.__gear = applyGear; window.__newc = setNew; setNew(true); window.__ready = true;
   size(); applyStep(0); setView((location.hash || '').slice(1) in VIEWS ? location.hash.slice(1) : 'rear');
 })();

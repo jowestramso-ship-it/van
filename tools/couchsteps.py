@@ -49,12 +49,15 @@ class _CSFig:
     """oblique projection: x along the wall (right), y out from the wall (toward the viewer, lower left), z up; the same projection as C6"""
     def __init__(s, w, h, S, ox, oy, ym=28, kx=.40, kz=.28):
         s.w, s.h, s.S, s.ox, s.oy, s.ym, s.kx, s.kz = w, h, S, ox, oy, ym, kx, kz
-        s.boxes = []; s.over = []; s.under = []
+        s.boxes = []; s.over = []; s.under = []; s.discs = []
 
     def p(s, x, y, z): return (s.ox + s.S * (x + s.kx * (s.ym - y)), s.oy - s.S * (z + s.kz * (s.ym - y)))
 
     def box(s, x0, x1, y0, y1, z0, z1, fill, mode='n', dx=0, dy=0, dz=0):
         s.boxes.append((x0 + dx, x1 + dx, y0 + dy, y1 + dy, z0 + dz, z1 + dz, fill, mode))
+
+    def disc(s, x0, x1, cy, r, z0, fill, mode='n', dz=0, dy=0):
+        s.discs.append((x0, x1, cy + dy, r, z0 + dz, fill, mode))
 
     def parts(s, names, hl=(), **kw):
         for n in names: _cs_scene(s, n, 'h' if n in hl else kw.get('mode', 'n'), kw.get('dz', {}).get(n, 0) if isinstance(kw.get('dz'), dict) else 0, kw.get('dy', {}).get(n, 0) if isinstance(kw.get('dy'), dict) else 0)
@@ -88,6 +91,13 @@ class _CSFig:
             else: st = _CS_INK; sw = .9; op = 1; dash = ''
             poly = lambda pts, col: '<polygon points="' + ' '.join(f'{a:.1f},{b:.1f}' for a, b in pts) + f'" fill="{col}" fill-opacity="{op}" stroke="{st}" stroke-width="{sw}" stroke-linejoin="round"{dash}/>'
             o.append(poly(right, _cs_shade(fill, .74)) + poly(top, _cs_shade(fill, 1.22)) + poly(front, fill))
+        for x0, x1, cy, r, z0, fill, mode in s.discs:      # half discs (the backboard): the arc strip and the side face
+            if mode == 'h': fill = _CS_HIF; st = _CS_HI; sw = 2.0
+            else: st = _CS_INK; sw = .9
+            n = 28; arc = lambda x: [s.p(x, cy + r * _mcs.cos(_mcs.pi * i / n), z0 + r * _mcs.sin(_mcs.pi * i / n)) for i in range(n + 1)]
+            a0, a1 = arc(x0), arc(x1)
+            pl = lambda pts, col: '<polygon points="' + ' '.join(f'{a:.1f},{b:.1f}' for a, b in pts) + f'" fill="{col}" stroke="{st}" stroke-width="{sw}" stroke-linejoin="round"/>'
+            o.append(''.join(pl([a0[i], a1[i], a1[i + 1], a0[i + 1]], _cs_shade(fill, 1.22)) for i in range(n)) + pl(a1, fill))
         o.extend(s.over); o.append('</svg>')
         return ''.join(o)
 
@@ -117,6 +127,13 @@ def _cs_scene(f, name, mode='n', dz=0, dy=0):
         for sx in (BOX_X0, BOX_X1 - BOX_T):
             f.box(sx, sx + BOX_T, SIDE_NOTCH[0], BOX_D, 0, BOX_ZB, '#8A6B4D', mode, dz=dz, dy=dy); f.box(sx, sx + BOX_T, 0, SIDE_NOTCH[0], SIDE_NOTCH[1], BOX_ZB, '#8A6B4D', mode, dz=dz, dy=dy)
         f.box(BOX_X0, BOX_X1, 0, BOX_D, BOX_ZB, BOX_ZT, '#D6B27A', mode, dz=dz, dy=dy)
+    elif name == 'backboard': f.disc(BB_X0, BB_X1, BB_CY, BB_R, BB_Z0, '#C9A263', mode, dz=dz, dy=dy)
+    elif name == 'straps':      # the two hold-down straps: across the deck (flat), over the strip's corner and down the leaf's face to the floor ring
+        for sx in STRAP_X:
+            f.box(sx - STRAP_W / 2, sx + STRAP_W / 2, 0, CB_Y1, DECK_T, DECK_T + .12, '#2F6B4F', mode, dz=dz, dy=dy); f.box(sx - STRAP_W / 2, sx + STRAP_W / 2, CB_Y1 + .75, CB_Y1 + .87, .4, DECK_U, '#2F6B4F', mode, dz=dz, dy=dy)
+    elif name == 'rings':       # the floor rings and the wall pad eyes: they stay in the van
+        for sx in STRAP_X:
+            f.box(sx - .5, sx + .5, STRAP_RING_Y - .5, STRAP_RING_Y + .5, 0, .5, '#173D2B', 'n', dz=0, dy=0); f.box(sx - .5, sx + .5, 0, 1, STRAP_EYE_Z - .5, STRAP_EYE_Z + .3, '#173D2B', 'n', dz=0, dy=0)
     elif name == 'cleat': f.box(CLEAT_X0, C0, CLEAT_Y0, CLEAT_Y1, CLEAT_Z0, CLEAT_Z1, _CS_HARD, mode, dz=dz, dy=dy)
     elif name == 'closet': f.box(C0, C0 + 3, 0, CB_Y1 - 1, 0, 28, '#C9CCD1', 'g', dz=dz, dy=dy)
     elif name == 'blocks':
@@ -233,19 +250,21 @@ def _cs_f_deck():
 
 
 def _cs_f_deckon():
-    f = _cs_base_fig(h=520, oy=470); f.parts(['floor'])
+    f = _cs_base_fig(h=620, oy=565); f.parts(['floor'])
     f.parts(['back', 'end', 'cross', 'front', 'posts'])
     lift = 9
     f.parts(['deck', 'strip', 'ledges'], hl=('deck', 'strip'), dz={'deck': lift, 'strip': lift, 'ledges': lift})
     for x in (14, 30, 46, 62):
         f.line((x, .4, DECK_U + lift - .2), (x, .4, DECK_U), '#6B675C', 1, '4 3', under=True)
     f.line((COUCH_X0 + .4, 12, DECK_U + lift), (COUCH_X0 + .4, 12, DECK_U + .2), _CS_BLU, 1.4, '5 4'); f.line((C0 - .4, 12, DECK_U + lift), (C0 - .4, 12, DECK_U + .2), _CS_BLU, 1.4, '5 4')
+    _cs_scene(f, 'backboard', 'h', dz=lift)
     f.arrow((40, 12, DECK_U + lift + 3.2), (40, 12, DECK_U + lift + 1.3 - 1.0))
+    f.label(BB_X0 + .4, BB_CY, BB_Z1 + lift - 1, 'backboard RB19 (half moon), glued on|the deck over the west end rail', dx=40, dy=-12)
     f.label(60, 3, DECK_T + lift, 'deck RB7 with the hinge strip RB15 glued on', dx=-130, dy=-30)
     f.label(24, FR_Y - .4, DECK_U - .2, 'the front rail stands 1 1/2 in back:|the strip overhangs it', dx=70, dy=100)
     f.label(LID_X1, LID_Y1, DECK_U + lift - .4, 'lid ledges RB17 under the deck', dx=-10, dy=60)
-    f.note(600, 360, 'Glue the rail tops, then screw down:|#8 x 1 1/4 in every 8 in, pilot holes,|countersunk, into every rail', 12)
-    f.note(40, 500, 'The deck\'s back edge is flush with the back face of the back rail. Keep the glue off the underside of the strip.', 12, _CS_INK, 'start', 400)
+    f.note(600, 455, 'Glue the rail tops, then screw down:|#8 x 1 1/4 in every 8 in, pilot holes,|countersunk, into every rail', 12)
+    f.note(40, 600, 'The deck\'s back edge is flush with the back face of the back rail. Keep the glue off the underside of the strip.', 12, _CS_INK, 'start', 400)
     return f.render('The deck laid on the frame')
 
 
@@ -382,34 +401,55 @@ def _cs_f_test():
     o.append(f'<polygon points="{Y(23):.1f},{Z(SEAT_T) - 4:.1f} {Y(23) - 7:.1f},{Z(SEAT_T) - 22:.1f} {Y(23) + 7:.1f},{Z(SEAT_T) - 22:.1f}" fill="{_CS_HI}"/>'); o.append(_cs_l(Y(23), Z(SEAT_T) - 22, Y(23), Z(SEAT_T) - 56, _CS_HI, 3))
     o.append(_cs_t(Y(23) + 14, Z(SEAT_T) - 44, 'a person sits on the front edge', 12, _CS_HI, 'start', 700)); o.append(_cs_t(Y(23) + 14, Z(SEAT_T) - 29, 'before the cushions go on: it should feel solid, about 1/16 in of give', 11.5, _CS_INK, 'start', 400))
     o.append(_cs_dim(Y(CB_Y1 + 1.5), Z(0), Y(CB_Y1 + 1.5), Z(DECK_U - .25), '', 0, _CS_MUT))
-    # the strap
-    o.append(_cs_r(Y(31), Z(0.4), 18, 6, _CS_DK, _CS_INK, 1)); o.append(f'<path d="M {Y(31) + 9:.1f} {Z(0.4):.1f} L {Y(29):.1f} {Z(DECK_T + 5):.1f} L {Y(6):.1f} {Z(DECK_T + 5):.1f}" fill="none" stroke="{_CS_RED}" stroke-width="3" stroke-dasharray="7 4"/>')
-    o.append(_cs_t(Y(31) + 24, Z(1), 'floor eye bolt', 11.5, _CS_RED, 'start', 700)); o.append(_cs_t(Y(33), Z(14), 'hold-down strap over the cushion', 11.5, _CS_RED, 'start', 700)); o.append(_cs_t(Y(33), Z(14) + 15, '(my suggestion, not decided):', 11.5, _CS_RED, 'start', 400)); o.append(_cs_t(Y(33), Z(14) + 30, 'the base only sits, so tie it down to drive', 11.5, _CS_RED, 'start', 400))
+    # the hold-down strap (user, 2026-11-30: 'show me'; places mine): wall pad eye, across the deck under the cushion, over the strip's corner, down the leaf's face to the floor ring
+    for k in range(3): o.append(_cs_l(Y(STRAP_PTS[k][0]), Z(STRAP_PTS[k][1]), Y(STRAP_PTS[k + 1][0]), Z(STRAP_PTS[k + 1][1]), '#2F6B4F', 4))
+    o.append(f'<circle cx="{Y(0):.1f}" cy="{Z(STRAP_EYE_Z):.1f}" r="5" fill="#173D2B"/><circle cx="{Y(STRAP_RING_Y):.1f}" cy="{Z(.4):.1f}" r="5" fill="#173D2B"/>')
+    o.append(_cs_t(Y(STRAP_RING_Y) + 12, Z(2), 'flush floor ring', 11.5, '#2F6B4F', 'start', 700)); o.append(_cs_t(Y(1.5), Z(STRAP_EYE_Z) - 22, 'wall pad eye on S3', 11.5, '#2F6B4F', 'start', 700))
+    o.append(_cs_t(Y(STRAP_RING_Y) + 12, Z(11), 'hold-down strap (cam buckle):', 11.5, '#2F6B4F', 'start', 700)); o.append(_cs_t(Y(STRAP_RING_Y) + 12, Z(11) + 15, 'across the deck under the cushion,', 11.5, '#2F6B4F', 'start', 400)); o.append(_cs_t(Y(STRAP_RING_Y) + 12, Z(11) + 30, 'over the front edge, down the leaf', 11.5, '#2F6B4F', 'start', 400))
     o.append(_cs_t(40, 424, 'The dowels in the wall blocks and the cleat stop it sliding sideways; nothing is screwed to the van or the gear box.', 12, _CS_INK, 'start', 400))
     o.append('</svg>')
     return ''.join(o)
 
 
 def _cs_f_out():
-    """step 13: taking it out, in three pictures"""
-    W, H = 940, 330; o = [f'<svg viewBox="0 0 {W} {H}" role="img" xmlns="http://www.w3.org/2000/svg"><title>Taking the couch base out: leaf, lid, then the base</title><rect width="{W}" height="{H}" fill="#fff"/>']
-    for k, (ox, title) in enumerate(((0, '1  Pull the pins, lift the leaf off'), (312, '2  Lift the gear lid out'), (624, '3  Two people lift the base up and out'))):
-        f = _CSFig(312, 330, 3.2, 12, 215)
-        _cs_scene(f, 'floor'); _cs_scene(f, 'closet'); _cs_scene(f, 'box'); _cs_scene(f, 'gear'); _cs_scene(f, 'cleat'); _cs_scene(f, 'blocks')
-        base = ('back', 'end', 'cross', 'front', 'posts', 'deck', 'strip', 'ledges', 'hinges')
+    """step 13: taking the whole couch base out, in four pictures (user, 2026-11-30: 'show how the whole couch base can be lifted away')"""
+    PW, PH = 470, 385; W, H = 2 * PW, 2 * PH + 56
+    o = [f'<svg viewBox="0 0 {W} {H}" role="img" xmlns="http://www.w3.org/2000/svg"><title>Taking the whole couch base out: straps and cushions, leaf, lid, then the base lifts up and out</title><rect width="{W}" height="{H}" fill="#fff"/>']
+    titles = ('1  Unhook the straps, take the cushions off', '2  Pull the hinge pins, lift the leaf off', '3  Lift the gear lid out', '4  Two people lift the whole base up and out')
+    base = ('back', 'end', 'cross', 'front', 'posts', 'deck', 'strip', 'ledges', 'hinges')
+    for k in range(4):
+        ox, oy0 = (k % 2) * PW, (k // 2) * PH
+        f = _CSFig(PW, PH, 4.9, 14, 318)
+        _cs_scene(f, 'floor'); _cs_scene(f, 'closet'); _cs_scene(f, 'box'); _cs_scene(f, 'gear'); _cs_scene(f, 'cleat'); _cs_scene(f, 'blocks'); _cs_scene(f, 'rings')
         if k == 0:
-            for n in base: _cs_scene(f, n)
-            _cs_scene(f, 'lid'); _cs_scene(f, 'leaf', 'h', dz=22, dy=6)
+            for n in base + ('lid', 'leaf'): _cs_scene(f, n, 'g' if n == 'leaf' else 'n')
+            _cs_scene(f, 'backboard'); _cs_scene(f, 'straps', 'h')
+            f.label(STRAP_X[1], 12, DECK_T + .1, 'hold-down strap (2): unhook it|from the floor ring and the wall eye', dx=-40, dy=-70)
+            f.label(STRAP_X[0], STRAP_RING_Y, .5, 'floor ring', dx=10, dy=22)
         elif k == 1:
             for n in base: _cs_scene(f, n)
-            _cs_scene(f, 'lid', 'h', dz=8)
+            _cs_scene(f, 'backboard'); _cs_scene(f, 'lid'); _cs_scene(f, 'leaf', 'h', dz=15, dy=10)
+            f.label(LEAF_X0 + LEAF_W / 2, CB_Y1 + 10, DECK_U + 15, 'the leaf (about 33 lb with its legs)|comes off its five hinges', dx=-60, dy=-30)
+        elif k == 2:
+            for n in base: _cs_scene(f, n)
+            _cs_scene(f, 'backboard'); _cs_scene(f, 'lid', 'h', dz=9)
+            f.label((LID_X0 + LID_X1) / 2, (LID_Y0 + LID_Y1) / 2, DECK_T + 9, 'the lid (about 10 lb): fingers in|the slot, straight up', dx=-60, dy=-40)
         else:
-            for n in base + ('lid',): _cs_scene(f, n, 'h', dz=10)
-        f.f_title = title
-        body = f.render(title); body = body[body.index('<rect'):body.rindex('</svg>')]
-        o.append(f'<g transform="translate({ox},0)">' + body.replace(f'<rect width="312" height="330" fill="#fff"/>', '') + '</g>')
-        o.append(_cs_t(ox + 14, 24, title, 12.5, _CS_INK, 'start', 700))
-    o.append(_cs_t(30, 312, 'To put it back, do it in the reverse order: the base lowered over the dowels, the lid on its ledges, the leaf hung on its hinges and the pins pushed in.', 12, _CS_INK, 'start', 400))
+            lift = 12
+            for n in base: _cs_scene(f, n, 'h', dz=lift)
+            _cs_scene(f, 'backboard', 'h', dz=lift)
+            for x in (BLK_X[0], BLK_X[2]): f.line((x, .75, BR_Z0 + lift), (x, .75, BR_Z0), '#6B675C', 1, '4 3', under=True)
+            f.arrow((COUCH_X0 + 3, 12, DECK_U + lift - 1), (COUCH_X0 + 3, 12, DECK_U + lift + 5.5))
+            f.arrow((LID_X0 + 8, 12, DECK_U + lift - 1), (LID_X0 + 8, 12, DECK_U + lift + 5.5))
+            f.label(COUCH_X0 + 3, 12, DECK_U + lift + 5.5, 'a hand in the handhold|under the backboard', dx=-6, dy=-30)
+            f.label(LID_X0 + 8, 12, DECK_U + lift + 5.5, 'the other hand in the|lid opening', dx=10, dy=-30)
+            f.arrow((COUCH_X0 + 22, 6, DECK_T + lift + 15), (COUCH_X0 - 4, 6, DECK_T + lift + 15), col=_CS_RED)
+            f.note(PW - 30, 56, 'then out end first|through the rear doors', 11.5, _CS_RED, 'end', 700)
+        body = f.render(titles[k]); body = body[body.index('<rect'):body.rindex('</svg>')]
+        o.append(f'<g transform="translate({ox},{oy0})">' + body.replace(f'<rect width="{PW}" height="{PH}" fill="#fff"/>', '') + '</g>')
+        o.append(_cs_t(ox + 14, oy0 + 24, titles[k], 13, _CS_INK, 'start', 700))
+    o.append(_cs_l(PW, 8, PW, 2 * PH, '#D8D4C6', 1)); o.append(_cs_l(8, PH, W - 8, PH, '#D8D4C6', 1))
+    o.append(_cs_t(30, H - 30, 'To put it back, do it in the reverse order: the base lowered over the dowels, the lid on its ledges, the leaf hung on its hinges', 12, _CS_INK, 'start', 400)); o.append(_cs_t(30, H - 14, 'and the pins pushed in, the cushions on, the straps hooked and tightened.', 12, _CS_INK, 'start', 400))
     o.append('</svg>')
     return ''.join(o)
 
@@ -441,9 +481,10 @@ def _cs_steps():
             'Put glue on the top edges of every rail, lay the deck on with its back edge flush with the back face of the back rail, and clamp. Drive #8 x 1 1/4 in screws down through the deck into the rails every 8 in (pilot holes, countersunk), keeping clear of the lid ledges.',
             'The strip overhangs the front rail by 1 1/2 in; that is on purpose, it is where the hinges go. Keep glue off the underside of the strip.',
             'This joint is permanent (user, 2026-11-30: "the deck can be put on permanent to the legs"): from now on the deck, the rails and the two posts are ONE piece, glued and screwed, with nothing to take apart. Only that whole piece lifts out of the van, after the leaf and the lid have come off.',
+            f'<b>The backboard (RB19):</b> user, 2026-11-30: "the backboard is half moon and prevents a pillow from falling between the couch and back door". Cut a half disc from 3/4 in plywood, 26 in wide and 13 in high (a 13 in radius from the middle of a 26 in edge, marked with a pencil on a string, cut with a jigsaw; sand and seal the edges). Once the deck glue has set, stand it on the deck at its rear end ({fr8(BB_X0)} to {fr8(BB_X1)} in along, right over the west end rail, its rear face flush with the deck\'s end), flat edge down, on waterproof glue, and screw two flat steel mending plates (1 1/2 x 6 in) on its rear face at {BB_PLATE_Y[0]:g} and {BB_PLATE_Y[1]:g} in out from the wall: two #8 x 5/8 screws into the plywood above the deck and two into the end rail\'s face below it, in pilot holes. Its top is {fr8(BB_Z1)} in up, {fr8(BB_ABOVE)} in over the seat cushion. The size and the fixing are my suggestion; the handholds you will cut under it are not drawn.',
             '<b>Check:</b> the deck sits flat on every rail and the frame is still square; stand it on its feet and look along the front edge. Let the glue set a day before you move the base.']),
         ('Fit it to the gear base and drill the dowel holes', _cs_f_dry(), [
-            'This step needs the gear box, the three wall blocks and the cleat on the closet\'s west face (glued and screwed with 9 #8 x 1 1/4 in screws, diagram C5 part 8) built and in the van (the previous pages), with the five 3/8 x 1 in dowels glued into them: one in the top of each wall block (8, 20 and 41 in along) and two in the cleat, 6 and 18 in out from the wall, standing 1/2 in proud.',
+            'This step needs the gear box, the three wall blocks and the cleat on the closet\'s west face (glued and screwed with 9 #8 x 1 in screws, diagram C5 part 8) built and in the van (the previous pages), with the five 3/8 x 1 in dowels glued into them: one in the top of each wall block (8, 20 and 41 in along) and two in the cleat, 6 and 18 in out from the wall, standing 1/2 in proud.',
             'Dab paint on every dowel tip. Lower the base straight down: the back rail onto the three blocks, the east end rail onto the cleat, the front posts on the floor. Lift it off: each dowel left a paint mark.',
             'Drill a 3/8 in hole, 3/4 in deep, at every mark: in the underside of the back rail over each wall block and in the underside of the east end rail over the cleat. Use a depth stop, and drill from below.',
             '<b>Check:</b> lowered again, the base drops onto the dowels and sits flat; the lid opening is over the gear box\'s plate; the deck is 3 1/4 in over the tallest unit and touches nothing of the box; nothing is screwed.']),
@@ -471,11 +512,11 @@ def _cs_steps():
         ('Set it in place, test it and hold it down', _cs_f_test(), [
             'Set the base on the gear base so the dowels find their holes, put the lid on its ledges and hang the leaf. Check the top of the deck is level along its length.',
             '<b>Test the front edge:</b> before the cushions go on, put a person on the front edge of the deck over the gear box (the longest span between supports is about 32 in, from the second post to the cleat). It should feel solid with no more than about 1/16 in of give (a rough hand figure, not a measurement). If it springs more, glue a second 3/4 x 3 1/2 rail under the deck beside the front rail.',
-            'The base only sits, so it can slide or lift in a hard stop. Tie it down with two cam-buckle straps over the deck to two eye bolts in the floor in front of it (my suggestion: the plan leaves the exact fitting to you). Nothing is screwed to the van or the gear box.',
+            'The base only sits, so it can slide or lift in a hard stop. Hold it down with the two cam-buckle straps (RB9; user, 2026-11-30: "show me"; the places and fittings are my suggestion): each hooks to a low-profile pad eye on the wall (GB20, 21 5/8 in up, screwed through the plank into furring rail S3) at 14 and 44 in along, runs across the deck under the seat cushion, over the deck\'s front edge and down the outside of the hanging leaf to a flush floor ring (GB19, 27 3/4 in out from the wall), and tightens with its cam buckle. The eyes and the rings stay in the van (fit them before the couch goes in: diagram C5, step 4); the straps are the first thing undone when the couch comes out. Nothing is screwed to the base.',
             'Last, the cushions: the seat cushion (5 in, 26 x 69) lies on the deck; the back cushion (5 in, 20 x 69) leans against the wall.']),
         ('Taking it out and putting it back', _cs_f_out(), [
-            'Take the cushions and the hold-downs off. Pull the five hinge pins with pliers and lift the leaf off (about 33 lb with its legs; one person can, two is easier). Lift the gear lid out (about 10 lb).',
-            'Then two people lift the base straight up off its dowels, one with a hand in the handhold under the rear backboard (your own plywood piece, not drawn) and the other through the lid opening (about 40 lb), and carry it out end first through the rear doors. The gear, the battery, the gear box, the cleat and the wall blocks stay.',
+            'Unhook the two hold-down straps and take the cushions off. Pull the five hinge pins with pliers and lift the leaf off (about 33 lb with its legs; one person can, two is easier). Lift the gear lid out (about 10 lb).',
+            'Then two people lift the whole couch base (the frame, the deck and the backboard) straight up off its dowels, one with a hand in the handhold under the backboard (the handholds are not drawn) and the other through the lid opening (about 40 lb), and carry it out end first through the rear doors. The gear, the battery, the gear box, the cleat and the wall blocks stay.',
             'Put it back the other way round: base on the dowels, lid in, leaf on its hinges, pins in.']),
     ]
 
@@ -483,14 +524,14 @@ def _cs_steps():
 def couchsteps_html():
     steps = _cs_steps()
     o = ['<h3>Building the couch base, step by step</h3>',
-         '<p>The couch base is the part that lifts out of the van (diagram C6, parts RB1 to RB17): the frame (a ladder of rails), the deck with its hinge strip, lid ledges and gear lid, and the hanging leaf with its legs, vent grille and hinges. It stands on its own on the wall blocks, two posts and the cleat on the closet\'s side panel (built on the earlier pages) and is held by five dowels, with nothing screwed; it does not touch the gear box. Build it on the bench in this order: the frame (steps 2 and 3), the deck (4 and 5), the lid (7), the leaf, its vent and legs (8 and 9), then the hinges (10 and 11). Step 6 needs the gear box, the wall blocks and the cleat in the van; steps 1 to 5 and 7 to 10 can be done before.</p>',
+         '<p>The couch base is the part that lifts out of the van (diagram C6, parts RB1 to RB19): the frame (a ladder of rails), the deck with its hinge strip, lid ledges and gear lid, and the hanging leaf with its legs, vent grille and hinges. It stands on its own on the wall blocks, two posts and the cleat on the closet\'s side panel (built on the earlier pages) and is held by five dowels, with nothing screwed; it does not touch the gear box. Build it on the bench in this order: the frame (steps 2 and 3), the deck (4 and 5), the lid (7), the leaf, its vent and legs (8 and 9), then the hinges (10 and 11). Step 6 needs the gear box, the wall blocks and the cleat in the van; steps 1 to 5 and 7 to 10 can be done before.</p>',
          '<p><b>Tools:</b> a saw that cuts square (a track saw, table saw or circular saw with a guide), a jigsaw, a drill/driver with countersink, 1/4 in, 3/8 in and 1 1/2 in bits, a biscuit joiner (or 3/8 in dowels and a doweling jig), 6 or more clamps at least 3 ft long, a square, a tape, a straightedge, a hammer, pliers, and a router with a 1/4 in roundover bit (or sandpaper). A pocket-hole jig (for the posts, and optionally for the rail joints).</p>',
          '<p><b>What is the plan\'s and what is not:</b> the sizes, the order of parts and the hardware are the plan\'s (diagrams C3, C5 and C6 and the hardware table). Anything marked <i>my suggestion</i> is not in the plan: check it against the real parts. The lid ledges (RB17) are my addition (2026-11-30), because with the old cabinet\'s rail and tray gone nothing under the deck carried the lid, and so are the size and the place of the vent grille (RB18). The shopping list is a separate page.</p>']
     for n, (title, svg, texts) in enumerate(steps, 1):
         o.append(f'<h3>{n}. {title}</h3>')
         o.append('<div class="wide">' + svg + '</div>')
         o.append('<ul>' + ''.join(f'<li>{t}</li>' for t in texts) + '</ul>')
-    o.append('<p><b>Not settled:</b> the leg pivots and the screw-out foot (the plan flags the foot), the closet\'s side panel behind the cleat (assumed 3/4 in plywood: measure it), the hold-down (straps are my suggestion), and how stiff the frame feels over its longest span (about 32 in): test it before the cushions go on. Weights are estimates.</p>')
+    o.append('<p><b>Not settled:</b> the leg pivots and the screw-out foot (the plan flags the foot), how well the cleat holds (the closet\'s panel is only 1/2 in, so its screws bite 1/4 in and the glue does the work: test it with a person on the end), and how stiff the frame feels over its longest span (about 32 in): test it before the cushions go on. Weights are estimates.</p>')
     return '\n'.join(o)
 
 
