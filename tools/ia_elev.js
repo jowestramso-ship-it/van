@@ -119,45 +119,42 @@ function drawDriver(L, V) {
     o.push(LBL(X((n.x0 + n.x1) / 2), Y(oz1 - 5.5), 'Nook behind the couch', `an opening ${fmt(n.x0)} to ${fmt(n.x1)} in along the wall, ${fmt(oz0)} to ${fmt(oz1)} in up (the top edge of S4 to the bottom edge of S6; S5 is cut away; a 1x2 frame at each end, V5 and V6), over the pans of the steel (${fmt(n.z0)} to ${fmt(n.z1)} up), ${fmt(n.d)} in deep; the back cushion tilts ${fmt(n.tilt)} degrees back into it`, { size: 12.5, fill: '#534AB7' }));
     o.push(GE());
   }
-  // bed / couch with a hinged leaf. The deck top is 3/4 in below the seat base: by day the leaf (face down) lies on the deck under the seat cushion; at night it is flipped out level with the deck, on three legs, with the back cushion on it
+  // bed / couch with the hanging leaf (user, 2026-11-29): the deck top is the seat base and the seat cushion sits on it; the leaf hangs down over the front of the couch from a hinge under the front edge of the deck and swings up level with the deck for the bed, on four legs, with the back cushion on it
   o.push(GB('bed', 'Bed / couch'));
   {
-    const s = V.bed || 0, bs = bedState(s), plat = P.platform, lt = .75, deck = plat - lt, bt = plat + P.mattress, LW = P.bedBack, th = bs.th;
-    const sn = Math.sin(th), cs = Math.cos(th);
-    const zr = (r0, r1, t0, t1) => { const zs = [[r0, t0], [r0, t1], [r1, t0], [r1, t1]].map(c => deck + c[0] * sn + c[1] * cs); return [Math.min.apply(null, zs), Math.max.apply(null, zs)]; };
-    let g = box(P.bedX0, P.bedX1, 0, deck - lt, { stroke: COL.P, sw: 1, dash: '5 3', so: .45 });
-    g += box(P.bedX0, P.bedX1, deck - lt, deck, { fill: COL.G, fo: .25, stroke: COL.G, sw: 1 });
+    const s = V.bed || 0, bs = bedState(s), deck = P.platform, lt = .75, pz = deck - lt, bt = deck + P.mattress, LW = P.bedBack, ang = bs.ang;
+    const sn = Math.sin(ang), cs = Math.cos(ang);
+    const zr = (r0, r1, t0, t1) => { const zs = [[r0, t0], [r0, t1], [r1, t0], [r1, t1]].map(c => pz - c[0] * cs + c[1] * sn); return [Math.min.apply(null, zs), Math.max.apply(null, zs)]; };
+    let g = box(P.bedX0, P.bedX1, 0, pz, { stroke: COL.P, sw: 1, dash: '5 3', so: .45 });
+    g += box(P.bedX0, P.bedX1, pz, deck, { fill: COL.G, fo: .25, stroke: COL.G, sw: 1 });
     if (bs.legs > .01) {
-      const psi = bs.legs * Math.PI / 2, tp = lt / 2, LG = Math.min(deck - tp - .25, 12.625) + Math.max(0, deck - tp - .25 - 12.625) * bs.legs, pr = LW - P.legIn;
-      legXs(P).forEach(lx => {
-        const a = deck + pr * sn + tp * cs, b = deck + (pr - LG * Math.cos(psi)) * sn + (tp + LG * Math.sin(psi)) * cs;
-        g += box(lx, lx + 1.25, Math.min(a, b), Math.max(a, b), { fill: COL.G, fo: .8, stroke: COL.G, sw: 1 });
-      });
+      const psi = bs.legs * Math.PI / 2, tp = lt / 2, full = pz + tp - .25, LG = Math.min(full, 12.625) + Math.max(0, full - 12.625) * bs.legs;
+      legXs(P).forEach(lx => { const a = pz + tp, b = a - LG * Math.sin(psi); g += box(lx, lx + 1.25, Math.min(a, b), Math.max(a, b), { fill: COL.G, fo: .8, stroke: COL.G, sw: 1 }); });
     }
     const lf = zr(0, LW, 0, lt);
     g += box(P.bedX0, P.bedX1, lf[0], Math.max(lf[1], lf[0] + .3), { fill: '#B07A2A', fo: .55 + .3 * bs.lift, stroke: '#5A3A00', sw: 1.2 });
-    const fade = 1 - .75 * Math.sin(clamp((s - .2) / .6, 0, 1) * Math.PI), sb0 = deck + lt * Math.max(0, cs);
-    g += box(P.bedX0, P.bedX1, sb0, sb0 + P.mattress, { fill: COL.P, fo: .12 * fade, stroke: COL.P, sw: 1.4, rx: 3, so: fade });
+    g += box(P.bedX0, P.bedX1, deck, bt, { fill: COL.P, fo: .12, stroke: COL.P, sw: 1.4, rx: 3 });
     if (bs.back > .02) g += box(P.bedX0, P.bedX1, bt, bt + LW * bs.back, { fill: COL.P, fo: .1, stroke: COL.P, sw: 1.4, rx: 3 });
     if (bs.flat > .02) g += box(P.bedX0, P.bedX1, deck, deck + P.mattress, { fill: COL.P, fo: .2 * bs.flat, stroke: COL.P, sw: 2.2, rx: 3, so: bs.flat });
     if (s < .3) {
-      g += LBL(X((P.bedX0 + P.bedX1) / 2), Y(plat + P.mattress / 2 - 0.4), 'Seat cushion', `top at ${fmt(bt)} in (click to make up the bed)`, { size: 12.5, fill: COL.P, op: 1 - s / .3 });
+      g += LBL(X((P.bedX0 + P.bedX1) / 2), Y(deck + P.mattress / 2 - 0.4), 'Seat cushion', `on the deck, top at ${fmt(bt)} in`, { size: 12.5, fill: COL.P, op: 1 - s / .3 });
       if (LW * bs.back > 9) g += LBL(X((P.bedX0 + P.bedX1) / 2), Y(bt + LW * bs.back / 2), 'Back cushion', `upright, ${fmt(LW)} tall`, { size: 12.5, fill: COL.P, op: 1 - s / .3 });
+      g += LBL(X((P.bedX0 + P.bedX1) / 2), Y(pz - LW * cs / 2), 'Leaf, hanging', `${fmt(LW)} in of 3/4 in plywood hinged on the underside of the deck's front edge (${fmt(pz)} up); it closes the front of the couch; click to swing it up and make the bed`, { size: 12.5, fill: '#5A3A00', op: 1 - s / .3 });
     }
     if (s > .85) g += LBL(X((P.bedX0 + P.bedX1) / 2), Y(deck + P.mattress / 2 - 0.4), 'Bed made up', `${fmt(P.bedD + LW)} wide, top at ${fmt(deck + P.mattress)} in, leaf on 4 legs`, { size: 12.5, fill: COL.P, op: (s - .85) / .15 });
-    else if (s >= .3) g += T(X((P.bedX0 + P.bedX1) / 2), Y(bt + 6), 'leaf flips over (the seat cushion comes off)', { size: 11, fill: '#5A3A00', op: Math.min(1, (s - .3) * 4) * (s > .75 ? (.85 - s) * 10 : 1) });
+    else if (s >= .3) g += T(X((P.bedX0 + P.bedX1) / 2), Y(bt + 6), s < .5 ? 'the leaf swings up (the seat cushion stays)' : 'the legs fold down, then the back cushion lies on the leaf', { size: 11, fill: '#5A3A00', op: Math.min(1, (s - .3) * 4) * (s > .75 ? (.85 - s) * 10 : 1) });
     o.push(MV('bed', g, HITR(Math.min(X(P.bedX0), X(P.bedX1)), Y(bt + LW), S * P.bedLen, S * (bt + LW))));
   }
   o.push(GE());
   if (L.gear) {
-    const g = L.gear, sh = g.sh, s = V.gear_sh || 0;
+    const g = L.gear, sh = g.sh, s = 0;
     o.push(GB('gear', 'Charging gear on the shelf over the battery'));
     let gg = box(sh.x0, sh.x1, sh.z0, sh.z1, { fill: '#8A6B4D', fo: .5, stroke: '#5A3A00', sw: 1.2 });
     gg += [[g.inv, 1, 'Inverter', 'BELTTT 2000 W'], [g.dc, 7.5, 'DC-DC charger', 'LiTime 60 A'], [g.ch, .8, 'Charger', 'VEVOR 80 A']].map(r => { const u = r[0];
       return box(u.x0, u.x1, u.z0, u.z1, { fill: '#B45309', fo: .16 + s * .1, stroke: '#B45309', sw: 1.4, rx: 2, dash: s > .01 ? null : '4 3' }) +
         LBL(X(u.x0 + r[1]), Y((u.z0 + u.z1) / 2), r[2], `${r[3]}: ${fmt(u.x1 - u.x0)} x ${fmt(u.y1 - u.y0)} x ${fmt(u.z1 - u.z0)} in, on the gear shelf (${fmt(sh.z1)} up), ${fmt(u.y0)} to ${fmt(u.y1)} in out from the wall`, { size: 9.5, fill: '#B45309' }); }).join('');
-    gg += NOTE(X((sh.x0 + sh.x1) / 2), Y(sh.z1 + 7.6), s > .01 ? `gear shelf pulled out ${fmt(P.shPull * s)} in toward you` : 'gear shelf over the battery (click to pull out)', { size: 9.5, fill: '#5A3A00' });
-    o.push(MV('gear_sh', gg, HITR(Math.min(X(sh.x0), X(sh.x1)), Y(sh.z1 + 8), S * (sh.x1 - sh.x0), S * (sh.z1 - sh.z0 + 8))));
+    gg += NOTE(X((sh.x0 + sh.x1) / 2), Y(sh.z1 + 7.6), 'gear shelf over the battery (fixed; lift the seat cushion and the loose lid in the deck to reach it)', { size: 9.5, fill: '#5A3A00' });
+    o.push(gg);
     o.push(GE());
   }
   // the gear cabinet (two floor-mounted side panels), the removable couch frame (rails and posts west of the cabinet) and its wall blocks
@@ -165,7 +162,7 @@ function drawDriver(L, V) {
     const c = L.gcab, m = L.cmod, W = .75, wood = { fill: '#8A6B4D', fo: .55, stroke: '#5A3A00', sw: 1.2 }, rz0 = m.rz0, du = m.du;
     o.push(GB('gcab', 'Gear cabinet and couch frame'));
     o.push(box(c.x0, c.x0 + W, 0, du, wood)); o.push(box(c.x1, c.x1 + W, 0, du, wood));
-    o.push(LBL(X(c.x0 + W / 2), Y(du - 2.2), 'Gear cabinet', `floor-mounted: two 3/4 in plywood side panels ${fmt(c.x0)} and ${fmt(c.x1)} in from the back, ${fmt(c.x1 - c.x0 - W)} in apart, ${fmt(c.y1)} deep, floor to the deck (${fmt(du)} up); the shelf is its sliding top; the front below the shelf is open`, { size: 11, fill: '#5A3A00' }));
+    o.push(LBL(X(c.x0 + W / 2), Y(du - 2.2), 'Gear cabinet', `floor-mounted: two 3/4 in plywood side panels ${fmt(c.x0)} and ${fmt(c.x1)} in from the back, ${fmt(c.x1 - c.x0 - W)} in apart, ${fmt(c.y1)} deep, floor to the deck (${fmt(du)} up); the gear shelf is fixed in it and reached from the top through a loose lid in the deck; the leaf hangs over its front`, { size: 11, fill: '#5A3A00' }));
     // the couch frame: the front rail (3/4 x 3 1/2 on edge under the deck edge) and three posts; the back rail and the end rail are behind
     o.push(box(P.bedX0, m.west, rz0, du, { fill: COL.G, fo: .3, stroke: COL.G, sw: 1.2 }));
     m.posts.forEach(px => o.push(box(px, px + 1.5, 0, rz0, { fill: COL.G, fo: .35, stroke: COL.G, sw: 1.2 })));
@@ -704,14 +701,14 @@ function drawCross(L, V) {
   return { w: xx(W) + 260, h: FL + 72, body: o.join('') };
 }
 
-/* ================= the bed seen from the end: the leaf flipping over, the legs folding down out of their slots ================= */
+/* ================= the bed seen from the end: the hanging leaf swinging up, the legs folding down out of their slots ================= */
 function drawBedEnd(L, V) {
-  const P = L.P, s = V.bed || 0, bs = bedState(s), S = 10, X0 = 80, zMax = 44, FL = 60 + S * zMax, LW = P.bedBack, lt = .75, deck = P.platform - lt, bt = P.platform + P.mattress;
+  const P = L.P, s = V.bed || 0, bs = bedState(s), S = 10, X0 = 80, zMax = 44, FL = 60 + S * zMax, LW = P.bedBack, lt = .75, deck = P.platform, bt = P.platform + P.mattress;   // deck = the top of the deck = the seat base
   const yMax = Math.max(P.bedD + LW, 46) + 6, xx = y => X0 + S * y, yy = z => FL - S * z;
   const bx = (y0, y1, z0, z1, o) => R(xx(y0), yy(z1), S * (y1 - y0), S * (z1 - z0), o);
   const o = [];
   o.push(T(X0, 22, 'The bed seen from the rear doors, cut across the couch: wall on the left, aisle on the right.', { anchor: 'start', size: 14, fill: '#5F5E5A', halo: false }));
-  o.push(T(X0, 40, 'Click the couch to make up the bed. The leaf flips out on the hinge at the front of the deck; the legs lie in slots in it.', { anchor: 'start', size: 12, fill: '#5F5E5A', halo: false }));
+  o.push(T(X0, 40, 'Click the couch to make up the bed. The leaf hangs down over the front from a hinge under the deck edge and swings up level; the legs lie in slots in it.', { anchor: 'start', size: 12, fill: '#5F5E5A', halo: false }));
   o.push(GB('grid', 'Grid and rulers'));
   for (let y = 0; y <= yMax; y += 10) { o.push(Ln(xx(y), yy(zMax), xx(y), FL, { stroke: '#3F3E3A', so: .35, sw: .9, dash: '3 3' })); o.push(T(xx(y), FL + 18, y + '→', { size: 11, fill: '#185FA5', w: 700, halo: false })); }
   for (let z = 0; z <= zMax; z += 10) { o.push(Ln(xx(0), yy(z), xx(yMax), yy(z), { stroke: '#3F3E3A', so: .35, sw: .9, dash: '3 3' })); o.push(T(xx(0) - 6, yy(z) + 4, z + '↑', { anchor: 'end', size: 11, fill: '#8A4B0F', w: 700, halo: false })); }
@@ -742,36 +739,34 @@ function drawBedEnd(L, V) {
   o.push(bx(0, P.bedD, deck - lt, deck, { fill: COL.G, fo: .3, stroke: COL.G, sw: 1.2 }));
   o.push(bx(P.bedD - .75, P.bedD, deck - lt - 3.5, deck - lt, { fill: COL.G, fo: .2, stroke: COL.G, sw: 1, dash: '4 3' }));
   if (L.cmod) o.push(bx(P.bedD - .75, P.bedD, deck - lt - L.cmod.fr.h, deck - lt, { fill: '#B5833C', fo: .85, stroke: '#5A3A00', sw: 1.2 }));
-  o.push(T(xx(P.bedD + 1.2), yy(deck - lt - 2.8), 'front rail under the deck edge: 3/4 x 3 1/2 west of the cabinet', { anchor: 'start', size: 10, fill: COL.G, halo: false, op: bs.th < .2 ? 1 : 0 }));
-  if (L.cmod) o.push(T(xx(P.bedD + 1.2), yy(deck - lt - .5), `(solid) 3/4 x ${fmt(L.cmod.fr.h)} glued to the deck over the cabinet`, { anchor: 'start', size: 10, fill: '#5A3A00', halo: false, op: bs.th < .2 ? 1 : 0 }));
+  o.push(T(xx(P.bedD + 1.2), yy(deck - lt - 2.8), 'front rail under the deck edge: 3/4 x 3 1/2 west of the cabinet', { anchor: 'start', size: 10, fill: COL.G, halo: false, op: bs.ang < .2 ? 1 : 0 }));
+  if (L.cmod) o.push(T(xx(P.bedD + 1.2), yy(deck - lt - .5), `(solid) 3/4 x ${fmt(L.cmod.fr.h)} glued to the deck over the cabinet`, { anchor: 'start', size: 10, fill: '#5A3A00', halo: false, op: bs.ang < .2 ? 1 : 0 }));
   o.push(GE());
-  // the leaf: hinged on the top faces at the deck front edge (y = bedD, z = deck); th: 0 folded back on the deck, pi flipped out level
-  const th = bs.th, hy = P.bedD, d = [-Math.cos(th), Math.sin(th)], n = [Math.sin(th), Math.cos(th)];
-  const pt = (r, t) => [xx(hy + r * d[0] + t * n[0]), yy(deck + r * d[1] + t * n[1])];
+  // the leaf: hinged on the underside of the deck's front edge (y = bedD, z = deck - lt); ang: 0 hanging down over the front, pi/2 swung up level with the deck
+  const ang = bs.ang, hy = P.bedD, pz = deck - lt, d = [Math.sin(ang), -Math.cos(ang)], n = [Math.cos(ang), Math.sin(ang)];
+  const pt = (r, t) => [xx(hy + r * d[0] + t * n[0]), yy(pz + r * d[1] + t * n[1])];
   const leaf = [pt(0, 0), pt(LW, 0), pt(LW, lt), pt(0, lt)];
   o.push(GB('leaf', 'Leaf, leg and hinge'));
   o.push(Poly(leaf, { fill: '#B07A2A', fo: .75, stroke: '#5A3A00', sw: 1.2 }));
-  // the leg slot is shown as the leg: lying in the leaf (dark line) or swung down
-  const tp = lt / 2, LG = Math.min(deck - tp - .25, 12.625) + Math.max(0, deck - tp - .25 - 12.625) * bs.legs, rp = LW - P.legIn, psi = bs.legs * Math.PI / 2;
+  // the leg slot is shown as the leg: lying in the leaf (dark line) or swung down (only when the leaf is level)
+  const tp = lt / 2, full = pz + tp - .25, LG = Math.min(full, 12.625) + Math.max(0, full - 12.625) * bs.legs, rp = LW - P.legIn, psi = bs.legs * Math.PI / 2;
   const p0 = pt(rp, tp);
   if (bs.legs < .01) { const p1 = pt(rp - LG, tp); o.push(Ln(p0[0], p0[1], p1[0], p1[1], { stroke: '#2C2C2A', sw: 3.75, cap: 'round' })); }
-  else { const tipY = hy + rp - LG * Math.cos(psi), tipZ = deck - tp - LG * Math.sin(psi); o.push(Ln(p0[0], p0[1], xx(tipY), yy(tipZ), { stroke: COL.G, sw: 3.75, cap: 'round' })); if (bs.legs > .9) { o.push(bx(tipY - .7, tipY + .7, 0, .25, { fill: COL.G })); o.push(T(xx(tipY - 1.4), yy(5.5), `legs land ${fmt(hy + rp)} in out`, { anchor: 'end', size: 10, fill: COL.G, halo: false, op: (bs.legs - .9) * 10 })); } }
+  else { const tipY = hy + rp - LG * Math.cos(psi), tipZ = pz + tp - LG * Math.sin(psi); o.push(Ln(p0[0], p0[1], xx(tipY), yy(tipZ), { stroke: COL.G, sw: 3.75, cap: 'round' })); if (bs.legs > .9) { o.push(bx(tipY - .7, tipY + .7, 0, .25, { fill: COL.G })); o.push(T(xx(tipY - 1.4), yy(5.5), `legs land ${fmt(hy + rp)} in out`, { anchor: 'end', size: 10, fill: COL.G, halo: false })); } }
   const hp = pt(0, 0); o.push(`<circle cx="${f1(hp[0])}" cy="${f1(hp[1])}" r="3.6" fill="#2C2C2A"/>`);
-  o.push(T(xx(P.bedD + 1.5), yy(deck + 3.2), 'hinge on the top faces', { anchor: 'start', size: 10, fill: '#5A3A00', halo: false, op: bs.th < .2 ? 1 : 0 }));
+  o.push(T(xx(P.bedD + 1.5), yy(pz + 2.4), 'hinge under the deck edge', { anchor: 'start', size: 10, fill: '#5A3A00', halo: false, op: bs.ang < .2 ? 1 : 0 }));
   o.push(GE());
-  // cushions: the seat cushion rides on the folded leaf by day (top at plat + mattress) and sits on the deck at night; the back cushion stands, then lies on the leaf
-  const sb0 = deck + lt * Math.max(0, Math.cos(th)), fade = 1 - .75 * Math.sin(clamp((s - .2) / .6, 0, 1) * Math.PI);
+  // cushions: the seat cushion sits on the deck all the time (top at deck + mattress); the back cushion stands against the wall, then lies on the leaf
   o.push(GB('cushions', 'Cushions'));
-  o.push(bx(0, P.bedD, sb0, sb0 + P.mattress, { fill: COL.P, fo: .12 * fade, stroke: COL.P, sw: 1.4, rx: 3, so: fade }));
+  o.push(bx(0, P.bedD, deck, deck + P.mattress, { fill: COL.P, fo: .12, stroke: COL.P, sw: 1.4, rx: 3 }));
   if (bs.back > .02) o.push(bx(0, P.mattress, bt, bt + LW * bs.back, { fill: COL.P, fo: .1, stroke: COL.P, sw: 1.4, rx: 3 }));
   if (bs.flat > .02) {
-    o.push(bx(0, P.bedD, deck, deck + P.mattress, { fill: COL.P, fo: .2 * bs.flat, stroke: COL.P, sw: 2, rx: 3, so: bs.flat }));
     o.push(bx(P.bedD, P.bedD + LW, deck, deck + P.mattress, { fill: COL.P, fo: .2 * bs.flat, stroke: COL.P, sw: 2, rx: 3, so: bs.flat }));
     o.push(T(xx(P.bedD / 2), yy(deck + P.mattress / 2) + 4, 'seat cushion', { size: 11, fill: COL.P, op: bs.flat }));
     o.push(T(xx(P.bedD + LW / 2), yy(deck + P.mattress / 2) + 4, 'back cushion, lying', { size: 11, fill: COL.P, op: bs.flat }));
     o.push(Ln(xx(0), yy(deck + P.mattress + 4), xx(P.bedD + LW), yy(deck + P.mattress + 4), { stroke: '#A32D2D', sw: 1.6, mk: true, so: bs.flat }));
     o.push(T(xx((P.bedD + LW) / 2), yy(deck + P.mattress + 4) - 6, `bed ${fmt(P.bedD)} + ${fmt(LW)} = ${fmt(P.bedD + LW)} wide, top at ${fmt(deck + P.mattress)}`, { size: 11.5, fill: '#A32D2D', w: 500, op: bs.flat }));
-  } else if (bs.th < .05) o.push(T(xx(P.bedD / 2), yy(sb0 + P.mattress / 2) + 4, `seat cushion, top at ${fmt(bt)}`, { size: 11, fill: COL.P }));
+  } else if (bs.ang < .05) o.push(T(xx(P.bedD / 2), yy(deck + P.mattress / 2) + 4, `seat cushion, top at ${fmt(bt)}`, { size: 11, fill: COL.P }));
   o.push(GE());
   o.push(MV('bed', '', HITR(xx(0), yy(bt + LW), S * (P.bedD + LW), S * (bt + LW))));
   return { w: xx(yMax) + 60, h: FL + 70, body: o.join('') };

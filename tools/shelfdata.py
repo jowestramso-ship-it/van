@@ -1,11 +1,11 @@
 # The charging gear on ONE pull-out shelf over the battery, and the raised couch. The same numbers as layout() in ia_core.js (sizes: inverter 14.8 x 7.7 x 3.9, DC-DC 16 x 9 x 4.5, VEVOR 9.5 x 7 x 4).
 # Shared by gen2.py (diagram B), plan.py (F), couch.py (C), leaf.py (C2, C3) and shelf.py (C4) through exec, so the static drawings cannot drift from each other.
-PLAT = 18.5                      # seat base: deck 3/4 + the 3/4 leaf folded on it (was 14, then 17 1/2; raised 1 in so a 3/4 x 1 rail can run across the cabinet front)
-DECK_T = PLAT - .75              # deck top 17 3/4
-DECK_U = PLAT - 1.5              # deck underside 17
-CUSH = 5                         # seat and back cushion thickness (was 6; 5 keeps a seated head under the wall cabinets after the raise)
-SEAT_T = PLAT + CUSH             # seat cushion top 23 1/2
-BACK_T = SEAT_T + 20             # back cushion top 43 1/2
+PLAT = 21                        # the seat base = the TOP OF THE DECK (user, 2026-11-29: the hanging leaf is the design): the seat cushion sits straight on the deck and the leaf hangs from the underside of its front edge, so the deck underside is 3/4 in lower and 20 in off the floor for a 20 in leaf (it was 18 1/2: deck top 17 3/4 with the leaf folded back on it, then 14, 17 1/2)
+DECK_T = PLAT                    # deck top 21
+DECK_U = PLAT - .75              # deck underside 20 1/4: the hinge of the leaf is here, so the leaf can hang 20 in and stop 1/4 in off the floor
+CUSH = 5                         # seat and back cushion thickness (was 6; 5 keeps a seated head under the wall cabinets)
+SEAT_T = PLAT + CUSH             # seat cushion top 26
+BACK_T = SEAT_T + 20             # back cushion top 46
 BAT = (52, 73); C0 = 74
 # the nook behind the couch (user: 'I'm gonna put in a nook behind the couch and the couch will become 69in long. so the back will tilt into the nook' ... 'it will go from 31 to 57'):
 # the couch is 69 long, 5 to 74 (the front end stays at the gear cabinet and the closet, the rear end moved forward 5 in); the nook behind it is an opening in the wall covering from the top edge of
@@ -58,7 +58,10 @@ DC = dict(x0=SH_X0 + 1, x1=SH_X0 + 1 + 16, y0=SH_Y0 + .75, y1=SH_Y0 + .75 + 9, h
 INV = dict(x0=DC['x1'] + .5, x1=DC['x1'] + .5 + 14.8, y0=SH_Y0 + .75, y1=SH_Y0 + .75 + 7.7, h=3.9)
 CHG = dict(x0=DC['x0'], x1=DC['x0'] + 9.5, y0=SH_Y0 + .75 + DD + .5, y1=SH_Y0 + .75 + DD + .5 + 7, h=4)
 SH_DIV = SH_X0 - .65 - .75       # the slide divider's west face
-SH_PULL = 18                     # 18 in full-extension slides
+# the loose lid in the deck over the tray (user, 2026-11-29: the shelf no longer pulls out; 'it can just be sitting on the base and can be lifted up and off'): the same numbers as L.gear.lid in ia_core.js
+LID_X0, LID_X1 = SH_X0 + 1, SH_X1 - 1                  # 1 in smaller than the tray at each end
+LID_Y0, LID_Y1 = max(1.5, SH_Y0 - 1), min(26 - 1.5, SH_Y1 + .75)      # from 1 in behind the tray's rear edge to 3/4 in past its front
+LEDGE_Z = 1.0                                            # the tray rests on a 3/4 x 1 in ledger on the inner face of each panel, under the end rails
 # the shelf's plain face: 1/4 in under the deck's rails is no longer needed (the lift-out rail is dropped), but it stays 1 3/4 in under the deck so air reaches the units
 FACE_Z0, FACE_Z1 = 10.25, 14.25
 # the gear cabinet (user: 'I will need to build a cabinet for 7, 8, 10, 11. It will attach to the floor of the van. The top part will slide out'): two 3/4 in plywood side panels standing on the floor,

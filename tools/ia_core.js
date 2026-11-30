@@ -20,16 +20,16 @@ const PD = [
   { k: 'snItemsOn', g: 'Take items out', l: 'Toilet paper and bottles (and the towel bar, if it is ticked below) in the shower nook', d: true, t: 'c' },
   { k: 'tbarOn', g: 'Take items out', l: 'Towel bar in the rear 6 in of the shower nook (user: remove the 5 in towel bar, so it is off; tick it to put it back)', d: false, t: 'c' },
   { k: 'winOn', g: 'Take items out', l: 'Side window over the dinette (Van Windows Direct TL201-SE, driver side forward slider)', d: true, t: 'c' },
-  { k: 'gearOn', g: 'Take items out', l: 'Charging gear on a pull-out shelf over the battery under the couch: the BELTTT inverter, the LiTime DC-DC charger and the VEVOR shore charger', d: true, t: 'c' },
+  { k: 'gearOn', g: 'Take items out', l: 'Charging gear on a shelf over the battery under the couch (fixed: it is reached from the top, through a loose lid in the deck): the BELTTT inverter, the LiTime DC-DC charger and the VEVOR shore charger', d: true, t: 'c' },
   { k: 'cnOn', g: 'Take items out', l: 'Nook in the wall behind the couch, where the back cushion tilts into the pans (31 to 57 in up) with furring rail S5 cut away there', d: true, t: 'c' },
-  { k: 'gcabOn', g: 'Take items out', l: 'Gear cabinet under the east end of the couch (floor-mounted, two side panels, the shelf is its sliding top) and the removable couch frame with its wall blocks', d: true, t: 'c' },
+  { k: 'gcabOn', g: 'Take items out', l: 'Gear cabinet under the east end of the couch (floor-mounted, two side panels, the gear shelf fixed in it, a loose lid in the deck over it) and the removable couch frame with its wall blocks', d: true, t: 'c' },
   { k: 'blkBOn', g: 'Take items out', l: 'The middle wall block for the couch frame (20 in; you said "maybe, if needed")', d: true, t: 'c' },
   { k: 'wallsOn', g: 'Take items out', l: 'Floor-to-ceiling walls: behind the dinette backs (at the closet end and behind the driver seat) and one on each side of the fridge', d: true, t: 'c' },
   { k: 'bedX0', g: 'Bed / couch', l: 'Rear end of the couch, along the wall from the back mark (5 since the nook behind the couch: the couch went from 74 to 69 in long, the front end stays at 74, at the gear cabinet and the closet)', d: 5, s: .5, a: 0, b: 30 },
   { k: 'bedLen', g: 'Bed / couch', l: 'Length (69: it was 74, the rear end moved forward 5 in)', d: 69, s: .5, a: 40, b: 120 },
-  { k: 'bedD', g: 'Bed / couch', l: 'Depth, closed (the couch on its base)', d: 26, s: .5, a: 15, b: 40 },
-  { k: 'bedBack', g: 'Bed / couch', l: 'Leaf width (flips out in front; = back cushion length)', d: 20, s: .5, a: 0, b: 40 },
-  { k: 'platform', g: 'Bed / couch', l: 'Seat base (deck 3/4 in lower; the leaf folds onto it). Raised from 14 to 17 1/2 for the gear shelf, then to 18 1/2 so a 3/4 x 1 rail can run along the deck front over the cabinet', d: 18.5, s: .5, a: 6, b: 30 },
+  { k: 'bedD', g: 'Bed / couch', l: 'Depth, closed (the couch on its base, the leaf hanging on the front)', d: 26, s: .5, a: 15, b: 40 },
+  { k: 'bedBack', g: 'Bed / couch', l: 'Leaf width (it hangs down over the front of the couch from a hinge under the deck edge and swings up for the bed; = back cushion length; the hinge is as high as the leaf is long, so the deck underside is this + 1/4 in up)', d: 20, s: .5, a: 0, b: 40 },
+  { k: 'platform', g: 'Bed / couch', l: 'Seat base: the top of the deck (the seat cushion sits straight on it; the leaf hangs from the underside of its front edge, so the deck underside is 3/4 in lower and 20 in off the floor for a 20 in leaf: user, 2026-11-29: the hanging leaf is the design). It was 18 1/2 (deck top 17 3/4) with the leaf folded back on the deck', d: 21, s: .5, a: 6, b: 30 },
   { k: 'mattress', g: 'Bed / couch', l: 'Seat and back cushion thickness (5 since the couch was raised 3 1/2 in, to keep a seated head under the wall cabinets)', d: 5, s: .5, a: 2, b: 12 },
   { k: 'legIn', g: 'Bed / couch', l: 'Legs set in from the leaf free edge', d: 3, s: .5, a: 0, b: 10 },
   { k: 'closetW', g: 'Closet', l: 'Width', d: 15, s: .25, a: 8, b: 40 },
@@ -70,7 +70,6 @@ const PD = [
   { k: 'cnZ1', g: 'Couch nook', l: 'Nook: the recess in the steel ends this far up (the pans end at 56 1/2, the strip of S6 is 56 1/2 to 58)', d: 57, s: .5, a: 40, b: 70 },
   { k: 'cnLine', g: 'Couch nook', l: 'Nook lining: 1/4 in plywood on the 1/8 in ribs for the back, with a floor on S4, a ceiling under S6 and two sides (0 = bare steel). The depth from the face of the walls to the back is then 3 3/4 + 3/4 + the wall covering - 1/8 - this: 4 1/2', d: .25, s: .125, a: 0, b: .75 },
   { k: 'cnTilt', g: 'Couch nook', l: 'Back cushion tilt, degrees back from upright (12 is what the side view C draws)', d: 12, s: .5, a: 0, b: 25 },
-  { k: 'shPull', g: 'Charging gear', l: 'Gear shelf: how far it pulls out (18 in full-extension slides; the shelf is 17 1/2 deep)', d: 18, s: 1, a: 10, b: 40 },
   { k: 'fwT', g: 'Floor-to-ceiling walls', l: 'Wall thickness (the walls are inside the closet and the counter cabinet, so nothing else moves)', d: .75, s: .125, a: .25, b: 3 },
   { k: 'benchLen', g: 'Dinette', l: 'Bench length', d: 19.5, s: .5, a: 10, b: 40 },
   { k: 'benchD', g: 'Dinette', l: 'Bench depth', d: 28, s: .5, a: 15, b: 45 },
@@ -440,7 +439,7 @@ function collisions(L) {
     bx('', 'the divider between the two columns', dm, dm + .5, 0, 20, L.cabTot >= 3 ? L.wellShelf + .75 : ch - 7.25, ch - 2.5, { vs: ['drawer'] }),
     // under the couch: the driver wheel well, the battery, the underside of the deck, the closet and the rear doors; the lawn chairs have to stay between them (y is out from the passenger wall: the driver side is at y = vanW)
     bx('', 'the driver side wheel well', 42, 76, P.vanW - 7, P.vanW, 0, 7.5, { prof: wellH, vs: ['chair'] }), P.battOn && bx('', 'the battery', L.batt[0], L.batt[1], P.vanW - 17, P.vanW - 7, 0, 9.5, { vs: ['chair'] }),
-    bx('', 'the underside of the couch deck', P.bedX0, P.bedX1, P.vanW - P.bedD, P.vanW + 5, P.platform - 1.5, P.platform + 40, { vs: ['chair'] }), P.closetOn && bx('', 'the closet', L.c0, L.c1, P.vanW - P.closetD, P.vanW + 5, 0, 80, { vs: ['chair'] }),
+    bx('', 'the underside of the couch deck', P.bedX0, P.bedX1, P.vanW - P.bedD, P.vanW + 5, P.platform - .75, P.platform + 40, { vs: ['chair'] }), P.closetOn && bx('', 'the closet', L.c0, L.c1, P.vanW - P.closetD, P.vanW + 5, 0, 80, { vs: ['chair'] }),
     bx('', 'the rear doors', -30, -6, -5, P.vanW + 5, 0, 90, { vs: ['chair'] }), bx('', 'the driver side wall', -30, P.cab, P.vanW, P.vanW + 5, 0, 90, { vs: ['chair'] }), bx('', 'the floor', -30, P.cab + 10, -5, P.vanW + 5, -40, 0, { vs: ['chair'] }),
     // the trash can has the divider (down to the floor for it) beside it and the cabinet door in front of it
     P.canOn && bx('', 'the divider between the two columns', dm, dm + .5, 0, 20, 0, ch - 2.5, { vs: ['can', 'tank', 'hotboard'] }), bx('', 'the cabinet door', L.cabS, L.angS - .75, P.cabD - .75, P.cabD, 0, ch - 2.5, { vs: ['can'] })
@@ -551,9 +550,9 @@ function layout(P0) {
     for (let i = 0; i < 3; i++) { const x0 = c[0] + 0.125 + i * (w + 0.125); L.doors.push({ id: 'dc' + (ci * 3 + i), x0, x1: x0 + w, w, h: dh, z0, z1: z0 + dh }); }
   });
   L.batt = [L.c0 - 1 - 21, L.c0 - 1];
-  // the charging gear on ONE pull-out shelf over the battery (y = out from the driver wall; the couch front over the gear is the shelf's own face, 3/4 in thick, at bedD - 3/4):
-  // a 1/2 in plywood tray between two 3/4 in end rails on two 18 in full-extension slides, one on the closet's end panel and one on a plywood divider west of the wheel well, 1 in over the battery top for the terminals and lugs;
-  // the tray runs from the front of the couch back over the battery (7 3/4 to 25 1/4 out) so an 18 in pull puts all of it in the aisle.
+  // the charging gear on ONE fixed shelf over the battery (y = out from the driver wall; reached from the top through a loose lid in the deck; the leaf hangs over the front):
+  // a 1/2 in plywood tray between two 3/4 in end rails on a ledger on the closet's end panel and one on a plywood divider west of the wheel well, 1 in over the battery top for the terminals and lugs;
+  // the tray runs from the front of the couch back over the battery (7 3/4 to 25 1/4 out).
   // Row 1 (rear): the DC-DC charger, then the inverter; row 2 (front): the shore charger. The battery stays on the floor under it.
   { const hy = P.bedD - .75, sz0 = 9.5 + P.shG, sz1 = sz0 + P.shT, sx1 = L.c0 - .65, sx0 = sx1 - (P.dcL + P.invL + 2.5), dd = Math.max(P.dcW, P.invW), ty0 = hy - (.75 + dd + .5 + P.chW + .25);
     const dc = { x0: sx0 + 1, x1: sx0 + 1 + P.dcL, y0: ty0 + .75, y1: ty0 + .75 + P.dcW, z0: sz1, z1: sz1 + P.dcH, n: 'the DC-DC charger', id: 'G2' };
@@ -561,9 +560,11 @@ function layout(P0) {
     const ch = { x0: dc.x0, x1: dc.x0 + P.chL, y0: ty0 + .75 + dd + .5, y1: ty0 + .75 + dd + .5 + P.chW, z0: sz1, z1: sz1 + P.chH, n: 'the shore charger', id: 'G3' };
     const sh = { x0: sx0, x1: sx1, y0: ty0, y1: hy, z0: sz0, z1: sz1, div: sx0 - .65 - .75 };
     L.gear = P.gearOn ? { inv, dc, ch, sh, hatchY: hy } : null;
+    // the loose lid in the deck over the tray (user, 2026-11-29: the shelf no longer pulls out; 'it can just be sitting on the base and can be lifted up and off'): 1 in smaller than the tray at each end, from 1 in behind its rear edge to 3/4 in past its front, with a finger slot at the front edge
+    if (L.gear) L.gear.lid = { x0: sh.x0 + 1, x1: sh.x1 - 1, y0: Math.max(1.5, sh.y0 - 1), y1: Math.min(P.bedD - 1.5, sh.y1 + .75) };
     // the gear cabinet: two 3/4 in plywood side panels standing on the floor, as deep as the couch (the west one is the shelf's slide divider, the east one the closet's end panel), from the floor to the underside of the deck.
     // The couch is a separate removable frame: a 3/4 x 3 1/2 in back rail hung on wooden blocks screwed to the wall (blkA, blkB, blkC along the wall: each a 2x2 post 1 1/2 x 1 1/2 standing on the floor, tops at the rail's underside), a front rail and posts west of the cabinet, and the deck resting on the cabinet's panels.
-    const du = P.platform - 1.5, bz1 = du - 3.5, bz0 = bz1 - 3.5;
+    const du = P.platform - .75, bz1 = du - 3.5, bz0 = bz1 - 3.5;
     L.gcab = P.gcabOn ? { x0: sx0 - .65 - .75, x1: L.c0, y1: P.bedD, z1: du } : null;
     L.cblk = P.gcabOn ? [[P.blkA, 1], [P.blkB, P.blkBOn ? 1 : 0], [P.blkC, 1]].filter(b => b[1]).map(b => ({ x: b[0], x0: b[0] - .75, x1: b[0] + .75, y0: 0, y1: 1.5, z0: 0, z1: bz1 })) : [];
     // the front rail across the cabinet: 3/4 x 1 on edge, glued and screwed to the deck's underside along the front edge between the panels (fh = its height; its bottom stays fz0 up, over the tallest unit)
@@ -747,12 +748,13 @@ function toggleIds(ids) {
 function animating(now) { for (const id in ANIM) if (now - ANIM[id].t0 < DUR) return true; return false; }
 // the four legs along the free edge: the end legs 1 in from the ends of the leaf, the others evenly between (about 22 in apart on the 69 in leaf)
 const legXs = P => { const k = (P.bedLen - 3.25) / 3, x0 = P.bedX0; return [x0 + 1, x0 + 1 + k, x0 + 1 + 2 * k, x0 + P.bedLen - 2.25]; };
-// the bed makes up in three moves: the back cushion comes off the wall, the leaf flips over the front edge, the legs fold down
+// the bed makes up in three moves (user, 2026-11-29: the hanging leaf is the design): the leaf, hanging down over the front of the couch from its hinge under the deck edge, swings up level with the deck (ang 0 hanging, pi/2 level),
+// the four legs fold down out of it, then the back cushion comes off the wall and lies on it; the seat cushion stays on the deck
 function bedState(s) {
-  const th = clamp((s - .25) / .5, 0, 1) * Math.PI;
-  return { th, ext: Math.max(0, -Math.cos(th)), lift: Math.sin(th), legs: clamp((s - .72) / .28, 0, 1), back: Math.cos(clamp(s / .45, 0, 1) * Math.PI / 2), flat: clamp((s - .7) / .3, 0, 1) };
+  const ang = clamp(s / .5, 0, 1) * Math.PI / 2;
+  return { ang, ext: Math.sin(ang), lift: Math.sin(ang * 2), legs: clamp((s - .5) / .22, 0, 1), back: Math.cos(clamp((s - .72) / .18, 0, 1) * Math.PI / 2), flat: clamp((s - .78) / .22, 0, 1) };
 }
 // the dinette makes up into a bed: the table lowers, the backrest cushions come off and lie on it
 function dinState(s) { return { tbl: ease(clamp(s / .5, 0, 1)), back: 1 - ease(clamp((s - .15) / .4, 0, 1)), pil: clamp((s - .55) / .45, 0, 1) }; }
-const MOVER_IDS = ['dc0', 'dc1', 'dc2', 'dc3', 'dc4', 'dc5', 'clo_dr', 'clo_hi', 'gear_sh', 'bed', 'dinette', 'flap', 'ledge', 'fridge'];
+const MOVER_IDS = ['dc0', 'dc1', 'dc2', 'dc3', 'dc4', 'dc5', 'clo_dr', 'clo_hi', 'bed', 'dinette', 'flap', 'ledge', 'fridge'];
 MOVER_IDS.forEach(ensure);

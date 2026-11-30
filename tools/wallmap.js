@@ -26,7 +26,8 @@ async function grab(page, side) {
     const add = (name, x0, x1, z0, z1, dims, zv) => items.push({ name, dims: dims || '', x0: f(x0), x1: f(x1), z0: f(z0), z1: f(z1), zv: zv == null ? null : f(zv) });
     const F = fmt;
     if (side === 'driver') {
-      add('Couch frame and deck (removable)', P.bedX0, P.bedX1, 0, P.platform, `${F(P.bedLen)} long x ${F(P.bedD)} deep; rails ${F(P.platform - 1.5 - 3.5)} to ${F(P.platform - 1.5)} up, deck ${F(P.platform - 1.5)} to ${F(P.platform - .75)}; it lifts out (see the wall blocks and the gear cabinet)`);
+      add('Couch frame and deck (removable)', P.bedX0, P.bedX1, 0, P.platform, `${F(P.bedLen)} long x ${F(P.bedD)} deep; rails ${F(P.platform - .75 - 3.5)} to ${F(P.platform - .75)} up, deck ${F(P.platform - .75)} to ${F(P.platform)}; it lifts out (see the wall blocks and the gear cabinet)`);
+      add('Leaf, hanging (swings up for the bed)', P.bedX0, P.bedX1, P.platform - .75 - P.bedBack, P.platform - .75, `${F(P.bedBack)} x ${F(P.bedLen)} in of 3/4 in plywood hinged under the deck's front edge (${F(P.platform - .75)} up), hanging in front of the couch and the gear cabinet; lifts off its five loose-pin hinges`);
       if (L.cmod) add('Front rail across the gear cabinet', L.cmod.fr.x0, L.cmod.fr.x1, L.cmod.fr.z0, L.cmod.fr.z1, `3/4 x ${F(L.cmod.fr.h)} hardwood, glued and screwed under the deck front, bottom ${F(L.cmod.fr.z0)} up`);
       add('Seat cushion', P.bedX0, P.bedX1, P.platform, P.platform + P.mattress, `top at ${F(P.platform + P.mattress)}`);
       add('Back cushion, upright', P.bedX0, P.bedX1, P.platform + P.mattress, P.platform + P.mattress + P.bedBack, `${F(P.bedBack)} tall${L.cnook ? ', drawn upright; it tilts back ' + F(L.cnook.tilt) + ' degrees into the nook behind it' : ''}`);
@@ -35,7 +36,7 @@ async function grab(page, side) {
       if (P.battOn) add('Battery', L.batt[0], L.batt[1], 0, 9.5, `${F(L.batt[1] - L.batt[0])} wide, 9 1/2 tall`);
       if (L.gear) {
         const sh = L.gear.sh;
-        add('Gear shelf (pull-out, over the battery)', sh.x0, sh.x1, sh.z0, sh.z1, `${F(sh.x1 - sh.x0)} x ${F(sh.y1 - sh.y0)} in with its rails, ${F(sh.z0)} up (1 in over the battery top), ${F(sh.y0)} to ${F(sh.y1)} out from the wall, on two ${F(P.shPull)} in slides: one on the closet end panel, one on a divider at ${F(sh.div)} to ${F(sh.div + .75)}`);
+        add('Gear shelf (fixed, over the battery)', sh.x0, sh.x1, sh.z0, sh.z1, `${F(sh.x1 - sh.x0)} x ${F(sh.y1 - sh.y0)} in with its rails, ${F(sh.z0)} up (1 in over the battery top), ${F(sh.y0)} to ${F(sh.y1)} out from the wall, on a ledger on each panel: the closet end panel and a divider at ${F(sh.div)} to ${F(sh.div + .75)}; reached from the top through a loose lid in the deck`);
         [['Inverter, BELTTT 2000 W', L.gear.inv], ['DC-DC charger, LiTime 60 A', L.gear.dc], ['Shore charger, VEVOR 80 A', L.gear.ch]].forEach(r => add(r[0], r[1].x0, r[1].x1, r[1].z0, r[1].z1, `${F(r[1].x1 - r[1].x0)} x ${F(r[1].y1 - r[1].y0)} x ${F(r[1].z1 - r[1].z0)}, on the gear shelf (${F(r[1].z0)} up), ${F(r[1].y0)} to ${F(r[1].y1)} out from the wall`));
       }
       if (L.gcab) {

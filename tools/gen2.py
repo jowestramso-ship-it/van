@@ -1,7 +1,7 @@
 import os
 HERE=os.path.dirname(os.path.abspath(__file__))
 ROOT=os.path.dirname(HERE)
-exec(open(HERE+'/shelfdata.py').read())   # the raised couch and the pull-out gear shelf, shared by the static drawings
+exec(open(HERE+'/shelfdata.py').read())   # the raised couch and the hanging-leaf couch and the fixed gear shelf, shared by the static drawings
 src=open((ROOT+'/tools/first-draft.html')).read()   # the first draft page, the starting point the patches below are written against (index.html and layout.html are now copies of the finished sides.html)
 head=src[:src.index('<body>')].replace('Ford Transit Van Conversion Layout','Ford Transit Wall Diagrams')
 S=6.0; X0=50; FL=540
@@ -182,15 +182,16 @@ for _d0,_w,_t,_z0,_z1 in ((0.125,24.5,'door 24 1/2 x 7',DOOR_Z0_C,DOOR_Z1_C),(24
     BA(box(_d0,_d0+_w,_z0,_z1,f'rx="3" fill="{P}" fill-opacity="0.18" stroke="{P}" stroke-width="1.6"'))
     BA(f'<text class="th" x="{X(_d0+_w/2)}" y="{Y((_z0+_z1)/2-.2)}" text-anchor="middle" style="fill:{P};font-size:12px;paint-order:stroke;stroke:#fff;stroke-width:3px">{_t}</text>')
 BG('bed','Bed / couch')
-item(COUCH_X0,74,PLAT,SEAT_T,P,f'Seat cushion, top at {fr8(SEAT_T)} in (deck at {fr8(DECK_T)}, leaf folded on it)',None,Y((PLAT+SEAT_T)/2-.8))
+item(COUCH_X0,74,PLAT,SEAT_T,P,f'Seat cushion, top at {fr8(SEAT_T)} in (on the deck, top at {fr8(DECK_T)})',None,Y((PLAT+SEAT_T)/2-.8))
+item(COUCH_X0,74,.25,DECK_U,'#B07A2A','Leaf, hanging (20 in, hinged under the deck edge)',None,Y(DECK_U/2))
 item(COUCH_X0,74,SEAT_T,BACK_T,P,'Back cushion, upright (20 tall)',None,Y((SEAT_T+BACK_T)/2))
 BA(f'<line x1="{X(COUCH_X0)}" y1="{Y(PLAT)}" x2="{X(74)}" y2="{Y(PLAT)}" stroke="{P}" stroke-opacity="0.9" stroke-width="1.6"/>')
-BA(f'<line x1="{X(COUCH_X0)}" y1="{Y(DECK_U)}" x2="{X(74)}" y2="{Y(DECK_U)}" stroke="{P}" stroke-opacity="0.5" stroke-width="1" stroke-dasharray="5 3"/><text class="ts" x="{X(COUCH_X0+1)}" y="{Y(DECK_U)+11}" style="fill:{P};font-size:9.5px;paint-order:stroke;stroke:#fff;stroke-width:3px">deck underside {fr8(DECK_U)} up (couch raised 4 1/2 in)</text>')
+BA(f'<line x1="{X(COUCH_X0)}" y1="{Y(DECK_U)}" x2="{X(74)}" y2="{Y(DECK_U)}" stroke="{P}" stroke-opacity="0.5" stroke-width="1" stroke-dasharray="5 3"/><text class="ts" x="{X(COUCH_X0+1)}" y="{Y(DECK_U)+11}" style="fill:{P};font-size:9.5px;paint-order:stroke;stroke:#fff;stroke-width:3px">deck underside {fr8(DECK_U)} up (the hinge of the hanging leaf; couch raised 3 1/4 in)</text>')
 BG('gear','Charging gear on the shelf over the battery')
 BA(box(SH_X0,SH_X1,SH_Z0,SH_Z1,'rx="1" fill="#8A6B4D" fill-opacity="0.6" stroke="#5A3A00" stroke-width="1.2"'))
 for _u in (DC,CHG,INV):
     BA(box(_u['x0'],_u['x1'],SH_Z1,SH_Z1+_u['h'],'rx="2" fill="#B45309" fill-opacity="0.16" stroke="#B45309" stroke-width="1.4" stroke-dasharray="4 3"'))
-BA(f'<text class="ts" x="{X(SH_DIV-1)}" y="{Y(11.4)}" text-anchor="end" style="fill:#7A3B07;font-size:9.5px;paint-order:stroke;stroke:#fff;stroke-width:3px">gear shelf (pulls out toward you):</text><text class="ts" x="{X(SH_DIV-1)}" y="{Y(11.4)+11}" text-anchor="end" style="fill:#7A3B07;font-size:9.5px;paint-order:stroke;stroke:#fff;stroke-width:3px">DC-DC, charger, inverter</text><text class="ts" x="{X(65.5)}" y="{Y(SH_Z1+4.5)-2}" text-anchor="middle" style="fill:#7A3B07;font-size:9.5px;paint-order:stroke;stroke:#fff;stroke-width:3px">inverter</text>')
+BA(f'<text class="ts" x="{X(SH_DIV-1)}" y="{Y(11.4)}" text-anchor="end" style="fill:#7A3B07;font-size:9.5px;paint-order:stroke;stroke:#fff;stroke-width:3px">gear shelf (fixed; reached from the top):</text><text class="ts" x="{X(SH_DIV-1)}" y="{Y(11.4)+11}" text-anchor="end" style="fill:#7A3B07;font-size:9.5px;paint-order:stroke;stroke:#fff;stroke-width:3px">DC-DC, charger, inverter</text><text class="ts" x="{X(65.5)}" y="{Y(SH_Z1+4.5)-2}" text-anchor="middle" style="fill:#7A3B07;font-size:9.5px;paint-order:stroke;stroke:#fff;stroke-width:3px">inverter</text>')
 BG('gcab','Gear cabinet, couch frame and wall blocks')
 # the cabinet: two floor-mounted 3/4 in side panels; the couch frame west of it (front rail, two posts, a full-length back rail behind) on three wall blocks
 for _px in (SH_DIV,C0): BA(box(_px,_px+CB_T,0,CB_H,'fill="#8A6B4D" fill-opacity="0.6" stroke="#3E230B" stroke-width="1.2"'))
@@ -536,7 +537,7 @@ open((ROOT+'/sides.html'),'w').write(html)
 html=open((ROOT+'/sides.html')).read()
 blk='''<h3>Driver side: built items</h3>
 <div class="wide">'''+svg2+'''</div>
-<p><b>Battery.</b> The 21 x 10 x 9.5 in battery (280 Ah, taken as 12 V) sits on the floor next to the wheel well, on its aisle side, 1 in from the closet (52 to 73 in from the back). The well sticks out 7 in and the battery adds 10 in, so the two together reach 17 in into the van, which leaves 10 in of the bed's 27 in depth for storage. The battery is 9.5 in tall, so it clears the underside of the bed deck (17 in up, after the couch was raised 4 1/2 in for the gear shelf and the front rail) by 7 1/2 in: that room holds the pull-out gear shelf (diagram C4) with the inverter, the DC-DC charger and the shore charger on it, 1 in over the battery. The looking-down view below shows the depths.</p>
+<p><b>Battery.</b> The 21 x 10 x 9.5 in battery (280 Ah, taken as 12 V) sits on the floor next to the wheel well, on its aisle side, 1 in from the closet (52 to 73 in from the back). The well sticks out 7 in and the battery adds 10 in, so the two together reach 17 in into the van, which leaves 10 in of the bed's 27 in depth for storage. The battery is 9.5 in tall, so it clears the underside of the bed deck (20 1/4 in up, after the couch was raised for the gear shelf, the front rail and the hanging leaf) by 10 3/4 in: that room holds the fixed gear shelf (diagram C4) with the inverter, the DC-DC charger and the shore charger on it, 1 in over the battery. The looking-down view below shows the depths.</p>
 <p><b>Closet.</b> One rod runs along the wall inside the closet (74 to 89 in from the back, 15 wide by 25 deep) at 71 in up, about 11 in long (76 to 87). The hangers sit across the 25 in depth, 1 1/2 in apart. Clothes up to 36 in long hang from it (the shoulder is 3 1/2 in below the rod), down to 31 1/2 in up; under them, starting 1 in lower, are four drawers (1 to 30 1/2 in up, each 7 5/16 tall by 12 1/2 wide by 22 deep inside). One door above the drawers, 14 3/4 by 48 1/16 (up to the ceiling, 30.65 to 78.69 in up), opens on the bed-side hinge; the drawers pull out 21 in, which leaves about 1 in of the aisle, so open them while standing there.</p>
 <p>The bed, closet, dinette and wall cabinets, drawn on their own so they do not cover the wall details above. They were measured from the rear doors earlier; check whether they use the same zero as the wall numbers (about 6 in in from the rear edge).</p>
 '''

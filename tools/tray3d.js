@@ -1,4 +1,4 @@
-/* Builds ../tray3d.html: a 3D picture of the pull-out gear tray with the user's real board on it (section 1c of the electric page), the parts fixed on the closet's end
+/* Builds ../tray3d.html: a 3D picture of the gear tray with the user's real board on it (section 1c of the electric page), the parts fixed on the closet's end
    panel, and the TS-30, the AC panel and the fuse block on the divider panel (the tray's rear side wall), with the tray slid in or out. It is its own small page next to the interior 3D view
    (interior.js, interior_scene.js, interior.html). The page loads three.js r128 from cdnjs. Units are inches: X along the wall from the back mark, Y up, Z out from the driver wall.
    Run:  node tools/tray3d.js     (with SC set it also writes SC/three3d/tray3d_local.html, which loads a local three.js for stills, and SC/tray3d/index.html for the artifact) */
@@ -27,16 +27,15 @@ h1 { font-size: 24px; margin: 4px 0 2px; } .lead { color: var(--mut); margin: 4p
 `;
 
 const body = `<div class="wrap">
-  <h1>The pull-out tray in 3D</h1>
-  <p class="lead">The plan's gear tray with your real board on it, as in section 1c of the electrical page, and where the other parts go: the TS-30, the AC panel and the fuse block are on the divider panel behind the tray. Drag to look around, scroll or pinch to zoom, and slide the tray out to see the cables stretch.</p>
+  <h1>The gear tray in 3D</h1>
+  <p class="lead">The plan's gear tray with your real board on it, as in section 1c of the electrical page, and where the other parts go: the TS-30, the AC panel and the fuse block are on the divider panel behind the tray. Drag to look around, scroll or pinch to zoom. The tray is fixed now (user, 2026-11-29: the gear shelf no longer pulls out; it is reached from the top through a loose lid in the couch deck).</p>
   <div class="bar">
-    <button id="bSlide" type="button">Slide the tray out</button>
     <button data-v="aisle" type="button" class="on">From the aisle</button><button data-v="above" type="button">From above</button><button data-v="rear" type="button">From the rear doors</button><button data-v="close" type="button">Close up</button><button data-v="divider" type="button">The divider panel</button>
   </div>
   <div class="bar"><label><input type="checkbox" id="cDeck"> couch deck</label><label><input type="checkbox" id="cCab" checked> cables</label><label><input type="checkbox" id="cLab" checked> labels</label></div>
   <div class="stage" id="stage"><canvas id="c"></canvas><div id="labels"></div></div>
-  <div class="key"><span><i class="sw" style="background:#e2c48a"></i>the sliding tray and what is on it</span><span><i class="sw" style="background:#cbd0d6"></i>fixed on the closet's end panel</span><span><i class="sw" style="background:#6fa8dc"></i>fixed on the divider panel (the TS-30, the AC panel and the fuse block)</span><span><i class="sw" style="background:#2f3a46"></i>battery under the tray</span></div>
-  <p class="note">Positions of the parts on the tray are read from your photo (good to about 2 in). The Class T holder, shunt, AC panel and fuse block use typical sizes; the TS-30 is from its listing. The loops of the two battery cables are drawn to show how much slack the tray needs: they pull tight at the far end of the slide. The TS-30, the AC panel and the fuse block are on the outer face of the divider panel (the tray's rear side wall), as in section 1b of the electrical page; look at it from the rear doors.</p>
+  <div class="key"><span><i class="sw" style="background:#e2c48a"></i>the tray (fixed, on a ledger on each side panel) and what is on it</span><span><i class="sw" style="background:#cbd0d6"></i>fixed on the closet's end panel</span><span><i class="sw" style="background:#6fa8dc"></i>fixed on the divider panel (the TS-30, the AC panel and the fuse block)</span><span><i class="sw" style="background:#2f3a46"></i>battery under the tray</span></div>
+  <p class="note">Positions of the parts on the tray are read from your photo (good to about 2 in). The Class T holder, shunt, AC panel and fuse block use typical sizes; the TS-30 is from its listing. The loops of the two battery cables are service slack now (the tray no longer slides), so they could be shorter. The TS-30, the AC panel and the fuse block are on the outer face of the divider panel (the tray's rear side wall), as in section 1b of the electrical page; look at it from the rear doors.</p>
 </div>`;
 
 const script = `
@@ -63,7 +62,7 @@ const PARTS = ${JSON.stringify(TRAY_PARTS.map(q => ({ k: q.k, n: q.n, x0: q.x0, 
   box(38.65, 39.4, 0, 17, 0, 26, 0xcaa468); box(74, 74.75, 0, 17, 0, 26, 0xcaa468);
   const deck = box(5, 74, 17, 18.5, 0, 26, 0xb98f5a, null, { transparent: true, opacity: .4 }); deck.visible = false;
   box(39.4, 39.9, 10.2, 11.4, 7.5, 25.5, 0x6d737a); box(73.5, 74, 10.2, 11.4, 7.5, 25.5, 0x6d737a);
-  // the tray (slides out in +Z, toward the aisle)
+  // the tray (it no longer slides out: user, 2026-11-29; the slide code stays but nothing moves it)
   const tray = new THREE.Group(); scene.add(tray);
   box(40.05, 73.35, 10.5, 11, 7.75, 25.25, 0xe2c48a, tray);
   box(40.05, 40.8, 11, 13, 7.75, 25.25, 0xc9a56a, tray); box(72.6, 73.35, 11, 13, 7.75, 25.25, 0xc9a56a, tray);
@@ -136,7 +135,6 @@ const PARTS = ${JSON.stringify(TRAY_PARTS.map(q => ({ k: q.k, n: q.n, x0: q.x0, 
   stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
   stage.addEventListener('wheel', e => { e.preventDefault(); goal.dist = Math.max(25, Math.min(220, goal.dist * (1 + Math.sign(e.deltaY) * .08))); }, { passive: false });
   document.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => { Object.assign(goal, PRESET[b.dataset.v]); document.querySelectorAll('[data-v]').forEach(x => x.classList.toggle('on', x === b)); }));
-  document.getElementById('bSlide').addEventListener('click', e => { slideTarget = slideTarget ? 0 : 18; e.target.textContent = slideTarget ? 'Slide the tray back in' : 'Slide the tray out'; e.target.classList.toggle('on', !!slideTarget); });
   document.getElementById('cDeck').addEventListener('change', e => { deck.visible = e.target.checked; dirty = true; });
   document.getElementById('cCab').addEventListener('change', e => { cables.visible = e.target.checked; dirty = true; });
   document.getElementById('cLab').addEventListener('change', () => { dirty = true; });
@@ -145,11 +143,11 @@ const PARTS = ${JSON.stringify(TRAY_PARTS.map(q => ({ k: q.k, n: q.n, x0: q.x0, 
   resize(); buildCables(); setCam(); frame();
 })();`;
 
-const page = three => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pull-out tray in 3D</title><style>${css}</style></head><body>${body}<script src="${three}"></script><script>${script}</script></body></html>`;
+const page = three => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gear tray in 3D</title><style>${css}</style></head><body>${body}<script src="${three}"></script><script>${script}</script></body></html>`;
 fs.writeFileSync(__dirname + '/../tray3d.html', page(CDN));
 console.log('tray3d.html', page(CDN).length);
 if (process.env.SC) {
   fs.mkdirSync(process.env.SC + '/three3d', { recursive: true }); fs.mkdirSync(process.env.SC + '/tray3d', { recursive: true });
   fs.writeFileSync(process.env.SC + '/three3d/tray3d_local.html', page('node_modules/three/build/three.min.js'));
-  fs.writeFileSync(process.env.SC + '/tray3d/index.html', `<meta name="claude:viewport-fit-sides" content="cover">\n<title>Pull-Out Tray in 3D</title>\n<style>${css}</style>\n${body}\n<script src="${CDN}"></script>\n<script>${script}</script>\n`);
+  fs.writeFileSync(process.env.SC + '/tray3d/index.html', `<meta name="claude:viewport-fit-sides" content="cover">\n<title>Gear Tray in 3D</title>\n<style>${css}</style>\n${body}\n<script src="${CDN}"></script>\n<script>${script}</script>\n`);
 }

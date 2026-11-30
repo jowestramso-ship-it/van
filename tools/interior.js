@@ -10,7 +10,7 @@ const fs = require('fs');
   const page = await b.newPage({viewport: {width: 1400, height: 1000}});
   await page.goto('file://' + __dirname + '/../interactive.html'); await page.waitForTimeout(700);
   // THE NEW COUCH IDEA (user, 2026-11-11): the 3D shows the couch 3 1/4 in taller than the plan, so that the 20 in leaf can hang from its underside (deck top 21 in, seat base 21 3/4): the plan itself is NOT changed, so the layout is worked out again here with the taller seat base
-  const NC = process.env.PLAN_COUCH ? {} : {platform: 21.75};   // PLAN_COUCH=1 (stills only: it writes nothing into the repo) draws the couch at the plan's own height
+  const NC = {};   // nothing to override: the plan's own couch is the hanging leaf one now (user, 2026-11-29)
   const D = await page.evaluate((NC) => {
     const L = layout(Object.assign({}, (0, eval)('P'), NC));
     const P = L.P, f = v => Math.round(v * 1000) / 1000, o = {};
@@ -47,15 +47,13 @@ const fs = require('fs');
   button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
   .note{color:var(--mute);font-size:14px;margin:8px 0}.sl{display:flex;gap:10px;align-items:center;font-size:14px;flex:1 1 320px}.sl input{flex:1;min-width:120px}`;
   const body = `<div class="wrap"><h1>Inside the van, in 3D</h1>
-  <p class="lead">A 3D model built from the plan's own sizes: the walls and the cabinets in a light wood stain, the countertop medium grey, a light grey plywood ceiling under light wood planks. Drag to look around, scroll or pinch to zoom, and use the buttons to jump to a viewpoint or to step along the van. Under the couch, the inverter and the two chargers sit on one pull-out shelf over the battery: the shelf is the sliding top of a gear cabinet (two floor-mounted panels, the battery on the floor under it): press Play (or drag the slider) to see it slide out into the aisle. The couch above is a removable frame on three wall blocks with its deck on top, lifting out in one piece. In the wet bath the back wall is one solid PVC sheet with the nook cut out of it, and the shower valve is on a small hinged door in it (four screws, the hinge on the cab side); the curtains hang on one U-shaped rail and are drawn pulled aside.</p>
+  <p class="lead">A 3D model built from the plan's own sizes: the walls and the cabinets in a light wood stain, the countertop medium grey, a light grey plywood ceiling under light wood planks. Drag to look around, scroll or pinch to zoom, and use the buttons to jump to a viewpoint or to step along the van. Under the couch, the inverter and the two chargers sit on one fixed shelf over the battery in a gear cabinet (two floor-mounted panels, the battery on the floor under it): lift the seat cushion and the loose lid in the deck to reach them (press Play, or drag the slider). The couch is a removable frame on three wall blocks with its deck on top; its 20 in leaf hangs down over the front from a hinge under the deck edge and swings up for the bed, and the leaf and then the frame lift out of the van. In the wet bath the back wall is one solid PVC sheet with the nook cut out of it, and the shower valve is on a small hinged door in it (four screws, the hinge on the cab side); the curtains hang on one U-shaped rail and are drawn pulled aside.</p>
   <div class="stage"><canvas id="c" width="1280" height="720"></canvas></div>
   <div class="bar" id="views"></div>
   <div class="bar" id="looks"><button data-look="natural" type="button" aria-pressed="true">Look: the plan's colours</button><button data-look="dark" type="button" aria-pressed="false">Look: dark modern</button></div>
   <p class="note" id="lookcap"></p>
   <div class="bar"><button id="back" type="button">Step back</button><button id="fwd" type="button">Step forward</button></div>
-  <div class="bar" id="railbar"><button id="rplay" type="button">Play</button><label class="sl">The gear shelf sliding out of its cabinet <input type="range" id="rs" min="0" max="100" value="0"></label></div>
-  <p class="note" id="cap"></p>
-  <p class="note"><b>The new couch idea (a proposal, not yet in the plan).</b> The couch is 3 1/4 in taller here than in the plan (deck top 21 in, seat top 26 in), so that the 20 in leaf can hang down over the front of the couch from a hinge under the deck and swing up for the bed; the gear shelf no longer pulls out, it is reached through a loose lid in the deck that you lift off. The plan, the diagrams and the other pages still show the couch as it was.</p>
+  <p class="note"><b>The couch (the hanging leaf).</b> The deck top is 21 in and the seat cushion sits on it (seat top 26 in); the 20 in leaf hangs down over the front of the couch and the gear cabinet from a hinge under the deck edge and swings up level for the bed (26 + 20 = 46 in wide, on four legs). The gear is on a fixed shelf under the deck, reached through a loose lid in it: lift the seat cushion off, then the lid.</p>
   <div class="bar" id="gearbar"><button id="gplay" type="button">Play</button><label class="sl">Opening the gear lid in the deck <input type="range" id="gs" min="0" max="100" value="0"></label></div>
   <p class="note" id="gcap"></p>
   <div class="bar" id="bedbar"><button id="bplay" type="button">Play</button><label class="sl">The couch becomes a bed <input type="range" id="bs" min="0" max="100" value="0"></label></div>
@@ -64,7 +62,6 @@ const fs = require('fs');
   <p class="note" id="lcap"></p>
   <p class="note">This is a rendering of a model, not a photograph. The positions and sizes come from the plan. The finishes are placeholders where you have not chosen: the fabric (oatmeal), the floor (a mid grey-brown plank), the fridge (white), the pulls (black), and the cab seen through the open end. The sliding door is drawn open with daylight coming in.</p></div>`;
   const mk = three => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Van interior in 3D</title><style>${css}</style></head><body>${body}<script src="${three}"></script><script>const D=${JSON.stringify(D)};</script><script>${scene}</script></body></html>`;
-  if (process.env.PLAN_COUCH) { fs.writeFileSync(process.env.SC + '/three3d/interior_plan.html', mk('node_modules/three/build/three.min.js')); console.log('plan-height couch written to the scratchpad only'); await b.close(); return; }
   fs.writeFileSync(__dirname + '/../interior.html', mk('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'));
   if (process.env.SC) {
     fs.writeFileSync(process.env.SC + '/three3d/interior_local.html', mk('node_modules/three/build/three.min.js'));

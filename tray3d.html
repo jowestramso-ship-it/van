@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pull-out tray in 3D</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gear tray in 3D</title><style>
 :root { --bg: #f6f4ee; --fg: #23211c; --mut: #5f5e5a; --card: #fff; --line: #d3d1c7; --acc: #185FA5; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #1d1f23; --fg: #ecebe6; --mut: #a8a79f; --card: #272a30; --line: #3d4047; --acc: #7db4ff; color-scheme: dark; } }
 :root[data-theme="dark"] { --bg: #1d1f23; --fg: #ecebe6; --mut: #a8a79f; --card: #272a30; --line: #3d4047; --acc: #7db4ff; color-scheme: dark; }
@@ -17,16 +17,15 @@ h1 { font-size: 24px; margin: 4px 0 2px; } .lead { color: var(--mut); margin: 4p
 .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; border: 1px solid #555; }
 .note { font-size: 13.5px; color: var(--mut); max-width: 80ch; }
 </style></head><body><div class="wrap">
-  <h1>The pull-out tray in 3D</h1>
-  <p class="lead">The plan's gear tray with your real board on it, as in section 1c of the electrical page, and where the other parts go: the TS-30, the AC panel and the fuse block are on the divider panel behind the tray. Drag to look around, scroll or pinch to zoom, and slide the tray out to see the cables stretch.</p>
+  <h1>The gear tray in 3D</h1>
+  <p class="lead">The plan's gear tray with your real board on it, as in section 1c of the electrical page, and where the other parts go: the TS-30, the AC panel and the fuse block are on the divider panel behind the tray. Drag to look around, scroll or pinch to zoom. The tray is fixed now (user, 2026-11-29: the gear shelf no longer pulls out; it is reached from the top through a loose lid in the couch deck).</p>
   <div class="bar">
-    <button id="bSlide" type="button">Slide the tray out</button>
     <button data-v="aisle" type="button" class="on">From the aisle</button><button data-v="above" type="button">From above</button><button data-v="rear" type="button">From the rear doors</button><button data-v="close" type="button">Close up</button><button data-v="divider" type="button">The divider panel</button>
   </div>
   <div class="bar"><label><input type="checkbox" id="cDeck"> couch deck</label><label><input type="checkbox" id="cCab" checked> cables</label><label><input type="checkbox" id="cLab" checked> labels</label></div>
   <div class="stage" id="stage"><canvas id="c"></canvas><div id="labels"></div></div>
-  <div class="key"><span><i class="sw" style="background:#e2c48a"></i>the sliding tray and what is on it</span><span><i class="sw" style="background:#cbd0d6"></i>fixed on the closet's end panel</span><span><i class="sw" style="background:#6fa8dc"></i>fixed on the divider panel (the TS-30, the AC panel and the fuse block)</span><span><i class="sw" style="background:#2f3a46"></i>battery under the tray</span></div>
-  <p class="note">Positions of the parts on the tray are read from your photo (good to about 2 in). The Class T holder, shunt, AC panel and fuse block use typical sizes; the TS-30 is from its listing. The loops of the two battery cables are drawn to show how much slack the tray needs: they pull tight at the far end of the slide. The TS-30, the AC panel and the fuse block are on the outer face of the divider panel (the tray's rear side wall), as in section 1b of the electrical page; look at it from the rear doors.</p>
+  <div class="key"><span><i class="sw" style="background:#e2c48a"></i>the tray (fixed, on a ledger on each side panel) and what is on it</span><span><i class="sw" style="background:#cbd0d6"></i>fixed on the closet's end panel</span><span><i class="sw" style="background:#6fa8dc"></i>fixed on the divider panel (the TS-30, the AC panel and the fuse block)</span><span><i class="sw" style="background:#2f3a46"></i>battery under the tray</span></div>
+  <p class="note">Positions of the parts on the tray are read from your photo (good to about 2 in). The Class T holder, shunt, AC panel and fuse block use typical sizes; the TS-30 is from its listing. The loops of the two battery cables are service slack now (the tray no longer slides), so they could be shorter. The TS-30, the AC panel and the fuse block are on the outer face of the divider panel (the tray's rear side wall), as in section 1b of the electrical page; look at it from the rear doors.</p>
 </div><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script>
 const PARTS = [{"k":"inv","n":"BELTTT inverter 2000 W","x0":47.5,"x1":55.5,"z0":9.75,"z1":23.55,"h":3.9,"c":16757850},{"k":"dc","n":"LiTime 60 A DC-DC charger","x0":59.1,"x1":70.3,"z0":8.55,"z1":15.15,"h":4.5,"c":5214176},{"k":"ch","n":"VEVOR 80 A shore charger","x0":61.4,"x1":71.7,"z0":17.45,"z1":25.05,"h":4,"c":5025642},{"k":"rb","n":"red (+) bus bar","x0":56.2,"x1":58.4,"z0":9.85,"z1":14.65,"h":1.6,"c":14233637},{"k":"bb","n":"black (−) bus bar","x0":56.3,"x1":58.1,"z0":20.65,"z1":24.95,"h":1.6,"c":2829099},{"k":"br","n":"100 A breaker (the DC-DC’s input)","x0":70.3,"x1":72.5,"z0":7.75,"z1":10.25,"h":3,"c":10244048}];
 (function () {
@@ -51,7 +50,7 @@ const PARTS = [{"k":"inv","n":"BELTTT inverter 2000 W","x0":47.5,"x1":55.5,"z0":
   box(38.65, 39.4, 0, 17, 0, 26, 0xcaa468); box(74, 74.75, 0, 17, 0, 26, 0xcaa468);
   const deck = box(5, 74, 17, 18.5, 0, 26, 0xb98f5a, null, { transparent: true, opacity: .4 }); deck.visible = false;
   box(39.4, 39.9, 10.2, 11.4, 7.5, 25.5, 0x6d737a); box(73.5, 74, 10.2, 11.4, 7.5, 25.5, 0x6d737a);
-  // the tray (slides out in +Z, toward the aisle)
+  // the tray (it no longer slides out: user, 2026-11-29; the slide code stays but nothing moves it)
   const tray = new THREE.Group(); scene.add(tray);
   box(40.05, 73.35, 10.5, 11, 7.75, 25.25, 0xe2c48a, tray);
   box(40.05, 40.8, 11, 13, 7.75, 25.25, 0xc9a56a, tray); box(72.6, 73.35, 11, 13, 7.75, 25.25, 0xc9a56a, tray);
@@ -124,7 +123,6 @@ const PARTS = [{"k":"inv","n":"BELTTT inverter 2000 W","x0":47.5,"x1":55.5,"z0":
   stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
   stage.addEventListener('wheel', e => { e.preventDefault(); goal.dist = Math.max(25, Math.min(220, goal.dist * (1 + Math.sign(e.deltaY) * .08))); }, { passive: false });
   document.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => { Object.assign(goal, PRESET[b.dataset.v]); document.querySelectorAll('[data-v]').forEach(x => x.classList.toggle('on', x === b)); }));
-  document.getElementById('bSlide').addEventListener('click', e => { slideTarget = slideTarget ? 0 : 18; e.target.textContent = slideTarget ? 'Slide the tray back in' : 'Slide the tray out'; e.target.classList.toggle('on', !!slideTarget); });
   document.getElementById('cDeck').addEventListener('change', e => { deck.visible = e.target.checked; dirty = true; });
   document.getElementById('cCab').addEventListener('change', e => { cables.visible = e.target.checked; dirty = true; });
   document.getElementById('cLab').addEventListener('change', () => { dirty = true; });

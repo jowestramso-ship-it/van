@@ -179,7 +179,7 @@
   L.doors.forEach(d => { const dz = P.cabDepth, y0 = d.z0, y1 = d.z1; bx(d.x0 - .2, d.x1 + .2, y0 - .2, y1 + .2, dz - .05, dz + .12, MT.gap, 8, { cast: false }); bx(d.x0, d.x1, y0, y1, dz + .1, dz + .75, MT.woodH, 36); handle((d.x0 + d.x1) / 2, y0 + 1.6, dz + .75, 4, false, 1); });
   // couch: the deck (with its leaf, legs and cushions) is lidG and the frame (back rail on the wall blocks, front rail and posts) is frameG; they are one piece and lift out together.
   // With the gear shelf but no cabinet the base is the old open frame; without the shelf, a solid box.
-  const G = L.gear, SH = G && G.sh, DU = P.platform - 1.5, DT = P.platform - .75, HY = P.bedD - .75, HZ = P.bedD, LWd = P.bedBack;
+  const G = L.gear, SH = G && G.sh, DU = P.platform - .75, DT = P.platform, HY = P.bedD - .75, HZ = P.bedD, LWd = P.bedBack;
   let newC = true;   // the NEW COUCH IDEA (user, 2026-11-11: the leaf folds down over the front of the couch instead of lying back under the seat cushion; the gear shelf no longer pulls out, it is reached from the top): a proposal, not yet in the plan; the page has a button to switch it off
   const LHn = Math.min(LWd, DT - .75 - .25);   // the hanging leaf: hinged on the underside, so it can be at most the height of its hinge above the floor, less 1/4 in
   const lidG = new THREE.Group(), frameG = new THREE.Group(); scene.add(lidG, frameG);
@@ -190,7 +190,6 @@
     // the gear cabinet (two floor-mounted side panels, no front, back or top) and the removable couch: a deck lid, a back rail on the wall blocks, a front rail on two posts west of the cabinet, an end rail and a cross rail
     const cb = L.gcab, cm = L.cmod, BH = 3.5;
     deckOld = bxIn(lidG, 0, P.bedLen, DU, DT, 0, P.bedD, MT.low, 36);        // the deck lid
-    [13.625, 56.25].forEach(sx => bxIn(lidG, sx - P.bedX0 - 2.5, sx - P.bedX0 + 2.5, DT - .01, DT + .015, P.bedD - 4.75, P.bedD - 3.25, MT.black, 6));   // the two hand slots (user, 2026-11-29): 1 1/2 x 5 in, 4 in back from the front edge, under the folded leaf
     bxIn(frameG, 0, P.bedLen, DU - BH, DU, 0, .75, MT.low, 36);              // the back rail, full length, on the wall blocks
     bxIn(frameG, 0, cm.west, DU - BH, DU, P.bedD - .75, P.bedD, MT.low, 36); // the front rail, west of the cabinet only
     bxIn(frameG, 0, .75, DU - BH, DU, .75, P.bedD - .75, MT.low, 36); bxIn(frameG, cm.west / 2, cm.west / 2 + .75, DU - BH, DU, .75, P.bedD - .75, MT.low, 36);   // the end rail and the cross rail
@@ -221,6 +220,7 @@
   const deckN = new THREE.Group(); lidG.add(deckN); const hatchG = new THREE.Group();
   { const q = SH || { x0: 24, x1: 46, y0: 8, y1: 25 }, hx0 = q.x0 + 1, hx1 = q.x1 - 1, hz0 = Math.max(1.5, q.y0 - 1), hz1 = Math.min(P.bedD - 1.5, q.y1 + .75);   // the gear tray's depth runs y0 to y1 in the plan data (z is its height)
     [[0, hx0, 0, P.bedD], [hx1, P.bedLen, 0, P.bedD], [hx0, hx1, 0, hz0], [hx0, hx1, hz1, P.bedD]].forEach(r => bxIn(deckN, r[0], r[1], DU, DT, r[2], r[3], MT.low, 36));
+    bxIn(deckN, 13.625 - P.bedX0 - 2.5, 13.625 - P.bedX0 + 2.5, DT - .01, DT + .015, P.bedD - 4.75, P.bedD - 3.25, MT.black, 6);   // the hand slot in the west part of the deck (user, 2026-11-29): 1 1/2 x 5 in, 4 in back from the front edge; the lid's opening is the other handhold
     hatchG.position.set(0, DT, hz0); deckN.add(hatchG);
     { const m = bx(hx0 + .06, hx1 - .06, DU, DT, hz0 + .06, hz1 - .06, MT.lowH, 36); scene.remove(m); m.position.sub(hatchG.position); hatchG.add(m);
       const f = bx((hx0 + hx1) / 2 - 3, (hx0 + hx1) / 2 + 3, DT, DT + .06, hz1 - 2.4, hz1 - 1.8, MT.black, 4, { cast: false }); scene.remove(f); f.position.sub(hatchG.position); hatchG.add(f); } }
@@ -246,8 +246,8 @@
   function applyBedN(s) {
     const ph = (Math.PI / 2) * (1 - ease3(cl3(s / .5))), psi = (Math.PI / 2) * ease3(cl3((s - .45) / .25)), t = ease3(cl3((s - .72) / .28));
     leafN.position.set(0, DT - .75, HZ); leafN.rotation.x = ph; legsN.forEach(l => { l.g.rotation.x = -psi; l.foot.visible = psi > 1.3; });
-    seatMat.opacity = backMat.opacity = 1; seatG.visible = backG.visible = true; seatG.position.y = -.75; pilG.visible = s < .72; pilG.position.y = -.75;
-    backG.position.set(0, lerp3(yb - .75, DT + 5.05, t) + 18 * Math.sin(Math.PI * t), lerp3(.3, HZ + .2, t)); backG.rotation.x = (Math.PI / 2) * t;
+    seatMat.opacity = backMat.opacity = 1; seatG.visible = backG.visible = true; seatG.position.y = 0; pilG.visible = s < .72; pilG.position.y = 0;
+    backG.position.set(0, lerp3(yb, DT + 5.05, t) + 18 * Math.sin(Math.PI * t), lerp3(.3, HZ + .2, t)); backG.rotation.x = (Math.PI / 2) * t;
     const cap = document.getElementById('bcap'); if (cap) cap.textContent = (BEDCAPS_N.find(c => s < c[0]) || BEDCAPS_N[BEDCAPS_N.length - 1])[1];
     const bs = document.getElementById('bs'); if (bs && +bs.value !== Math.round(s * 100)) bs.value = Math.round(s * 100);
     draw();
@@ -255,13 +255,13 @@
   const GEARCAPS = [[.3, '1. Lift the seat cushion off the deck.'], [.8, '2. The lid in the deck, over the gear, just sits in its opening: lift it straight up and off and set it aside.'], [1.01, '3. The inverter, the DC-DC charger and the shore charger are in reach from the top: the shelf stays where it is, and the front of the couch stays closed.']];
   function applyGear(s) {
     if (newC) { applyBedN(0); } const c = cl3(s / .3), th = (Math.PI * 100 / 180) * ease3(cl3((s - .3) / .45));
-    seatG.visible = true; seatMat.opacity = 1 - c; seatG.visible = c < .99; seatG.position.y = -.75 + 12 * c; hatchG.position.y = DT + 20 * ease3(cl3((s - .3) / .45)); hatchG.rotation.x = -.35 * ease3(cl3((s - .3) / .45)); pilG.visible = c < .01;
+    seatG.visible = true; seatMat.opacity = 1 - c; seatG.visible = c < .99; seatG.position.y = 12 * c; hatchG.position.y = DT + 20 * ease3(cl3((s - .3) / .45)); hatchG.rotation.x = -.35 * ease3(cl3((s - .3) / .45)); pilG.visible = c < .01;
     const cap = document.getElementById('gcap'); if (cap) cap.textContent = (GEARCAPS.find(x => s < x[0]) || GEARCAPS[GEARCAPS.length - 1])[1];
     const gs = document.getElementById('gs'); if (gs && +gs.value !== Math.round(s * 100)) gs.value = Math.round(s * 100);
     draw();
   }
   function setNew(on) {
-    newC = !!on; if (deckOld) deckOld.visible = !newC; deckN.visible = newC; leafG.visible = !newC; leafN.visible = newC; hatchG.rotation.x = 0; hatchG.position.y = DT;
+    newC = true;   // the hanging leaf is the plan's couch now (user, 2026-11-29); the old fold-back couch in this file is never shown if (deckOld) deckOld.visible = !newC; deckN.visible = newC; leafG.visible = !newC; leafN.visible = newC; hatchG.rotation.x = 0; hatchG.position.y = DT;
     ['railbar', 'cap'].forEach(i => { const e = document.getElementById(i); if (e) e.style.display = newC ? 'none' : ''; }); ['gearbar', 'gcap'].forEach(i => { const e = document.getElementById(i); if (e) e.style.display = newC ? '' : 'none'; });
     const nb = document.getElementById('newc'); if (nb) { nb.setAttribute('aria-pressed', String(newC)); nb.textContent = newC ? 'New couch idea: ON' : 'New couch idea: off (the plan as it is)'; }
     if (G) applyStep(0); applyBed(0); if (newC) applyGear(0); draw();
@@ -278,13 +278,13 @@
     draw();
   }
   // the couch/bed frame, deck included, lifts straight up and out in one piece; the cabinet, the shelf and the battery stay
-  const LIFTCAPS = [[.2, '1. The cushions come off and the leaf is folded back.'], [.45, '2. The five hinge pins are pulled (pliers) and the leaf lifts off: about 33 lb with its legs.'], [.6, '3. The leaf is carried out of the rear doors. The two hand slots in the deck are now open: 1 1/2 x 5 in, 4 in back from its front edge.'], [1.01, '4. Two people, a hand in each slot, lift the frame and deck (about 46 lb) straight up off its dowels and carry it out end first through the rear doors. The cabinet, the shelf and the battery stay; setting it down is the same in reverse and it just sits over the cabinet.']];
+  const LIFTCAPS = [[.15, '1. The seat cushion and the back cushion come off.'], [.4, '2. The five hinge pins are pulled (pliers) and the leaf, hanging over the front, lifts off its hinges: about 33 lb with its legs.'], [.55, '3. The leaf is carried out of the rear doors and the loose lid over the gear lifts off.'], [1.01, '4. Two people lift the frame and deck (about 46 lb): one hand through the slot in the west part of the deck, the other in the opening the lid left. Straight up off its dowels, then out end first through the rear doors. The cabinet, the gear shelf and the battery stay; setting it down is the same in reverse and it just sits over the cabinet.']];
   function applyLift(s) {
-    applyBed(0); const c = cl3(s / .2), lf = ease3(cl3((s - .2) / .25)), lo = ease3(cl3((s - .45) / .15)), up = ease3(cl3((s - .6) / .4));
+    applyBed(0); const c = cl3(s / .15), lf = ease3(cl3((s - .15) / .25)), lo = ease3(cl3((s - .4) / .15)), lid = ease3(cl3((s - .4) / .15)), up = ease3(cl3((s - .55) / .45));
     seatMat.opacity = backMat.opacity = 1 - c; seatG.visible = backG.visible = c < .99; pilG.visible = c < .01;
     lidG.position.y = frameG.position.y = 34 * up;
-    leafG.position.y = DT + 30 * lf - 34 * up; leafG.position.x = -90 * lo;
-    leafN.position.y = DT - .75 + 30 * lf - 34 * up; leafN.position.x = -90 * lo;      // the same for the leaf of the new couch idea      // the leaf lifts off its hinges first, is carried out of the way (stays put in the world while the frame lifts), then the deck and the frame lift
+    leafN.position.y = DT - .75 + 30 * lf - 34 * up; leafN.position.x = -90 * lo; leafG.position.y = DT + 30 * lf - 34 * up; leafG.position.x = -90 * lo;      // the leaf lifts off its hinges, is carried out of the way (it stays put in the world while the frame lifts)
+    hatchG.position.y = DT + 20 * lid;      // the gear lid lifts off (it rides up with the deck afterwards)
     const cap = document.getElementById('lcap'); if (cap) cap.textContent = (LIFTCAPS.find(x => s < x[0]) || LIFTCAPS[LIFTCAPS.length - 1])[1];
     const ls = document.getElementById('ls'); if (ls && +ls.value !== Math.round(s * 100)) ls.value = Math.round(s * 100);
     draw();
@@ -485,7 +485,7 @@
   document.getElementById('fwd').onclick = () => mv(14); document.getElementById('back').onclick = () => mv(-14);
   { const rs = document.getElementById('rs'), pb = document.getElementById('rplay'); let playing = false, ps = 0;
     if (!G) { const b = document.getElementById('railbar'); if (b) b.style.display = 'none'; }
-    else {
+    else if (rs && pb) {      // the pull-out slider is gone (the gear shelf is fixed: user, 2026-11-29)
       rs.oninput = () => { ps = rs.value / 100; applyStep(ps); };
       pb.onclick = () => { if (playing) { playing = false; pb.textContent = 'Play'; return; } if (ps >= 1) ps = 0; playing = true; pb.textContent = 'Pause'; setView('rail'); const from = ps, t0 = performance.now(), dur = 9000 * (1 - from);
         (function tick(now) { if (!playing) return; ps = Math.min(1, from + (1 - from) * ((now - t0) / dur)); applyStep(ps); if (ps >= 1) { playing = false; pb.textContent = 'Play again'; return; } requestAnimationFrame(tick); })(t0); };
