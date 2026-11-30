@@ -126,7 +126,7 @@ _C6_PERM_ROWS = [
  ('GB15', 'Gear box sides', '3/4 in plywood', f'{fr8(BOX_D)} x {fr8(BOX_ZB)}, with a {fr8(SIDE_NOTCH[0])} x {fr8(SIDE_NOTCH[1])} notch', '2', 'one under each end of the plate; the notch clears the wheel well; the east one stands against the closet\'s outside wall'),
  ('GB16', 'Corner strips', '3/4 x 3/4 in hardwood', f'{fr8(BOX_D)} long', '2', 'in the two inside corners where the sides meet the plate; not shown in the drawing; my suggestion'),
  ('GB17', 'Floor cleat', '3/4 x 1 1/2 in hardwood', f'{fr8(BOX_D)} long', '1', f'against the outside of the west side ({fr8(BOX_X0 - 1.5)} to {fr8(BOX_X0)} in), screwed to the side and to the floor; my suggestion'),
- ('GB18', 'Cleat on the closet panel', '3/4 x 1 in hardwood', f'{fr8(CLEAT_Y1)} long', '1', f'on the closet\'s west face, its top {fr8(CLEAT_Z1)} in up; the east end of the couch base rests on it (two dowels in its top); how it is fixed is not decided'),
+ ('GB18', 'Cleat on the closet panel', '3/4 x 1 in hardwood', f'{fr8(CLEAT_Y1)} long', '1', f'on the closet\'s west face, its top {fr8(CLEAT_Z1)} in up; the east end of the couch base rests on it (two dowels in its top); glued and screwed to the closet\'s side panel with {CLEAT_SCREWS} #8 x 1 1/4 in screws every {CLEAT_SCREW_PITCH} in (HW3), 1/2 in into the panel (assumed 3/4 in plywood: not measured), stopping short of the third drawer\'s slides inside'),
 ]
 _C6_REM_ROWS = [
  ('RB1', 'Back rail', '3/4 x 3 1/2 in hardwood or plywood', f'{fr8(COUCH_LEN)} long', '1', f'full length, {fr8(BR_Z0)} to {fr8(DECK_U)} in up, on the wall blocks'),
@@ -152,9 +152,10 @@ _C6_REM_ROWS = [
 _c6c = lambda n: _m6.ceil(n)
 _hw_strips = _c6c(BOX_D / 4) * 2                  # the two corner strips, a screw every 4 in
 _hw_cleatbox = _c6c(BOX_D / 6)                    # the floor cleat to the west side, every 6 in
-_hw_cleat_closet = _c6c(CLEAT_Y1 / 6)             # the cleat on the closet panel, every 6 in
-_hw_s8_114_stays = _hw_strips + _hw_cleatbox + _hw_cleat_closet
-_hw_box = _c6c(BOX_D / 4) * 2 + 3                 # plate down into the two sides every 4 in, and three through the east side into the closet's panel (#8 x 1 5/8)
+_hw_cleat_closet = CLEAT_SCREWS                   # the cleat on the closet panel, every 3 in (shelfdata.py)
+_hw_east = 3                                      # the box's east side to the closet's panel from inside the box: #8 x 1 1/4 (a 1 5/8 screw would come out inside the closet)
+_hw_s8_114_stays = _hw_strips + _hw_cleatbox + _hw_cleat_closet + _hw_east
+_hw_box = _c6c(BOX_D / 4) * 2                     # plate down into the two sides every 4 in (#8 x 1 5/8, into the 3/4 in side's top edge)
 _hw_floor = 5                                     # the box's floor cleat into the subfloor
 _hw_blocks = 4 * 3
 _hw_bisc = _c6c(COUCH_LEN / 6)                    # #20 biscuits every 6 in along the whole hinge strip
@@ -163,7 +164,7 @@ _hw_rails = 4 * 2 * 2                             # two #8 x 2 1/2 in at each en
 _C6_HW_ROWS = [
  ('HW1', 'Wood screw #8 x 3 in', 'wall blocks into the furring rails', f'{_hw_blocks}', 'stays', 'my estimate, 4 a block (two into S1 and two into S2) through the block and the planks, in pilot holes; 8 if the middle block is left out'),
  ('HW2', 'Wood screw #10 x 2 in', 'the box\'s floor cleat into the subfloor', f'{_hw_floor}', 'stays', 'my estimate, about 5; bolts into the van\'s floor anchors or crossmembers are stronger where you can find them'),
- ('HW3', 'Wood screw #8 x 1 1/4 in', 'gear base joints', f'{_hw_s8_114_stays}', 'stays', f'the two corner strips {_hw_strips} (every 4 in), the floor cleat to the west side {_hw_cleatbox} (every 6 in) and the cleat on the closet panel {_hw_cleat_closet} (every 6 in, into the plywood; depends on what is behind it)'),
+ ('HW3', 'Wood screw #8 x 1 1/4 in', 'gear base joints', f'{_hw_s8_114_stays}', 'stays', f'the two corner strips {_hw_strips} (every 4 in), the floor cleat to the west side {_hw_cleatbox} (every 6 in) the cleat on the closet panel {_hw_cleat_closet} (every {CLEAT_SCREW_PITCH} in, 1/2 in into the closet\'s side panel, assumed 3/4 in plywood, countersunk, with waterproof glue) and the three through the box\'s east side into the same panel {_hw_east} (3/4 in side + 1 1/4 in screw = 1/2 in into the panel; a 1 5/8 in screw would come out inside the closet)'),
  ('HW4', 'Wood screw #8 x 1 1/4 in', 'deck to the rails, and the lid ledges to the deck', f'{_hw_deck}', 'lifts out', 'every 8 in down into the back and front rails and the four short rails, and every 6 in up through the four lid ledges RB17 into the deck'),
  ('HW5', 'retired', 'the screws of the old 3/4 x 1 rail under the deck', '', '', 'the number is not reused'),
  ('HW6', 'Wood screw #8 x 2 1/2 in', 'end and cross rail joints', f'{_hw_rails}', 'lifts out', 'two at each end of each of the four short rails RB4 (or pocket screws), with glue'),
@@ -182,7 +183,7 @@ _C6_HW_ROWS = [
  ('HW19', 'Cable clamps and adhesive-lined heat shrink', 'the gear and battery cables', 'as needed', 'stays', 'tied along the plate and the sides; the battery cables keep a service loop'),
  ('HW20', 'Biscuit #20 (my suggestion)', 'the joint of the hinge strip to the deck plywood', f'{_hw_bisc}', 'lifts out', f'every 6 in along the {COUCH_LEN} in strip (it meets plywood the whole way; the front piece of the deck is in front of the lid opening); with waterproof glue; dowels 3/8 x 1 1/2 in do the same job'),
  ('HW21', 'Cam-buckle strap 1 in x about 8 ft and floor eye bolt 3/8 in with a backing plate (my suggestion)', 'the hold-down', '2 + 2', 'both', 'a strap over the deck to an eye bolt in the floor in front of the couch, at each end; not decided'),
- ('HW22', 'Wood screw #8 x 1 5/8 in', 'the gear box', f'{_hw_box}', 'stays', f'down through the plate into the top edge of each side every 4 in ({_c6c(BOX_D / 4) * 2}) and three through the east side into the closet\'s plywood panel (depends on what is behind it)'),
+ ('HW22', 'Wood screw #8 x 1 5/8 in', 'the gear box', f'{_hw_box}', 'stays', f'down through the 3/4 in plate into the top edge of each side every 4 in ({_c6c(BOX_D / 4) * 2}); the three that fix the east side to the closet\'s panel are #8 x 1 1/4 (HW3)'),
  ('HW23', 'Pan head screw #6 x 5/8 in (my suggestion)', 'the vent grille in the leaf', '4', 'lifts out', 'through the grille\'s flange holes into the inside face of the leaf (3/4 in plywood), in pilot holes; the flange is on the inside face, so no screw shows from the aisle'),
 ]
 _C6_HW_TOTALS = [

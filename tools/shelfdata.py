@@ -117,6 +117,14 @@ CLEAT_X0, CLEAT_T, CLEAT_H = C0 - .75, .75, 1                   # 3/4 x 1 (not 1
 CLEAT_Z1 = BR_Z0; CLEAT_Z0 = CLEAT_Z1 - CLEAT_H
 CLEAT_Y0, CLEAT_Y1 = 0, FR_Y
 CLEAT_DOWELS = (6.0, 18.0)                      # two dowels in its top, 6 and 18 in out from the wall
+# how the cleat is fixed to the closet's panel (user, 2026-11-30: 'The cleat on the closet panel.'; the method is mine): glued with waterproof glue and screwed to the closet's west face (the outside of its 3/4 in plywood side panel,
+# ASSUMED 3/4 in: the plan does not give the closet's own panel thickness) with #8 x 1 1/4 in screws every 3 in, countersunk in pilot holes: 3/4 in cleat + 1 1/4 in screw = 1/2 in into the panel, stopping 1/4 in short of its inside face.
+# Behind it, inside the closet, is the side of the third drawer from the floor (15.8 to 23.1 up): its slides screw to the inside face, so the cleat's screws must not go through; if one lands on a slide screw, shift it 1 in.
+CLOSET_PANEL_T = .75
+CLEAT_SCREW_PITCH = 3
+CLEAT_SCREWS = _m.ceil(CLEAT_Y1 / CLEAT_SCREW_PITCH)       # 9: 2, 5, 8 ... 23 in out from the wall (about 3 in apart, staggered 1/4 in up and down)
+assert CLOSET_PANEL_T - (1.25 - CLEAT_T) >= .25 - 1e-9, 'the cleat screws would go through the closet panel'
+CLEAT_LOAD_LB, CLEAT_SCREW_LB = 250, 70          # my rough worst case on the east end (a person on the end of the couch plus the base) and my rough lateral value of one #8 screw 1/2 in into 3/4 in plywood: 9 screws carry about 630 lb, a factor of about 2.5 before the glue
 assert LID_Y1 <= HS_Y0 - 3 + 1e-9, 'there must be plywood in front of the lid hole'
 # the lid ledges (my addition, 2026-11-30: with the rail across the old cabinet and the tray lip gone, nothing under the deck carried the lid): back and front ledges the opening's width plus 1 1/2, side ledges between them
 LEDGES = [(LID_X0 - LEDGE_T, LID_X1 + LEDGE_T, LID_Y0 - LEDGE_T, LID_Y0 + LEDGE_T), (LID_X0 - LEDGE_T, LID_X1 + LEDGE_T, LID_Y1 - LEDGE_T, LID_Y1 + LEDGE_T),

@@ -171,7 +171,7 @@ function drawDriver(L, V) {
     o.push(box(P.bedX0, L.c0, rz0, du, { fill: COL.G, fo: .3, stroke: COL.G, sw: 1.2 }));
     m.posts.forEach(px => o.push(box(px, px + 1.5, 0, rz0, { fill: COL.G, fo: .35, stroke: COL.G, sw: 1.2 })));
     o.push(box(m.cleat.x0, m.cleat.x1, m.cleat.z0, m.cleat.z1, { fill: '#B5833C', fo: .9, stroke: '#5A3A00', sw: 1.2 }));
-    o.push(LBL(X(m.cleat.x0), Y(m.cleat.z0 - .6), 'Cleat on the closet panel', `3/4 x 1 in hardwood, ${fmt(m.cleat.y1)} in long (the couch's depth), screwed to the closet's side panel with its top at ${fmt(m.cleat.z1)} in up: the east end rail of the couch frame (and the ends of the back and front rails) rest on it; two dowels in its top, ${m.cleatDowels.map(fmt).join(' and ')} in out from the wall`, { size: 10, fill: '#5A3A00', dy: 15 }));
+    o.push(LBL(X(m.cleat.x0), Y(m.cleat.z0 - .6), 'Cleat on the closet panel', `3/4 x 1 in hardwood, ${fmt(m.cleat.y1)} in long (the couch's depth), glued and screwed to the closet's side panel (${m.cleatScrews} #8 x 1 1/4 in screws, about ${fmt(m.cleatPitch)} in apart) with its top at ${fmt(m.cleat.z1)} in up: the east end rail of the couch frame (and the ends of the back and front rails) rest on it; two dowels in its top, ${m.cleatDowels.map(fmt).join(' and ')} in out from the wall`, { size: 10, fill: '#5A3A00', dy: 15 }));
     // the hinge strip (user, 2026-11-30): seen from the aisle it is the deck's front face, 3/4 x 1 1/2 hardwood, the whole length; the five hinge halves are on its underside
     o.push(box(m.hs.x0, m.hs.x1, m.hs.z0, m.hs.z1, { fill: '#C9A263', fo: .95, stroke: '#5A3A00', sw: 1.2 }));
     m.hinges.forEach(hx => o.push(box(hx - m.hingeL / 2, hx + m.hingeL / 2, du - .3, du, { fill: '#55595F', fo: 1, stroke: '#222', sw: .8 })));

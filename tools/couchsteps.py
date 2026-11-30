@@ -443,7 +443,7 @@ def _cs_steps():
             'The strip overhangs the front rail by 1 1/2 in; that is on purpose, it is where the hinges go. Keep glue off the underside of the strip.',
             '<b>Check:</b> the deck sits flat on every rail and the frame is still square; stand it on its feet and look along the front edge. Let the glue set a day before you move the base.']),
         ('Fit it to the gear base and drill the dowel holes', _cs_f_dry(), [
-            'This step needs the gear box, the three wall blocks and the cleat on the closet\'s west face built and in the van (the previous pages), with the five 3/8 x 1 in dowels glued into them: one in the top of each wall block (8, 20 and 41 in along) and two in the cleat, 6 and 18 in out from the wall, standing 1/2 in proud.',
+            'This step needs the gear box, the three wall blocks and the cleat on the closet\'s west face (glued and screwed with 9 #8 x 1 1/4 in screws, diagram C5 part 8) built and in the van (the previous pages), with the five 3/8 x 1 in dowels glued into them: one in the top of each wall block (8, 20 and 41 in along) and two in the cleat, 6 and 18 in out from the wall, standing 1/2 in proud.',
             'Dab paint on every dowel tip. Lower the base straight down: the back rail onto the three blocks, the east end rail onto the cleat, the front posts on the floor. Lift it off: each dowel left a paint mark.',
             'Drill a 3/8 in hole, 3/4 in deep, at every mark: in the underside of the back rail over each wall block and in the underside of the east end rail over the cleat. Use a depth stop, and drill from below.',
             '<b>Check:</b> lowered again, the base drops onto the dowels and sits flat; the lid opening is over the gear box\'s plate; the deck is 3 1/4 in over the tallest unit and touches nothing of the box; nothing is screwed.']),
@@ -490,7 +490,7 @@ def couchsteps_html():
         o.append(f'<h3>{n}. {title}</h3>')
         o.append('<div class="wide">' + svg + '</div>')
         o.append('<ul>' + ''.join(f'<li>{t}</li>' for t in texts) + '</ul>')
-    o.append('<p><b>Not settled:</b> the leg pivots and the screw-out foot (the plan flags the foot), how the cleat is fixed to the closet\'s panel (what is behind it), the hold-down (straps are my suggestion), and how stiff the frame feels over its longest span (about 32 in): test it before the cushions go on. Weights are estimates.</p>')
+    o.append('<p><b>Not settled:</b> the leg pivots and the screw-out foot (the plan flags the foot), the closet\'s side panel behind the cleat (assumed 3/4 in plywood: measure it), the hold-down (straps are my suggestion), and how stiff the frame feels over its longest span (about 32 in): test it before the cushions go on. Weights are estimates.</p>')
     return '\n'.join(o)
 
 

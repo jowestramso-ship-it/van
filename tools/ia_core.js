@@ -575,7 +575,7 @@ function layout(P0) {
       hs: { x0: P.bedX0, x1: L.c0, y0: fy, y1: P.bedD, z0: du, z1: P.platform, w: P.hsW },            // the hinge strip: the deck's front rim, 3/4 x hsW hardwood
       hinges: [5, 19.75, 34.5, 49.25, 63.75].map(v => P.bedX0 + .125 + v), hingeL: 3.5,                // the five hinge centers (leaf.py, C3: from the rear end of the leaf, which starts 1/8 in in), each 3 1/2 in long
       endX: [P.bedX0, L.c0 - .75], crossX: [26, 46],                                                   // the end rails (left edges) and the two cross rails, each 3/4 thick
-      cleat: { x0: L.c0 - .75, x1: L.c0, y0: 0, y1: fy, z0: bz1 - 1, z1: bz1 }, cleatDowels: [6, 18], ledges: [], ledgeT: .75 } : null;
+      cleat: { x0: L.c0 - .75, x1: L.c0, y0: 0, y1: fy, z0: bz1 - 1, z1: bz1 }, cleatDowels: [6, 18], cleatPitch: 3, cleatScrews: Math.ceil(fy / 3), ledges: [], ledgeT: .75 } : null;
     // the vent in the hanging leaf: a grille, x0..x1 along the wall, zUp0..zUp1 up from the floor when the leaf hangs, r0..r1 down from the hinge line (leaf coordinates)
     L.vent = P.ventOn && P.gearOn ? (() => { const x0 = P.ventX - P.ventW / 2, x1 = P.ventX + P.ventW / 2, zt = du - P.ventDrop; return { x0, x1, w: P.ventW, h: P.ventH, z1: zt, z0: zt - P.ventH, r0: P.ventDrop, r1: P.ventDrop + P.ventH, open: .6 }; })() : null;
     if (L.cmod && L.gear) { const ld = L.gear.lid, t = L.cmod.ledgeT; L.cmod.ledges = [[ld.x0 - t, ld.x1 + t, ld.y0 - t, ld.y0 + t], [ld.x0 - t, ld.x1 + t, ld.y1 - t, ld.y1 + t], [ld.x0 - t, ld.x0 + t, ld.y0 + t, ld.y1 - t], [ld.x1 - t, ld.x1 + t, ld.y0 + t, ld.y1 - t]].map(r => ({ x0: r[0], x1: r[1], y0: r[2], y1: r[3], z0: du - t, z1: du })); } }
