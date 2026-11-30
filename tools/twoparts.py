@@ -168,7 +168,7 @@ _C6_HW_ROWS = [
  ('HW4', 'Wood screw #8 x 1 1/4 in', 'deck to the rails, and the lid ledges to the deck', f'{_hw_deck}', 'lifts out', 'every 8 in down into the back and front rails and the four short rails, and every 6 in up through the four lid ledges RB17 into the deck'),
  ('HW5', 'retired', 'the screws of the old 3/4 x 1 rail under the deck', '', '', 'the number is not reused'),
  ('HW6', 'Wood screw #8 x 2 1/2 in', 'end and cross rail joints', f'{_hw_rails}', 'lifts out', 'two at each end of each of the four short rails RB4 (or pocket screws), with glue'),
- ('HW7', 'Wood screw #8 x 2 in (my suggestion)', 'posts to the front rail', '4', 'lifts out', 'two into each post, with glue (the plan only says glued and screwed)'),
+ ('HW7', 'Pocket-hole screw #8 x 1 1/4 in, fine thread (my suggestion)', 'posts to the front rail', '4', 'lifts out', 'two for each post, drilled up from the post\'s back face into the rail\'s bottom edge, with glue: the deck, rails and posts are one permanent piece (user, 2026-11-30: "the deck can be put on permanent to the legs"); it replaces my earlier #8 x 2 in, which had no way in'),
  ('HW8', 'Pan head screw #10 x 3/4 in with washer (my suggestion)', 'gear units down through their mounting ears', '12', 'stays', 'about 4 for each of the inverter, the DC-DC charger and the shore charger; the real length depends on the ears and the 3/4 in plate; bus bars and breaker take their own standoffs'),
  ('HW9', 'Dowel 3/8 x 1 in', 'locating the couch base', '5', 'stays', 'glued into the tops of the three wall blocks and the two in the cleat GB18, 1/2 in proud; the holes (3/8 in, 3/4 in deep) are in the underside of the couch base'),
  ('HW10', 'T-nut 1/4-20 and leveling foot 1/4-20', 'the two posts', '2 + 2', 'lifts out', 'the foot adds about 1 in below the post and screws out a little more to level'),
@@ -188,7 +188,7 @@ _C6_HW_ROWS = [
 ]
 _C6_HW_TOTALS = [
  ('#8 x 3 in', f'{_hw_blocks}', '0'), ('#10 x 2 in', f'{_hw_floor}', '0'), ('#8 x 1 1/4 in', f'{_hw_s8_114_stays}', f'{_hw_deck}'), ('#8 x 1 5/8 in', f'{_hw_box}', '0'),
- ('#8 x 2 1/2 in', '0', f'{_hw_rails}'), ('#8 x 2 in', '0', '4'), ('#8 x 5/8 in', '0', '40'), ('#10 x 3/4 in pan head with washer', '12', '0'),
+ ('#8 x 2 1/2 in', '0', f'{_hw_rails}'), ('#8 x 1 1/4 in pocket-hole, fine thread', '0', '4'), ('#8 x 5/8 in', '0', '40'), ('#10 x 3/4 in pan head with washer', '12', '0'),
  ('dowel 3/8 x 1 in', '5', '0'), ('1/4-20 T-nut', '0', '2'), ('1/4-20 leveling foot', '0', '2'), ('3 1/2 in loose-pin hinge', '0', '5'), ('hairpin clip or set screw', '0', '5'),
  ('1/4 in stainless pin, 3 in', '0', '4'), ('7 3/4 in threaded foot with pad', '0', '4'), ('ball catch or magnet', '0', '4'), ('turn button', '0', '2'), ('#6 x 5/8 in pan head', '0', '4'), ('4 x 14 in louvered grille (RB18)', '0', '1'), ('#20 biscuit', '0', f'{_hw_bisc}'),
  ('cam-buckle strap 1 in x 8 ft', '0', '2'), ('floor eye bolt 3/8 in with backing plate', '2', '0'),
@@ -196,6 +196,7 @@ _C6_HW_TOTALS = [
 _C6_JOINTS = [
  ('the back rail RB1 on the wall blocks GB10', 'rests on their tops; a dowel in each block top fits a hole in the rail'),
  ('the east end rail RB4 on the cleat GB18', 'rests on it; two dowels in the cleat fit holes in the rail'),
+ ('the deck RB7, the rails RB1, RB3 and RB4 and the posts RB5', 'PERMANENT: glued and screwed (the posts glued and pocket-screwed to the front rail): one piece that lifts out; nothing to take apart'),
  ('the posts RB5 on the floor', 'the leveling feet'),
  ('the couch base and the gear box GB14 to GB17', 'they do not touch: the deck is 3 1/4 in over the tallest unit'),
  ('the lid RB8 in the deck', 'sits in its opening, 1/8 in clear all round, on the four ledges RB17 under the deck'),
