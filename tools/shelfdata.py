@@ -98,7 +98,11 @@ LEG_CUT = LEG_BAR + LEG_PIN_END                      # 19.15: the pine bar, cut 
 LEG_PIN_DROP = .45                                   # the pin is this far below the leaf's back face (the bracket's ears)
 LEG_PIN_Z = DECK_U - LEG_PIN_DROP                    # 19.8 up with the leaf level: pin to floor
 LEG_FOOT = round(LEG_PIN_Z - LEG_BAR, 3)             # 1.05: the leveling foot sticks out about 1 in (adjust it once with the leaf level)
-LEG_PAD_R = .75                                      # the foot's pad is 1 1/2 in across
+LEG_PAD_R = .375                                     # the foot's pad is 3/4 in across (user, 2026-12-01, 'show me the foot and screw eye in 3D': a 1 1/2 in pad would poke .3 in into the leaf when the leg folds, because the leg lies only .45 in under it)
+LEG_PAD_T = .25                                      # the pad nut's pad is 1/4 in thick
+LEG_PAD_H, FOOT_NUT_CAV, FOOT_TRAVEL = .45, .4, .2   # the pad nut is .45 tall (a .35 steel nut with a .1 rubber disc under it) with a .4 deep blind thread, so the rod ends inside it; the foot is set at its SHORTEST at 1.05 out and the nut turns out about .2 in more (the rod must keep .2 in in the thread)
+FOOT_ROD, FOOT_ROD_L, FOOT_EMBED, FOOT_HOLE = '1/4-20', 2.5, 1.5, 17 / 64    # the foot: a 1/4-20 stainless rod 2 1/2 in long epoxied 1 1/2 in into a 17/64 in hole in the leg's end (a 3/8 in hole would leave only 5/32 in of pine each side of the 11/16 in leg), a 1/4-20 pad nut on the 1 in that sticks out
+LEG_EYE_OFF, EYE_PILOT, EYE_SHANK = .42, 1 / 16, .625   # the screw eye for the cord: in the end grain .42 in from the leg's middle, toward the cord corridor, in a 1/16 in pilot hole, 5/8 in of thread, epoxied
 # THE BACK LEGS (user, 2026-12-01: 'the three wall blocks are what I mean, instead of wall blocks, they'll be legs that I will screw into the furring strip on the wall. I'll unscrew it if the couch needs to be removed'): the three wall blocks are now LEGS OF THE COUCH BASE (RB20),
 # glued to the back rail's bottom edge and pocket-screwed like the front posts, with the same T-nut and screw-out foot, and they lift out with the base; the base is attached to the van by screwing each leg through the planks into the furring rails S1 (3 up) and S2 (12 up)
 # (4 #8 x 3 in screws a leg), which the user unscrews to take the couch out. The old names BLK_* stay (they were the wall blocks, GB10, now retired).
@@ -128,7 +132,7 @@ VENT_OPEN = .6                     # about 60 percent of a louvered grille's ope
 # the four legs' places along the leaf (the pins; the old slot places, so the legs still stand 21 3/4 in apart), their distance in from the free edge (legs 2 and 4 sit 8 in in so that no two folded legs meet) and the way each folds along the wall
 LEAF_X1 = LEAF_X0 + LEAF_W                                  # 73 7/8: the east end of the leaf
 LEG_X = tuple(LEAF_X0 + v for v in (1.75, 23.5, 45.25, 67))
-LEG_U = (3.5, 8.0, 3.5, 8.0)                                # the pins' distance in from the free edge: legs 1 and 3 land 42 1/2 in out (3/4 in short of the shower pan's front edge at 44 with the 1 1/2 in pad), legs 2 and 4 land 38 in out
+LEG_U = (3.5, 8.0, 3.5, 8.0)                                # the pins' distance in from the free edge: legs 1 and 3 land 42 1/2 in out (1 1/8 in short of the shower pan's front edge at 44 with the 3/4 in pad), legs 2 and 4 land 38 in out
 LEG_DIR = (1, 1, 1, -1)                                     # +1: the leg lies toward the east (the closet), -1 toward the rear doors: legs 1, 2 and 3 fold east, leg 4 (at the closet end) folds west because there is no room east of it
 LEG_BAND = {3.5: 'A', 8.0: 'B'}
 LEG_L = LEG_BAR + LEG_FOOT                                  # 19.8: from the pin to the pad, which is how far a folded leg reaches along the leaf (plus the pad's radius)
@@ -153,6 +157,9 @@ CCL_X = CORD_J1 - 2.5                                       # the cam cleat, 2 1
 EYES_X = (LEG_X[0] + CORD_EOFF, (LEG_X[0] + CORD_EOFF + LEG_X[1] + CORD_EOFF) / 2, LEG_X[1] + CORD_EOFF, (LEG_X[1] + CORD_EOFF + (LEG_X[2] + CORD_EOFF + LEG_X[3] - CORD_EOFF) / 2) / 2, (LEG_X[2] + CORD_EOFF + LEG_X[3] - CORD_EOFF) / 2, CORD_X)   # the six ring eyes in the corridor: legs 3 and 4 share the one at 61 1/4
 assert CORD_J1 > CCL_X + 1 and all(abs(e - CCL_X) > 3 for e in EYES_X), 'the cam cleat would sit on a cord eye'
 assert BRK_PLATE_T <= LEG_PIN_DROP - LEG_T / 2 + 1e-9, 'a folded leg would touch the bracket plate'
+assert abs((FOOT_ROD_L - FOOT_EMBED) - (LEG_FOOT - LEG_PAD_H + FOOT_NUT_CAV)) < .06, 'the rod would not end inside the pad nut at its shortest setting'
+assert LEG_PIN_DROP - LEG_PAD_R >= .05, 'the foot pad would touch the leaf when the leg is folded'
+assert LEG_EYE_OFF + EYE_PILOT / 2 + .1 <= LEG_W / 2 and LEG_EYE_OFF - EYE_PILOT / 2 >= FOOT_HOLE / 2 + .1, 'the screw eye would be too close to the rod hole or the edge of the leg'
 assert VENT_Z0 - .25 >= LEG_U[1] + LEG_W / 2 + 1, 'the vent would be too close to the legs and cords'
 assert all(h - HINGE_L / 2 >= VENT_X1 or h + HINGE_L / 2 <= VENT_X0 or VENT_DROP >= HINGE_W + 1 for h in HINGE_C), 'the vent would hit a hinge half'
 END_X = (COUCH_X0, C0 - .75)                    # the two end rails: 5 to 5 3/4 and 73 1/4 to 74 (the east one rests on the closet cleat)
@@ -261,10 +268,10 @@ def leaf_back(oy, folded, S=8.4, OX=56):
             ex=px+d*LEG_L
             o.append(f'<rect x="{X(min(px,ex)):g}" y="{U(pu+LEG_W/2):g}" width="{S*LEG_L:g}" height="{S*LEG_W:g}" fill="#D6B56F" stroke="{ink}" stroke-width="0.8"/>')
             o.append(f'<circle cx="{X(ex):g}" cy="{U(pu):g}" r="{S*LEG_PAD_R:g}" fill="#151618"/>')
-            ax,au=ex,pu+toward*LEG_PAD_R
+            ax,au=px+d*(LEG_BAR+.15),pu+toward*LEG_EYE_OFF
         else:
             o.append(f'<circle cx="{X(px):g}" cy="{U(pu):g}" r="{S*LEG_PAD_R:g}" fill="#151618" fill-opacity="0.85"/><rect x="{X(px-LEG_T/2):g}" y="{U(pu+LEG_W/2):g}" width="{S*LEG_T:g}" height="{S*LEG_W:g}" fill="#D6B56F" stroke="{ink}" stroke-width="0.8"/>')
-            ax,au=px,pu+toward*LEG_PAD_R
+            ax,au=px,pu+toward*LEG_EYE_OFF
         o.append(f'<text class="th" x="{X(px):g}" y="{U(pu)+4:g}" text-anchor="middle" style="font-size:11px;fill:#fff;{"" if folded else "display:none"}">{i+1}</text>' if folded else f'<text class="th" x="{X(px):g}" y="{U(pu)-S*LEG_PAD_R-3:g}" text-anchor="middle" style="font-size:11px">{i+1}</text>')
         # the cord: foot, its ring eye, along the corridor to the turn-around eye, back to the knob
         ei=(0,2,4,4)[i]; ex_=EYES_X[ei]; ju=CORR_U+(i-1.5)*.25

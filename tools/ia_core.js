@@ -764,7 +764,7 @@ function toggleIds(ids) {
 function animating(now) { for (const id in ANIM) if (now - ANIM[id].t0 < DUR) return true; return false; }
 // the four folding legs (user, 2026-12-01: 'go ahead and change the plan to this'): the pins are the old leg-slot places, 21 3/4 in apart (1 3/4 in from each end of the leaf); the legs lie flat on the back of the leaf along the free edge, 1, 2 and 3 toward the
 // closet (east), 4 toward the rear doors; 1 and 3 are in the row P.legIn from the free edge, 2 and 4 in the row P.legIn2. Same numbers as LEG_* and the cord in shelfdata.py. legXs gives the pins' x, legSpec the whole leg.
-const LEGPIN = .45, LEGPAD = .75, LEGT = 11 / 16, LEGW = 1.25, LEGDIR = [1, 1, 1, -1];     // the pin is .45 below the leaf's back face; the foot's pad is 1 3/4 in across
+const LEGPIN = .45, LEGPAD = .375, LEGT = 11 / 16, LEGW = 1.25, LEGDIR = [1, 1, 1, -1];     // the pin is .45 below the leaf's back face; the foot's pad is 3/4 in across
 const legXs = P => { const x0 = P.bedX0 + .125, k = (P.bedLen - .25 - 3.5) / 3; return [0, 1, 2, 3].map(i => x0 + 1.75 + i * k); };
 function legSpec(P) {
   const pinZ = P.platform - .75 - LEGPIN, foot = Math.max(0, pinZ - P.legBar), reach = P.legBar + foot;      // pinZ: the pin's height with the leaf level; reach: from the pin to the pad

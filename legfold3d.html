@@ -101,7 +101,7 @@ h1 { font-size: 24px; margin: 4px 0 2px; } .lead { color: var(--mut); margin: 4p
 // It is NOT a module: it is inserted into the page script, so it uses no backticks and no dollar-brace, and it expects these names from the page: THREE, mat, box, edges, leafG (the leaf's group: x along the wall,
 // y up the leaf from the hinge line, z out of the leaf's back face), LX0, LW, LH, LT, LZ, STEEL, RED, LEGC. Numbers are shelfdata.py's (LEG_*, BRK_*, CORR_U, CORD_*), so change both.
 // It makes: legs (the groups), knob, placeLegs(p): p = 0 the legs lie folded flat on the back of the leaf with the knob pulled, p = 1 they stand and the knob is at rest.
-  const BARP = 18.75, BARTOP = .4, FOOT = 1.05, PIN = .45, LEGT = .6875, LEGW = 1.25, PADR = .75, ZPIV = LZ - PIN, LP = BARP + FOOT + .12;     // the pin is .45 under the back face; 18 3/4 in of pine below it, the foot about 1 in
+  const BARP = 18.75, BARTOP = .4, FOOT = 1.05, PIN = .45, LEGT = .6875, LEGW = 1.25, PADR = .375, ZPIV = LZ - PIN, LP = BARP + .15, EYEOFF = .42;     // the pin is .45 under the back face; 18 3/4 in of pine below it, the foot about 1 in
   const LEGS = [{ x: LX0 + 1.75, u: 3.5, dir: 1, e: 0 }, { x: LX0 + 23.5, u: 8, dir: 1, e: 2 }, { x: LX0 + 45.25, u: 3.5, dir: 1, e: 4 }, { x: LX0 + 67, u: 8, dir: -1, e: 4 }];   // u: the pin's distance in from the free edge; dir: +1 folds toward the closet
   const CORRU = 5.75, XT = LX0 + LW - .6, J0 = XT - 1.4, PULL = 14, CCLX = J0 - PULL - 2.5;
   const E0 = LEGS[0].x + 11, E1 = LEGS[1].x + 11, E2 = (LEGS[2].x + 11 + LEGS[3].x - 11) / 2, EYES = [E0, (E0 + E1) / 2, E1, (E1 + E2) / 2, E2, XT];
@@ -109,7 +109,7 @@ h1 { font-size: 24px; margin: 4px 0 2px; } .lead { color: var(--mut); margin: 4p
   const legs = LEGS.map(L => {
     const yp = -LH + L.u, g = new THREE.Group(); g.position.set(L.x, yp, ZPIV); leafG.add(g);
     const bar = new THREE.Mesh(new THREE.BoxGeometry(LEGT, LEGW, BARP + BARTOP), mat(LEGC)); bar.position.z = (BARTOP - BARP) / 2; edges(bar, bar.geometry, .5); g.add(bar);
-    const rod = new THREE.Mesh(new THREE.CylinderGeometry(.19, .19, FOOT, 10), mat(0x6b7077)); rod.rotation.x = Math.PI / 2; rod.position.z = -BARP - FOOT / 2; g.add(rod);
+    const rod = new THREE.Mesh(new THREE.CylinderGeometry(.125, .125, FOOT, 10), mat(0x6b7077)); rod.rotation.x = Math.PI / 2; rod.position.z = -BARP - FOOT / 2; g.add(rod);
     const pad = new THREE.Mesh(new THREE.CylinderGeometry(PADR, PADR, .25, 18), mat(0x151618)); pad.rotation.x = Math.PI / 2; pad.position.z = -BARP - FOOT - .12; g.add(pad);
     const pin = new THREE.Mesh(new THREE.CylinderGeometry(.13, .13, 1.9, 10), mat(0xdddddd)); g.add(pin);
     box(L.x - 1.2, L.x + 1.2, yp - .95, yp + .95, LZ - .0625, LZ, STEEL, leafG);                                          // the bracket's base plate on the back of the leaf (1/16 in sheet)
@@ -128,7 +128,7 @@ h1 { font-size: 24px; margin: 4px 0 2px; } .lead { color: var(--mut); margin: 4p
   { const cl = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1, .5), cleatMat); cl.position.copy(CLV); edges(cl, cl.geometry, .5); leafG.add(cl); }
   const knob = new THREE.Mesh(new THREE.SphereGeometry(.75, 14, 10), mat(0xa8794a)); leafG.add(knob);
   const pullSeg = mkSeg();
-  const padPt = (l, th) => new THREE.Vector3(l.L.x - LP * Math.sin(th), l.yp + l.tw * .6, ZPIV - LP * Math.cos(th));
+  const padPt = (l, th) => new THREE.Vector3(l.L.x - LP * Math.sin(th), l.yp + l.tw * EYEOFF, ZPIV - LP * Math.cos(th));
   const eyeOf = l => new THREE.Vector3(EYES[l.L.e], yC, zC);
   const g0 = legs.map(l => padPt(l, 0).distanceTo(eyeOf(l)));
   let holding = true;

@@ -243,10 +243,10 @@
     mk(v.x0, v.x1, DT - .75 + .746, DT - .75 + .752, HZ + v.r0, HZ + v.r1, MT.black);
     for (let k = 0; k < 5; k++) { const z = HZ + v.r0 + (k + .5) * v.h / 5; mk(v.x0 + .15, v.x1 - .15, DT - .75 + .752, DT - .75 + .78, z - .12, z + .12, MT.steel); } }
   // the four pine legs (user, 2026-12-01: they lie FLAT on the back of the leaf along the free edge on locking brackets and drop by gravity once the leaf is level; one cord per leg to a knob at the east end): leaf coordinates here are x along the wall, y up from the leaf's back face (the sleeping face is y = .75), z along the leaf's width from the hinge line to the free edge
-  const LGPIN = .45, LGT = 11 / 16, LGW = 1.25, PADR = .75, CORD = L.cord, LEGSP = L.legs;
+  const LGPIN = .45, LGT = 11 / 16, LGW = 1.25, PADR = .375, CORD = L.cord, LEGSP = L.legs;
   const legsN = LEGSP.map((l, i) => { const zc = LHn - l.u, g = new THREE.Group(); g.position.set(l.x, -LGPIN, zc); leafN.add(g);
     const barL = .4 + P.legBar, bar = new THREE.Mesh(new THREE.BoxGeometry(LGT, barL, LGW), MT.woodH); bar.position.set(0, (.4 - P.legBar) / 2, 0); bar.castShadow = true; g.add(bar);
-    const rod = new THREE.Mesh(new THREE.CylinderGeometry(.19, .19, l.foot, 10), MT.steel); rod.position.set(0, -P.legBar - l.foot / 2, 0); g.add(rod);
+    const rod = new THREE.Mesh(new THREE.CylinderGeometry(.125, .125, l.foot, 10), MT.steel); rod.position.set(0, -P.legBar - l.foot / 2, 0); g.add(rod);
     const pad = new THREE.Mesh(new THREE.CylinderGeometry(PADR, PADR, .25, 16), MT.black); pad.position.set(0, -P.legBar - l.foot - .12, 0); g.add(pad);
     const plate = new THREE.Mesh(new THREE.BoxGeometry(2.4, .0625, 1.9), MT.steel); plate.position.set(l.x, -.03, zc); leafN.add(plate);          // the bracket's base plate on the leaf's back face (1/16 in sheet)
     [-.7175, .7175].forEach(dz => { const ear = new THREE.Mesh(new THREE.BoxGeometry(1.5, .7, .125), MT.steel); ear.position.set(l.x - l.dir * .15, -.41, zc + dz); leafN.add(ear); });   // its two ears, the pin through them
@@ -260,11 +260,11 @@
     const q = th0 * th0, sMean = [];
     legsN.forEach((c, i) => {
       const ph = c.l.dir * (Math.PI / 2) * (1 - q); c.g.rotation.z = ph;
-      const len = P.legBar + c.l.foot + .12, ax = c.l.x + Math.sin(ph) * len, ay = -LGPIN - Math.cos(ph) * len, az = c.zc + (c.l.u < CORD.corrU ? -.6 : .6);
+      const len = P.legBar + .15, ax = c.l.x + Math.sin(ph) * len, ay = -LGPIN - Math.cos(ph) * len, az = c.zc + (c.l.u < CORD.corrU ? -.42 : .42);
       const e = new THREE.Vector3(c.eye, cordY, cordZ + (i - 1.5) * .1);
       c.attach = new THREE.Vector3(ax, ay, az); c.e = e;
     });
-    const g0 = legsN.map(c => { const ph0 = 0, len = P.legBar + c.l.foot + .12; return new THREE.Vector3(c.l.x, -LGPIN - len, c.zc + (c.l.u < CORD.corrU ? -.6 : .6)).distanceTo(c.e); });
+    const g0 = legsN.map(c => { const len = P.legBar + .15; return new THREE.Vector3(c.l.x, -LGPIN - len, c.zc + (c.l.u < CORD.corrU ? -.42 : .42)).distanceTo(c.e); });
     let s = 0; legsN.forEach((c, i) => { s += g0[i] - c.attach.distanceTo(c.e); }); s /= legsN.length;
     const J = new THREE.Vector3(CORD.j0 - s, cordY, cordZ);
     knobN.position.copy(J);
