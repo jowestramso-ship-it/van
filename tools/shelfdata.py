@@ -84,9 +84,14 @@ BAT = (52, 73)
 # its east end resting on a cleat on the closet's side panel; the deck is glued and screwed on top
 BR_H = 3.5                       # the rails are 3/4 x 3 1/2 on edge
 BR_Z0 = DECK_U - BR_H            # 16 3/4
+# THE BACK LEGS (user, 2026-12-01: 'the three wall blocks are what I mean, instead of wall blocks, they'll be legs that I will screw into the furring strip on the wall. I'll unscrew it if the couch needs to be removed'): the three wall blocks are now LEGS OF THE COUCH BASE (RB20),
+# glued to the back rail's bottom edge and pocket-screwed like the front posts, with the same T-nut and screw-out foot, and they lift out with the base; the base is attached to the van by screwing each leg through the planks into the furring rails S1 (3 up) and S2 (12 up)
+# (4 #8 x 3 in screws a leg), which the user unscrews to take the couch out. The old names BLK_* stay (they were the wall blocks, GB10, now retired).
 BLK_X = (8, 20, 41)              # centers along the wall; the middle one 'if needed'; the rear one is 3 in in from the rear end of the couch (5)
 BLK_W, BLK_D = 1.5, 1.5          # a 2x2 (1 1/2 x 1 1/2 actual), standing on the floor against the wall (so they carry the back of the couch to the floor), tops at the rail's underside
-BLK_Z0, BLK_Z1 = 0, BR_Z0; BLK_H = BLK_Z1 - BLK_Z0   # 0 to 16 3/4: screwed through the planks into the furring rails S1 (3 up) and S2 (12 up)
+BLK_Z0, BLK_Z1 = 0, BR_Z0; BLK_H = BLK_Z1 - BLK_Z0   # 0 to 16 3/4 with the foot: a leg is 15 3/4 long plus the screw-out foot (about 1 in), screwed through the planks into the furring rails S1 (3 up) and S2 (12 up)
+BLK_SCREW_Z = (3.0, 12.0)        # the two screw rows, up from the floor: the centers of S1 and S2 (each rail is 3 1/2 wide, so a leg screw has 1 3/4 in either way)
+BLK_SCREWS_PER_LEG = 4           # two in each row, 1/2 in either side of the leg's middle
 POST = 1.5
 # the hinge strip (user, 2026-11-30: 'Add a blocking strip under the deck edge for the hinges'; asked whether it goes under the deck, which lowers the hinge line and shortens the leaf, or into the deck edge: 'strip let into the deck edge'):
 # the front 1 1/2 in of the deck is a 3/4 x 1 1/2 in hardwood strip, glued edge to edge to the plywood, flush with it top and bottom, the whole 69 in; the hinge halves (about 1 1/2 in wide) screw up into it from below, so the hinge
@@ -159,21 +164,6 @@ BB_PLATE_W, BB_PLATE_L = 1.5, 6                  # 1 1/2 x 6 in, 2 in up the boa
 BB_PLATE_Z0 = PLAT - 3; BB_PLATE_Z1 = BB_PLATE_Z0 + BB_PLATE_L
 assert BB_X1 <= END_X[0] + .75 + 1e-9, 'the backboard must stand over the west end rail'
 assert BB_PLATE_Z0 + .75 >= BR_Z0 + .5 and BB_PLATE_Z0 + 1.75 <= DECK_U - .25 + 1e-9, 'the two lower screws of a plate must land on the end rail\'s face (16 3/4 to 20 1/4 up)'
-# the hold-down straps (user, 2026-11-30: 'The hold-down straps, which were my suggestion. - show me'; the places and sizes are mine): two cam-buckle straps 1 in wide hold the couch base down for driving. Each runs from a low-profile pad eye on the wall (screwed through the plank into
-# the furring rail S3, 19 1/2 to 23 up) across the deck, under the seat cushion, over the deck's front edge and down the outside of the hanging leaf to a flush floor ring in front of the couch. They are at 14 and 44 in along (between the hinges, clear of the leg slots, the vent and
-# the lid opening) and cannot be left on while the leaf comes off, so they are the first thing undone. The same numbers as L.cmod.straps in ia_core.js, so change both.
-STRAP_X = (14.0, 44.0); STRAP_W = 1.0
-STRAP_EYE_Z = 21.6                               # the wall pad eye, 1/2 in over the deck top (21), inside S3 (19 1/2 to 23 up)
-STRAP_RING_Y = 27.75                             # the floor ring, out from the wall: the leaf's outside face is at 26 3/4
-STRAP_TURN = (CB_Y1, DECK_T + .05)               # where the strap leaves the deck: over the hinge strip's top front corner
-STRAP_PTS = [(0, STRAP_EYE_Z), (CB_Y1, DECK_T + .06), (CB_Y1 + .75, DECK_U + .06), (STRAP_RING_Y, .4)]       # (out, up): eye, over the strip's corner, the leaf's top outer corner, the floor ring
-STRAP_LEN = sum(_m.hypot(STRAP_PTS[i + 1][0] - STRAP_PTS[i][0], STRAP_PTS[i + 1][1] - STRAP_PTS[i][1]) for i in range(3))       # about 49 in of strap between the hooks
-assert all(HINGE_C[k] + HINGE_L / 2 < STRAP_X[0] - STRAP_W / 2 or HINGE_C[k] - HINGE_L / 2 > STRAP_X[0] + STRAP_W / 2 for k in range(5)), 'the first strap would cross a hinge'
-assert all(HINGE_C[k] + HINGE_L / 2 < STRAP_X[1] - STRAP_W / 2 or HINGE_C[k] - HINGE_L / 2 > STRAP_X[1] + STRAP_W / 2 for k in range(5)), 'the second strap would cross a hinge'
-assert all(abs(STRAP_X[i] - c) > .75 + STRAP_W / 2 for i in range(2) for c in _SLOT_C), 'a strap would cross a leg slot'
-assert all(not (VENT_X0 - .5 < STRAP_X[i] < VENT_X1 + .5) for i in range(2)), 'a strap would cross the vent'
-assert all(not (LID_X0 - LEDGE_T - .5 < STRAP_X[i] < LID_X1 + LEDGE_T + .5) for i in range(2)), 'a strap would cross the lid opening'
-assert 19.5 < STRAP_EYE_Z < 23, 'the wall eye must be in furring rail S3'
 # the wall cabinets: the bottom was 61, raised 2 in to 63 (user: 'make the wall cabinets be 2 in higher'); the top stays at the finished ceiling at the wall
 CAB_BOT = 63; CAB_TOP = 74.0625; DOOR_H = 10; DOOR_Z0 = CAB_BOT + .5; DOOR_Z1 = DOOR_Z0 + DOOR_H   # the dinette side cabinet (89 to 154)
 # the cabinet over the couch (0 to 74) is 2 in higher again (user, 2026-11-14: 'Raise the wall cabinets over the couch to 65'), so a seated head clears the taller couch (then 'Move the cabinet to 66 in', 2026-11-27): 8 1/16 tall, doors 8 in

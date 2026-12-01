@@ -177,7 +177,7 @@
   };
   L.cabs.forEach((c, i) => { if (P.cabToCeil) ceilBox(c[0], c[1], L.cabBots[i], P.cabDepth, MT.wood); else bx(c[0], c[1], L.cabBots[i], hw - .05, 0, P.cabDepth, MT.wood, 36); });
   L.doors.forEach(d => { const dz = P.cabDepth, y0 = d.z0, y1 = d.z1; bx(d.x0 - .2, d.x1 + .2, y0 - .2, y1 + .2, dz - .05, dz + .12, MT.gap, 8, { cast: false }); bx(d.x0, d.x1, y0, y1, dz + .1, dz + .75, MT.woodH, 36); handle((d.x0 + d.x1) / 2, y0 + 1.6, dz + .75, 4, false, 1); });
-  // couch: the deck (with its leaf, legs and cushions) is lidG and the frame (back rail on the wall blocks, front rail and posts) is frameG; they are one piece and lift out together.
+  // couch: the deck (with its leaf, legs and cushions) is lidG and the frame (back rail on the back legs, front rail and posts) is frameG; they are one piece and lift out together.
   // (old note) the base is the frame and the gear box is separate.
   const G = L.gear, SH = G && G.sh, DU = P.platform - .75, DT = P.platform, HY = P.bedD - .75, HZ = P.bedD, LWd = P.bedBack;
   let newC = true;   // the NEW COUCH IDEA (user, 2026-11-11: the leaf folds down over the front of the couch instead of lying back under the seat cushion; the gear shelf no longer pulls out, it is reached from the top): a proposal, not yet in the plan; the page has a button to switch it off
@@ -187,13 +187,13 @@
   const into = (g, m) => { scene.remove(m); g.add(m); return m; };
   const bxIn = (g, ...a) => into(g, bx(...a));
   const X0c = P.bedX0, X1c = L.c0;     // the couch runs from its rear end to the closet (plan x: 5 to 74)
-  const strapsG = new THREE.Group(); scene.add(strapsG); MT.strap = std({ color: 0x2f6b4f, roughness: .8 });
+  const screwsG = new THREE.Group(); scene.add(screwsG);      // the heads of the back legs' wall screws: they are taken out first when the couch comes out
   if (L.gcab) {
     // THE GEAR BOX (a top plate on two sides, free-standing, 25 wide x 20 deep x 17 high with the gear; user, 2026-11-30) and the removable couch frame: a ladder that stands on its own (back and front rails the full length, an end rail at each end, two cross rails),
-    // on the wall blocks, two front posts and a cleat on the closet's side panel; the box does not hold it up
+    // on three back legs (screwed to the wall), two front posts and a cleat on the closet's side panel; the box does not hold it up
     const cb = L.gcab, cm = L.cmod, BH = 3.5, rz0 = DU - BH;
     deckOld = bxIn(lidG, X0c, X1c, DU, DT, 0, P.bedD, MT.low, 36);          // the deck lid
-    bxIn(frameG, X0c, X1c, rz0, DU, 0, .75, MT.low, 36);                    // the back rail, full length, on the wall blocks
+    bxIn(frameG, X0c, X1c, rz0, DU, 0, .75, MT.low, 36);                    // the back rail, full length, on the back legs
     bxIn(frameG, X0c, X1c, rz0, DU, cm.fy - .75, cm.fy, MT.low, 36);        // the front rail, full length, standing behind the hinge strip (the deck's front rim)
     cm.endX.forEach(x => bxIn(frameG, x, x + .75, rz0, DU, .75, cm.fy - .75, MT.low, 36));         // an end rail at each end (the east one rests on the cleat)
     cm.ledges.forEach(ld => bxIn(frameG, ld.x0, ld.x1, ld.z0, ld.z1, ld.y0, ld.y1, MT.lowH, 36));   // the four lid ledges, flat under the deck around the opening: the loose lid rests on them
@@ -206,18 +206,13 @@
       const m = new THREE.Mesh(g, MT.lowH); m.position.set(b.x1, b.z0, b.cy); m.castShadow = m.receiveShadow = true; into(frameG, add(m));
       b.plateY.forEach(py => bxIn(frameG, b.x0 - .12, b.x0, b.plateZ0, b.plateZ0 + b.plateL, py - b.plateW / 2, py + b.plateW / 2, MT.steel, 6));   // the two steel mending plates on its rear face
     }
-    if (cm.straps) {      // the two hold-down straps (my suggestion, user 2026-11-30: 'show me'): pad eye on the wall, along the deck under the cushion, over the strip's corner, down the leaf's face to a flush floor ring; they are taken off first (strapsG)
-      const st = cm.straps; st.x.forEach(sx => {
-        const seg = (p, q) => { const dy = q[0] - p[0], dz = q[1] - p[1], len = Math.hypot(dy, dz), m = new THREE.Mesh(new THREE.BoxGeometry(st.w, .12, len), MT.strap); m.position.set(sx, (p[1] + q[1]) / 2, (p[0] + q[0]) / 2); m.rotation.x = Math.atan2(dz, dy) * -1; m.castShadow = true; strapsG.add(m); };
-        for (let i = 0; i < 3; i++) seg(st.pts[i], st.pts[i + 1]);
-        const eye = new THREE.Mesh(new THREE.TorusGeometry(.5, .12, 8, 16), MT.black); eye.position.set(sx, st.eyeZ, .35); eye.rotation.y = Math.PI / 2; add(eye);
-        const ring = new THREE.Mesh(new THREE.TorusGeometry(.55, .12, 8, 16), MT.black); ring.position.set(sx, .15, st.ringY); ring.rotation.x = Math.PI / 2; add(ring);
-      });
-    }
     // the gear box: two sides (notched at the back bottom over the wheel well) and the top plate
     const nY = 7.25, nZ = 7.75, W = cb.t;
     [cb.x0, cb.x1 - W].forEach(x => { bx(x, x + W, nZ, cb.z1, 0, cb.y1, MT.low, 36); bx(x, x + W, 0, nZ, nY, cb.y1, MT.low, 36); });
-    L.cblk.forEach(b => bx(b.x0, b.x1, b.z0, b.z1, 0, b.y1, MT.gap, 12));     // the wall blocks the back rail rests on
+    L.cblk.forEach(b => {      // the three back legs (user, 2026-12-01): legs of the couch base like the front posts (screw-out feet), screwed through the planks into the furring rails S1 and S2; they lift out with the base once the screws are out
+      bxIn(frameG, b.x0, b.x1, .6, rz0, b.y0, b.y1, MT.low, 36); bxIn(frameG, b.x0 + .15, b.x1 - .15, 0, .6, b.y0 + .15, b.y1 - .15, MT.black, 6);
+      cm.legScrewZ.forEach(z => [-.4, .4].forEach(dx => { const h = bx(b.x + dx - .18, b.x + dx + .18, z - .18, z + .18, b.y1, b.y1 + .1, MT.black, 4, { cast: false }); scene.remove(h); screwsG.add(h); }));
+    });
   } else if (G) {
     bx(X0c, X1c, DU, DT, 0, P.bedD, MT.low, 36);                            // the deck
     bx(X0c, X1c, DU - 3.5, DU, 0, .75, MT.low, 36);                         // the back rail
@@ -266,7 +261,6 @@
   const BEDCAPS_N = [[.5, '1. The leaf, hanging down over the front of the couch, swings up on its hinge until it is level with the deck. The seat cushion stays where it is.'], [.72, '2. The four legs fold down out of the leaf and their feet screw out to the floor.'], [1.01, '3. The back cushion comes off the wall and lies on the leaf: the bed is 26 + ' + (Math.round(LHn * 4) / 4) + ' in wide, ' + (P.bedBack - LHn > .05 ? 'and the ' + P.bedBack + ' in back cushion hangs over the leaf\'s edge by ' + (Math.round((P.bedBack - LHn) * 4) / 4) + ' in.' : 'the back cushion lies on it edge to edge.')]];
   const lerp3 = (a, b, t) => a + (b - a) * t;
   function applyBedN(s) {
-    strapsG.visible = s < .02;      // the hold-down straps are off while the bed is made up
     const ph = (Math.PI / 2) * (1 - ease3(cl3(s / .5))), psi = (Math.PI / 2) * ease3(cl3((s - .45) / .25)), t = ease3(cl3((s - .72) / .28));
     leafN.position.set(0, DT - .75, HZ); leafN.rotation.x = ph; legsN.forEach(l => { l.g.rotation.x = -psi; l.foot.visible = psi > 1.3; });
     seatMat.opacity = backMat.opacity = 1; seatG.visible = backG.visible = true; seatG.position.y = 0; pilG.visible = s < .72; pilG.position.y = 0;
@@ -302,9 +296,9 @@
     draw();
   }
   // the couch/bed frame, deck included, lifts straight up and out in one piece; the cabinet, the shelf and the battery stay
-  const LIFTCAPS = [[.06, '1. Unhook the two hold-down straps (green): each is a cam buckle and a hook at each end, from the wall eye to the floor ring.'], [.18, '2. The seat cushion and the back cushion come off.'], [.4, '3. The five hinge pins are pulled (pliers) and the leaf, hanging over the front, lifts off its hinges: about 33 lb with its legs.'], [.55, '4. The leaf is carried out of the rear doors and the loose lid over the gear lifts off.'], [1.01, '5. Two people lift the whole couch base (the frame, the deck and the half-moon backboard, about 46 lb): one hand in the handhold under the backboard (not drawn), the other in the opening the lid left. Straight up off its dowels, then out end first through the rear doors. The gear box, the gear and the battery stay; setting it down is the same in reverse and it just stands on the wall blocks, the two posts and the cleat on the closet.']];
+  const LIFTCAPS = [[.06, '1. Unscrew the three back legs from the wall: four #8 x 3 in screws in each (the black heads), into the furring rails S1 and S2.'], [.18, '2. The seat cushion and the back cushion come off.'], [.4, '3. The five hinge pins are pulled (pliers) and the leaf, hanging over the front, lifts off its hinges: about 33 lb with its legs.'], [.55, '4. The leaf is carried out of the rear doors and the loose lid over the gear lifts off.'], [1.01, '5. Two people lift the whole couch base (the frame, the deck and the half-moon backboard, about 46 lb): one hand in the handhold under the backboard (not drawn), the other in the opening the lid left. Straight up off the two dowels in the cleat, then out end first through the rear doors. The gear box, the gear and the battery stay; setting it down is the same in reverse and it stands on its three back legs (screwed back to the wall), the two posts and the cleat on the closet.']];
   function applyLift(s) {
-    applyBed(0); strapsG.visible = s < .05; const c = cl3((s - .06) / .12), lf = ease3(cl3((s - .18) / .22)), lo = ease3(cl3((s - .4) / .15)), lid = ease3(cl3((s - .4) / .15)), up = ease3(cl3((s - .55) / .45));
+    applyBed(0); screwsG.visible = s < .05; const c = cl3((s - .06) / .12), lf = ease3(cl3((s - .18) / .22)), lo = ease3(cl3((s - .4) / .15)), lid = ease3(cl3((s - .4) / .15)), up = ease3(cl3((s - .55) / .45));
     seatMat.opacity = backMat.opacity = 1 - c; seatG.visible = backG.visible = c < .99; pilG.visible = c < .01;
     lidG.position.y = frameG.position.y = 34 * up;
     leafN.position.y = DT - .75 + 30 * lf - 34 * up; leafN.position.x = -90 * lo; leafG.position.y = DT + 30 * lf - 34 * up; leafG.position.x = -90 * lo;      // the leaf lifts off its hinges, is carried out of the way (it stays put in the world while the frame lifts)
@@ -496,7 +490,6 @@
     bed: { n: 'Couch and bed', p: [-2, 46, 40], t: [44, 14, 14], fov: 70 },
     parts: { n: 'Parts: the couch base lifted out', p: [36, 73, 41], t: [38, 28, 8], fov: 74 },
     vent: { n: 'Vent in the leaf', p: [38, 22, 44], t: [60, 14, 26], fov: 60 },
-    straps: { n: 'Hold-down straps', p: [8, 30, 44], t: [34, 14, 22], fov: 68 },
     backboard: { n: 'Backboard (half moon)', p: [-2, 42, 44], t: [12, 28, 10], fov: 70 },
     lid: { n: 'Gear lid in the deck', p: [36, 66, 52], t: [36, 22, 10], fov: 62 },
   };

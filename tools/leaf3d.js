@@ -4,7 +4,7 @@
    with centers 5, 19 3/4, 34 1/2, 49 1/4 and 63 3/4 in from the rear end of the leaf, four legs (12 5/8 in bar + 7 3/4 in screw-out foot) in 1 1/2 x 13 in slots 1 in from each end and evenly
    between, the pin of each leg 3 in from the free edge. So change both if those numbers change.
    The deck's front 1 1/2 in is the hardwood hinge strip the hinge halves screw up into (user, 2026-11-30: 'Add a blocking strip under the deck edge for the hinges'; it is let into the deck edge, so the
-   hinge line and the 20 in leaf do not change), the rails and posts stand behind it and the front rail runs the whole 69 in right behind it (shelfdata.py HS_*; ia_core.js L.cmod). The frame stands on the wall blocks, two posts and a cleat on the closet; the gear box (a top plate on two sides) is under the deck and does not touch it.
+   hinge line and the 20 in leaf do not change), the rails and posts stand behind it and the front rail runs the whole 69 in right behind it (shelfdata.py HS_*; ia_core.js L.cmod). The frame stands on three back legs (screwed to the wall), two posts and a cleat on the closet; the gear box (a top plate on two sides) is under the deck and does not touch it.
    Units are inches. Scene X runs along the wall like the plan's x (the rear doors at 0, the closet at 74), Y is up, Z is out from the wall into the aisle (the plan's y).
    Run:  node tools/leaf3d.js     (with SC set it also writes SC/three3d/leaf3d_local.html, which loads a local three.js for stills, and SC/leaf3d/index.html for the artifact) */
 const fs = require('fs');
@@ -48,8 +48,8 @@ const body = `<div class="wrap">
   </div>
   <div class="stage" id="stage"><canvas id="c"></canvas><div id="labels"></div></div>
   <div class="step" id="stepText"></div>
-  <div class="key"><span><i class="sw" style="background:#e0a94b"></i>the leaf (goes with you when it comes off)</span><span><i class="sw" style="background:#9aa1a8"></i>hinge halves: the half on the deck stays, the half on the leaf goes</span><span><i class="sw" style="background:#d93025"></i>pins and their clips</span><span><i class="sw" style="background:#2b2d31"></i>the four legs</span><span><i class="sw" style="background:#d9bf86"></i>the deck and frame (they stay until the couch base is lifted out)</span><span><i class="sw" style="background:#2f6b4f"></i>the two hold-down straps (undone first)</span><span><i class="sw" style="background:#e6d2a4"></i>the half-moon backboard at the rear end</span></div>
-  <p class="note">Drawn from the plan: the 3/4 in leaf is 20 x 68 3/4 in and hangs 1/4 in off the floor; the five 3 1/2 in hinges are 14 3/4 in apart (centers 5, 19 3/4, 34 1/2, 49 1/4 and 63 3/4 in from the rear end of the leaf); the four legs are 12 5/8 in bars with a 7 3/4 in screw-out foot, each on a pin 3 in from the free edge, folded into a 1 1/2 x 13 in slot in the leaf. The hinge opens from 90 degrees (hanging) to 180 (level). The hinge shown is a simple one: the real knuckle sizes depend on the hinge you buy. <b>The hinge strip</b> (your idea: a blocking strip for the hinges) is a 3/4 x 1 1/2 in hardwood board that forms the front rim of the deck, glued edge to edge to the plywood and flush with it, so the hinge line stays where it was and the leaf stays 20 in; the hinge halves screw up into it, the front rail and the posts stand 1 1/2 in behind it so the halves lie on bare strip, and the front rail runs the whole 69 in right behind it, so the strip has no unsupported span. The frame stands on the wall blocks, two posts and a cleat on the closet; the gear box under the deck (a top plate on two sides) does not touch it. The leaf weighs about 33 lb with its legs (an estimate).</p>
+  <div class="key"><span><i class="sw" style="background:#e0a94b"></i>the leaf (goes with you when it comes off)</span><span><i class="sw" style="background:#9aa1a8"></i>hinge halves: the half on the deck stays, the half on the leaf goes</span><span><i class="sw" style="background:#d93025"></i>pins and their clips</span><span><i class="sw" style="background:#2b2d31"></i>the four legs</span><span><i class="sw" style="background:#d9bf86"></i>the deck and frame (they stay until the couch base is lifted out)</span><span><i class="sw" style="background:#e6d2a4"></i>the half-moon backboard at the rear end</span></div>
+  <p class="note">Drawn from the plan: the 3/4 in leaf is 20 x 68 3/4 in and hangs 1/4 in off the floor; the five 3 1/2 in hinges are 14 3/4 in apart (centers 5, 19 3/4, 34 1/2, 49 1/4 and 63 3/4 in from the rear end of the leaf); the four legs are 12 5/8 in bars with a 7 3/4 in screw-out foot, each on a pin 3 in from the free edge, folded into a 1 1/2 x 13 in slot in the leaf. The hinge opens from 90 degrees (hanging) to 180 (level). The hinge shown is a simple one: the real knuckle sizes depend on the hinge you buy. <b>The hinge strip</b> (your idea: a blocking strip for the hinges) is a 3/4 x 1 1/2 in hardwood board that forms the front rim of the deck, glued edge to edge to the plywood and flush with it, so the hinge line stays where it was and the leaf stays 20 in; the hinge halves screw up into it, the front rail and the posts stand 1 1/2 in behind it so the halves lie on bare strip, and the front rail runs the whole 69 in right behind it, so the strip has no unsupported span. The frame stands on three back legs (screwed to the wall), two posts and a cleat on the closet; the gear box under the deck (a top plate on two sides) does not touch it. The leaf weighs about 33 lb with its legs (an estimate).</p>
 </div>`;
 
 const script = `
@@ -81,7 +81,7 @@ const script = `
   box(-8, 88, -.3, 0, -4, 72, 0xe3dfd2, null);
   const wall = box(-8, 88, 0, 62, -.7, -.1, 0xcfd5db, null, { transparent: true, opacity: .55, depthWrite: false });
   const frameG = new THREE.Group(); scene.add(frameG);
-  [8, 20, 41].forEach(b => box(b - .75, b + .75, 0, 16.75, 0, 1.5, WOOD2, frameG));                       // the wall blocks
+  [8, 20, 41].forEach(b => { box(b - .75, b + .75, 0, 16.75, 0, 1.5, WOOD2, frameG); [3, 12].forEach(z => [-.4, .4].forEach(dx => box(b + dx - .18, b + dx + .18, z - .18, z + .18, 1.5, 1.6, DARK, frameG))); });   // the three back legs of the base, each screwed to the wall with 4 screws (the dark heads)
   box(5, 74, 16.75, DU, 0, .75, WOOD, frameG);                                                              // back rail, full length
   [5, 73.25, 26, 46].forEach(x => box(x, x + .75, 16.75, DU, .75, FR - .75, WOOD, frameG));                 // two end rails and two cross rails
   box(5, 74, 16.75, DU, FR - .75, FR, WOOD, frameG);                                                        // front rail, full length, 1 1/2 in behind the hinge strip
@@ -101,12 +101,6 @@ const script = `
     const m = new THREE.Mesh(g, mat(DECK)); m.position.set(5.75, DT, 13); edges(m, g); frameG.add(m);
     [5, 21].forEach(py => box(4.88, 5, DT - 3, DT + 3, py - .75, py + .75, 0xb9bcc2, frameG));               // the two mending plates on its rear face
   }
-  // the two hold-down straps (my suggestion, user 2026-11-30: 'show me'): wall pad eye, across the deck under the cushion, over the strip's corner, down the leaf's face to a floor ring; they are off while the leaf swings up or comes off
-  const strapsG = new THREE.Group(); scene.add(strapsG);
-  [14, 44].forEach(sx => {
-    box(sx - .5, sx + .5, DT, DT + .12, 0, FRONT, 0x2f6b4f, strapsG); box(sx - .5, sx + .5, .4, DU, FRONT + .75, FRONT + .87, 0x2f6b4f, strapsG);
-    box(sx - .5, sx + .5, 21.1, 22.1, 0, 1, 0x173d2b, strapsG); box(sx - .5, sx + .5, 0, .5, 27.25, 28.25, 0x173d2b, strapsG);
-  });
   // ---- the hinges: the deck half and its knuckles stay; the leaf half goes with the leaf
   const leafOuter = new THREE.Group(); scene.add(leafOuter);                    // lifts the leaf away
   const leafG = new THREE.Group(); leafG.position.set(0, YB, ZB); leafOuter.add(leafG);   // swings about the hinge axis (rotation.x: 0 hanging, -pi/2 level)
@@ -162,7 +156,6 @@ const script = `
     pinGs.forEach(pg => { pg.position.x = -ss(.3, 1, P.pins) * 6.2; });
     clipGs.forEach((cg, i) => { const k = ss(0, .3, P.pins); cg.position.y = YB + k * 3.2; cg.position.z = ZB + k * 2; cg.visible = k < .99; });
     leafOuter.position.set(0, 30 * ss(.18, 1, P.lift), 3 * ss(0, .3, P.lift) + 9 * P.lift);
-    strapsG.visible = P.swing < .02 && P.pins < .02 && P.lift < .02 && P.legs < .02;      // the straps are the first thing undone
   }
   const SPEED = { swing: .8, legs: 1.2, pins: .9, lift: .7 };
   let queue = [], cur = null, step = 1;

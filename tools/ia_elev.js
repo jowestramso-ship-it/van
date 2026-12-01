@@ -157,7 +157,7 @@ function drawDriver(L, V) {
     o.push(gg);
     o.push(GE());
   }
-  // the gear box (a top plate on two sides, free-standing, 25 wide x 20 deep x 17 high with the gear), the removable couch frame (a ladder on its own posts, wall blocks and a cleat on the closet's panel) and its wall blocks
+  // the gear box (a top plate on two sides, free-standing, 25 wide x 20 deep x 17 high with the gear), the removable couch frame (a ladder on its own posts, back legs screwed to the wall and a cleat on the closet's panel) and its wall blocks
   if (L.gcab) {
     const c = L.gcab, m = L.cmod, W = c.t, wood = { fill: '#8A6B4D', fo: .55, stroke: '#5A3A00', sw: 1.2 }, rz0 = m.rz0, du = m.du;
     o.push(GB('gcab', 'Gear box and couch frame'));
@@ -167,7 +167,7 @@ function drawDriver(L, V) {
     o.push(box(c.x0 - c.leftClear, c.x0, 0, c.z1, { stroke: '#B3261E', sw: .9, dash: '3 3', so: .5 }));       // the kept-clear zone
     o.push(LBL(X(c.x0 + W / 2), Y(c.z1 - 2.2), 'Gear box (permanent)', `a free-standing plywood box, a ${fmt(W)} in top plate on two ${fmt(W)} in sides, ${fmt(c.x1 - c.x0)} wide (${fmt(c.x0)} to ${fmt(c.x1)} in along the wall, its right side against the closet's outside wall), ${fmt(c.y1)} deep, ${fmt(c.h)} in up with the gear on it (the plate top ${fmt(c.zt)} up); the battery is under the plate and the wheel well under its back; it stays in the van when the couch base comes out and does NOT hold the base up (diagram C6)`, { size: 11, fill: '#5A3A00' }));
     o.push(LBL(X(c.x0 - c.leftParts / 2), Y(c.z1 - 4.5), 'Parts on the left face', `the TS-30, the AC panel and the fuse block are on the box's west (left) face; they stick out about ${fmt(c.leftParts)} in, so ${fmt(c.leftClear)} in west of the face (${fmt(c.x0 - c.leftClear)} to ${fmt(c.x0)} in, dashed red) is kept clear`, { size: 10, fill: '#444', dy: 13 }));
-    // the couch frame: a ladder (the front rail and the back rail the full length, tops at the deck's underside) on two front posts, the wall blocks and the cleat
+    // the couch frame: a ladder (the front rail and the back rail the full length, tops at the deck's underside) on two front posts, the three back legs (screwed to the wall) and the cleat
     o.push(box(P.bedX0, L.c0, rz0, du, { fill: COL.G, fo: .3, stroke: COL.G, sw: 1.2 }));
     m.posts.forEach(px => o.push(box(px, px + 1.5, 0, rz0, { fill: COL.G, fo: .35, stroke: COL.G, sw: 1.2 })));
     o.push(box(m.cleat.x0, m.cleat.x1, m.cleat.z0, m.cleat.z1, { fill: '#B5833C', fo: .9, stroke: '#5A3A00', sw: 1.2 }));
@@ -181,20 +181,16 @@ function drawDriver(L, V) {
       o.push(box(b.x0, b.x1, b.z0, b.z1, { fill: '#C9A263', fo: .9, stroke: '#5A3A00', sw: 1.2 }));
       o.push(LBL(X(b.x1 + .3), Y(b.z1 + .4), 'Backboard (half moon)', `a half disc of 3/4 in plywood standing on the deck at the rear end of the couch (${fmt(b.x0)} to ${fmt(b.x1)} in along, over the west end rail), as wide as the deck (${fmt(b.y1 - b.y0)} in, wall to front edge), so ${fmt(b.r)} in high at the middle (${fmt(b.z1)} in up, ${fmt(b.z1 - (P.platform + P.mattress))} in over the seat cushion): the pillow cannot fall between the couch and the rear doors. Glued to the deck and held by two steel mending plates on its rear face (the door side); its size and fixing are my suggestion, the handholds you will cut under it are not drawn`, { size: 10, fill: '#5A3A00', w: 700 }));
     }
-    if (m.straps) {      // the two hold-down straps (user, 2026-11-30: 'show me'; mine): seen from the aisle they run down the outside of the hanging leaf from the deck's front edge to the floor rings
-      const st = m.straps;
-      st.x.forEach(sx => { o.push(box(sx - st.w / 2, sx + st.w / 2, st.pts[3][1], st.pts[1][1], { fill: '#2F6B4F', fo: .9, stroke: '#173D2B', sw: 1 })); o.push(box(sx - .6, sx + .6, 0, .5, { fill: '#173D2B', fo: 1 })); });
-      o.push(LBL(X(st.x[0] + 1.2), Y(9), 'Hold-down straps (RB9)', `two cam-buckle straps ${fmt(st.w)} in wide at ${st.x.map(fmt).join(' and ')} in along (between the hinges, clear of the leg slots, the vent and the lid): each runs from a low-profile pad eye on the wall (${fmt(st.eyeZ)} up, screwed through the plank into furring rail S3) across the deck under the seat cushion, over the deck's front edge and down the outside of the hanging leaf to a flush floor ring ${fmt(st.ringY)} in out from the wall. They are the first thing undone when the couch comes out (my suggestion: user 2026-11-30, 'show me')`, { size: 10, fill: '#2F6B4F', w: 700 }));
-    }
-    o.push(LBL(X((P.bedX0 + c.x0 - c.leftClear) / 2), Y(rz0 + 1.8), 'Couch frame (the removable base)', `it stands on its own: a ladder of 3/4 x 3 1/2 in rails (a back rail and a front rail ${fmt(P.bedLen)} long, an end rail at each end and two cross rails), on ${m.posts.length} front posts (${m.posts.map(fmt).join(' and ')} in along) with screw-out feet, the wall blocks at the back and the cleat at the east end, and lifts out (diagram C6); the front rail stands ${fmt(m.hs.w)} in back from the front edge (behind the hinge strip); the deck is part of the frame, which lifts out with it`, { size: 11, fill: COL.G }));
+    o.push(LBL(X((P.bedX0 + c.x0 - c.leftClear) / 2), Y(rz0 + 1.8), 'Couch frame (the removable base)', `it stands on its own: a ladder of 3/4 x 3 1/2 in rails (a back rail and a front rail ${fmt(P.bedLen)} long, an end rail at each end and two cross rails), on ${m.posts.length} front posts (${m.posts.map(fmt).join(' and ')} in along) with screw-out feet, the three back legs at the back (screwed to the wall) and the cleat at the east end, and lifts out once the legs\' screws are out (diagram C6); the front rail stands ${fmt(m.hs.w)} in back from the front edge (behind the hinge strip); the deck is part of the frame, which lifts out with it`, { size: 11, fill: COL.G }));
     o.push(GE());
   }
   if (L.cblk.length) {
     const m = L.cmod;
-    o.push(GB('cblk', 'Wall blocks for the couch frame'));
+    o.push(GB('cblk', 'Back legs of the couch frame'));
     L.cblk.forEach((b, i) => {
-      o.push(box(b.x0, b.x1, b.z0, b.z1, { fill: '#5A2E0A', fo: .75, stroke: '#3E230B', sw: 1.2 }));
-      o.push(LBL(X(b.x), Y(5.5), 'Wall block ' + fmt(b.x), `a 2x2 post, 1 1/2 x 1 1/2 in and ${fmt(b.z1)} tall, standing on the floor against the wall at ${fmt(b.x)} in from the back (centered) and screwed through the planks into the furring rails S1 (3 up) and S2 (12 up) behind it; the couch frame's back rail just sits on its top (a dowel locates it)${i === 1 && P.blkBOn ? ' (the middle one is "if needed")' : ''}`, { size: 10.5, fill: '#5A2E0A', dy: 13 }));
+      o.push(box(b.x0, b.x1, b.z0, b.z1, { fill: '#8A6B4D', fo: .8, stroke: '#5A3A00', sw: 1.2 }));
+      m.legScrewZ.forEach(sz => o.push(Ln(X(b.x - .5), Y(sz), X(b.x + .5), Y(sz), { stroke: '#B3261E', sw: 2.6, cap: 'round' })));      // the screws into S1 and S2
+      o.push(LBL(X(b.x), Y(5.5), 'Back leg ' + fmt(b.x), `a 2x2 leg of the couch base (RB20), 1 1/2 x 1 1/2 in, ${fmt(b.z1)} tall with its screw-out foot, glued and pocket-screwed under the back rail like the front posts; it stands on the floor against the wall at ${fmt(b.x)} in from the back (centered) and is screwed through the planks into the furring rails S1 (3 up) and S2 (12 up) behind it with ${m.legScrews} #8 x 3 in screws (red): that attaches the base to the van; unscrew them to take the couch out (user, 2026-12-01)${i === 1 && P.blkBOn ? ' (the middle one is "if needed")' : ''}`, { size: 10.5, fill: '#5A3A00', dy: 13 }));
     });
     o.push(GE());
   }
@@ -787,14 +783,6 @@ function drawBedEnd(L, V) {
     o.push(T(xx((P.bedD + LW) / 2), yy(deck + P.mattress + 4) - 6, `bed ${fmt(P.bedD)} + ${fmt(LW)} = ${fmt(P.bedD + LW)} wide, top at ${fmt(deck + P.mattress)}`, { size: 11.5, fill: '#A32D2D', w: 500, op: bs.flat }));
   } else if (bs.ang < .05) o.push(T(xx(P.bedD / 2), yy(deck + P.mattress / 2) + 4, `seat cushion, top at ${fmt(bt)}`, { size: 11, fill: COL.P }));
   o.push(GE());
-  if (L.cmod && L.cmod.straps) {      // a hold-down strap in section: pad eye on the wall, across the deck under the cushion, over the strip's corner, down the leaf, floor ring
-    const st = L.cmod.straps, pp = st.pts.map(p => [xx(p[0]), yy(p[1])]);
-    o.push(GB('straps', 'Hold-down strap'));
-    for (let i = 0; i < 3; i++) o.push(Ln(pp[i][0], pp[i][1], pp[i + 1][0], pp[i + 1][1], { stroke: '#2F6B4F', sw: 4, so: bs.ang < .2 ? 1 : .25, cap: 'round' }));
-    o.push(`<circle cx="${f1(pp[0][0])}" cy="${f1(pp[0][1])}" r="4" fill="#173D2B" opacity="${bs.ang < .2 ? 1 : .25}"/><circle cx="${f1(pp[3][0])}" cy="${f1(pp[3][1])}" r="4" fill="#173D2B" opacity="${bs.ang < .2 ? 1 : .25}"/>`);
-    o.push(T(xx(st.ringY + 1.2), yy(8), 'hold-down strap (taken off to make the bed)', { anchor: 'start', size: 10, fill: '#2F6B4F', halo: false, op: bs.ang < .2 ? 1 : 0 }));
-    o.push(GE());
-  }
   if (L.cmod && L.cmod.bb) {      // the backboard at the rear end of the couch, between the viewer and the cut (see-through, dashed)
     const bb = L.cmod.bb, pts = []; for (let i = 0; i <= 24; i++) { const a = Math.PI * i / 24; pts.push([xx(bb.cy + bb.r * Math.cos(a)), yy(bb.z0 + bb.r * Math.sin(a))]); }
     o.push(GB('bb', 'Backboard (half moon)'));

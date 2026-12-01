@@ -198,14 +198,14 @@ for _u in (DC,CHG,INV,BUS_R,BUS_K,BRKR):
     BA(box(_u['x0'],_u['x1'],BOX_ZT,BOX_ZT+_u['h'],'rx="2" fill="#B45309" fill-opacity="0.16" stroke="#B45309" stroke-width="1.4" stroke-dasharray="4 3"'))
 BA(f'<text class="ts" x="{X(BOX_X0-LEFT_PARTS-1)}" y="{Y(BOX_ZB-1)}" text-anchor="end" style="fill:#7A3B07;font-size:9.5px;paint-order:stroke;stroke:#fff;stroke-width:3px">TS-30, AC panel and fuse block on the box\'s</text><text class="ts" x="{X(BOX_X0-LEFT_PARTS-1)}" y="{Y(BOX_ZB-1)}" dy="11" text-anchor="end" style="fill:#7A3B07;font-size:9.5px;paint-order:stroke;stroke:#fff;stroke-width:3px">west face; 6 in kept clear west of it</text>')
 BA(f'<text class="ts" x="{X((BOX_X0+BOX_X1)/2)}" y="{Y(BOX_ZB/2)}" text-anchor="middle" style="fill:#5A3A00;font-size:9.5px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:3px">gear box (stays): a top and two sides, the battery under it</text>')
-BG('gcab','Couch frame, wall blocks and cleat')
-# the couch frame is a ladder that stands on its own: a back rail and a front rail the whole 69 in, on three wall blocks, two front posts and a cleat on the closet's west face; it does not touch the gear box
+BG('gcab','Couch frame, back legs and cleat')
+# the couch frame is a ladder that stands on its own: a back rail and a front rail the whole 69 in, on three back legs (screwed to the wall), two front posts and a cleat on the closet's west face; it does not touch the gear box
 BA(box(COUCH_X0,C0,BR_Z0,DECK_U,f'fill="{G}" fill-opacity="0.3" stroke="{G}" stroke-width="1.2"'))
 BA(box(COUCH_X0,C0,DECK_U,DECK_T,'fill="#C9A263" fill-opacity="0.95" stroke="#5A3A00" stroke-width="1.3"'))   # the hinge strip: seen from the aisle the deck's front face, 3/4 x 1 1/2 hardwood, the whole 69 in (user, 2026-11-30)
 BA(box(CLEAT_X0,C0,CLEAT_Z0,CLEAT_Z1,'fill="#B5833C" fill-opacity="0.9" stroke="#5A3A00" stroke-width="1.2"'))
 for _px in POST_X: BA(box(_px,_px+POST,0,BR_Z0,f'fill="{G}" fill-opacity="0.35" stroke="{G}" stroke-width="1.2"'))
 for _bx in BLK_X: BA(box(_bx-BLK_W/2,_bx+BLK_W/2,BLK_Z0,BLK_Z1,'fill="#5A2E0A" fill-opacity="0.8" stroke="#3E230B" stroke-width="1.2"'))
-BA(f'<text class="ts" x="{X(COUCH_X0+(BOX_X0-LEFT_CLEAR-COUCH_X0)/2)}" y="{Y(4.4)}" text-anchor="middle" style="fill:#5A2E0A;font-size:9.5px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:3px">couch frame (lifts out): rails on 3 wall blocks,</text><text class="ts" x="{X(COUCH_X0+(BOX_X0-LEFT_CLEAR-COUCH_X0)/2)}" y="{Y(4.4)+11}" text-anchor="middle" style="fill:#5A2E0A;font-size:9.5px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:3px">2 front posts and a cleat on the closet</text>')
+BA(f'<text class="ts" x="{X(COUCH_X0+(BOX_X0-LEFT_CLEAR-COUCH_X0)/2)}" y="{Y(4.4)}" text-anchor="middle" style="fill:#5A2E0A;font-size:9.5px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:3px">couch frame (lifts out): rails on 3 back legs,</text><text class="ts" x="{X(COUCH_X0+(BOX_X0-LEFT_CLEAR-COUCH_X0)/2)}" y="{Y(4.4)+11}" text-anchor="middle" style="fill:#5A2E0A;font-size:9.5px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:3px">2 front posts and a cleat on the closet</text>')
 BG('closet','Closet')
 item(74,89,0,CLO_TOP_F,G,'Closet','15 in, to the ceiling',Y(47))
 BG('ceil','Ceiling covering')
