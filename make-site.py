@@ -10,7 +10,7 @@ site/window-template.html  the measured window and its cardboard template
 site/wall-map.html     the wall marking map
 site/electric.html     the electrical and lighting layout
 site/interior.html     the 3D view of the inside of the van
-site/tray3d.html, site/valve3d.html, site/leaf3d.html, site/legfold3d.html, site/bracket3d.html  the gear tray, the shower valve, the bed leaf with its hinges, the leaf's folding legs and one leg bracket in 3D
+site/tray3d.html, site/valve3d.html, site/leaf3d.html, site/legfold3d.html, site/bracket3d.html, site/cord3d.html  the gear tray, the shower valve, the bed leaf with its hinges, the leaf's folding legs, one leg bracket and the cord and knob in 3D
 van-site.zip           the whole of site/ in one zip (index.html at the top), ready to upload to a web host: see PUBLISH.md
 Every page gets the same navigation bar across the top and a noindex tag (search engines are asked to leave the site alone).
 site/photos/driver/    the driver side photos with all metadata (GPS location, camera, date) removed;
@@ -74,6 +74,7 @@ PAGES = [('index.html', 'Home', 'Start here: every page in one place.'),
          ('leaf3d.html', 'Leaf 3D', 'The bed leaf and its five loose-pin hinges in 3D: how it swings up into the bed, and how the pins come out and the leaf lifts off.'),
          ('legfold3d.html', 'Legs 3D', 'The bed leaf\'s four pine legs in 3D: they lie flat on the back of the leaf, drop by gravity when it is level and fold up with one cord pulled at the east end.'),
          ('bracket3d.html', 'Bracket 3D', 'One of the four leg brackets of the bed leaf in 3D: the plate, the two ears, the pin and stop bolts and the screws, the leg swinging on it, and taken apart.'),
+         ('cord3d.html', 'Cord 3D', 'The cord, the knob, the ring eyes and the cam cleat of the bed leaf legs in 3D: how the four cords run to one knob and how pulling it folds the legs.'),
          ('wall-map.html', 'Wall map', 'The steel and the furring strips on each wall with every item almost transparent on top, to mark the walls from.'),
          ('electric.html', 'Electrical', 'The electrical and lighting layout: one-line diagram, outlets, switches and lights on each wall, the ceiling plan and the load table.'),
          ('wires.html', 'Wire by wire', 'One diagram for each wire: the chain of parts from the power to its end, and its whole run on the walls and the ceiling.'),
@@ -112,7 +113,7 @@ def put(name, html, cur=None, guide=None):
 GUIDE, BUILD_PAGES = buildguide.pages(HERE)
 GUIDE_OF = {g['file']: g['slug'] for g in GUIDE if g['ext']}
 for name, src in (('diagrams.html', 'sides.html'), ('interactive.html', 'interactive.html'), ('install.html', 'install.html'), ('window.html', 'window.html'),
-                  ('window-template.html', 'window-template.html'), ('wall-map.html', 'wall-map.html'), ('electric.html', 'electric.html'), ('wires.html', 'wires.html'), ('cheatsheet.html', 'cheatsheet.html'), ('interior.html', 'interior.html'), ('tray3d.html', 'tray3d.html'), ('valve3d.html', 'valve3d.html'), ('leaf3d.html', 'leaf3d.html'), ('legfold3d.html', 'legfold3d.html'), ('bracket3d.html', 'bracket3d.html')):
+                  ('window-template.html', 'window-template.html'), ('wall-map.html', 'wall-map.html'), ('electric.html', 'electric.html'), ('wires.html', 'wires.html'), ('cheatsheet.html', 'cheatsheet.html'), ('interior.html', 'interior.html'), ('tray3d.html', 'tray3d.html'), ('valve3d.html', 'valve3d.html'), ('leaf3d.html', 'leaf3d.html'), ('legfold3d.html', 'legfold3d.html'), ('bracket3d.html', 'bracket3d.html'), ('cord3d.html', 'cord3d.html')):
     if os.path.exists(os.path.join(HERE, src)):
         put(name, open(os.path.join(HERE, src)).read(), guide=GUIDE_OF.get(name) or ('window' if name == 'window-template.html' else None))
 for name, doc in BUILD_PAGES.items():
