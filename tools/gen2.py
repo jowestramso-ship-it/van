@@ -199,7 +199,7 @@ for _u in (DC,CHG,INV,BUS_R,BUS_K,BRKR):
 BA(f'<text class="ts" x="{X(BOX_X0-LEFT_PARTS-1)}" y="{Y(BOX_ZB-1)}" text-anchor="end" style="fill:#7A3B07;font-size:9.5px;paint-order:stroke;stroke:#fff;stroke-width:3px">TS-30, AC panel and fuse block on the box\'s</text><text class="ts" x="{X(BOX_X0-LEFT_PARTS-1)}" y="{Y(BOX_ZB-1)}" dy="11" text-anchor="end" style="fill:#7A3B07;font-size:9.5px;paint-order:stroke;stroke:#fff;stroke-width:3px">west face; 6 in kept clear west of it</text>')
 BA(f'<text class="ts" x="{X((BOX_X0+BOX_X1)/2)}" y="{Y(BOX_ZB/2)}" text-anchor="middle" style="fill:#5A3A00;font-size:9.5px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:3px">gear box (stays): a top and two sides, the battery under it</text>')
 BG('gcab','Couch frame, back legs and cleat')
-# the couch frame is a ladder that stands on its own: a back rail and a front rail the whole 69 in, on three back legs (screwed to the wall), two front posts and a cleat on the closet's west face; it does not touch the gear box
+# the couch frame is a ladder that stands on its own: a back rail and a front rail the whole 69 in, on three back legs (screwed to the wall), three front posts and a cleat on the closet's west face; it does not touch the gear box
 BA(box(COUCH_X0,C0,BR_Z0,DECK_U,f'fill="{G}" fill-opacity="0.3" stroke="{G}" stroke-width="1.2"'))
 BA(box(COUCH_X0,C0,DECK_U,DECK_T,'fill="#C9A263" fill-opacity="0.95" stroke="#5A3A00" stroke-width="1.3"'))   # the hinge strip: seen from the aisle the deck's front face, 3/4 x 1 1/2 hardwood, the whole 69 in (user, 2026-11-30)
 BA(box(CLEAT_X0,C0,CLEAT_Z0,CLEAT_Z1,'fill="#B5833C" fill-opacity="0.9" stroke="#5A3A00" stroke-width="1.2"'))

@@ -45,6 +45,7 @@ def _front():
     a(_r(X(38),Z(DECK_U),S*(74-38),S*BR_H,'none',BRN,1.1,'3 3',1)); a(_t(X(38.3),Z(DECK_U)+S*BR_H/2+3,f'front rail 3/4 x 3 1/2 under the deck ({fr8(BR_Z0)} to {fr8(DECK_U)} up)',9.5,INK,'start'))
     a(_r(X(CLEAT_X0),Z(CLEAT_Z1),S*CLEAT_T,S*CLEAT_H,HRD,INK,1.2,'',1)); a(_t(X(74)+3,Z(CLEAT_Z0)+9,'cleat',9,INK,'start',700))
     a(_r(X(POST_X[1]),Z(BR_Z0),S*1.5,S*BR_Z0,HRD,INK,1.2,'',.9)); a(_t(X(POST_X[1]+.75),Z(BR_Z0/2)+3,'post',9,INK,'middle',400,f'transform="rotate(-90 {X(POST_X[1]+.75):.1f} {Z(BR_Z0/2)+3:.1f})"'))
+    a(_r(X(POST_X[2]),Z(BR_Z0),S*1.5,S*BR_Z0,HRD,INK,1.2,'',.9)); a(_t(X(POST_X[2]+.75),Z(BR_Z0/2)+3,'east post',9,INK,'middle',400,f'transform="rotate(-90 {X(POST_X[2]+.75):.1f} {Z(BR_Z0/2)+3:.1f})"'))      # the east front post, in front of the gear box (user, 2026-12-01)
     a(_t(X(BOX_X0)+4,Z(DECK_T)+22,'the deck is 3 1/4 in over the gear and does not touch the box',9.5,INK,'start',700))
     # the height stack, right of the closet
     sx=X(79); st=[(0,9.5,'battery 9 1/2'),(9.5,BOX_ZB,f'gap {fr8(BOX_ZB-9.5)}'),(BOX_ZB,BOX_ZT,'plate 3/4'),(BOX_ZT,BOX_H,'tallest unit 4 1/2'),(BOX_H,DECK_U,f'air {fr8(AIR)}')]

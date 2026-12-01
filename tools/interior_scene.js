@@ -190,7 +190,7 @@
   const screwsG = new THREE.Group(); scene.add(screwsG);      // the heads of the back legs' wall screws: they are taken out first when the couch comes out
   if (L.gcab) {
     // THE GEAR BOX (a top plate on two sides, free-standing, 25 wide x 20 deep x 17 high with the gear; user, 2026-11-30) and the removable couch frame: a ladder that stands on its own (back and front rails the full length, an end rail at each end, two cross rails),
-    // on three back legs (screwed to the wall), two front posts and a cleat on the closet's side panel; the box does not hold it up
+    // on three back legs (screwed to the wall), three front posts and a cleat on the closet's side panel; the box does not hold it up
     const cb = L.gcab, cm = L.cmod, BH = 3.5, rz0 = DU - BH;
     deckOld = bxIn(lidG, X0c, X1c, DU, DT, 0, P.bedD, MT.low, 36);          // the deck lid
     bxIn(frameG, X0c, X1c, rz0, DU, 0, .75, MT.low, 36);                    // the back rail, full length, on the back legs

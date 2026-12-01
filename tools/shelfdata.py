@@ -116,9 +116,14 @@ assert all(h - HINGE_L / 2 >= VENT_X1 or h + HINGE_L / 2 <= VENT_X0 or VENT_DROP
 END_X = (COUCH_X0, C0 - .75)                    # the two end rails: 5 to 5 3/4 and 73 1/4 to 74 (the east one rests on the closet cleat)
 CROSS_X = (26.0, 46.0)                          # the two cross rails (left edges): 26 and 46, so the spans are about 20 in and the lid's hole (50 to 73) lies between the second one and the east end rail
 POST_Y = (FR_Y - 1, FR_Y + .5)                  # a post is 1 1/2 square, 1/2 in proud of the front rail's face (23 1/2 to 25 out), so the lawn chairs (they reach 23.2 out) clear it
-POST_X = (COUCH_X0, 41.5)                       # two posts under the front rail: at the west end (5 to 6 1/2) and just west of the left-face parts (41 1/2 to 43); they are 35 in apart clear, more than a 34 1/2 in lawn chair, which goes in from the rear doors along the wall behind them
+# THE THIRD POST (user, 2026-12-01: 'Put another leg in front corner of the couch where the gear box is'): a third post under the front rail at its east end, 71 3/4 to 73 1/4 in along (just west of the cleat, which is 73 1/4 to 74),
+# 23 1/2 to 25 out like the other two, so it stands in front of the gear box (the box is 20 deep, its front edge 3 1/2 in behind the post) and clear of the wheel well, the battery and the cleat; same 1 1/2 in square leg with T-nut and screw-out foot, glued and pocket-screwed.
+POST_X = (COUCH_X0, 41.5, C0 - .75 - POST)       # three posts under the front rail: at the west end (5 to 6 1/2), just west of the left-face parts (41 1/2 to 43) and at the east end (71 3/4 to 73 1/4); the first two are 35 in apart clear, more than a 34 1/2 in lawn chair, which goes in from the rear doors along the wall behind them
 # the cleat on the closet's side panel (user, 2026-11-30: 'use a cleat'): 3/4 x 1 1/2 in hardwood on the closet panel's west face, the whole depth of the couch (24 1/2 out), its top at the rails' underside; the east end rail and the ends of the back and front rails rest on it
 CLEAT_X0, CLEAT_T, CLEAT_H = C0 - .75, .75, 1                   # 3/4 x 1 (not 1 1/2: the 100 A breaker at the east end of the plate reaches 15 1/2 up and the cleat's underside is 15 3/4)
+assert POST_X[2] + POST <= CLEAT_X0 + 1e-9, 'the east post would hit the closet cleat'
+assert POST_Y[0] > BOX_D + 1, 'the east post would be too close to the gear box'
+assert POST_X[2] >= BOX_X0 and POST_X[2] + POST <= BOX_X1, 'the east post is in front of the gear box'
 CLEAT_Z1 = BR_Z0; CLEAT_Z0 = CLEAT_Z1 - CLEAT_H
 CLEAT_Y0, CLEAT_Y1 = 0, FR_Y
 CLEAT_DOWELS = (6.0, 18.0)                      # two dowels in its top, 6 and 18 in out from the wall
