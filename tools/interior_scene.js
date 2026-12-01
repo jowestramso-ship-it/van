@@ -223,8 +223,8 @@
   { const m = bx(.3, P.bedLen - .3, DT, P.platform, HZ - LWd, HZ - .3, MT.lowH, 36); scene.remove(m); m.position.sub(leafG.position); leafG.add(m); }
   const legs = (() => { const k = (P.bedLen - 3.25) / 3, xs = [1, 1 + k, 1 + 2 * k, P.bedLen - 2.25];
     return xs.map(lx => { const g = new THREE.Group(); g.position.set(lx + .625, .375, -(LWd - 3)); leafG.add(g);
-      const bar = new THREE.Mesh(new THREE.BoxGeometry(1.25, .375, 12.625), MT.steel); bar.position.set(0, 0, 6.3125); bar.castShadow = true; g.add(bar);
-      const FL = Math.max(2, DT - .625 - 12.625 + .2), foot = new THREE.Mesh(new THREE.CylinderGeometry(.5, .5, FL, 14), MT.black); foot.rotation.x = Math.PI / 2; foot.position.set(0, 0, 12.625 + FL / 2); foot.visible = false; g.add(foot);
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(1.25, .6875, P.legBar), MT.woodH); bar.position.set(0, 0, P.legBar / 2); bar.castShadow = true; g.add(bar);
+      const FL = Math.max(2, DT - .625 - P.legBar + .2), foot = new THREE.Mesh(new THREE.CylinderGeometry(.5, .5, FL, 14), MT.black); foot.rotation.x = Math.PI / 2; foot.position.set(0, 0, P.legBar + FL / 2); foot.visible = false; g.add(foot);
       return { g, foot }; }); })();
   // THE NEW COUCH IDEA: the deck with a loose lid over the gear that just sits in its opening (lifted up and off after the seat cushion is lifted), and a leaf that hangs down over the front of the couch (hinged on its underside) and swings up level for the bed
   const deckN = new THREE.Group(); lidG.add(deckN); const hatchG = new THREE.Group();
@@ -244,8 +244,8 @@
     for (let k = 0; k < 5; k++) { const z = HZ + v.r0 + (k + .5) * v.h / 5; mk(v.x0 + .15, v.x1 - .15, DT - .75 + .752, DT - .75 + .78, z - .12, z + .12, MT.steel); } }
   const legsN = (() => { const k = (P.bedLen - 3.25) / 3, xs = [XBc + 1, XBc + 1 + k, XBc + 1 + 2 * k, XBc + P.bedLen - 2.25];
     return xs.map(lx => { const g = new THREE.Group(); g.position.set(lx + .625, 0, LHn - 3); leafN.add(g);
-      const bar = new THREE.Mesh(new THREE.BoxGeometry(1.25, .375, 12.625), MT.steel); bar.position.set(0, -.19, -6.3125); bar.castShadow = true; g.add(bar);
-      const FL = Math.max(2, DT - .75 - .375 - 12.625 + .2), foot = new THREE.Mesh(new THREE.CylinderGeometry(.5, .5, FL, 14), MT.black); foot.rotation.x = Math.PI / 2; foot.position.set(0, -.19, -12.625 - FL / 2); foot.visible = false; g.add(foot);
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(1.25, .6875, P.legBar), MT.woodH); bar.position.set(0, -.19, -P.legBar / 2); bar.castShadow = true; g.add(bar);
+      const FL = Math.max(2, DT - .75 - .375 - P.legBar + .2), foot = new THREE.Mesh(new THREE.CylinderGeometry(.5, .5, FL, 14), MT.black); foot.rotation.x = Math.PI / 2; foot.position.set(0, -.19, -P.legBar - FL / 2); foot.visible = false; g.add(foot);
       return { g, foot }; }); })();
   // the cushions: they come off for the night, and go back in their night places (the seat cushion on the deck, the back cushion lying on the leaf)
   const seatMat = MT.fabric.clone(), backMat = MT.fabric.clone(); seatMat.transparent = backMat.transparent = true;

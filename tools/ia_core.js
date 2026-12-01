@@ -38,6 +38,7 @@ const PD = [
   { k: 'platform', g: 'Bed / couch', l: 'Seat base: the top of the deck (the seat cushion sits straight on it; the leaf hangs from the underside of its front edge, so the deck underside is 3/4 in lower and 20 in off the floor for a 20 in leaf: user, 2026-11-29: the hanging leaf is the design). It was 18 1/2 (deck top 17 3/4) with the leaf folded back on the deck', d: 21, s: .5, a: 6, b: 30 },
   { k: 'mattress', g: 'Bed / couch', l: 'Seat and back cushion thickness (5 since the couch was raised 3 1/2 in, to keep a seated head under the wall cabinets)', d: 5, s: .5, a: 2, b: 12 },
   { k: 'legIn', g: 'Bed / couch', l: 'Legs set in from the leaf free edge', d: 3, s: .5, a: 0, b: 10 },
+  { k: 'legBar', g: 'Bed / couch', l: 'Folding leg (pine, 11/16 x 1 1/4 in; user 2026-12-01: wood legs): from its pin to the end of the wood; the rest to the floor is the screw-out foot', d: 15.375, s: .125, a: 8, b: 17 },
   { k: 'closetW', g: 'Closet', l: 'Width', d: 15, s: .25, a: 8, b: 40 },
   { k: 'closetD', g: 'Closet', l: 'Depth', d: 25, s: .5, a: 10, b: 40 },
   { k: 'rodHi', g: 'Closet', l: 'Rod for the hanging clothes, up from floor', d: 71, s: .5, a: 40, b: 85 },

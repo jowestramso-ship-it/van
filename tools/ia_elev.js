@@ -128,7 +128,7 @@ function drawDriver(L, V) {
     let g = box(P.bedX0, P.bedX1, 0, pz, { stroke: COL.P, sw: 1, dash: '5 3', so: .45 });
     g += box(P.bedX0, P.bedX1, pz, deck, { fill: COL.G, fo: .25, stroke: COL.G, sw: 1 });
     if (bs.legs > .01) {
-      const psi = bs.legs * Math.PI / 2, tp = lt / 2, full = pz + tp - .25, LG = Math.min(full, 12.625) + Math.max(0, full - 12.625) * bs.legs;
+      const psi = bs.legs * Math.PI / 2, tp = lt / 2, full = pz + tp - .25, LG = Math.min(full, P.legBar) + Math.max(0, full - P.legBar) * bs.legs;
       legXs(P).forEach(lx => { const a = pz + tp, b = a - LG * Math.sin(psi); g += box(lx, lx + 1.25, Math.min(a, b), Math.max(a, b), { fill: COL.G, fo: .8, stroke: COL.G, sw: 1 }); });
     }
     const lf = zr(0, LW, 0, lt);
@@ -764,7 +764,7 @@ function drawBedEnd(L, V) {
   o.push(GB('leaf', 'Leaf, leg and hinge'));
   o.push(Poly(leaf, { fill: '#B07A2A', fo: .75, stroke: '#5A3A00', sw: 1.2 }));
   // the leg slot is shown as the leg: lying in the leaf (dark line) or swung down (only when the leaf is level)
-  const tp = lt / 2, full = pz + tp - .25, LG = Math.min(full, 12.625) + Math.max(0, full - 12.625) * bs.legs, rp = LW - P.legIn, psi = bs.legs * Math.PI / 2;
+  const tp = lt / 2, full = pz + tp - .25, LG = Math.min(full, P.legBar) + Math.max(0, full - P.legBar) * bs.legs, rp = LW - P.legIn, psi = bs.legs * Math.PI / 2;
   const p0 = pt(rp, tp);
   if (bs.legs < .01) { const p1 = pt(rp - LG, tp); o.push(Ln(p0[0], p0[1], p1[0], p1[1], { stroke: '#2C2C2A', sw: 3.75, cap: 'round' })); }
   else { const tipY = hy + rp - LG * Math.cos(psi), tipZ = pz + tp - LG * Math.sin(psi); o.push(Ln(p0[0], p0[1], xx(tipY), yy(tipZ), { stroke: COL.G, sw: 3.75, cap: 'round' })); if (bs.legs > .9) { o.push(bx(tipY - .7, tipY + .7, 0, .25, { fill: COL.G })); o.push(T(xx(tipY - 1.4), yy(5.5), `legs land ${fmt(hy + rp)} in out`, { anchor: 'end', size: 10, fill: COL.G, halo: false })); } }

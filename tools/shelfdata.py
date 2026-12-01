@@ -84,6 +84,11 @@ BAT = (52, 73)
 # its east end resting on a cleat on the closet's side panel; the deck is glued and screwed on top
 BR_H = 3.5                       # the rails are 3/4 x 3 1/2 on edge
 BR_Z0 = DECK_U - BR_H            # 16 3/4
+# THE FOLDING LEGS OF THE BED LEAF (user, 2026-12-01: 'I don't want to use metal legs', then 'wood legs and Im using pine'): the four legs that fold into the leaf's slots are PINE now, 11/16 x 1 1/4 in (the leaf is 23/32 plywood, so the leg lies inside it
+# with 1/32 in clearance; planed or sanded from a 1x2), 15 3/8 in below the 1/4 in stainless pin (cut 16 in long: the pin hole is 5/8 in from the rounded top end) plus a 5 in screw-out foot, 20 3/8 in from pin to floor with the leaf level (it was a 3/8 x 1 1/4 in aluminum bar,
+# 12 5/8 in long, with a 7 3/4 in foot, which the plan flagged as longer than a usual foot turns out). The slot is 1 1/2 x 16 3/8 in (3/4 in beyond the pin on the free-edge side, 1/4 in past the foot end), so it ends about 1 1/4 in from the hinge edge. The same number is the param legBar in ia_core.js.
+LEG_T, LEG_W, LEG_BAR, LEG_CUT, LEG_FOOT = 11 / 16, 1.25, 15.375, 16.0, 5.0
+LEG_SLOT_L = .75 + LEG_BAR + .25                     # 16 3/8
 # THE BACK LEGS (user, 2026-12-01: 'the three wall blocks are what I mean, instead of wall blocks, they'll be legs that I will screw into the furring strip on the wall. I'll unscrew it if the couch needs to be removed'): the three wall blocks are now LEGS OF THE COUCH BASE (RB20),
 # glued to the back rail's bottom edge and pocket-screwed like the front posts, with the same T-nut and screw-out foot, and they lift out with the base; the base is attached to the van by screwing each leg through the planks into the furring rails S1 (3 up) and S2 (12 up)
 # (4 #8 x 3 in screws a leg), which the user unscrews to take the couch out. The old names BLK_* stay (they were the wall blocks, GB10, now retired).
