@@ -84,11 +84,21 @@ BAT = (52, 73)
 # its east end resting on a cleat on the closet's side panel; the deck is glued and screwed on top
 BR_H = 3.5                       # the rails are 3/4 x 3 1/2 on edge
 BR_Z0 = DECK_U - BR_H            # 16 3/4
-# THE FOLDING LEGS OF THE BED LEAF (user, 2026-12-01: 'I don't want to use metal legs', then 'wood legs and Im using pine'): the four legs that fold into the leaf's slots are PINE now, 11/16 x 1 1/4 in (the leaf is 23/32 plywood, so the leg lies inside it
-# with 1/32 in clearance; planed or sanded from a 1x2), 15 3/8 in below the 1/4 in stainless pin (cut 16 in long: the pin hole is 5/8 in from the rounded top end) plus a 5 in screw-out foot, 20 3/8 in from pin to floor with the leaf level (it was a 3/8 x 1 1/4 in aluminum bar,
-# 12 5/8 in long, with a 7 3/4 in foot, which the plan flagged as longer than a usual foot turns out). The slot is 1 1/2 x 16 3/8 in (3/4 in beyond the pin on the free-edge side, 1/4 in past the foot end), so it ends about 1 1/4 in from the hinge edge. The same number is the param legBar in ia_core.js.
-LEG_T, LEG_W, LEG_BAR, LEG_CUT, LEG_FOOT = 11 / 16, 1.25, 15.375, 16.0, 5.0
-LEG_SLOT_L = .75 + LEG_BAR + .25                     # 16 3/8
+# THE FOLDING LEGS OF THE BED LEAF (user, 2026-12-01: 'I don't want to use metal legs', 'wood legs and Im using pine'; then 'how can we have the foots for the bed portion to open and close on its own', 'the problem is theres no room on the end of the bed
+# where the shower and fridge is to close them by hand', 'I only have the area in the hallway in front of the bed next to the closet and fridge', and after the 3D proposal 'go ahead and change the plan to this'): the four pine legs no longer fold into
+# slots in the leaf (there are NO slots now). They LIE FLAT on the back of the leaf (the face toward the couch while it hangs), along the free edge, each on a locking bracket whose pin points up the width of the leaf. While the leaf hangs the pins stand
+# upright, so gravity cannot drop a leg; with the leaf level they lie flat and gravity swings a folded leg down to upright, where a stop pin holds it at 90 degrees. One cord per leg runs from the foot, through eyes along a corridor on the back of the leaf, to a
+# turn-around eye at the east end and back to one knob; a cam cleat holds the knob when you pull it. Everything is done from the hallway at the east end, reaching under the free edge. The pine bar is 11/16 x 1 1/4 in (as before), cut 19 1/8 in long with the
+# pin hole 3/8 in from the rounded top end, so 18 3/4 in of wood below the pin, plus a leveling foot that sticks out about 1 in (set once). The pin is 0.45 in below the leaf's back face (the ears of the bracket), so it is 19.8 in from pin to floor with the leaf
+# level (the same as the leg in the 3D proposal). Same numbers as legBar, legIn, legIn2 in ia_core.js (and typed in leaf3d.js, legfold3d.js), so change all of them.
+LEG_T, LEG_W = 11 / 16, 1.25
+LEG_BAR = 18.75                                      # from the pin to the end of the wood
+LEG_PIN_END = .4                                     # the pin hole is 3/8 in from the rounded top end, so the end clears the leaf's back face (the pin is .45 under it); the load pushes the pin toward the foot, not toward this end
+LEG_CUT = LEG_BAR + LEG_PIN_END                      # 19.15: the pine bar, cut length (19 1/8 in)
+LEG_PIN_DROP = .45                                   # the pin is this far below the leaf's back face (the bracket's ears)
+LEG_PIN_Z = DECK_U - LEG_PIN_DROP                    # 19.8 up with the leaf level: pin to floor
+LEG_FOOT = round(LEG_PIN_Z - LEG_BAR, 3)             # 1.05: the leveling foot sticks out about 1 in (adjust it once with the leaf level)
+LEG_PAD_R = .75                                      # the foot's pad is 1 1/2 in across
 # THE BACK LEGS (user, 2026-12-01: 'the three wall blocks are what I mean, instead of wall blocks, they'll be legs that I will screw into the furring strip on the wall. I'll unscrew it if the couch needs to be removed'): the three wall blocks are now LEGS OF THE COUCH BASE (RB20),
 # glued to the back rail's bottom edge and pocket-screwed like the front posts, with the same T-nut and screw-out foot, and they lift out with the base; the base is attached to the van by screwing each leg through the planks into the furring rails S1 (3 up) and S2 (12 up)
 # (4 #8 x 3 in screws a leg), which the user unscrews to take the couch out. The old names BLK_* stay (they were the wall blocks, GB10, now retired).
@@ -109,14 +119,40 @@ LEAF_X0, LEAF_W = COUCH_X0 + .125, 68.75
 HINGE_C = tuple(LEAF_X0 + v for v in (5, 19.75, 34.5, 49.25, 63.75)); HINGE_L, HINGE_W = 3.5, 1.5
 # the vent in the hanging leaf (user, 2026-11-30: 'The vent in the leaf.'): the leaf closes the front of the couch 6 in in front of the gear box, so the gear needs air. One 4 x 14 in louvered grille (a standard
 # 4 x 14 register, opening 4 x 14) in the leaf high up in front of the gear, as an exhaust (the hot air collects under the deck above the gear), with the 1/4 in gap along the bottom of the leaf as the intake.
-# It sits between the third and fourth leg slots, 53 to 67 along (centered 60, in front of the DC-DC charger and the east end of the inverter), its top 3 in under the hinge line (so 3 in of solid plywood is left at the hinges),
+# It sits clear of the legs and the cord corridor on the back of the leaf (user, 2026-12-01: there are no leg slots now), 53 to 67 along (centered 60, in front of the DC-DC charger and the east end of the inverter), its top 3 in under the hinge line (so 3 in of solid plywood is left at the hinges),
 # 13 1/4 to 17 1/4 up when the leaf hangs. The same numbers as ventW, ventH, ventX, ventDrop in ia_core.js (L.vent), so change both.
 VENT_W, VENT_H, VENT_CX, VENT_DROP = 14, 4, 60, 3
 VENT_X0, VENT_X1 = VENT_CX - VENT_W / 2, VENT_CX + VENT_W / 2
 VENT_Z1 = DECK_U - VENT_DROP; VENT_Z0 = VENT_Z1 - VENT_H
 VENT_OPEN = .6                     # about 60 percent of a louvered grille's opening is open (my estimate)
-_SLOT_C = [LEAF_X0 + v for v in (1.75, 23.5, 45.25, 67)]      # the four leg slots (1 1/2 wide) in the leaf
-assert all(VENT_X1 + .75 <= c - .75 or VENT_X0 - .75 >= c + .75 for c in _SLOT_C), 'the vent would hit a leg slot'
+# the four legs' places along the leaf (the pins; the old slot places, so the legs still stand 21 3/4 in apart), their distance in from the free edge (legs 2 and 4 sit 8 in in so that no two folded legs meet) and the way each folds along the wall
+LEAF_X1 = LEAF_X0 + LEAF_W                                  # 73 7/8: the east end of the leaf
+LEG_X = tuple(LEAF_X0 + v for v in (1.75, 23.5, 45.25, 67))
+LEG_U = (3.5, 8.0, 3.5, 8.0)                                # the pins' distance in from the free edge: legs 1 and 3 land 42 1/2 in out (3/4 in short of the shower pan's front edge at 44 with the 1 1/2 in pad), legs 2 and 4 land 38 in out
+LEG_DIR = (1, 1, 1, -1)                                     # +1: the leg lies toward the east (the closet), -1 toward the rear doors: legs 1, 2 and 3 fold east, leg 4 (at the closet end) folds west because there is no room east of it
+LEG_BAND = {3.5: 'A', 8.0: 'B'}
+LEG_L = LEG_BAR + LEG_FOOT                                  # 19.8: from the pin to the pad, which is how far a folded leg reaches along the leaf (plus the pad's radius)
+def _legspan(i): a, b = LEG_X[i], LEG_X[i] + LEG_DIR[i] * (LEG_L + LEG_PAD_R); return (min(a, b) - LEG_T / 2, max(a, b) + LEG_T / 2)
+LEG_SPAN = tuple(_legspan(i) for i in range(4))             # the x range each folded leg lies over
+for _i in range(4):
+    for _k in range(_i + 1, 4):
+        if LEG_U[_i] == LEG_U[_k]: assert LEG_SPAN[_i][1] + 1 <= LEG_SPAN[_k][0] or LEG_SPAN[_k][1] + 1 <= LEG_SPAN[_i][0], 'two folded legs in one band would meet'
+assert all(LEAF_X0 + .5 <= a and b <= LEAF_X1 - .5 for a, b in LEG_SPAN), 'a folded leg would stick out past the end of the leaf'
+# the locking leg bracket (my sketch): a stainless base plate on the back of the leaf and two ears either side of the leg, a 1/4-20 x 2 in stainless bolt as the pin and a second one as the stop (on the side away from the fold: the leg rests on it when upright)
+BRK_PLATE_W, BRK_PLATE_U, BRK_PLATE_T = 2.4, 1.9, .12      # along the wall, across the leaf, thick
+BRK_EAR_T, BRK_EAR_W, BRK_EAR_H = .125, 1.0, .6            # an ear: thick, along the wall, tall (from the plate to below the pin)
+BRK_STOP_OFF = .47                                          # the stop bolt is this far from the pin, on the side away from the fold
+# the cord (my sketch): one cord per leg from the foot, through a ring eye in the corridor between the two rows of legs (5 3/4 in from the free edge), east to the turn-around eye at the east end and back to the knob; a cam cleat holds the knob when it is pulled
+CORR_U = 5.75                                               # the corridor's center line, in from the free edge (the rows of legs are 3 1/2 and 8 in in, so it has about 2 1/2 in clear between the brackets)
+CORD_EOFF = 11                                              # each leg's eye is this far along the wall from its pin, toward the way the leg folds
+CORD_X = LEAF_X1 - .6                                       # the turn-around eye at the east end
+CORD_PULL = 14                                              # pull the knob this far (west) to fold the legs
+CORD_J0 = CORD_X - 1.4                                      # the knob at rest (legs down)
+CORD_J1 = CORD_J0 - CORD_PULL                               # the knob pulled (legs folded)
+CCL_X = CORD_J1 - 2.5                                       # the cam cleat, 2 1/2 in west of the pulled knob
+EYES_X = (LEG_X[0] + CORD_EOFF, (LEG_X[0] + CORD_EOFF + LEG_X[1] + CORD_EOFF) / 2, LEG_X[1] + CORD_EOFF, (LEG_X[1] + CORD_EOFF + (LEG_X[2] + CORD_EOFF + LEG_X[3] - CORD_EOFF) / 2) / 2, (LEG_X[2] + CORD_EOFF + LEG_X[3] - CORD_EOFF) / 2, CORD_X)   # the six ring eyes in the corridor: legs 3 and 4 share the one at 61 1/4
+assert CORD_J1 > CCL_X + 1 and all(abs(e - CCL_X) > 3 for e in EYES_X), 'the cam cleat would sit on a cord eye'
+assert VENT_Z0 - .25 >= LEG_U[1] + LEG_W / 2 + 1, 'the vent would be too close to the legs and cords'
 assert all(h - HINGE_L / 2 >= VENT_X1 or h + HINGE_L / 2 <= VENT_X0 or VENT_DROP >= HINGE_W + 1 for h in HINGE_C), 'the vent would hit a hinge half'
 END_X = (COUCH_X0, C0 - .75)                    # the two end rails: 5 to 5 3/4 and 73 1/4 to 74 (the east one rests on the closet cleat)
 CROSS_X = (26.0, 46.0)                          # the two cross rails (left edges): 26 and 46, so the spans are about 20 in and the lid's hole (50 to 73) lies between the second one and the east end rail
@@ -204,3 +240,43 @@ def fr16(v):
     if e == 0: return str(w)
     from math import gcd
     g = gcd(e, 16); return (f'{w} ' if w else '') + f'{e // g}/{16 // g}'
+
+# ---- the back of the leaf from underneath (diagram C3 in leaf.py and the cord figure of the Couch base steps): the leaf level, looking up at the face that was toward the couch; the free edge at the bottom, the hinge line at the top, the rear doors on the left and the closet on the right
+# ---- C3, the back of the leaf from underneath (the leaf level, looking up at the face that was toward the couch; the free edge at the bottom, the hinge line at the top, the rear doors on the left and the closet on the right)
+def leaf_back(oy, folded, S=8.4, OX=56):
+    X=lambda x: OX+S*(x-LEAF_X0)
+    U=lambda u: oy+S*(20-u)
+    ink='#2C2C2A'; red='#D93025'
+    o=[]
+    o.append(f'<g class="c-amber"><rect x="{X(LEAF_X0):g}" y="{U(20):g}" width="{S*LEAF_W:g}" height="{S*20:g}" stroke-width="1"/></g>')
+    o.append(''.join(f'<rect x="{X(h-HINGE_L/2):g}" y="{U(20):g}" width="{S*HINGE_L:g}" height="{S*HINGE_W:g}" fill="#9AA1A8" stroke="#555" stroke-width="0.6"/>' for h in HINGE_C))
+    o.append(f'<rect x="{X(VENT_X0):g}" y="{U(VENT_Z1-.25):g}" width="{S*VENT_W:g}" height="{S*VENT_H:g}" fill="#2B2D31" fill-opacity="0.75" stroke="#2B2D31" stroke-width="0.8"/><text class="ts" x="{X(VENT_CX):g}" y="{U(VENT_Z1-.25)+S*VENT_H/2+3:g}" text-anchor="middle" style="font-size:9px;font-weight:700;fill:#fff">vent grille</text>')
+    o.append(f'<rect x="{X(LEAF_X0+1):g}" y="{U(CORR_U+1.3):g}" width="{S*(CORD_X+.7-LEAF_X0-1):g}" height="{S*2.6:g}" fill="{red}" fill-opacity="0.07" stroke="{red}" stroke-width="0.8" stroke-dasharray="4 3"/>')
+    for i in range(4):
+        px, pu, d = LEG_X[i], LEG_U[i], LEG_DIR[i]
+        o.append(f'<rect x="{X(px-BRK_PLATE_W/2):g}" y="{U(pu+BRK_PLATE_U/2):g}" width="{S*BRK_PLATE_W:g}" height="{S*BRK_PLATE_U:g}" fill="#9AA1A8" stroke="#555" stroke-width="0.6"/>')
+        toward=1 if pu<CORR_U else -1                                  # the cord leaves the pad on the side of the corridor
+        if folded:
+            ex=px+d*LEG_L
+            o.append(f'<rect x="{X(min(px,ex)):g}" y="{U(pu+LEG_W/2):g}" width="{S*LEG_L:g}" height="{S*LEG_W:g}" fill="#D6B56F" stroke="{ink}" stroke-width="0.8"/>')
+            o.append(f'<circle cx="{X(ex):g}" cy="{U(pu):g}" r="{S*LEG_PAD_R:g}" fill="#151618"/>')
+            ax,au=ex,pu+toward*LEG_PAD_R
+        else:
+            o.append(f'<circle cx="{X(px):g}" cy="{U(pu):g}" r="{S*LEG_PAD_R:g}" fill="#151618" fill-opacity="0.85"/><rect x="{X(px-LEG_T/2):g}" y="{U(pu+LEG_W/2):g}" width="{S*LEG_T:g}" height="{S*LEG_W:g}" fill="#D6B56F" stroke="{ink}" stroke-width="0.8"/>')
+            ax,au=px,pu+toward*LEG_PAD_R
+        o.append(f'<text class="th" x="{X(px):g}" y="{U(pu)+4:g}" text-anchor="middle" style="font-size:11px;fill:#fff;{"" if folded else "display:none"}">{i+1}</text>' if folded else f'<text class="th" x="{X(px):g}" y="{U(pu)-S*LEG_PAD_R-3:g}" text-anchor="middle" style="font-size:11px">{i+1}</text>')
+        # the cord: foot, its ring eye, along the corridor to the turn-around eye, back to the knob
+        ei=(0,2,4,4)[i]; ex_=EYES_X[ei]; ju=CORR_U+(i-1.5)*.25
+        jx=CORD_J1 if folded else CORD_J0
+        o.append(f'<polyline points="{X(ax):g},{U(au):g} {X(ex_):g},{U(ju):g} {X(CORD_X):g},{U(ju):g} {X(jx):g},{U(CORR_U):g}" fill="none" stroke="{red}" stroke-width="1.1"/>')
+    o.append(''.join(f'<circle cx="{X(e):g}" cy="{U(CORR_U):g}" r="{S*.38:g}" fill="#fff" stroke="{red}" stroke-width="1.4"/>' for e in EYES_X))
+    jx=CORD_J1 if folded else CORD_J0
+    o.append(f'<line x1="{X(jx):g}" y1="{U(CORR_U):g}" x2="{X(CCL_X):g}" y2="{U(CORR_U):g}" stroke="{red}" stroke-width="1.6"/><line x1="{X(CCL_X):g}" y1="{U(CORR_U):g}" x2="{X(CCL_X-CORD_PULL*.6):g}" y2="{U(CORR_U):g}" stroke="{red}" stroke-width="1.6" stroke-dasharray="2 2"/>')
+    o.append(f'<rect x="{X(CCL_X-1.2):g}" y="{U(CORR_U+.5):g}" width="{S*2.4:g}" height="{S:g}" fill="{"#2F7D4F" if folded else "#9AA1A8"}" stroke="#333" stroke-width="0.8"/>')
+    o.append(f'<circle cx="{X(jx):g}" cy="{U(CORR_U):g}" r="{S*.75:g}" fill="#A8794A" stroke="#5A3A00" stroke-width="1"/>')
+    return '\n'.join(o)
+def leaf_back_panel(oy, folded, S=8.4, OX=56):
+    t=('Legs folded flat, knob pulled and held in the cleat (day)' if folded else 'Legs down (pads on the floor), knob at rest (bed)')
+    L=[f'<text class="th" x="{OX:g}" y="{oy-12:g}" style="font-size:13px">{t}</text>',leaf_back(oy,folded,S,OX)]
+    L.append(f'<text class="ts" x="{OX+S*(LEAF_W)/2:g}" y="{oy+S*20+16:g}" text-anchor="middle" style="font-size:10.5px">free edge (the front of the bed)</text><text class="ts" x="{OX+S*(LEAF_W)/2:g}" y="{oy-1:g}" text-anchor="middle" style="font-size:10px;display:none">hinge line</text>')
+    return '\n'.join(L)

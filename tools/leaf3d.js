@@ -1,13 +1,14 @@
 /* Builds ../leaf3d.html: the bed leaf and its five loose-pin hinges in 3D, made at the user's word ('show me how the hinges work and how to remove the bed portion via 3d', 2026-11-30).
    It is its own small page, like tray3d.html and valve3d.html, and build.sh runs it. The page loads three.js r128 from cdnjs.
    Numbers are the plan's (shelfdata.py, leaf.py, couchmod.py, twoparts.py): deck 20 1/4 to 21 up, 26 deep, the hanging leaf 3/4 in plywood x 20 x 68 3/4, five 3 1/2 in loose-pin butt hinges
-   with centers 5, 19 3/4, 34 1/2, 49 1/4 and 63 3/4 in from the rear end of the leaf, four pine legs (15 3/8 in below the pin + 5 in screw-out foot) in 1 1/2 x 16 3/8 in slots 1 in from each end and evenly
-   between, the pin of each leg 3 in from the free edge. So change both if those numbers change.
+   with centers 5, 19 3/4, 34 1/2, 49 1/4 and 63 3/4 in from the rear end of the leaf, four pine legs (18 3/4 in below the pin + a 1 in leveling foot) that lie flat on the back of the leaf along the free edge on locking brackets and drop by gravity (user, 2026-12-01: no slots in the leaf; legparts3d.js and
+   legfold3d.js show the legs and their cord in detail). So change both if those numbers change.
    The deck's front 1 1/2 in is the hardwood hinge strip the hinge halves screw up into (user, 2026-11-30: 'Add a blocking strip under the deck edge for the hinges'; it is let into the deck edge, so the
    hinge line and the 20 in leaf do not change), the rails and posts stand behind it and the front rail runs the whole 69 in right behind it (shelfdata.py HS_*; ia_core.js L.cmod). The frame stands on three back legs (screwed to the wall), three posts and a cleat on the closet; the gear box (a top plate on two sides) is under the deck and does not touch it.
    Units are inches. Scene X runs along the wall like the plan's x (the rear doors at 0, the closet at 74), Y is up, Z is out from the wall into the aisle (the plan's y).
    Run:  node tools/leaf3d.js     (with SC set it also writes SC/three3d/leaf3d_local.html, which loads a local three.js for stills, and SC/leaf3d/index.html for the artifact) */
 const fs = require('fs');
+const legparts = fs.readFileSync(__dirname + '/legparts3d.js', 'utf8');
 const CDN = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
 
 const css = `
@@ -48,8 +49,8 @@ const body = `<div class="wrap">
   </div>
   <div class="stage" id="stage"><canvas id="c"></canvas><div id="labels"></div></div>
   <div class="step" id="stepText"></div>
-  <div class="key"><span><i class="sw" style="background:#e0a94b"></i>the leaf (goes with you when it comes off)</span><span><i class="sw" style="background:#9aa1a8"></i>hinge halves: the half on the deck stays, the half on the leaf goes</span><span><i class="sw" style="background:#d93025"></i>pins and their clips</span><span><i class="sw" style="background:#2b2d31"></i>the four legs</span><span><i class="sw" style="background:#d9bf86"></i>the deck and frame (they stay until the couch base is lifted out)</span><span><i class="sw" style="background:#e6d2a4"></i>the half-moon backboard at the rear end</span></div>
-  <p class="note">Drawn from the plan: the 3/4 in leaf is 20 x 68 3/4 in and hangs 1/4 in off the floor; the five 3 1/2 in hinges are 14 3/4 in apart (centers 5, 19 3/4, 34 1/2, 49 1/4 and 63 3/4 in from the rear end of the leaf); the four legs are 11/16 x 1 1/4 in pine, 15 3/8 in below the pin, with a 5 in screw-out foot, each on a pin 3 in from the free edge, folded into a 1 1/2 x 13 in slot in the leaf. The hinge opens from 90 degrees (hanging) to 180 (level). The hinge shown is a simple one: the real knuckle sizes depend on the hinge you buy. <b>The hinge strip</b> (your idea: a blocking strip for the hinges) is a 3/4 x 1 1/2 in hardwood board that forms the front rim of the deck, glued edge to edge to the plywood and flush with it, so the hinge line stays where it was and the leaf stays 20 in; the hinge halves screw up into it, the front rail and the posts stand 1 1/2 in behind it so the halves lie on bare strip, and the front rail runs the whole 69 in right behind it, so the strip has no unsupported span. The frame stands on three back legs (screwed to the wall), three posts and a cleat on the closet; the gear box under the deck (a top plate on two sides) does not touch it. The leaf weighs about 33 lb with its legs (an estimate).</p>
+  <div class="key"><span><i class="sw" style="background:#e0a94b"></i>the leaf (goes with you when it comes off)</span><span><i class="sw" style="background:#9aa1a8"></i>hinge halves: the half on the deck stays, the half on the leaf goes</span><span><i class="sw" style="background:#d93025"></i>pins and their clips</span><span><i class="sw" style="background:#d6b56f"></i>the four pine legs (lying flat on the back of the leaf; see Legs 3D for the cord)</span><span><i class="sw" style="background:#d9bf86"></i>the deck and frame (they stay until the couch base is lifted out)</span><span><i class="sw" style="background:#e6d2a4"></i>the half-moon backboard at the rear end</span></div>
+  <p class="note">Drawn from the plan: the 3/4 in leaf is 20 x 68 3/4 in and hangs 1/4 in off the floor; the five 3 1/2 in hinges are 14 3/4 in apart (centers 5, 19 3/4, 34 1/2, 49 1/4 and 63 3/4 in from the rear end of the leaf); the four legs are 11/16 x 1 1/4 in pine, 18 3/4 in below the pin, with a 1 in leveling foot, each on a locking bracket 3 1/2 or 8 in from the free edge; they lie flat on the back of the leaf (there are no slots in it) and drop by gravity once the leaf is level (the cords that fold them again are on the Legs 3D page; here they are shown too). The hinge opens from 90 degrees (hanging) to 180 (level). The hinge shown is a simple one: the real knuckle sizes depend on the hinge you buy. <b>The hinge strip</b> (your idea: a blocking strip for the hinges) is a 3/4 x 1 1/2 in hardwood board that forms the front rim of the deck, glued edge to edge to the plywood and flush with it, so the hinge line stays where it was and the leaf stays 20 in; the hinge halves screw up into it, the front rail and the posts stand 1 1/2 in behind it so the halves lie on bare strip, and the front rail runs the whole 69 in right behind it, so the strip has no unsupported span. The frame stands on three back legs (screwed to the wall), three posts and a cleat on the closet; the gear box under the deck (a top plate on two sides) does not touch it. The leaf weighs about 33 lb with its legs (an estimate).</p>
 </div>`;
 
 const script = `
@@ -68,14 +69,12 @@ const script = `
   }
   function cylX(x0, x1, y, z, r, c, parent, seg) { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, Math.abs(x1 - x0), seg || 14), mat(c)); m.rotation.z = Math.PI / 2; m.position.set((x0 + x1) / 2, y, z); (parent || scene).add(m); return m; }
 
-  const WOOD = 0xd9bf86, WOOD2 = 0xc9a468, HARD = 0xc79a52, DECK = 0xe6d2a4, LEAFC = 0xe0a94b, STEEL = 0x9aa1a8, DARK = 0x2b2d31, RED = 0xd93025;
+  const WOOD = 0xd9bf86, WOOD2 = 0xc9a468, HARD = 0xc79a52, DECK = 0xe6d2a4, LEAFC = 0xe0a94b, STEEL = 0x9aa1a8, DARK = 0x2b2d31, RED = 0xd93025, LEGC = 0xd6b56f;
   // ---- the plan's numbers
   const DU = 20.25, DT = 21, FRONT = 26, SET = 1.5, FR = FRONT - SET;          // deck underside and top, the front edge, the rails' front face (behind the 1 1/2 in hinge strip)
   const YB = DU - .12, ZB = FRONT;                                               // the hinge axis: at the front edge, a hair under the deck
   const LX0 = 5.125, LW = 68.75, LH = 19.88, LT = .75, LZ = .12;                 // the leaf: x from its rear end, 3/4 thick, its inner face .12 out from the axis
   const HC = [5, 19.75, 34.5, 49.25, 63.75].map(v => LX0 + v), HL = 3.5;         // the hinge centers
-  const SLOTC = [1.75, 23.5, 45.25, 67].map(v => LX0 + v), SW = 1.5, PIN3 = 3;   // the leg slots and the leg pin, 3 in from the free edge
-  const BAR = 15.375, FOOT = 5, SLOT0 = -(LH - PIN3) - .75, SLOT1 = SLOT0 + 16.375; // slot from the free edge's side up toward the hinge (leaf coordinates, down is negative)
 
   // ---- the room: floor and wall, and the frame and gear box (the gear box stays in the van; the frame and deck lift out)
   box(-8, 88, -.3, 0, -4, 72, 0xe3dfd2, null);
@@ -126,33 +125,21 @@ const script = `
   function lbox(x0, x1, dy0, dy1, c) {   // a piece of the leaf in leaf coordinates (dy is up from the hinge axis, so the leaf hangs at -19.88 to 0)
     const g = new THREE.BoxGeometry(x1 - x0, dy1 - dy0, LT), m = new THREE.Mesh(g, mat(c)); m.position.set((x0 + x1) / 2, (dy0 + dy1) / 2, LZ + LT / 2); edges(m, g, .45); leafG.add(m); return m;
   }
-  // the vent (user, 2026-11-30: 'The vent in the leaf'): a 4 x 14 in opening, 53 to 67 along, its top 3 in under the hinge line, between the third and fourth slots (shelfdata.py VENT_*; ia_core.js L.vent)
+  // the vent (user, 2026-11-30: 'The vent in the leaf'): a 4 x 14 in opening, 53 to 67 along, its top 3 in under the hinge line, clear of the legs and the cord corridor on the back of the leaf (shelfdata.py VENT_*; ia_core.js L.vent)
   const VX0 = 53, VX1 = 67, VDROP = 3, VH = 4;
   const span = (a, b) => { if (VX0 > a && VX1 < b) { lbox(a, VX0, -LH, 0, LEAFC); lbox(VX1, b, -LH, 0, LEAFC); lbox(VX0, VX1, -LH, -(VDROP + VH), LEAFC); lbox(VX0, VX1, -VDROP, 0, LEAFC); } else lbox(a, b, -LH, 0, LEAFC); };
-  let xp = LX0;
-  SLOTC.forEach(sc => { span(xp, sc - SW / 2); lbox(sc - SW / 2, sc + SW / 2, -LH, SLOT0, LEAFC); lbox(sc - SW / 2, sc + SW / 2, SLOT1, 0, LEAFC); xp = sc + SW / 2; });
-  span(xp, LX0 + LW);
+  span(LX0, LX0 + LW);
   { const gm = new THREE.Mesh(new THREE.BoxGeometry(VX1 - VX0, VH, .02), mat(0x2b2d31)); gm.position.set((VX0 + VX1) / 2, -VDROP - VH / 2, LZ + LT / 2 + .02); leafG.add(gm);       // the grille's opening, set back (it is fitted from the inside face)
     for (let k = 0; k < 5; k++) { const lv = new THREE.Mesh(new THREE.BoxGeometry(VX1 - VX0 - .3, .22, .05), mat(0x9aa1a8)); lv.position.set((VX0 + VX1) / 2, -VDROP - (k + .5) * VH / 5, LZ + LT / 2 + .04); lv.rotation.x = .35; leafG.add(lv); } }
-  // legs: a dark bar lying in each slot, pivoting on a pin 3 in from the free edge; folded it points up toward the hinge, unfolded it points out of the underside of the level leaf (down to the floor)
-  const legs = SLOTC.map(sc => {
-    const g = new THREE.Group(); g.position.set(sc, -(LH - PIN3), LZ + LT / 2); leafG.add(g);
-    const bar = new THREE.Mesh(new THREE.BoxGeometry(1.25, BAR, .6875), mat(0xd6b56f)); bar.position.y = BAR / 2; g.add(bar);
-    const rod = new THREE.Mesh(new THREE.CylinderGeometry(.19, .19, FOOT, 10), mat(0x6b7077)); g.add(rod);
-    const pad = new THREE.Mesh(new THREE.CylinderGeometry(.85, .85, .24, 18), mat(0x151618)); g.add(pad);
-    const pivot = new THREE.Mesh(new THREE.CylinderGeometry(.14, .14, .9, 10), mat(0xdddddd)); pivot.rotation.z = Math.PI / 2; g.add(pivot);
-    return { g, rod, pad };
-  });
+  // the four pine legs on their brackets, with the cords, the knob and the cam cleat (legparts3d.js): they lie flat on the back of the leaf, along the free edge
+${legparts}
 
   // ---- the motion: four numbers, each 0 to 1
   const P = { swing: 0, legs: 0, pins: 0, lift: 0 };
   const ss = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
   function apply() {
     leafG.rotation.x = -P.swing * Math.PI / 2;
-    legs.forEach(l => {
-      l.g.rotation.x = -P.legs * Math.PI / 2;
-      const ext = FOOT * P.legs; l.rod.visible = P.legs > .02; l.rod.scale.y = Math.max(.001, P.legs); l.rod.position.y = BAR + ext / 2; l.pad.visible = P.legs > .02; l.pad.position.y = BAR + ext + .12;
-    });
+    placeLegs(P.legs);
     pinGs.forEach(pg => { pg.position.x = -ss(.3, 1, P.pins) * 6.2; });
     clipGs.forEach((cg, i) => { const k = ss(0, .3, P.pins); cg.position.y = YB + k * 3.2; cg.position.z = ZB + k * 2; cg.visible = k < .99; });
     leafOuter.position.set(0, 30 * ss(.18, 1, P.lift), 3 * ss(0, .3, P.lift) + 9 * P.lift);
@@ -166,9 +153,9 @@ const script = `
     4: [{ legs: 0 }, { swing: 0 }, { pins: 1 }, { lift: 1 }]
   };
   const TEXT = {
-    1: ['Day: the leaf hangs straight down', 'The leaf hangs from the five hinges over the front of the couch and the gear box, its lower edge 1/4 in off the floor. The four legs lie folded inside slots in the leaf. Two turn buttons or magnets on two of the front posts hold its lower edge against the front while driving. (Tap step 4 to see it come off; tap this step again later to put it back.)'],
-    2: ['Bed: swing the leaf up on the hinges', 'Release the catches and swing the leaf up on the hinges until it is level with the deck: the hinge opens from 90 to 180 degrees. Then fold the four legs down out of their slots and screw the feet out to the floor (each leg is 15 3/8 in of pine plus a 5 in foot, on a pin 3 in from the free edge, so it stands 43 in out from the wall). The back cushion goes on the leaf; the bed is 69 x 46 in.'],
-    3: ['Take it off, 1: pull the five pins', 'With the leaf hanging and the legs folded, take the hairpin clip off the end of each of the five pins (red), then pull each pin out sideways toward the rear doors with pliers, by its head. Hold the leaf up while you do the last ones: it weighs about 33 lb with its legs, and with the pins out nothing but your hands keeps it on.'],
+    1: ['Day: the leaf hangs straight down', 'The leaf hangs from the five hinges over the front of the couch and the gear box, its lower edge 1/4 in off the floor. The four legs lie flat on the back of the leaf (tick "see through" on the Legs 3D page to see them). Two turn buttons or magnets on two of the front posts hold its lower edge against the front while driving. (Tap step 4 to see it come off; tap this step again later to put it back.)'],
+    2: ['Bed: swing the leaf up on the hinges', 'Release the catches and swing the leaf up on the hinges until it is level with the deck: the hinge opens from 90 to 180 degrees. Then lift the cord out of its cam cleat at the east end and the four legs drop to upright by themselves (each leg is 18 3/4 in of pine plus a 1 in foot on a bracket 3 1/2 or 8 in from the free edge, so they stand 42 1/2 and 38 in out from the wall). The back cushion goes on the leaf; the bed is 69 x 46 in.'],
+    3: ['Take it off, 1: pull the five pins', 'With the leaf hanging and the legs folded flat on its back, take the hairpin clip off the end of each of the five pins (red), then pull each pin out sideways toward the rear doors with pliers, by its head. Hold the leaf up while you do the last ones: it weighs about 33 lb with its legs, and with the pins out nothing but your hands keeps it on.'],
     4: ['Take it off, 2: lift it away', 'Lift the leaf forward and straight up off the hinges. The knuckles of its two leaf halves slide out from between the three knuckles on the deck, so the hinge half on the deck stays screwed to the deck and the other half goes with the leaf. Carry it out through the rear doors. To put it back, hang it on the deck halves, line up the knuckles and push the five pins in, head toward the rear doors, then fit the clips.']
   };
   function setText() { document.getElementById('stepText').innerHTML = '<b>' + TEXT[step][0] + '</b>' + TEXT[step][1]; document.querySelectorAll('#steps [data-s]').forEach(b => b.classList.toggle('on', +b.dataset.s === step)); }
@@ -207,10 +194,9 @@ const script = `
     ['hairpin clip', 'pin', () => clipGs[1].localToWorld(V(0, .25, 0)), () => P.pins < .25, ['close'], 40, -40],
     ['knuckles: 3 on the deck half, 2 on the leaf half', 'hng', () => V(HC[1], YB - .2, ZB + .2), () => P.lift < .5, ['close'], 120, 70],
     ['the leaf: 3/4 in plywood, 20 x 68 3/4 in', 'leaf', () => wp(leafG, 40, P.swing > .5 ? -8 : -9, LZ + LT), () => P.lift < .5, ['front', 'wide', 'above'], 0, 0],
-    ['slot: the leg lies in it', 'leaf', () => wp(leafG, SLOTC[1], -12, LZ + LT), () => P.legs < .1 && P.swing < .5 && P.lift < .5, ['front', 'wide'], 0, 0],
     ['the leaf, lifted off', 'leaf', () => wp(leafG, 40, -9, LZ + LT), () => P.lift > .8, ['front', 'wide'], 0, 0],
     ['leaf level with the deck, 69 x 46 in with the seat', 'leaf', () => wp(leafG, 40, -3, LZ + LT), () => P.swing > .9 && P.lift < .5, ['side', 'wide', 'front'], 0, -14],
-    ['leg: 15 3/8 in pine + 5 in foot, pin 3 in from the free edge', 'leaf', () => wp(legs[0].g, 0, BAR * .5, -.3), () => P.legs > .9, ['side'], 50, 30]
+    ['leg: 18 3/4 in pine + a 1 in foot, on a bracket 3 1/2 in from the free edge', 'leaf', () => wp(legs[0].g, 0, 0, -9), () => P.legs > .9, ['side'], 50, 30]
   ].map(a => { const d = document.createElement('div'); d.className = 'lbl ' + a[1]; d.textContent = a[0]; labelsEl.appendChild(d); return { el: d, get: a[2], when: a[3], views: a[4], dx: a[5], dy: a[6] }; });
 
   // ---- the camera: orbit around a target

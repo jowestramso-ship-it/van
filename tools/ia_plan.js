@@ -91,7 +91,7 @@ function drawPlan(L, V) {
   {
     const bs = bedState(sb);
     let g = R(xx(P.bedX0), yy(P.bedD), S * P.bedLen, S * P.bedBack * bs.ext, { fill: COL.P, fo: .14, stroke: COL.P, sw: 1.6 });
-    if (bs.legs > .02) legXs(P).forEach(lx => { g += R(xx(lx), yy(P.bedD + P.bedBack - P.legIn - .6), S * 1.25, S * 1.25, { fill: '#B07A2A', fo: .9 * bs.legs, stroke: '#5A3A00', sw: 1 }); });
+    if (bs.legs > .02) legSpec(P).forEach(l => { g += R(xx(l.x - LEGPAD), yy(P.bedD + P.bedBack - l.u - LEGPAD), S * 2 * LEGPAD, S * 2 * LEGPAD, { fill: '#B07A2A', fo: .9 * bs.legs, stroke: '#5A3A00', sw: 1, rx: S * LEGPAD }); });   // the four feet (1 3/4 in pads) where the legs land: 3 in and 7 1/2 in in from the free edge
     g += R(xx(P.bedX0), yy(P.bedD), S * P.bedLen, S * P.bedBack, { fill: COL.P, fo: .05, stroke: COL.P, sw: 1.6, dash: '6 4' });
     g += it(P.bedX0, P.bedX1, 0, P.bedD, COL.P, 'Bed / couch', `${fmt(P.bedLen)} x ${fmt(P.bedD)}, platform ${fmt(P.platform)}, mattress top ${fmt(P.platform + P.mattress)}`, { fo: .12 });
     g += T(xx(P.bedX0 + P.bedLen * .7), yy(P.bedD + P.bedBack * .67), `bed made up with the leaf: ${fmt(P.bedLen)} x ${fmt(P.bedD + P.bedBack)}`, { size: 10.5, fill: COL.P, w: 500 });

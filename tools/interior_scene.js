@@ -242,11 +242,34 @@
   if (L.vent) { const v = L.vent, mk = (x0, x1, y0, y1, z0, z1, mat) => { const m = bx(x0, x1, y0, y1, z0, z1, mat, 6, { cast: false }); scene.remove(m); m.position.sub(new THREE.Vector3(0, DT - .75, HZ)); leafN.add(m); };      // the vent grille in the leaf: the opening (dark) on the face that hangs toward the aisle (the top face of the level leaf), set back from inside, with five louvers; leaf coordinates: z is down from the hinge line
     mk(v.x0, v.x1, DT - .75 + .746, DT - .75 + .752, HZ + v.r0, HZ + v.r1, MT.black);
     for (let k = 0; k < 5; k++) { const z = HZ + v.r0 + (k + .5) * v.h / 5; mk(v.x0 + .15, v.x1 - .15, DT - .75 + .752, DT - .75 + .78, z - .12, z + .12, MT.steel); } }
-  const legsN = (() => { const k = (P.bedLen - 3.25) / 3, xs = [XBc + 1, XBc + 1 + k, XBc + 1 + 2 * k, XBc + P.bedLen - 2.25];
-    return xs.map(lx => { const g = new THREE.Group(); g.position.set(lx + .625, 0, LHn - 3); leafN.add(g);
-      const bar = new THREE.Mesh(new THREE.BoxGeometry(1.25, .6875, P.legBar), MT.woodH); bar.position.set(0, -.19, -P.legBar / 2); bar.castShadow = true; g.add(bar);
-      const FL = Math.max(2, DT - .75 - .375 - P.legBar + .2), foot = new THREE.Mesh(new THREE.CylinderGeometry(.5, .5, FL, 14), MT.black); foot.rotation.x = Math.PI / 2; foot.position.set(0, -.19, -P.legBar - FL / 2); foot.visible = false; g.add(foot);
-      return { g, foot }; }); })();
+  // the four pine legs (user, 2026-12-01: they lie FLAT on the back of the leaf along the free edge on locking brackets and drop by gravity once the leaf is level; one cord per leg to a knob at the east end): leaf coordinates here are x along the wall, y up from the leaf's back face (the sleeping face is y = .75), z along the leaf's width from the hinge line to the free edge
+  const LGPIN = .45, LGT = 11 / 16, LGW = 1.25, PADR = .75, CORD = L.cord, LEGSP = L.legs;
+  const legsN = LEGSP.map((l, i) => { const zc = LHn - l.u, g = new THREE.Group(); g.position.set(l.x, -LGPIN, zc); leafN.add(g);
+    const barL = .4 + P.legBar, bar = new THREE.Mesh(new THREE.BoxGeometry(LGT, barL, LGW), MT.woodH); bar.position.set(0, (.4 - P.legBar) / 2, 0); bar.castShadow = true; g.add(bar);
+    const rod = new THREE.Mesh(new THREE.CylinderGeometry(.19, .19, l.foot, 10), MT.steel); rod.position.set(0, -P.legBar - l.foot / 2, 0); g.add(rod);
+    const pad = new THREE.Mesh(new THREE.CylinderGeometry(PADR, PADR, .25, 16), MT.black); pad.position.set(0, -P.legBar - l.foot - .12, 0); g.add(pad);
+    const plate = new THREE.Mesh(new THREE.BoxGeometry(2.4, .12, 1.9), MT.steel); plate.position.set(l.x, -.06, zc); leafN.add(plate);          // the bracket's base plate on the leaf's back face
+    [-.78, .78].forEach(dz => { const ear = new THREE.Mesh(new THREE.BoxGeometry(1, .6, .125), MT.steel); ear.position.set(l.x, -.42, zc + dz); leafN.add(ear); });   // its two ears, the pin through them
+    return { g, l, zc, eye: CORD.eyes[CORD.eyeOf[i]] }; });
+  const cordZ = LHn - CORD.corrU, cordY = -.26, cordMat = new THREE.LineBasicMaterial({ color: 0xd93025 });
+  const cordLines = legsN.map((c, i) => { const geo = new THREE.BufferGeometry().setFromPoints([0, 1, 2, 3, 4].map(() => new THREE.Vector3())), ln = new THREE.Line(geo, cordMat); leafN.add(ln); return { ln, geo }; });
+  CORD.eyes.forEach(x => { const e = new THREE.Mesh(new THREE.SphereGeometry(.16, 8, 6), MT.steel); e.position.set(x, cordY, cordZ); leafN.add(e); });
+  const knobN = new THREE.Mesh(new THREE.SphereGeometry(.7, 12, 8), MT.wood || MT.woodH); leafN.add(knobN);
+  { const cl = new THREE.Mesh(new THREE.BoxGeometry(2.4, .5, 1), MT.steel); cl.position.set(CORD.ccl, -.3, cordZ + .6); leafN.add(cl); }   // the cam cleat
+  function placeLegs(th0) {   // th0: 0 lying flat .. pi/2 hmm: here p is how far the legs have dropped (0 folded, 1 upright)
+    const q = th0 * th0, sMean = [];
+    legsN.forEach((c, i) => {
+      const ph = c.l.dir * (Math.PI / 2) * (1 - q); c.g.rotation.z = ph;
+      const len = P.legBar + c.l.foot + .12, ax = c.l.x + Math.sin(ph) * len, ay = -LGPIN - Math.cos(ph) * len, az = c.zc + (c.l.u < CORD.corrU ? -.6 : .6);
+      const e = new THREE.Vector3(c.eye, cordY, cordZ + (i - 1.5) * .1);
+      c.attach = new THREE.Vector3(ax, ay, az); c.e = e;
+    });
+    const g0 = legsN.map(c => { const ph0 = 0, len = P.legBar + c.l.foot + .12; return new THREE.Vector3(c.l.x, -LGPIN - len, c.zc + (c.l.u < CORD.corrU ? -.6 : .6)).distanceTo(c.e); });
+    let s = 0; legsN.forEach((c, i) => { s += g0[i] - c.attach.distanceTo(c.e); }); s /= legsN.length;
+    const J = new THREE.Vector3(CORD.j0 - s, cordY, cordZ);
+    knobN.position.copy(J);
+    legsN.forEach((c, i) => { const X = new THREE.Vector3(CORD.x, cordY, cordZ + (i - 1.5) * .1), pts = [c.attach, c.e, X, J]; cordLines[i].geo.setFromPoints(pts.concat([J])); cordLines[i].geo.attributes.position.needsUpdate = true; });
+  }
   // the cushions: they come off for the night, and go back in their night places (the seat cushion on the deck, the back cushion lying on the leaf)
   const seatMat = MT.fabric.clone(), backMat = MT.fabric.clone(); seatMat.transparent = backMat.transparent = true;
   const seatG = new THREE.Group(), backG = new THREE.Group(), pilG = new THREE.Group(); lidG.add(seatG, backG, pilG);
@@ -258,11 +281,11 @@
   const ease3 = t => t * t * (3 - 2 * t), cl3 = v => Math.max(0, Math.min(1, v));
   // the bed makes up in four moves: the cushions come off, the leaf flips over the front edge, the legs fold down, the cushions go back (seat on the deck, back lying on the leaf: 26 + 20 = 46 in wide)
   const BEDCAPS = [[.2, '1. The seat cushion and the back cushion come off.'], [.62, '2. The leaf flips forward over the deck\'s front edge, level with the deck.'], [.82, '3. The four legs fold down out of their slots in the leaf and their feet screw out to the floor.'], [1.01, '4. The seat cushion goes back on the deck and the back cushion lies on the leaf: a 46 in wide bed.']];
-  const BEDCAPS_N = [[.5, '1. The leaf, hanging down over the front of the couch, swings up on its hinge until it is level with the deck. The seat cushion stays where it is.'], [.72, '2. The four legs fold down out of the leaf and their feet screw out to the floor.'], [1.01, '3. The back cushion comes off the wall and lies on the leaf: the bed is 26 + ' + (Math.round(LHn * 4) / 4) + ' in wide, ' + (P.bedBack - LHn > .05 ? 'and the ' + P.bedBack + ' in back cushion hangs over the leaf\'s edge by ' + (Math.round((P.bedBack - LHn) * 4) / 4) + ' in.' : 'the back cushion lies on it edge to edge.')]];
+  const BEDCAPS_N = [[.5, '1. The leaf, hanging down over the front of the couch, swings up on its hinge until it is level with the deck. The seat cushion stays where it is.'], [.72, '2. With the leaf level the four legs, which lie flat on its back, drop by gravity to upright when the cord is let go from the east end (they were folded up by pulling it).'], [1.01, '3. The back cushion comes off the wall and lies on the leaf: the bed is 26 + ' + (Math.round(LHn * 4) / 4) + ' in wide, ' + (P.bedBack - LHn > .05 ? 'and the ' + P.bedBack + ' in back cushion hangs over the leaf\'s edge by ' + (Math.round((P.bedBack - LHn) * 4) / 4) + ' in.' : 'the back cushion lies on it edge to edge.')]];
   const lerp3 = (a, b, t) => a + (b - a) * t;
   function applyBedN(s) {
     const ph = (Math.PI / 2) * (1 - ease3(cl3(s / .5))), psi = (Math.PI / 2) * ease3(cl3((s - .45) / .25)), t = ease3(cl3((s - .72) / .28));
-    leafN.position.set(0, DT - .75, HZ); leafN.rotation.x = ph; legsN.forEach(l => { l.g.rotation.x = -psi; l.foot.visible = psi > 1.3; });
+    leafN.position.set(0, DT - .75, HZ); leafN.rotation.x = ph; placeLegs(psi / (Math.PI / 2));
     seatMat.opacity = backMat.opacity = 1; seatG.visible = backG.visible = true; seatG.position.y = 0; pilG.visible = s < .72; pilG.position.y = 0;
     backG.position.set(0, lerp3(yb, DT + 5.05, t) + 18 * Math.sin(Math.PI * t), lerp3(.3, HZ + .2, t)); backG.rotation.x = (Math.PI / 2) * t;
     const cap = document.getElementById('bcap'); if (cap) cap.textContent = (BEDCAPS_N.find(c => s < c[0]) || BEDCAPS_N[BEDCAPS_N.length - 1])[1];
@@ -493,10 +516,11 @@
     post: { n: 'Front corner leg (east post)', p: [60, 9, 38], t: [72, 7, 24], fov: 58 },
     backboard: { n: 'Backboard (half moon)', p: [-2, 42, 44], t: [12, 28, 10], fov: 70 },
     lid: { n: 'Gear lid in the deck', p: [36, 66, 52], t: [36, 22, 10], fov: 62 },
+    legs: { n: 'Leaf legs, from the east end (bed made up)', p: [76, 12, 34], t: [48, 8, 38], fov: 74 },
   };
   let yaw = 0, pitch = 0, fov = 72, cur = 'rear';
   let liftOn = false;
-  function setView(k) { if (typeof applyLift === 'function' && G && L.gcab) { if (k === 'parts') { applyLift(.82); liftOn = true; } else if (k === 'post') { applyLift(.55); liftOn = true; } else if (liftOn) { applyLift(0); liftOn = false; } } cur = k; const v = VIEWS[k], p = V(...v.p), t = V(...v.t), d = t.clone().sub(p); camera.position.copy(p); yaw = Math.atan2(d.z, d.x); pitch = Math.atan2(d.y, Math.hypot(d.x, d.z)); fov = v.fov || 72; draw(); document.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === k)); }
+  function setView(k) { if (k === 'legs' && typeof applyBed === 'function') applyBed(1); if (typeof applyLift === 'function' && G && L.gcab) { if (k === 'parts') { applyLift(.82); liftOn = true; } else if (k === 'post') { applyLift(.55); liftOn = true; } else if (liftOn) { applyLift(0); liftOn = false; } } cur = k; const v = VIEWS[k], p = V(...v.p), t = V(...v.t), d = t.clone().sub(p); camera.position.copy(p); yaw = Math.atan2(d.z, d.x); pitch = Math.atan2(d.y, Math.hypot(d.x, d.z)); fov = v.fov || 72; draw(); document.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === k)); }
   function draw() { camera.fov = fov; camera.rotation.order = 'YXZ'; camera.rotation.set(pitch, -yaw - Math.PI / 2, 0); camera.updateProjectionMatrix(); renderer.render(scene, camera); }
   function size() { const w = canvas.parentElement.clientWidth, h = Math.round(w * 9 / 16); renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.setSize(w, h, false); canvas.style.width = w + 'px'; canvas.style.height = h + 'px'; camera.aspect = 16 / 9; draw(); }
   let drag = null; canvas.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); });

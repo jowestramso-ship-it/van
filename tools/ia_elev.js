@@ -127,9 +127,16 @@ function drawDriver(L, V) {
     const zr = (r0, r1, t0, t1) => { const zs = [[r0, t0], [r0, t1], [r1, t0], [r1, t1]].map(c => pz - c[0] * cs + c[1] * sn); return [Math.min.apply(null, zs), Math.max.apply(null, zs)]; };
     let g = box(P.bedX0, P.bedX1, 0, pz, { stroke: COL.P, sw: 1, dash: '5 3', so: .45 });
     g += box(P.bedX0, P.bedX1, pz, deck, { fill: COL.G, fo: .25, stroke: COL.G, sw: 1 });
-    if (bs.legs > .01) {
-      const psi = bs.legs * Math.PI / 2, tp = lt / 2, full = pz + tp - .25, LG = Math.min(full, P.legBar) + Math.max(0, full - P.legBar) * bs.legs;
-      legXs(P).forEach(lx => { const a = pz + tp, b = a - LG * Math.sin(psi); g += box(lx, lx + 1.25, Math.min(a, b), Math.max(a, b), { fill: COL.G, fo: .8, stroke: COL.G, sw: 1 }); });
+    {   // the four pine legs (user, 2026-12-01): flat on the back of the leaf along the free edge; with the leaf level gravity drops each to upright (th: from upright, 0 standing, pi/2 lying)
+      const lvl = ang > Math.PI / 2 - .02, th = (1 - bs.legs * bs.legs) * Math.PI / 2, h = LEGT / 2;
+      legSpec(P).forEach(l => {
+        if (lvl) {
+          const d = l.dir * th, zp = pz - LEGPIN, ux = Math.sin(d), uz = -Math.cos(d), nx = Math.cos(d), nz = Math.sin(d);
+          g += Poly([[-.625, -h], [l.reach, -h], [l.reach, h], [-.625, h]].map(c => [xx(l.x + c[0] * ux + c[1] * nx), yy(zp + c[0] * uz + c[1] * nz)]), { fill: COL.G, fo: .8, stroke: COL.G, sw: 1 });
+          if (bs.legs > .98) g += box(l.x - LEGPAD, l.x + LEGPAD, 0, .25, { fill: '#151618' });
+          g += box(l.x - 1.2, l.x + 1.2, pz - .12, pz, { fill: '#9AA1A8', fo: .9, stroke: '#555', sw: .6 });
+        } else { const z = pz - (LW - l.u) * cs - LEGPIN * sn; g += box(l.x, l.x + l.dir * l.reach, z - h, z + h, { fill: COL.G, fo: .25, stroke: COL.G, sw: .8, dash: '3 2', so: .6 }); }
+      });
     }
     const lf = zr(0, LW, 0, lt);
     g += box(P.bedX0, P.bedX1, lf[0], Math.max(lf[1], lf[0] + .3), { fill: '#B07A2A', fo: .55 + .3 * bs.lift, stroke: '#5A3A00', sw: 1.2 });
@@ -143,7 +150,7 @@ function drawDriver(L, V) {
       g += LBL(X((P.bedX0 + P.bedX1) / 2), Y(pz - LW * cs / 2), 'Leaf, hanging', `${fmt(LW)} in of 3/4 in plywood hinged on the underside of the deck's front edge (${fmt(pz)} up); it closes the front of the couch${L.vent ? `; the dark rectangle is the vent grille for the gear (${fmt(L.vent.w)} x ${fmt(L.vent.h)} in, ${fmt(L.vent.x0)} to ${fmt(L.vent.x1)} along, ${fmt(L.vent.z0)} to ${fmt(L.vent.z1)} up)` : ''}; click to swing it up and make the bed`, { size: 12.5, fill: '#5A3A00', op: 1 - s / .3 });
     }
     if (s > .85) g += LBL(X((P.bedX0 + P.bedX1) / 2), Y(deck + P.mattress / 2 - 0.4), 'Bed made up', `${fmt(P.bedD + LW)} wide, top at ${fmt(deck + P.mattress)} in, leaf on 4 legs`, { size: 12.5, fill: COL.P, op: (s - .85) / .15 });
-    else if (s >= .3) g += T(X((P.bedX0 + P.bedX1) / 2), Y(bt + 6), s < .5 ? 'the leaf swings up (the seat cushion stays)' : 'the legs fold down, then the back cushion lies on the leaf', { size: 11, fill: '#5A3A00', op: Math.min(1, (s - .3) * 4) * (s > .75 ? (.85 - s) * 10 : 1) });
+    else if (s >= .3) g += T(X((P.bedX0 + P.bedX1) / 2), Y(bt + 6), s < .5 ? 'the leaf swings up (the seat cushion stays)' : 'the legs drop to upright, then the back cushion lies on the leaf', { size: 11, fill: '#5A3A00', op: Math.min(1, (s - .3) * 4) * (s > .75 ? (.85 - s) * 10 : 1) });
     o.push(MV('bed', g, HITR(Math.min(X(P.bedX0), X(P.bedX1)), Y(bt + LW), S * P.bedLen, S * (bt + LW))));
   }
   o.push(GE());
@@ -713,7 +720,7 @@ function drawCross(L, V) {
   return { w: xx(W) + 260, h: FL + 72, body: o.join('') };
 }
 
-/* ================= the bed seen from the end: the hanging leaf swinging up, the legs folding down out of their slots ================= */
+/* ================= the bed seen from the end: the hanging leaf swinging up, the legs dropping from where they lie on the leaf's back ================= */
 function drawBedEnd(L, V) {
   const P = L.P, s = V.bed || 0, bs = bedState(s), S = 10, X0 = 80, zMax = 44, FL = 60 + S * zMax, LW = P.bedBack, lt = .75, deck = P.platform, bt = P.platform + P.mattress;   // deck = the top of the deck = the seat base
   const yMax = Math.max(P.bedD + LW, 46) + 6, xx = y => X0 + S * y, yy = z => FL - S * z;
@@ -763,11 +770,15 @@ function drawBedEnd(L, V) {
   const leaf = [pt(0, 0), pt(LW, 0), pt(LW, lt), pt(0, lt)];
   o.push(GB('leaf', 'Leaf, leg and hinge'));
   o.push(Poly(leaf, { fill: '#B07A2A', fo: .75, stroke: '#5A3A00', sw: 1.2 }));
-  // the leg slot is shown as the leg: lying in the leaf (dark line) or swung down (only when the leaf is level)
-  const tp = lt / 2, full = pz + tp - .25, LG = Math.min(full, P.legBar) + Math.max(0, full - P.legBar) * bs.legs, rp = LW - P.legIn, psi = bs.legs * Math.PI / 2;
-  const p0 = pt(rp, tp);
-  if (bs.legs < .01) { const p1 = pt(rp - LG, tp); o.push(Ln(p0[0], p0[1], p1[0], p1[1], { stroke: '#2C2C2A', sw: 3.75, cap: 'round' })); }
-  else { const tipY = hy + rp - LG * Math.cos(psi), tipZ = pz + tp - LG * Math.sin(psi); o.push(Ln(p0[0], p0[1], xx(tipY), yy(tipZ), { stroke: COL.G, sw: 3.75, cap: 'round' })); if (bs.legs > .9) { o.push(bx(tipY - .7, tipY + .7, 0, .25, { fill: COL.G })); o.push(T(xx(tipY - 1.4), yy(5.5), `legs land ${fmt(hy + rp)} in out`, { anchor: 'end', size: 10, fill: COL.G, halo: false })); } }
+  // the legs (user, 2026-12-01): lying flat on the back of the leaf along the free edge (seen end-on, a small square under the leaf), then dropping to upright when the leaf is level; the two rows are P.legIn and P.legIn2 from the free edge
+  {
+    const lgs = legSpec(P), thL = (1 - bs.legs * bs.legs) * Math.PI / 2, h = LEGT / 2;
+    [0, 1].forEach(k => {
+      const l0 = lgs[k], r = LW - l0.u, pc = pt(r, -LEGPIN);
+      o.push(Poly([pt(r - .625, -LEGPIN - h), pt(r + .625, -LEGPIN - h), pt(r + .625, -LEGPIN + h), pt(r - .625, -LEGPIN + h)], { fill: COL.G, fo: .85, stroke: COL.G, sw: 1 }));
+      if (bs.legs > .01) { const tipY = hy + r, tipZ = pz - LEGPIN - l0.reach * Math.cos(thL); o.push(Ln(pc[0], pc[1], xx(tipY), yy(tipZ), { stroke: COL.G, sw: 3.75, cap: 'round' })); if (bs.legs > .9) { o.push(bx(tipY - LEGPAD, tipY + LEGPAD, 0, .25, { fill: COL.G })); o.push(T(xx(tipY + (k ? -1.4 : 1.4)), yy(k ? 9 : 5.5), `legs ${k ? '2 and 4' : '1 and 3'} land ${fmt(tipY)} in out`, { anchor: k ? 'end' : 'start', size: 10, fill: COL.G, halo: false })); } }
+    });
+  }
   const hp = pt(0, 0); o.push(`<circle cx="${f1(hp[0])}" cy="${f1(hp[1])}" r="3.6" fill="#2C2C2A"/>`);
   o.push(T(xx(P.bedD + 1.5), yy(pz + 2.4), 'hinge halves screw up into the strip', { anchor: 'start', size: 10, fill: '#5A3A00', halo: false, op: bs.ang < .2 ? 1 : 0 }));
   o.push(GE());

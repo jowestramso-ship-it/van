@@ -37,8 +37,9 @@ const PD = [
   { k: 'bedBack', g: 'Bed / couch', l: 'Leaf width (it hangs down over the front of the couch from a hinge under the deck edge and swings up for the bed; = back cushion length; the hinge is as high as the leaf is long, so the deck underside is this + 1/4 in up)', d: 20, s: .5, a: 0, b: 40 },
   { k: 'platform', g: 'Bed / couch', l: 'Seat base: the top of the deck (the seat cushion sits straight on it; the leaf hangs from the underside of its front edge, so the deck underside is 3/4 in lower and 20 in off the floor for a 20 in leaf: user, 2026-11-29: the hanging leaf is the design). It was 18 1/2 (deck top 17 3/4) with the leaf folded back on the deck', d: 21, s: .5, a: 6, b: 30 },
   { k: 'mattress', g: 'Bed / couch', l: 'Seat and back cushion thickness (5 since the couch was raised 3 1/2 in, to keep a seated head under the wall cabinets)', d: 5, s: .5, a: 2, b: 12 },
-  { k: 'legIn', g: 'Bed / couch', l: 'Legs set in from the leaf free edge', d: 3, s: .5, a: 0, b: 10 },
-  { k: 'legBar', g: 'Bed / couch', l: 'Folding leg (pine, 11/16 x 1 1/4 in; user 2026-12-01: wood legs): from its pin to the end of the wood; the rest to the floor is the screw-out foot', d: 15.375, s: .125, a: 8, b: 17 },
+  { k: 'legIn', g: 'Bed / couch', l: 'Legs 1 and 3: how far their pins are in from the leaf free edge (user, 2026-12-01: the legs lie flat on the back of the leaf, along the free edge, and fold down by gravity)', d: 3.5, s: .5, a: 1, b: 8 },
+  { k: 'legIn2', g: 'Bed / couch', l: 'Legs 2 and 4: how far their pins are in from the free edge (further in than 1 and 3, so no two folded legs meet; about 2 1/2 in clear between the brackets of the two rows is needed for the cord corridor)', d: 8, s: .5, a: 2, b: 10 },
+  { k: 'legBar', g: 'Bed / couch', l: 'Folding leg (pine, 11/16 x 1 1/4 in; user 2026-12-01): from its pin to the end of the wood (19 1/8 in cut, the pin hole 3/8 in from the top end); the rest to the floor is the leveling foot, about 1 in', d: 18.75, s: .125, a: 12, b: 19.8 },
   { k: 'closetW', g: 'Closet', l: 'Width', d: 15, s: .25, a: 8, b: 40 },
   { k: 'closetD', g: 'Closet', l: 'Depth', d: 25, s: .5, a: 10, b: 40 },
   { k: 'rodHi', g: 'Closet', l: 'Rod for the hanging clothes, up from floor', d: 71, s: .5, a: 40, b: 85 },
@@ -579,6 +580,9 @@ function layout(P0) {
       legScrewZ: [3, 12], legScrews: 4, endX: [P.bedX0, L.c0 - .75], crossX: [26, 46],                                                   // the end rails (left edges) and the two cross rails, each 3/4 thick
       bb: { x0: P.bedX0, x1: P.bedX0 + .75, y0: 0, y1: P.bedD, cy: P.bedD / 2, r: P.bedD / 2, z0: P.platform, z1: P.platform + P.bedD / 2, plateY: [5, 21], plateW: 1.5, plateL: 6, plateZ0: P.platform - 3 },   // the half-moon backboard at the rear end of the couch (user 2026-11-30; size and fixing mine, shelfdata.py BB_*): 3/4 in plywood, flat edge on the deck over the west end rail, as wide as the deck, radius half of it; two mending plates on its rear face
       cleat: { x0: L.c0 - .75, x1: L.c0, y0: 0, y1: fy, z0: bz1 - 1, z1: bz1 }, cleatDowels: [6, 18], cleatPitch: 3, cleatScrews: Math.ceil(fy / 3), ledges: [], ledgeT: .75 } : null;
+    L.legs = legSpec(P);   // the four folding legs (user, 2026-12-01): pins, rows, fold directions; see legSpec
+    { const x1 = P.bedX0 + .125 + P.bedLen - .25, lg = L.legs, eo = 11, ex = [lg[0].x + eo, lg[1].x + eo, (lg[2].x + eo + lg[3].x - eo) / 2], xs = [ex[0], (ex[0] + ex[1]) / 2, ex[1], (ex[1] + ex[2]) / 2, ex[2], x1 - .6];   // the cord (my sketch; the same numbers as CORR_U ... CCL_X in shelfdata.py): ring eyes in the corridor between the two rows of legs, the turn-around eye at the east end, the knob at rest and pulled, the cam cleat
+      L.cord = { corrU: 5.75, eyes: xs, eoff: eo, x: x1 - .6, j0: x1 - .6 - 1.4, j1: x1 - .6 - 1.4 - 14, ccl: x1 - .6 - 1.4 - 14 - 2.5, pull: 14, eyeOf: [0, 2, 4, 4] }; }
     // the vent in the hanging leaf: a grille, x0..x1 along the wall, zUp0..zUp1 up from the floor when the leaf hangs, r0..r1 down from the hinge line (leaf coordinates)
     L.vent = P.ventOn && P.gearOn ? (() => { const x0 = P.ventX - P.ventW / 2, x1 = P.ventX + P.ventW / 2, zt = du - P.ventDrop; return { x0, x1, w: P.ventW, h: P.ventH, z1: zt, z0: zt - P.ventH, r0: P.ventDrop, r1: P.ventDrop + P.ventH, open: .6 }; })() : null;
     if (L.cmod && L.gear) { const ld = L.gear.lid, t = L.cmod.ledgeT; L.cmod.ledges = [[ld.x0 - t, ld.x1 + t, ld.y0 - t, ld.y0 + t], [ld.x0 - t, ld.x1 + t, ld.y1 - t, ld.y1 + t], [ld.x0 - t, ld.x0 + t, ld.y0 + t, ld.y1 - t], [ld.x1 - t, ld.x1 + t, ld.y0 + t, ld.y1 - t]].map(r => ({ x0: r[0], x1: r[1], y0: r[2], y1: r[3], z0: du - t, z1: du })); } }
@@ -758,8 +762,14 @@ function toggleIds(ids) {
   kick();
 }
 function animating(now) { for (const id in ANIM) if (now - ANIM[id].t0 < DUR) return true; return false; }
-// the four legs along the free edge: the end legs 1 in from the ends of the leaf, the others evenly between (about 22 in apart on the 69 in leaf)
-const legXs = P => { const k = (P.bedLen - 3.25) / 3, x0 = P.bedX0; return [x0 + 1, x0 + 1 + k, x0 + 1 + 2 * k, x0 + P.bedLen - 2.25]; };
+// the four folding legs (user, 2026-12-01: 'go ahead and change the plan to this'): the pins are the old leg-slot places, 21 3/4 in apart (1 3/4 in from each end of the leaf); the legs lie flat on the back of the leaf along the free edge, 1, 2 and 3 toward the
+// closet (east), 4 toward the rear doors; 1 and 3 are in the row P.legIn from the free edge, 2 and 4 in the row P.legIn2. Same numbers as LEG_* and the cord in shelfdata.py. legXs gives the pins' x, legSpec the whole leg.
+const LEGPIN = .45, LEGPAD = .75, LEGT = 11 / 16, LEGW = 1.25, LEGDIR = [1, 1, 1, -1];     // the pin is .45 below the leaf's back face; the foot's pad is 1 3/4 in across
+const legXs = P => { const x0 = P.bedX0 + .125, k = (P.bedLen - .25 - 3.5) / 3; return [0, 1, 2, 3].map(i => x0 + 1.75 + i * k); };
+function legSpec(P) {
+  const pinZ = P.platform - .75 - LEGPIN, foot = Math.max(0, pinZ - P.legBar), reach = P.legBar + foot;      // pinZ: the pin's height with the leaf level; reach: from the pin to the pad
+  return legXs(P).map((x, i) => { const u = i % 2 ? P.legIn2 : P.legIn, d = LEGDIR[i], e = x + d * (reach + LEGPAD); return { x, u, dir: d, reach, foot, pinZ, row: i % 2 ? 'B' : 'A', x0: Math.min(x, e) - LEGT / 2, x1: Math.max(x, e) + LEGT / 2 }; });
+}
 // the bed makes up in three moves (user, 2026-11-29: the hanging leaf is the design): the leaf, hanging down over the front of the couch from its hinge under the deck edge, swings up level with the deck (ang 0 hanging, pi/2 level),
 // the four legs fold down out of it, then the back cushion comes off the wall and lies on it; the seat cushion stays on the deck
 function bedState(s) {

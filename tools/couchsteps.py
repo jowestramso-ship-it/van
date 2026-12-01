@@ -163,7 +163,7 @@ def _cs_f_cut():
     o.append(_cs_t(X0 + (dk + 1.5) * S, Y0 + 40, 'the opening is cut out of the middle', 11.5, _CS_MUT, 'start', 400)); o.append(_cs_t(X0 + (dk + 1.5) * S, Y0 + 55, 'of the blank (plunge cut)', 11.5, _CS_MUT, 'start', 400))
     kerf = .5
     o.append(_cs_r(X0, Y0 + (dh + kerf) * S, lf * S, 20 * S, _CS_HIF, _CS_HI, 2)); o.append(_cs_t(X0 + 8, Y0 + (dh + kerf) * S + 20, 'RB11  leaf  68 3/4 x 20', 13, _CS_INK, 'start', 700))
-    o.append(_cs_t(X0 + 8, Y0 + (dh + kerf) * S + 38, '(slots, vent opening, hinge holes and edge banding come later: steps 8 to 10)', 11.5, _CS_MUT, 'start', 400))
+    o.append(_cs_t(X0 + 8, Y0 + (dh + kerf) * S + 38, '(vent opening, bracket places, hinge holes and edge banding come later: the leaf steps)', 11.5, _CS_MUT, 'start', 400))
     o.append(_cs_t(X0 + 96 * S - 10, Y0 + 48 * S - 8, 'scrap', 11.5, _CS_MUT, 'end', 400))
     o.append(_cs_dim(X0, Y0 + 48 * S, X0 + 96 * S, Y0 + 48 * S, '96', 18, _CS_MUT)); o.append(_cs_dim(X0 + 96 * S, Y0, X0 + 96 * S, Y0 + 48 * S, '48', -18, _CS_MUT))
     # the boards
@@ -295,54 +295,75 @@ def _cs_f_lid():
 
 
 def _cs_f_leaf():
-    """step 10: the leaf, seen from the inside face with the hinge edge at the top"""
-    W, H = 940, 420; S = 12.0; X0, Y0 = 50, 84
+    """the leaf, seen from the back (inside) face with the hinge edge at the top: hinges, vent, the four bracket places and the cord corridor (user, 2026-12-01: there are no leg slots now)"""
+    W, H = 940, 440; S = 12.0; X0, Y0 = 50, 84
     X = lambda v: X0 + S * v; Y = lambda d: Y0 + S * d          # v: along the leaf from its rear end; d: down from the hinge edge
-    o = [f'<svg viewBox="0 0 {W} {H}" role="img" xmlns="http://www.w3.org/2000/svg"><title>The leaf: hinges at the top edge, four leg slots</title><rect width="{W}" height="{H}" fill="#fff"/>']
-    o.append(_cs_t(X0, 28, 'The leaf RB11 seen from its inside face, hanging: the hinge edge is at the top, the free edge at the bottom', 13, _CS_INK, 'start', 700))
+    o = [f'<svg viewBox="0 0 {W} {H}" role="img" xmlns="http://www.w3.org/2000/svg"><title>The leaf: hinges at the top edge, the vent and the four bracket places</title><rect width="{W}" height="{H}" fill="#fff"/>']
+    o.append(_cs_t(X0, 28, 'The leaf RB11 from its back face, hanging: hinge edge at the top, no slots', 13, _CS_INK, 'start', 700))
     o.append(_cs_r(X(0), Y(0), S * LEAF_W, S * 20, _CS_AMB, _CS_INK, 1.6, '', .85))
     for k, hc in enumerate((5, 19.75, 34.5, 49.25, 63.75)):
         o.append(_cs_r(X(hc - 1.75), Y(0), S * 3.5, S * 1.5, '#55595F', '#111', 1.2)); o.append(_cs_t(X(hc), Y(0) - 8, f'hinge {k + 1}', 11, _CS_INK, 'middle', 600))
-    for c in (1.75, 23.5, 45.25, 67):
-        o.append(_cs_r(X(c - .75), Y(17.75 - LEG_SLOT_L), S * 1.5, S * LEG_SLOT_L, '#fff', _CS_RED, 1.6)); o.append(f'<circle cx="{X(c):.1f}" cy="{Y(17):.1f}" r="4" fill="{_CS_INK}"/>')
     vv0, vv1 = VENT_X0 - LEAF_X0, VENT_X1 - LEAF_X0
     o.append(_cs_r(X(vv0), Y(VENT_DROP), S * (vv1 - vv0), S * VENT_H, '#fff', _CS_RED, 1.6, '', 1, 6)); o.append(_cs_t(X((vv0 + vv1) / 2), Y(VENT_DROP + VENT_H / 2) + 4, 'vent opening 4 x 14', 12, _CS_RED, 'middle', 700))
     o.append(_cs_t(X((vv0 + vv1) / 2), Y(VENT_DROP + VENT_H) + 15, '14 wide, top 3 in under the hinge edge', 11, _CS_MUT, 'middle', 400))
-    o.append(_cs_t(X(23.5) + 12, Y(10), 'leg slot 1 1/2 x 16 3/8', 12, _CS_RED, 'start', 700)); o.append(_cs_t(X(23.5) + 12, Y(10) + 15, 'through the plywood', 11.5, _CS_RED, 'start', 400))
-    o.append(_cs_t(X(23.5) + 18, Y(17) + 4, 'leg pin, 3 in from the free edge', 11.5, _CS_INK, 'start', 600))
+    o.append(_cs_r(X(1), Y(20 - CORR_U - 1.3), S * (CORD_X + .7 - LEAF_X0 - 1), S * 2.6, _CS_RED, _CS_RED, 1, '4 3', .07))
+    o.append(_cs_t(X(1) + 4, Y(20 - CORR_U) + 4, f'cord corridor, {fr8(CORR_U)} in up from the free edge (the next step)', 11.5, _CS_RED, 'start', 600))
+    for i in range(4):
+        c = LEG_X[i] - LEAF_X0; d = 20 - LEG_U[i]
+        o.append(_cs_r(X(min(c, c + LEG_DIR[i] * LEG_L)), Y(d - LEG_W / 2), S * LEG_L, S * LEG_W, '#D6B56F', _CS_INK, 1, '4 3', .35))
+        o.append(_cs_r(X(c - BRK_PLATE_W / 2), Y(d - BRK_PLATE_U / 2), S * BRK_PLATE_W, S * BRK_PLATE_U, '#9AA1A8', '#555', 1.2))
+        o.append(f'<circle cx="{X(c):.1f}" cy="{Y(d):.1f}" r="3.5" fill="{_CS_INK}"/>'); o.append(_cs_t(X(c) + (-BRK_PLATE_W / 2 * S if i == 0 else (-BRK_PLATE_W / 2 * S - 4 if i == 3 else 0)), Y(d - BRK_PLATE_U / 2) + 15 if i % 2 == 0 else Y(d - BRK_PLATE_U / 2) - 5, f'leg {i + 1}: pin at {fr16(c)}', 11, _CS_INK, 'start' if i == 0 else ('end' if i == 3 else 'middle'), 700))
+    o.append(_cs_t(X(8), Y(20) + 46, 'dashed: where each folded leg lies (legs 1, 2 and 3 fold toward the closet, leg 4 toward the rear doors)', 11.5, _CS_MUT, 'start', 400))
     o.append(_cs_dim(X(0), Y(20), X(LEAF_W), Y(20), '68 3/4', 18, _CS_MUT)); o.append(_cs_dim(X(LEAF_W), Y(0), X(LEAF_W), Y(20), '20', 26, _CS_MUT))
     o.append(_cs_dim(X(0), Y(0) - 30, X(5), Y(0) - 30, '5', -2, _CS_MUT, 10.5)); o.append(_cs_dim(X(5), Y(0) + 30, X(19.75), Y(0) + 30, '14 3/4 between hinges', 12, _CS_MUT, 10.5))
-    o.append(_cs_dim(X(0) - 18, Y(0), X(0) - 18, Y(17.75 - LEG_SLOT_L), '', -2, _CS_MUT)); o.append(_cs_t(X(0) - 24, Y(.7) + 4, '1 1/4', 11, _CS_MUT, 'end', 600))
-    o.append(_cs_t(X0, Y(20) + 56, 'Slots: 1 in in from each end and evenly between (about 22 in apart), each leaving only about 1 1/4 in of plywood at the hinge end (the pine legs are longer than the old bars). Round the slot ends with a 1 1/2 in bit and a jigsaw.', 12, _CS_INK, 'start', 400))
-    o.append(_cs_t(X0, Y(20) + 72, 'Band the edges (iron-on birch banding: my suggestion), sand to 150, then finish it the same as the deck.', 12, _CS_INK, 'start', 400))
+    o.append(_cs_dim(X(0) - 18, Y(20 - LEG_U[0]), X(0) - 18, Y(20), '', -2, _CS_MUT)); o.append(_cs_t(X(0) - 24, Y(20 - LEG_U[0] / 2) + 4, fr8(LEG_U[0]), 11, _CS_MUT, 'end', 600))
+    o.append(_cs_t(X0, Y(20) + 66, f'Mark the four pins {fr16(LEG_X[0] - LEAF_X0)}, {fr16(LEG_X[1] - LEAF_X0)}, {fr16(LEG_X[2] - LEAF_X0)} and {fr16(LEG_X[3] - LEAF_X0)} in from the rear end, in two rows: {fr8(LEG_U[0])} in up from the free edge (legs 1 and 3), {fr8(LEG_U[1])} in (legs 2 and 4).', 12, _CS_INK, 'start', 400))
+    o.append(_cs_t(X0, Y(20) + 82, 'Band the edges (iron-on birch banding: my suggestion), sand to 150 and finish like the deck. Both faces stay flat: the legs, brackets and cords are on the back face.', 12, _CS_INK, 'start', 400))
     o.append('</svg>')
     return ''.join(o)
 
 
 def _cs_f_leg():
-    W, H = 940, 360; S = 11.0
-    o = [f'<svg viewBox="0 0 {W} {H}" role="img" xmlns="http://www.w3.org/2000/svg"><title>A leg folded in its slot and standing</title><rect width="{W}" height="{H}" fill="#fff"/>']
-    # left: day, the leaf hangs; the leg lies in the slot. a section from the rear, wall at left
+    """a leg on its bracket: lying flat on the back of the hanging leaf (left) and dropped to upright with the leaf level (right), sections from the rear"""
+    W, H = 940, 380; S = 11.0
+    o = [f'<svg viewBox="0 0 {W} {H}" role="img" xmlns="http://www.w3.org/2000/svg"><title>A leg on its bracket, lying flat and standing</title><rect width="{W}" height="{H}" fill="#fff"/>']
     gx = 40
-    o.append(_cs_t(gx, 28, 'Day: the leaf hangs, the leg lies inside it', 13, _CS_INK, 'start', 700))
-    x0, top, ht = 150, 54, 20 * S
+    o.append(_cs_t(gx, 28, 'Day: the leaf hangs, the legs lie flat on its back (end-on)', 13, _CS_INK, 'start', 700))
+    x0, top, ht = 250, 54, 20 * S
     o.append(_cs_r(x0, top, .75 * S, ht, _CS_AMB, _CS_INK, 1.5, '', .9))
-    o.append(_cs_r(x0 + (.375 - LEG_T / 2) * S, top + (17 - LEG_BAR) * S, LEG_T * S, LEG_BAR * S, '#D6B56F', _CS_INK, 1))     # the pine leg: from the pin (17 down) up 15 3/8 toward the hinge
-    o.append(f'<circle cx="{x0 + .375 * S:.1f}" cy="{top + 17 * S:.1f}" r="5" fill="#fff" stroke="{_CS_INK}" stroke-width="1.6"/>')
-    o.append(_cs_t(x0 + 30, top + 17 * S + 4, 'pin, 3 in from the free edge', 11.5, _CS_INK, 'start', 600)); o.append(_cs_t(x0 + 30, top + 8 * S, 'pine 11/16 x 1 1/4, 15 3/8 below the pin,', 11.5, _CS_INK, 'start', 600)); o.append(_cs_t(x0 + 30, top + 8 * S + 14, 'folded: the foot is screwed in', 11.5, _CS_INK, 'start', 400))
-    o.append(_cs_t(x0 - 8, top + 10, 'hinge', 11, _CS_MUT, 'end', 600)); o.append(_cs_l(gx, top + ht, 420, top + ht, _CS_INK, 2)); o.append(_cs_t(x0 + 30, top + ht - 8, 'floor: 1/4 in under the free edge', 11, _CS_MUT, 'start', 400))
-    # right: night, the leaf level; the leg stands
+    for u in sorted(set(LEG_U)):
+        yc = top + ht - u * S
+        o.append(_cs_r(x0 - BRK_PLATE_T * S, yc - BRK_PLATE_U / 2 * S, BRK_PLATE_T * S, BRK_PLATE_U * S, '#9AA1A8', '#555', 1))
+        for sg in (-1, 1): o.append(_cs_r(x0 - (BRK_PLATE_T + .6) * S, yc + sg * (LEG_W / 2 + .03) * S - (BRK_EAR_T * S if sg > 0 else 0), .6 * S, BRK_EAR_T * S, '#9AA1A8', '#555', 1))
+        o.append(_cs_r(x0 - (LEG_PIN_DROP + LEG_T / 2) * S, yc - LEG_W / 2 * S, LEG_T * S, LEG_W * S, '#D6B56F', _CS_INK, 1.2))
+        o.append(_cs_l(x0 - LEG_PIN_DROP * S, yc - (BRK_PLATE_U / 2 + .15) * S, x0 - LEG_PIN_DROP * S, yc + (BRK_PLATE_U / 2 + .15) * S, _CS_INK, 2.2))
+    o.append(_cs_t(gx, top + ht - LEG_U[1] * S - 10, 'legs 2 and 4: 8 in up', 11.5, _CS_INK, 'start', 600)); o.append(_cs_t(gx, top + ht - LEG_U[0] * S + 4, 'legs 1 and 3: 3 1/2 in up', 11.5, _CS_INK, 'start', 600))
+    o.append(_cs_t(gx, top + 20, 'the pin (the dark line) points up', 11.5, _CS_INK, 'start', 400)); o.append(_cs_t(gx, top + 34, 'the leaf: upright while it hangs,', 11.5, _CS_INK, 'start', 400)); o.append(_cs_t(gx, top + 48, 'so gravity cannot drop a leg', 11.5, _CS_INK, 'start', 400))
+    o.append(_cs_t(x0 + 22, top + 10, 'hinge', 11, _CS_MUT, 'start', 600)); o.append(_cs_l(gx, top + ht, 420, top + ht, _CS_INK, 2)); o.append(_cs_t(x0 + 22, top + ht - 8, 'floor, 1/4 in under the free edge', 11, _CS_MUT, 'start', 400))
     ox = 520; floor = top + ht
-    o.append(_cs_t(ox, 28, 'Night: the leaf is level, the leg stands', 13, _CS_INK, 'start', 700))
+    o.append(_cs_t(ox, 28, 'Night: the leaf is level, the legs stand', 13, _CS_INK, 'start', 700))
     o.append(_cs_r(ox, top, 20 * S, .75 * S, _CS_AMB, _CS_INK, 1.5, '', .9))
-    px = ox + 17 * S
-    o.append(_cs_r(px - LEG_T / 2 * S, top + .75 * S, LEG_T * S, LEG_BAR * S, '#D6B56F', _CS_INK, 1))
-    o.append(_cs_l(px, top + (.75 + LEG_BAR) * S, px, floor - 4, '#8A8F96', 5)); o.append(_cs_r(px - 18, floor - 5, 36, 5, _CS_DK, _CS_INK, 1))
-    o.append(f'<circle cx="{px:.1f}" cy="{top + .375 * S:.1f}" r="5" fill="#fff" stroke="{_CS_INK}" stroke-width="1.6"/>')
-    o.append(_cs_t(px + 22, top + 5 * S, 'pine leg 15 3/8', 11.5, _CS_INK, 'start', 600)); o.append(_cs_t(px + 22, top + 15 * S, 'foot screws out about 5 in', 11.5, _CS_INK, 'start', 600)); o.append(_cs_t(px + 22, top + 15 * S + 14, 'to the floor, adjust until the leaf is level', 11.5, _CS_INK, 'start', 400))
-    o.append(_cs_l(ox - 40, floor, ox + 20 * S + 50, floor, _CS_INK, 2)); o.append(_cs_t(ox + 2, top - 6, 'hinge', 11, _CS_MUT, 'start', 600)); o.append(_cs_t(px + 4, top - 6, 'lands 43 in out from the wall', 11.5, _CS_INK, 'start', 600))
-    o.append(_cs_dim(ox, top + .75 * S + 6, px, top + .75 * S + 6, '', 0, _CS_MUT))
-    o.append(_cs_t(gx, 340, 'The leg lies in its slot with the foot screwed in, so the leaf is flat on both faces. A stop at the end of the slot keeps the leg from passing vertical; a ball catch or magnet holds it up.', 12, _CS_INK, 'start', 400))
+    for u, op in ((LEG_U[1], .5), (LEG_U[0], 1)):
+        px = ox + (20 - u) * S
+        o.append(_cs_r(px - LEG_T / 2 * S, top + (.75 + LEG_PIN_DROP - LEG_PIN_END) * S, LEG_T * S, (LEG_BAR + LEG_PIN_END) * S, '#D6B56F', _CS_INK, 1, '', op))
+        o.append(_cs_l(px, top + (.75 + LEG_PIN_DROP + LEG_BAR) * S, px, floor - 4, '#8A8F96', 4)); o.append(_cs_r(px - LEG_PAD_R * S, floor - 4, 2 * LEG_PAD_R * S, 4, _CS_DK, _CS_INK, 1))
+        o.append(f'<circle cx="{px:.1f}" cy="{top + (.75 + LEG_PIN_DROP) * S:.1f}" r="4" fill="#fff" stroke="{_CS_INK}" stroke-width="1.6"/>')
+    px1 = ox + (20 - LEG_U[0]) * S
+    o.append(_cs_t(px1 + 22, top + 5 * S, 'pine leg, 18 3/4 below the pin', 11.5, _CS_INK, 'start', 600)); o.append(_cs_t(px1 + 22, top + 15 * S, 'foot sticks out about 1 in, set once', 11.5, _CS_INK, 'start', 600))
+    o.append(_cs_l(ox - 40, floor, ox + 20 * S + 50, floor, _CS_INK, 2)); o.append(_cs_t(ox + 2, top - 6, 'hinge', 11, _CS_MUT, 'start', 600)); o.append(_cs_t(px1 + 4, top - 6, f'land {fr8(46 - LEG_U[0])} and {fr8(46 - LEG_U[1])} in out', 11.5, _CS_INK, 'start', 600))
+    o.append(_cs_t(gx, 340, 'Each leg swings on a 1/4 in bolt through the bracket\'s ears; a second bolt beside it, on the side away from the fold, stops the leg at 90 degrees.', 12, _CS_INK, 'start', 400))
+    o.append(_cs_t(gx, 358, 'Folded, a leg and its bracket take about 1 in off the back of the leaf; the leaf stays flat on both faces.', 12, _CS_INK, 'start', 400))
+    o.append('</svg>')
+    return ''.join(o)
+
+
+def _cs_f_cord():
+    """the cord: the back of the leaf from underneath, legs folded with the knob pulled, and legs down with the knob at rest (the same drawing as C3)"""
+    W, H = 940, 560
+    o = [f'<svg viewBox="0 0 {W} {H}" role="img" xmlns="http://www.w3.org/2000/svg"><title>The cord, the knob and the cam cleat, seen from underneath</title><rect width="{W}" height="{H}" fill="#fff"/>']
+    o.append(leaf_back_panel(60, True, 9.4, 60))
+    o.append(leaf_back_panel(310, False, 9.4, 60))
+    o.append(_cs_t(60, 540, 'Reach in under the free edge at the east end (right): the knob and the cleat are within about 18 in of it, 5 3/4 in in from the edge.', 12, _CS_INK, 'start', 400))
     o.append('</svg>')
     return ''.join(o)
 
@@ -378,7 +399,7 @@ def _cs_f_hang():
     for hc in HINGE_C: f.line((hc - HINGE_L / 2 - .15, CB_Y1 + .05, DECK_U - .12), (hc + HINGE_L / 2 + .3, CB_Y1 + .05, DECK_U - .12), _CS_RED, 3)
     f.arrow((COUCH_X0 - 3.0, CB_Y1 + .5, DECK_U + 1.6), (COUCH_X0 + 3.2, CB_Y1 + .5, DECK_U - .1), _CS_RED, 2.2)
     f.label(HINGE_C[3], CB_Y1 + .5, DECK_U - .12, 'one pin through each hinge,|pushed in from the rear-door end,|a clip on the other end', dx=40, dy=-86, col=_CS_RED)
-    f.label(40, CB_Y1 + .9, 10, 'leaf RB11: hangs 1/4 in off the floor,|legs folded in their slots', dx=-60, dy=46)
+    f.label(40, CB_Y1 + .9, 10, 'leaf RB11: hangs 1/4 in off the floor,|legs lying flat on its back', dx=-60, dy=46)
     f.note(40, 440, 'Hang the leaf on the five hinge halves, line the knuckles up, push each pin in (head toward the rear doors), fit a hairpin clip or set screw,', 12, _CS_INK, 'start', 400)
     f.note(40, 456, 'then swing it up, fold the legs down, and check it is level and the bed does not rock. Then catches: two turn buttons or magnets to hold the hanging leaf.', 12, _CS_INK, 'start', 400)
     return f.render('The leaf hung on its five hinges with the pins in')
@@ -489,23 +510,29 @@ def _cs_steps():
         ('Make the gear lid', _cs_f_lid(), [
             'Take the lid blank that fell out of the opening and cut it 1/8 in smaller on every edge, so it lies in the opening with 1/8 in clearance all round. Ease the edges and finish the lid like the deck. <b>Finger slot:</b> a through-slot 1 1/2 x 5 in with rounded ends (drill a 1 1/2 in hole at each end and join them with a jigsaw), centered across the lid (' + fr16(FSLOT_X0) + ' to ' + fr16(FSLOT_X1) + ' in along the wall), with its front edge 1 5/8 in behind the lid\'s front edge (' + fr16(FSLOT_Y0) + ' to ' + fr16(FSLOT_Y1) + ' in out from the wall): set back like that, the front ledge is under only the last 5/8 in of the lid, so there is 1 in of the lid\'s underside in front of the slot for your fingertips to hook under (my size and place). Ease the slot\'s top edge with a 1/4 in roundover.',
             '<b>Check:</b> the lid lies flat on the four ledges, flush with the deck, and does not rock; hook your fingers in the slot, pull straight up, and it comes out with no prying (the seat cushion covers the slot).']),
-        ('Make the leaf: slots, vent and hinge positions', _cs_f_leaf(), [
-            'Cut four leg slots through the leaf, each 1 1/2 in wide and 16 3/8 in long, centered 1 3/4, 23 1/2, 45 1/4 and 67 in from the rear end (1 in in from each end and evenly between, about 22 in apart). Start each slot 3/4 in beyond the pin line (the pin is 3 in from the free edge), so it ends about 1 1/4 in from the hinge edge: the pine legs are longer than the old metal bars, so the slots now reach nearly to the hinge (the hinge halves are between the slots, not in them). Drill a 1 1/2 in hole at each end and join them with a jigsaw.',
-            f'<b>Vent (RB18, user, 2026-11-30: "The vent in the leaf"):</b> a {fr16(VENT_W)} x {fr16(VENT_H)} in opening for the louvered 4 x 14 in grille, {fr16(VENT_X0 - LEAF_X0)} to {fr16(VENT_X1 - LEAF_X0)} in along the leaf from its rear end (53 to 67 in along the wall) and {fr8(VENT_DROP)} to {fr8(VENT_DROP + VENT_H)} in down from the hinge edge: between the third and fourth slots, leaving {fr8(VENT_DROP)} in of solid plywood at the hinges. Drill a 1/2 in hole in each corner and join them with a jigsaw (or round the corners to match the grille), keeping to the lines.',
-            'Band the edges (iron-on birch banding; my suggestion) round the vent opening as well, sand, and finish the leaf the same as the deck and the lid before the hardware goes on. Fit the grille from the inside face of the leaf (the face toward the gear) with four #6 x 5/8 in pan head screws in pilot holes (my suggestion): the flange is then on the underside of the bed and nothing is proud on the sleeping surface.',
+        ('Make the leaf: vent, hinge and leg positions', _cs_f_leaf(), [
+            'The leaf is a plain 3/4 in plywood slab, 20 x 68 3/4 in. <b>There are no leg slots now</b> (user, 2026-12-01: the legs lie flat on its back and fold by themselves, see the next steps), so the leaf stays flat on both faces and stays as strong as plywood can be. Mark the four leg pins on its back face (the one that will face the couch): ' + ', '.join(fr16(LEG_X[i] - LEAF_X0) for i in range(4)) + f' in from the rear end, legs 1 and 3 {fr8(LEG_U[0])} in up from the free edge and legs 2 and 4 {fr8(LEG_U[1])} in up.',
+            f'<b>Vent (RB18, user, 2026-11-30: "The vent in the leaf"):</b> a {fr16(VENT_W)} x {fr16(VENT_H)} in opening for the louvered 4 x 14 in grille, {fr16(VENT_X0 - LEAF_X0)} to {fr16(VENT_X1 - LEAF_X0)} in along the leaf from its rear end (53 to 67 in along the wall) and {fr8(VENT_DROP)} to {fr8(VENT_DROP + VENT_H)} in down from the hinge edge, leaving {fr8(VENT_DROP)} in of solid plywood at the hinges and {fr8(VENT_Z0 - .25 - LEG_U[1] - LEG_W / 2)} in clear of the row of legs 2 and 4. Drill a 1/2 in hole in each corner and join them with a jigsaw (or round the corners to match the grille), keeping to the lines.',
+            'Band the edges (iron-on birch banding; my suggestion) round the vent opening as well, sand, and finish the leaf the same as the deck and the lid before the hardware goes on. Fit the grille from the back face of the leaf (the face toward the gear) with four #6 x 5/8 in pan head screws in pilot holes (my suggestion): the flange is then on the underside of the bed and nothing is proud on the sleeping surface.',
             'The five hinge positions are marked on the hinge (top) edge: 5, 19 3/4, 34 1/2, 49 1/4 and 63 3/4 in from the rear end.']),
-        ('Fit the legs', _cs_f_leg(), [
-            'Each leg is pine (user, 2026-12-01: "I don\'t want to use metal legs", "wood legs and Im using pine"): 11/16 x 1 1/4 in, 16 in long with a rounded top end and the 1/4 in pivot hole 5/8 in from it, so it is 15 3/8 in from the pin to the foot end. Make it from a 1x2 (3/4 x 1 1/2 in), planed or sanded to 11/16 in thick (the plywood leaf is 23/32 thick, so the leg lies inside it with about 1/32 in to spare) and ripped to 1 1/4 in wide. Pick the straightest, knot-free pieces (buy a spare): a knot at the pin hole or in the middle of a leg is a weak spot, and pine splits more easily than hardwood. Seal every face so it does not swell and bind in the slot.',
-            'The leg lies in its slot on a 1/4 in stainless pin through the plywood either side of the slot, 3 in from the free edge, so it lands 43 in out from the wall. Drill the 1/4 in pivot hole with the leg in its slot (a drill guide helps: my suggestion). The load pushes the pin toward the foot end of the hole, where there is plenty of pine, so the hole is not near an edge in the direction it is loaded. Fit a stop at the end of the slot so the leg cannot pass vertical, and a ball catch or magnet that holds it up in the slot.',
-            f'<b>The foot</b> (my suggestion: check it against the real parts): pine end grain will not hold a screw-in thread, so drill a 3/8 in hole 2 in deep in the leg\'s bottom end, epoxy a 3/8-16 threaded rod about 7 in long into it (5 in stick out), and thread a leveling pad or pad nut on the end; turn it to bring the leaf level. The foot is about {LEG_FOOT:g} in, which is what a usual foot gives; the load goes down the wood and the rod, not through the epoxy alone.',
-            '<b>Check:</b> folded, the leg lies inside the plywood and the leaf is flat on both faces; standing, it is vertical, and it does not bind in the slot (if it does, sand a little more off its thickness).']),
+        ('Fit the legs and their brackets', _cs_f_leg(), [
+            f'Each leg is pine (user, 2026-12-01: "I don\'t want to use metal legs", "wood legs and Im using pine"): 11/16 x 1 1/4 in, {fr16(LEG_CUT)} in long with a rounded top end and a 1/4 in hole {fr16(LEG_PIN_END)} in from it, so there are {fr16(LEG_BAR)} in of wood from the pin to the foot end. Make it from a 1x2 (3/4 x 1 1/2 in), planed or sanded to 11/16 in thick and ripped to 1 1/4 in wide. Pick the straightest, knot-free pieces (buy a spare): a knot at the pin hole or in the middle of a leg is a weak spot, and pine splits more easily than hardwood. Seal every face.',
+            f'<b>The foot</b> (my suggestion: check it against the real parts): pine end grain will not hold a screw-in thread, so drill a 3/8 in hole 1 1/2 in deep in the leg\'s bottom end, epoxy a 3/8-16 threaded rod about 2 1/2 in long into it and thread a leveling pad (1 1/2 in across) on the end. About {fr16(LEG_FOOT)} in sticks out; you set it ONCE, with the leaf level, because the foot lies along the leaf when the leg folds and is never turned again. Screw a small screw eye into the leg\'s bottom end beside the rod, on the side that faces the cord corridor (legs 1 and 3: the hinge side; legs 2 and 4: the free-edge side).',
+            f'<b>The brackets (RB21, my sketch: check it against the real parts):</b> screw each base plate to the back of the leaf at its pin mark (four #6 x 1/2 in stainless screws, 1/2 in into the 3/4 in plywood so nothing comes through), with its ears standing toward the leg. Slide the leg between the ears so that it lies flat on the back of the leaf along the free edge, legs 1, 2 and 3 pointing toward the closet and leg 4 toward the rear doors, and put the 1/4-20 x 2 in stainless pin bolt through the ears and the leg ({fr16(LEG_PIN_DROP)} in under the leaf), with a nyloc nut, snug but not tight so the leg swings freely. Put a second bolt {fr16(BRK_STOP_OFF)} in away from the pin, on the side away from the fold, as the stop.',
+            '<b>Check:</b> each leg swings freely from lying flat to upright and rests on its stop exactly at 90 degrees (lay the leaf on the bench, back face up, and prop it level to see them drop); folded, the legs of one row never touch (the two rows are 4 1/2 in apart); and a folded leg with its bracket stands about 1 in off the back of the leaf, so the leaf will still hang 1/3 in clear of the three front posts. If a leg touches a post, trim the post\'s face or move that bracket 1/4 in.']),
+        ('Run the cord, the knob and the cam cleat', _cs_f_cord(), [
+            f'<b>Ring eyes (HW29):</b> screw six small ring eyes into the back of the leaf along the cord corridor, {fr8(CORR_U)} in up from the free edge: at ' + ', '.join(fr16(e) for e in EYES_X[:-1]) + f' in along the wall, and the last, the turn-around eye, at {fr16(CORD_X)} in ({fr8(LEAF_X1 - CORD_X)} in from the east end of the leaf). Legs 1 and 2 use the first and the third eye, legs 3 and 4 share the fifth; the others are guides. Use eyes with a smooth inside, or tiny pulleys: the legs weigh only about 6 oz each, so the cord has to run very freely.',
+            f'<b>The cords (HW32):</b> cut four pieces of low-stretch 1/8 in cord about 5 ft long. Tie each to the screw eye in the end of its leg, with the leg folded flat, run it through its ring eye, east along the corridor through the guide eyes and the turn-around eye at {fr16(CORD_X)} in, and back west along the corridor to the knob. Tie the four ends to the knob (a wood ball or bead, HW31) with the knob {fr8(CORD_X - CORD_J0)} in west of the turn-around eye and the legs folded flat and taut, then pull the knob {CORD_PULL} in west and tie the rest of the pull cord into a stopper knot beyond the cleat.',
+            f'<b>The cam cleat (HW30):</b> screw it to the back of the leaf at {fr16(CCL_X)} in along the wall and {fr8(CORR_U)} in up from the free edge (two #6 x 1/2 in screws), 2 1/2 in west of where the knob stops when it is pulled, so the pull cord runs west through it. It lets the cord run when you pull the knob and grips it when the legs try to pull it back.',
+            '<b>Try ONE leg first</b> (my advice: none of this is tested): fit one bracket, one leg and one cord on a scrap of plywood, hold it level and let go of the cord. If the leg does not drop on its own the friction in the eyes is too much: use ring eyes or tiny pulleys, a slipperier cord, or fewer bends. Then pull the cord: about 7 lb at the very end of the fold (a rough hand figure). If it is far more, move the leg\'s eye closer to its pin. Only then make all four.',
+            '<b>Check, with the leaf level on the bench:</b> pull the knob 14 in west and press the cord into the cleat: all four legs lie flat against the leaf, 1, 2 and 3 toward the closet and 4 toward the rear doors, and stay there; lift the cord out of the cleat and all four drop to upright and stop on their stops, the knob running back to the east end. Hang the leaf, pull the cord and swing it up and down once to see that nothing catches.']),
         ('Fit the hinges', _cs_f_hinges(), [
             'Turn the base upside down on the bench. Mark the five hinge centers on the underside of the hinge strip: 10 1/8, 24 7/8, 39 5/8, 54 3/8 and 68 7/8 in along the wall (the leaf starts 1/8 in in from the couch end). Set each hinge half with the knuckles at the strip\'s front edge, drill pilot holes and screw it up into the strip with #8 x 5/8 in screws, four to a half, into solid hardwood.',
             'Then screw the other half of each hinge to the inner face of the leaf at its top edge, knuckles lined up.',
             '<b>Check:</b> with the pins in (next step) the leaf swings freely through 90 degrees and hangs straight, 1/4 in off the floor. The front rail runs right behind the strip, so nothing is in the way of any hinge.']),
         ('Hang the leaf and fit the pins, clips and catches', _cs_f_hang(), [
             'Hang the leaf on the five hinges, line up the knuckles and push one pin through each hinge from the rear-door end, head toward the rear doors. Fit a hairpin clip or a set screw in the other end of each pin so it cannot walk out while you drive.',
-            'Swing the leaf up level with the deck, fold the four legs down, screw the feet out to the floor and check that the leaf is level and the bed does not rock.',
+            'Swing the leaf up level with the deck, then lift the cord out of the cam cleat at the east end: the four legs drop to upright by themselves. Set each foot once so the leaf is level and the bed does not rock, then pull the knob and cleat it to fold them again and lower the leaf (the cord needs a few tries to run freely).',
             'Fit two turn buttons or magnetic catches on two of the front posts (the west one and the new east one; my suggestion) to hold the hanging leaf against the front while you drive.']),
         ('Set it in place and test it', _cs_f_test(), [
             'With the base screwed to the wall (step 6), put the lid on its ledges and hang the leaf. Check the top of the deck is level along its length.',
@@ -522,14 +549,14 @@ def _cs_steps():
 def couchsteps_html():
     steps = _cs_steps()
     o = ['<h3>Building the couch base, step by step</h3>',
-         '<p>The couch base is the part that lifts out of the van (diagram C6, parts RB1 to RB20): the frame (a ladder of rails), the deck with its hinge strip, lid ledges and gear lid, and the hanging leaf with its legs, vent grille and hinges. It stands on its own on three back legs (the old wall blocks, now part of the base: screwed to the furring rails on the wall, user 2026-12-01), three front posts and the cleat on the closet\'s side panel (built on the earlier pages), with two dowels at the east end; it does not touch the gear box. Build it on the bench in this order: the frame (steps 2 and 3), the deck (4 and 5), the lid (7), the leaf, its vent and legs (8 and 9), then the hinges (10 and 11). Step 6 needs the gear box and the cleat in the van; steps 1 to 5 and 7 to 10 can be done before.</p>',
+         '<p>The couch base is the part that lifts out of the van (diagram C6, parts RB1 to RB22): the frame (a ladder of rails), the deck with its hinge strip, lid ledges and gear lid, and the hanging leaf with its legs, vent grille and hinges. It stands on its own on three back legs (the old wall blocks, now part of the base: screwed to the furring rails on the wall, user 2026-12-01), three front posts and the cleat on the closet\'s side panel (built on the earlier pages), with two dowels at the east end; it does not touch the gear box. Build it on the bench in this order: the frame (steps 2 and 3), the deck (4 and 5), the lid (7), the leaf, its vent and legs (8 and 9), then the hinges (10 and 11). Step 6 needs the gear box and the cleat in the van; steps 1 to 5 and 7 to 10 can be done before.</p>',
          '<p><b>Tools:</b> a saw that cuts square (a track saw, table saw or circular saw with a guide), a jigsaw, a drill/driver with countersink, 1/4 in, 3/8 in and 1 1/2 in bits, a biscuit joiner (or 3/8 in dowels and a doweling jig), 6 or more clamps at least 3 ft long, a square, a tape, a straightedge, a hammer, pliers, and a router with a 1/4 in roundover bit (or sandpaper). A pocket-hole jig (for the posts, and optionally for the rail joints).</p>',
          '<p><b>What is the plan\'s and what is not:</b> the sizes, the order of parts and the hardware are the plan\'s (diagrams C3, C5 and C6 and the hardware table). Anything marked <i>my suggestion</i> is not in the plan: check it against the real parts. The lid ledges (RB17) are my addition (2026-11-30), because with the old cabinet\'s rail and tray gone nothing under the deck carried the lid, and so are the size and the place of the vent grille (RB18). The shopping list is a separate page.</p>']
     for n, (title, svg, texts) in enumerate(steps, 1):
         o.append(f'<h3>{n}. {title}</h3>')
         o.append('<div class="wide">' + svg + '</div>')
         o.append('<ul>' + ''.join(f'<li>{t}</li>' for t in texts) + '</ul>')
-    o.append('<p><b>Not settled:</b> the leg pivots and the screw-out foot (the plan flags the foot), how well the cleat holds (the closet\'s panel is only 1/2 in, so its screws bite 1/4 in and the glue does the work: test it with a person on the end), and how stiff the frame feels over its longest span (about 32 in): test it before the cushions go on. Weights are estimates.</p>')
+    o.append('<p><b>Not settled:</b> the leg brackets and the cord (the whole fold-and-drop idea is untested: build one leg first), how well the cleat holds (the closet\'s panel is only 1/2 in, so its screws bite 1/4 in and the glue does the work: test it with a person on the end), and how stiff the frame feels over its longest span (about 32 in): test it before the cushions go on. Weights are estimates.</p>')
     return '\n'.join(o)
 
 
