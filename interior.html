@@ -272,8 +272,8 @@
     const barL = .4 + P.legBar, bar = new THREE.Mesh(new THREE.BoxGeometry(LGT, barL, LGW), MT.woodH); bar.position.set(0, (.4 - P.legBar) / 2, 0); bar.castShadow = true; g.add(bar);
     const rod = new THREE.Mesh(new THREE.CylinderGeometry(.19, .19, l.foot, 10), MT.steel); rod.position.set(0, -P.legBar - l.foot / 2, 0); g.add(rod);
     const pad = new THREE.Mesh(new THREE.CylinderGeometry(PADR, PADR, .25, 16), MT.black); pad.position.set(0, -P.legBar - l.foot - .12, 0); g.add(pad);
-    const plate = new THREE.Mesh(new THREE.BoxGeometry(2.4, .12, 1.9), MT.steel); plate.position.set(l.x, -.06, zc); leafN.add(plate);          // the bracket's base plate on the leaf's back face
-    [-.78, .78].forEach(dz => { const ear = new THREE.Mesh(new THREE.BoxGeometry(1, .6, .125), MT.steel); ear.position.set(l.x, -.42, zc + dz); leafN.add(ear); });   // its two ears, the pin through them
+    const plate = new THREE.Mesh(new THREE.BoxGeometry(2.4, .0625, 1.9), MT.steel); plate.position.set(l.x, -.03, zc); leafN.add(plate);          // the bracket's base plate on the leaf's back face (1/16 in sheet)
+    [-.7175, .7175].forEach(dz => { const ear = new THREE.Mesh(new THREE.BoxGeometry(1.5, .7, .125), MT.steel); ear.position.set(l.x - l.dir * .15, -.41, zc + dz); leafN.add(ear); });   // its two ears, the pin through them
     return { g, l, zc, eye: CORD.eyes[CORD.eyeOf[i]] }; });
   const cordZ = LHn - CORD.corrU, cordY = -.26, cordMat = new THREE.LineBasicMaterial({ color: 0xd93025 });
   const cordLines = legsN.map((c, i) => { const geo = new THREE.BufferGeometry().setFromPoints([0, 1, 2, 3, 4].map(() => new THREE.Vector3())), ln = new THREE.Line(geo, cordMat); leafN.add(ln); return { ln, geo }; });

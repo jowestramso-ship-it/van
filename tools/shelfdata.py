@@ -138,9 +138,9 @@ for _i in range(4):
     for _k in range(_i + 1, 4):
         if LEG_U[_i] == LEG_U[_k]: assert LEG_SPAN[_i][1] + 1 <= LEG_SPAN[_k][0] or LEG_SPAN[_k][1] + 1 <= LEG_SPAN[_i][0], 'two folded legs in one band would meet'
 assert all(LEAF_X0 + .5 <= a and b <= LEAF_X1 - .5 for a, b in LEG_SPAN), 'a folded leg would stick out past the end of the leaf'
-# the locking leg bracket (my sketch): a stainless base plate on the back of the leaf and two ears either side of the leg, a 1/4-20 x 2 in stainless bolt as the pin and a second one as the stop (on the side away from the fold: the leg rests on it when upright)
-BRK_PLATE_W, BRK_PLATE_U, BRK_PLATE_T = 2.4, 1.9, .12      # along the wall, across the leaf, thick
-BRK_EAR_T, BRK_EAR_W, BRK_EAR_H = .125, 1.0, .6            # an ear: thick, along the wall, tall (from the plate to below the pin)
+# the locking leg bracket (my sketch; shown in 3D on the Leg bracket page): a 1/16 in stainless base plate on the back of the leaf with two 1/8 in ears either side of the leg, a 1/4-20 x 2 in stainless bolt as the pin and a second one as the stop (on the side away from the fold: the leg rests on it when upright)
+BRK_PLATE_W, BRK_PLATE_U, BRK_PLATE_T = 2.4, 1.9, .0625    # along the wall, across the leaf, thick: 1/16 in sheet (user, 2026-12-01, 'show me the leg brackets in 3D': a 1/8 in plate would touch the top of a folded leg, which lies .11 in under the leaf's back face)
+BRK_EAR_T, BRK_EAR_W, BRK_EAR_H = .125, 1.5, .7            # an ear: thick, along the wall (from .9 on the stop side of the pin to .6 on the other: both bolt holes need 1/4 in or more of metal round them), tall (from the plate to .3 below the pin)
 BRK_STOP_OFF = .47                                          # the stop bolt is this far from the pin, on the side away from the fold
 # the cord (my sketch): one cord per leg from the foot, through a ring eye in the corridor between the two rows of legs (5 3/4 in from the free edge), east to the turn-around eye at the east end and back to the knob; a cam cleat holds the knob when it is pulled
 CORR_U = 5.75                                               # the corridor's center line, in from the free edge (the rows of legs are 3 1/2 and 8 in in, so it has about 2 1/2 in clear between the brackets)
@@ -152,6 +152,7 @@ CORD_J1 = CORD_J0 - CORD_PULL                               # the knob pulled (l
 CCL_X = CORD_J1 - 2.5                                       # the cam cleat, 2 1/2 in west of the pulled knob
 EYES_X = (LEG_X[0] + CORD_EOFF, (LEG_X[0] + CORD_EOFF + LEG_X[1] + CORD_EOFF) / 2, LEG_X[1] + CORD_EOFF, (LEG_X[1] + CORD_EOFF + (LEG_X[2] + CORD_EOFF + LEG_X[3] - CORD_EOFF) / 2) / 2, (LEG_X[2] + CORD_EOFF + LEG_X[3] - CORD_EOFF) / 2, CORD_X)   # the six ring eyes in the corridor: legs 3 and 4 share the one at 61 1/4
 assert CORD_J1 > CCL_X + 1 and all(abs(e - CCL_X) > 3 for e in EYES_X), 'the cam cleat would sit on a cord eye'
+assert BRK_PLATE_T <= LEG_PIN_DROP - LEG_T / 2 + 1e-9, 'a folded leg would touch the bracket plate'
 assert VENT_Z0 - .25 >= LEG_U[1] + LEG_W / 2 + 1, 'the vent would be too close to the legs and cords'
 assert all(h - HINGE_L / 2 >= VENT_X1 or h + HINGE_L / 2 <= VENT_X0 or VENT_DROP >= HINGE_W + 1 for h in HINGE_C), 'the vent would hit a hinge half'
 END_X = (COUCH_X0, C0 - .75)                    # the two end rails: 5 to 5 3/4 and 73 1/4 to 74 (the east one rests on the closet cleat)
