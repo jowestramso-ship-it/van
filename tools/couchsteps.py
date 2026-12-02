@@ -447,6 +447,7 @@ def _cs_f_out():
             for bx in BLK_X:
                 for z in BLK_SCREW_Z: f.line((bx - .5, 0, z), (bx + .5, 0, z), _CS_RED, 3)
             f.label(BLK_X[1], .75, BLK_SCREW_Z[1], '4 screws in each back leg|(into S1 and S2): out first', dx=40, dy=-96, col=_CS_RED)
+            f.note(14, PH - 14, 'orange: the three back legs (RB20), along the wall at ' + ', '.join(fr16(x) for x in BLK_X[:-1]) + ' and ' + fr16(BLK_X[-1]) + ' in', 11.5, _CS_RED, 'start', 700)
         elif k == 1:
             for n in base: _cs_scene(f, n)
             _cs_scene(f, 'backboard'); _cs_scene(f, 'lid'); _cs_scene(f, 'leaf', 'h', dz=15, dy=10)
@@ -466,6 +467,7 @@ def _cs_f_out():
             f.label(LID_X0 + 8, 12, DECK_U + lift + 5.5, 'the other hand in the|lid opening', dx=10, dy=-30)
             f.arrow((COUCH_X0 + 22, 6, DECK_T + lift + 15), (COUCH_X0 - 4, 6, DECK_T + lift + 15), col=_CS_RED)
             f.note(PW - 30, 56, 'then out end first|through the rear doors', 11.5, _CS_RED, 'end', 700)
+            f.note(14, PH - 14, 'the three back legs come up with the base; only the screw holes stay in S1 and S2', 11.5, _CS_INK, 'start', 600)
         body = f.render(titles[k]); body = body[body.index('<rect'):body.rindex('</svg>')]
         o.append(f'<g transform="translate({ox},{oy0})">' + body.replace(f'<rect width="{PW}" height="{PH}" fill="#fff"/>', '') + '</g>')
         o.append(_cs_t(ox + 14, oy0 + 24, titles[k], 13, _CS_INK, 'start', 700))
@@ -544,7 +546,7 @@ def _cs_steps():
             'Last, the cushions: the seat cushion (5 in, 26 x 69) lies on the deck; the back cushion (5 in, 20 x 69) leans against the wall.']),
         ('Taking it out and putting it back', _cs_f_out(), [
             'Unscrew the three back legs from the wall (the 4 screws in each: 12, or 8 without the middle leg; the holes in S1 and S2 stay) and take the cushions off. Pull the five hinge pins with pliers and lift the leaf off (about 33 lb with its legs; one person can, two is easier). Lift the gear lid out (about 10 lb).',
-            'Then two people lift the whole couch base (the frame, the deck and the backboard) straight up off the cleat\'s dowels, one with a hand in the handhold under the backboard (the handholds are not drawn) and the other through the lid opening (about 40 lb), and carry it out end first through the rear doors. The gear, the battery, the gear box, the cleat and the wall blocks stay.',
+            'Then two people lift the whole couch base (the frame, the deck and the backboard) straight up off the cleat\'s dowels, one with a hand in the handhold under the backboard (the handholds are not drawn) and the other through the lid opening (about 40 lb), and carry it out end first through the rear doors. The three back legs along the wall (RB20) are part of the base and come out with it; only their screw holes stay in the furring rails S1 and S2. The gear, the battery, the gear box and the cleat stay.',
             'Put it back the other way round: base on the dowels with the back legs against the wall, the legs screwed to S1 and S2 again, lid in, leaf on its hinges, pins in.']),
     ]
 
