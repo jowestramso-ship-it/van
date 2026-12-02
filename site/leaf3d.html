@@ -96,11 +96,12 @@ h1 { font-size: 24px; margin: 4px 0 2px; } .lead { color: var(--mut); margin: 4p
       else cylX(x0, x1, 0, 0, .17, 0x6b7279, leafG, 14);
     }
     const pg = new THREE.Group(); pg.position.set(0, YB, ZB); scene.add(pg);                                   // the loose pin, with its head at the rear-door end
-    cylX(xc - HL / 2, xc + HL / 2 + .28, 0, 0, .085, 0xeeeeee, pg, 10); cylX(xc - HL / 2 - .13, xc - HL / 2, 0, 0, .15, 0xcfd2d6, pg, 12);
+    cylX(xc - HL / 2, xc + HL / 2 + .3, 0, 0, .125, 0xeeeeee, pg, 10); cylX(xc - HL / 2 - .42, xc - HL / 2, 0, 0, .3, 0xcfd2d6, pg, 14); cylX(xc - HL / 2 - .62, xc - HL / 2 - .42, 0, 0, .17, 0x333333, pg, 12);   // the ball-lock quick-release pin (user, 2026-12-02): 1/4 in shaft, a button handle at the rear-door end
+    { const ball = new THREE.Mesh(new THREE.SphereGeometry(.09, 10, 8), mat(0xb9bcc2)); ball.position.set(xc + HL / 2 + .22, .125, 0); pg.add(ball); }   // a locking ball showing past the last knuckle
     pinGs.push(pg);
-    const cg = new THREE.Group(); cg.position.set(xc + HL / 2 + .14, YB, ZB); scene.add(cg);                   // the hairpin clip through the other end of the pin
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(.16, .028, 6, 14), mat(RED)); ring.rotation.y = Math.PI / 2; ring.position.set(0, .16, 0); cg.add(ring);
-    const wire = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, .42, 6), mat(RED)); wire.position.set(0, 0, 0); cg.add(wire);
+    const cg = new THREE.Group(); cg.position.set(xc - HL / 2 - .3, YB, ZB); cg.userData.x0 = cg.position.x; scene.add(cg);                   // the lanyard on the pin's handle (it stays with the pin)
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(.16, .028, 6, 14), mat(RED)); ring.rotation.x = 0; ring.position.set(0, 0, .5); cg.add(ring);
+    const wire = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, .42, 6), mat(RED)); wire.rotation.x = Math.PI / 2; wire.position.set(0, 0, .25); cg.add(wire);
     clipGs.push(cg);
   });
 
@@ -175,7 +176,7 @@ h1 { font-size: 24px; margin: 4px 0 2px; } .lead { color: var(--mut); margin: 4p
     leafG.rotation.x = -P.swing * Math.PI / 2;
     placeLegs(P.legs);
     pinGs.forEach(pg => { pg.position.x = -ss(.3, 1, P.pins) * 6.2; });
-    clipGs.forEach((cg, i) => { const k = ss(0, .3, P.pins); cg.position.y = YB + k * 3.2; cg.position.z = ZB + k * 2; cg.visible = k < .99; });
+    clipGs.forEach((cg, i) => { cg.position.x = cg.userData.x0 - ss(.3, 1, P.pins) * 6.2; });      // the lanyard goes with the pin
     leafOuter.position.set(0, 30 * ss(.18, 1, P.lift), 3 * ss(0, .3, P.lift) + 9 * P.lift);
   }
   const SPEED = { swing: .8, legs: 1.2, pins: .9, lift: .7 };
@@ -189,7 +190,7 @@ h1 { font-size: 24px; margin: 4px 0 2px; } .lead { color: var(--mut); margin: 4p
   const TEXT = {
     1: ['Day: the leaf hangs straight down', 'The leaf hangs from the five hinges over the front of the couch and the gear box, its lower edge 1/4 in off the floor. The four legs lie flat on the back of the leaf (tick "see through" on the Legs 3D page to see them). Two turn buttons or magnets on two of the front posts hold its lower edge against the front while driving. (Tap step 4 to see it come off; tap this step again later to put it back.)'],
     2: ['Bed: swing the leaf up on the hinges', 'Release the catches and swing the leaf up on the hinges until it is level with the deck: the hinge opens from 90 to 180 degrees. Then lift the cord out of its cam cleat at the east end and the four legs drop to upright by themselves (each leg is 18 3/4 in of pine plus a 1 in foot on a bracket 3 1/2 or 8 in from the free edge, so they stand 42 1/2 and 38 in out from the wall). The back cushion goes on the leaf; the bed is 69 x 46 in.'],
-    3: ['Take it off, 1: pull the five pins', 'With the leaf hanging and the legs folded flat on its back, take the hairpin clip off the end of each of the five pins (red), then pull each pin out sideways toward the rear doors with pliers, by its head. Hold the leaf up while you do the last ones: it weighs about 33 lb with its legs, and with the pins out nothing but your hands keeps it on.'],
+    3: ['Take it off, 1: pull the five pins', 'With the leaf hanging and the legs folded flat on its back, press the button on the handle of each of the five quick-release pins and pull it out sideways toward the rear doors (the red lanyard keeps it with its hinge; no tools). Hold the leaf up while you do the last ones: it weighs about 33 lb with its legs, and with the pins out nothing but your hands keeps it on.'],
     4: ['Take it off, 2: lift it away', 'Lift the leaf forward and straight up off the hinges. The knuckles of its two leaf halves slide out from between the three knuckles on the deck, so the hinge half on the deck stays screwed to the deck and the other half goes with the leaf. Carry it out through the rear doors. To put it back, hang it on the deck halves, line up the knuckles and push the five pins in, head toward the rear doors, then fit the clips.']
   };
   function setText() { document.getElementById('stepText').innerHTML = '<b>' + TEXT[step][0] + '</b>' + TEXT[step][1]; document.querySelectorAll('#steps [data-s]').forEach(b => b.classList.toggle('on', +b.dataset.s === step)); }
@@ -223,9 +224,9 @@ h1 { font-size: 24px; margin: 4px 0 2px; } .lead { color: var(--mut); margin: 4p
     ['hinge half screwed up into the strip: it stays', 'hng', () => V(HC[1], DU - .25, FRONT - .8), () => true, ['close'], -70, -50],
     ['hinge half on the leaf: it goes with the leaf', 'hng', () => wp(leafG, HC[1], -1.0, LZ), () => P.swing < .5 && P.lift < .5, ['close'], 40, 56],
     ['hinge half on the leaf: it goes with the leaf', 'hng', () => wp(leafG, HC[1], -1.0, LZ), () => P.lift >= .5, ['close', 'wide', 'front'], 40, 20],
-    ['loose pin: head toward the rear doors', 'pin', () => pinGs[1].localToWorld(V(HC[1] - 1.9, 0, 0)), () => P.pins < .3, ['close'], -40, -34],
+    ['ball-lock quick-release pin: button toward the rear doors', 'pin', () => pinGs[1].localToWorld(V(HC[1] - 1.9, 0, 0)), () => P.pins < .3, ['close'], -40, -34],
     ['pulled-out pin', 'pin', () => pinGs[1].localToWorld(V(HC[1] - 1.9, 0, 0)), () => P.pins >= .3, ['close'], -10, -26],
-    ['hairpin clip', 'pin', () => clipGs[1].localToWorld(V(0, .25, 0)), () => P.pins < .25, ['close'], 40, -40],
+    ['lanyard (stays with the pin)', 'pin', () => clipGs[1].localToWorld(V(0, 0, .55)), () => true, ['close'], 40, 40],
     ['knuckles: 3 on the deck half, 2 on the leaf half', 'hng', () => V(HC[1], YB - .2, ZB + .2), () => P.lift < .5, ['close'], 120, 70],
     ['the leaf: 3/4 in plywood, 20 x 68 3/4 in', 'leaf', () => wp(leafG, 40, P.swing > .5 ? -8 : -9, LZ + LT), () => P.lift < .5, ['front', 'wide', 'above'], 0, 0],
     ['the leaf, lifted off', 'leaf', () => wp(leafG, 40, -9, LZ + LT), () => P.lift > .8, ['front', 'wide'], 0, 0],

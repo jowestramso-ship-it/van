@@ -405,7 +405,7 @@ def _cs_f_hang():
     f.arrow((COUCH_X0 - 3.0, CB_Y1 + .5, DECK_U + 1.6), (COUCH_X0 + 3.2, CB_Y1 + .5, DECK_U - .1), _CS_RED, 2.2)
     f.label(HINGE_C[3], CB_Y1 + .5, DECK_U - .12, 'one pin through each hinge,|pushed in from the rear-door end,|a clip on the other end', dx=40, dy=-86, col=_CS_RED)
     f.label(40, CB_Y1 + .9, 10, 'leaf RB11: hangs 1/4 in off the floor,|legs lying flat on its back', dx=-60, dy=46)
-    f.note(40, 440, 'Hang the leaf on the five hinge halves, line the knuckles up, push each pin in (head toward the rear doors), fit a hairpin clip or set screw,', 12, _CS_INK, 'start', 400)
+    f.note(40, 440, 'Hang the leaf on the five hinge halves, line the knuckles up, push a ball-lock quick-release pin in through each hinge (button toward the rear doors),', 12, _CS_INK, 'start', 400)
     f.note(40, 456, 'then swing it up, fold the legs down, and check it is level and the bed does not rock. Then catches: two turn buttons or magnets to hold the hanging leaf.', 12, _CS_INK, 'start', 400)
     return f.render('The leaf hung on its five hinges with the pins in')
 
@@ -538,7 +538,7 @@ def _cs_steps():
             'Then screw the other half of each hinge to the inner face of the leaf at its top edge, knuckles lined up.',
             '<b>Check:</b> with the pins in (next step) the leaf swings freely through 90 degrees and hangs straight, 1/4 in off the floor. The front rail runs right behind the strip, so nothing is in the way of any hinge.']),
         ('Hang the leaf and fit the pins, clips and catches', _cs_f_hang(), [
-            'Hang the leaf on the five hinges, line up the knuckles and push one pin through each hinge from the rear-door end, head toward the rear doors. Fit a hairpin clip or a set screw in the other end of each pin so it cannot walk out while you drive.',
+            'Hang the leaf on the five hinges, line up the knuckles and push a ball-lock quick-release pin (HW13, stainless, 1/4 in x 4 in grip, in place of the hinge\'s own pin) through each hinge from the rear-door end, button toward the rear doors, until the balls at its tip show beyond the last knuckle and lock. It cannot walk out while you drive. Screw a small screw eye into the strip beside each hinge and tie the pin\'s lanyard to it, so the pin stays with its hinge when you take the leaf off.',
             'Swing the leaf up level with the deck, then lift the cord out of the cam cleat at the east end: the four legs drop to upright by themselves. Set each foot once so the leaf is level and the bed does not rock, then pull the knob and cleat it to fold them again and lower the leaf (the cord needs a few tries to run freely).',
             'Fit two turn buttons or magnetic catches on two of the front posts (the west one and the new east one; my suggestion) to hold the hanging leaf against the front while you drive.']),
         ('Set it in place and test it', _cs_f_test(), [
@@ -547,7 +547,7 @@ def _cs_steps():
             'The base is attached to the van by the three back legs\' wall screws (step 6) and by nothing else: the two dowels in the cleat only keep the east end from sliding. If a hard stop makes it creak or shift, check those 12 screws first; if you ever want more, a strap or a latch at the front posts is the next thing to add, but the legs and the wall carry it as drawn.',
             'Last, the cushions: the seat cushion (5 in, 26 x 69) lies on the deck; the back cushion (5 in, 20 x 69) leans against the wall.']),
         ('Taking it out and putting it back', _cs_f_out(), [
-            'Unscrew the three back legs from the wall (the 4 screws in each: 12, or 8 without the middle leg; the holes in S1 and S2 stay) and take the cushions off. Pull the five hinge pins with pliers and lift the leaf off (about 33 lb with its legs; one person can, two is easier). Lift the gear lid out (about 10 lb).',
+            'Unscrew the three back legs from the wall (the 4 screws in each: 12, or 8 without the middle leg; the holes in S1 and S2 stay) and take the cushions off. Press the button on each of the five hinge pins, pull them and lift the leaf off (about 33 lb with its legs; one person can, two is easier). Lift the gear lid out (about 10 lb).',
             'Then two people lift the whole couch base (the frame, the deck and the backboard) straight up off the cleat\'s dowels, one with a hand in the handhold under the backboard (the handholds are not drawn) and the other through the lid opening (about 45 lb), and carry it out end first through the rear doors. The three back legs along the wall (RB20) are part of the base and come out with it; only their screw holes stay in the furring rails S1 and S2. The gear, the battery, the gear box and the cleat stay.',
             'Put it back the other way round: base on the dowels with the back legs against the wall, the legs screwed to S1 and S2 again, lid in, leaf on its hinges, pins in.']),
     ]
