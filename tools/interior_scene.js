@@ -193,11 +193,11 @@
     // on three back legs (screwed to the wall), three front posts and a cleat on the closet's side panel; the box does not hold it up
     const cb = L.gcab, cm = L.cmod, BH = 3.5, rz0 = DU - BH;
     deckOld = bxIn(lidG, X0c, X1c, DU, DT, 0, P.bedD, MT.low, 36);          // the deck lid
-    bxIn(frameG, X0c, X1c, rz0, DU, 0, .75, MT.low, 36);                    // the back rail, full length, on the back legs
-    bxIn(frameG, X0c, X1c, rz0, DU, cm.fy - .75, cm.fy, MT.low, 36);        // the front rail, full length, standing behind the hinge strip (the deck's front rim)
-    cm.endX.forEach(x => bxIn(frameG, x, x + .75, rz0, DU, .75, cm.fy - .75, MT.low, 36));         // an end rail at each end (the east one rests on the cleat)
-    cm.ledges.forEach(ld => bxIn(frameG, ld.x0, ld.x1, ld.z0, ld.z1, ld.y0, ld.y1, MT.lowH, 36));   // the four lid ledges, flat under the deck around the opening: the loose lid rests on them
-    cm.crossX.forEach(x => bxIn(frameG, x, x + .75, rz0, DU, .75, cm.fy - .75, MT.low, 36));       // the two cross rails
+    bxIn(frameG, X0c, X1c, rz0, DU, 0, cm.railT, MT.low, 36);                    // the back rail (2x4), full length, on the back legs
+    bxIn(frameG, X0c, X1c, rz0, DU, cm.fy - cm.railT, cm.fy, MT.low, 36);        // the front rail (2x4), full length, standing behind the hinge strip (the deck's front rim)
+    cm.endX.forEach(x => bxIn(frameG, x, x + cm.railT, rz0, DU, cm.railT, cm.fy - cm.railT, MT.low, 36));         // an end rail at each end (2x4; the east one rests on the cleat)
+    cm.ledges.forEach(ld => bxIn(frameG, ld.x0, ld.x1, ld.z0, ld.z1, ld.y0, ld.y1, MT.lowH, 36));   // the four lid ledges: front and west flat under the deck, back and east on edge against the 2x4 rails' faces (their z0/z1 come from L.cmod.ledges): the loose lid rests on them
+    cm.crossX.forEach(x => bxIn(frameG, x, x + cm.railT, rz0, DU, cm.railT, cm.fy - cm.railT, MT.low, 36));       // the two cross rails (2x4)
     cm.posts.forEach(px => { bxIn(frameG, px, px + 1.5, .6, rz0, cm.postY[0], cm.postY[1], MT.low, 36); bxIn(frameG, px + .15, px + 1.35, 0, .6, cm.postY[0] + .15, cm.postY[1] - .15, MT.black, 6); });   // the posts with their screw-out feet
     bx(cm.cleat.x0, cm.cleat.x1, cm.cleat.z0, cm.cleat.z1, cm.cleat.y0, cm.cleat.y1, MT.woodH, 36);   // the cleat on the closet's side panel
     if (cm.bb) {      // the backboard (user, 2026-11-30: half moon): a half disc of 3/4 in plywood standing on the deck at the rear end of the couch, flat edge down; it lifts out with the frame (it is glued to the deck)

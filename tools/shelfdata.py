@@ -71,8 +71,8 @@ def _bu(k): x0, x1, y0, y1, h = BOARD[k]; return dict(x0=x0, x1=x1, y0=y0, y1=y1
 DC, INV, CHG, BUS_R, BUS_K, BRKR = (_bu(k) for k in ('dc', 'inv', 'ch', 'rb', 'bb', 'br'))
 SH_DIV = BOX_X0                   # the box's west (left) side, its outer face: the TS-30, the AC panel and the fuse block are on it
 # the loose lid in the deck over the box (the gear is under it, 3 1/4 in below the deck): a hole in the middle of the deck plywood, 1 in bigger than the plate on every side but the back; the plywood is left in front of it
-LID_X0, LID_X1 = BOX_X0 + 1, C0 - 1.5                  # 50 to 72 1/2 along (the east edge is 3/4 in west of the east end rail's ledge, which stops at the end rail)
-LID_Y0, LID_Y1 = 1.5, BOX_D + 1.5                      # 1 1/2 to 21 1/2 out (the back edge is 3/4 in in front of the back rail's front face, so the ledge under it clears the rail)
+LID_X0, LID_X1 = BOX_X0 + 1, C0 - 1.5                  # 50 to 72 1/2 along (the east edge is the east end rail's west face since the rails are 2x4)
+LID_Y0, LID_Y1 = 1.5, BOX_D + 1.5                      # 1 1/2 to 21 1/2 out (the back edge is the back rail's front face since the rails are 2x4)
 LEDGE_T, LEDGE_W = .75, 1.5                            # the lid rests on four ledges of 3/4 x 1 1/2 in hardwood glued flat under the deck, centered on the opening's edges (3/4 under the deck, 3/4 into the opening)
 # the gear box's sides (the plan's old name 'panels': CB_*): 3/4 in plywood, 20 deep, 11 3/4 tall, one at each end of the plate
 CB_X0, CB_X1, CB_T = BOX_X0, BOX_X1, BOX_T
@@ -80,9 +80,15 @@ CB_Y1 = 26                       # the couch front (the deck's front edge)
 CB_H = BOX_ZB                    # the sides' height, 11 3/4 (it was the deck's underside when the deck rested on them)
 BAT = (52, 73)
 # the removable couch frame (user: 'the couch/bed item to fit on top and will be removable ... blocks along the back wall by 3in and 41in, maybe even 20in'), now a whole ladder that stands on its own (user, 2026-11-30: the gear box is too low to carry it):
-# a back rail and a front rail the whole 69 in, an end rail at each end and two cross rails between them (all 3/4 x 3 1/2 on edge, tops flush with the deck's underside), on three wall blocks and two posts at the front,
+# a back rail and a front rail the whole 69 in, an end rail at each end and two cross rails between them (all 2x4 on edge since 2026-12-02, 1 1/2 x 3 1/2, tops flush with the deck's underside), on three wall blocks and two posts at the front,
 # its east end resting on a cleat on the closet's side panel; the deck is glued and screwed on top
-BR_H = 3.5                       # the rails are 3/4 x 3 1/2 on edge
+BR_H = 3.5                       # the rails are 2x4 on edge: 1 1/2 thick x 3 1/2 tall (actual sizes)
+# THE RAILS ARE 2x4 (user, 2026-12-02: 'for the front and back rail and sides I'll use 2x4'; they had been 3/4 x 3 1/2 in hardwood): pine studs, 1 1/2 in thick instead of 3/4, the same 3 1/2 in tall, so the rail tops and bottoms do not move.
+# I took 'sides' to mean the end rails, and used the same 2x4 for the two cross rails (they are the same part, RB4); the back and front rails are RB1 and RB3. What moves because they are twice as thick: the back rail is 0 to 1 1/2 out, the front rail
+# 23 to 24 1/2 (its face stays at FR_Y), the end rails 5 to 6 1/2 and 72 1/2 to 74, the cross rails 26 to 27 1/2 and 46 to 47 1/2, and the four short rails are 21 1/2 in long between the back and front rails (24 1/2 - 3). The lid ledges
+# on the back and east sides no longer fit under the deck (the rails now run to the opening's edge), so they are screwed to the rails' faces on edge (see LEDGES). Same numbers as railT in ia_core.js (L.cmod), so change both.
+RAIL_T = 1.5
+RAIL_SHORT = 24.5 - 2 * RAIL_T       # 21 1/2: the end and cross rails (FR_Y is 24 1/2; asserted below)
 BR_Z0 = DECK_U - BR_H            # 16 3/4
 # THE FOLDING LEGS OF THE BED LEAF (user, 2026-12-01: 'I don't want to use metal legs', 'wood legs and Im using pine'; then 'how can we have the foots for the bed portion to open and close on its own', 'the problem is theres no room on the end of the bed
 # where the shower and fridge is to close them by hand', 'I only have the area in the hallway in front of the bed next to the closet and fridge', and after the 3D proposal 'go ahead and change the plan to this'): the four pine legs no longer fold into
@@ -178,8 +184,9 @@ assert LEG_PIN_DROP - LEG_PAD_R >= .05, 'the foot pad would touch the leaf when 
 assert LEG_EYE_OFF + EYE_PILOT / 2 + .1 <= LEG_W / 2 and LEG_EYE_OFF - EYE_PILOT / 2 >= FOOT_HOLE / 2 + .1, 'the screw eye would be too close to the rod hole or the edge of the leg'
 assert VENT_Z0 - .25 >= LEG_U[1] + LEG_W / 2 + 1, 'the vent would be too close to the legs and cords'
 assert all(h - HINGE_L / 2 >= VENT_X1 or h + HINGE_L / 2 <= VENT_X0 or VENT_DROP >= HINGE_W + 1 for h in HINGE_C), 'the vent would hit a hinge half'
-END_X = (COUCH_X0, C0 - .75)                    # the two end rails: 5 to 5 3/4 and 73 1/4 to 74 (the east one rests on the closet cleat)
-CROSS_X = (26.0, 46.0)                          # the two cross rails (left edges): 26 and 46, so the spans are about 20 in and the lid's hole (50 to 73) lies between the second one and the east end rail
+END_X = (COUCH_X0, C0 - RAIL_T)                 # the two end rails (2x4, 1 1/2 thick): 5 to 6 1/2 and 72 1/2 to 74 (the east one rests on the closet cleat, which is 3/4 wide, under its east half)
+assert FR_Y == 24.5 and RAIL_SHORT == FR_Y - 2 * RAIL_T
+CROSS_X = (26.0, 46.0)                          # the two cross rails (left edges, 1 1/2 thick): 26 to 27 1/2 and 46 to 47 1/2, so the spans are about 20 in and the lid's hole (50 to 72 1/2) lies between the second one and the east end rail
 POST_Y = (FR_Y - 1, FR_Y + .5)                  # a post is 1 1/2 square, 1/2 in proud of the front rail's face (23 1/2 to 25 out), so the lawn chairs (they reach 23.2 out) clear it
 # THE THIRD POST (user, 2026-12-01: 'Put another leg in front corner of the couch where the gear box is'): a third post under the front rail at its east end, 71 3/4 to 73 1/4 in along (just west of the cleat, which is 73 1/4 to 74),
 # 23 1/2 to 25 out like the other two, so it stands in front of the gear box (the box is 20 deep, its front edge 3 1/2 in behind the post) and clear of the wheel well, the battery and the cleat; same 1 1/2 in square leg with T-nut and screw-out foot, glued and pocket-screwed.
@@ -204,9 +211,13 @@ assert CLOSET_PANEL_T - CLEAT_BITE >= .25 - 1e-9, 'the cleat screws would go thr
 CLEAT_LOAD_LB, CLEAT_SCREW_LB = 250, 25          # my rough worst case on the east end (a person on the end of the couch plus the base) and my rough lateral value of one #8 screw 1/4 in into 1/2 in plywood: 9 screws carry only about 225 lb, a little under the worst case, so the glue is what holds it
 CLEAT_GLUE_SQIN = CLEAT_H * CLEAT_Y1                       # about 24 sq in of glue line
 assert LID_Y1 <= HS_Y0 - 3 + 1e-9, 'there must be plywood in front of the lid hole'
-# the lid ledges (my addition, 2026-11-30: with the rail across the old cabinet and the tray lip gone, nothing under the deck carried the lid): back and front ledges the opening's width plus 1 1/2, side ledges between them
-LEDGES = [(LID_X0 - LEDGE_T, LID_X1 + LEDGE_T, LID_Y0 - LEDGE_T, LID_Y0 + LEDGE_T), (LID_X0 - LEDGE_T, LID_X1 + LEDGE_T, LID_Y1 - LEDGE_T, LID_Y1 + LEDGE_T),
-          (LID_X0 - LEDGE_T, LID_X0 + LEDGE_T, LID_Y0 + LEDGE_T, LID_Y1 - LEDGE_T), (LID_X1 - LEDGE_T, LID_X1 + LEDGE_T, LID_Y0 + LEDGE_T, LID_Y1 - LEDGE_T)]      # (x0, x1, y0, y1); z DECK_U - LEDGE_T to DECK_U
+# the lid ledges (my addition, 2026-11-30: with the rail across the old cabinet and the tray lip gone, nothing under the deck carried the lid), 3/4 x 1 1/2 in hardwood. Since the rails are 2x4 (2026-12-02) the opening's back edge (1 1/2 out) is exactly the back
+# rail's front face and its east edge (72 1/2) the east end rail's west face, so there is no room for a ledge under the plywood on those two sides: the back ledge and the east ledge are stood ON EDGE against the rails' faces (3/4 proud of the face into the opening,
+# 1 1/2 tall, top at the plywood's underside, screwed through into the rail), and only the front ledge and the west ledge are still flat under the plywood, 3/4 under it and 3/4 into the opening. Order: back, front, west, east.
+LEDGES = [(LID_X0 - LEDGE_T, LID_X1, LID_Y0, LID_Y0 + LEDGE_T), (LID_X0 - LEDGE_T, LID_X1, LID_Y1 - LEDGE_T, LID_Y1 + LEDGE_T),
+          (LID_X0 - LEDGE_T, LID_X0 + LEDGE_T, LID_Y0 + LEDGE_T, LID_Y1 - LEDGE_T), (LID_X1 - LEDGE_T, LID_X1, LID_Y0 + LEDGE_T, LID_Y1 - LEDGE_T)]      # (x0, x1, y0, y1)
+LEDGE_H = (LEDGE_W, LEDGE_T, LEDGE_T, LEDGE_W)          # their heights: the back and east ledges stand on edge (1 1/2 tall, 3/4 proud), the front and west ones lie flat (3/4); every top is at DECK_U, the plywood's underside
+LEDGE_ON_RAIL = (True, False, False, True)              # the back and east ledges are screwed to a rail's face
 # the finger slot in the gear lid (user, 2026-11-30: 'add the finger slot to the diagrams'; the size and the place are mine): a through-slot 1 1/2 x 5 in with rounded ends (the same as the hand slot in the deck), centered across the lid, its
 # front edge 1 5/8 in behind the lid's front edge. It is set back so the fingertips can hook under the lid's underside in front of it: the front ledge is only under the last 5/8 in of the lid (its back edge is 3/4 in inside the opening), leaving 1 in free.
 FSLOT_L, FSLOT_W, FSLOT_BACK = 5, 1.5, 1.625
@@ -214,10 +225,11 @@ FSLOT_X0 = (LID_X0 + LID_X1) / 2 - FSLOT_L / 2; FSLOT_X1 = FSLOT_X0 + FSLOT_L
 FSLOT_Y1 = LID_Y1 - .125 - FSLOT_BACK; FSLOT_Y0 = FSLOT_Y1 - FSLOT_W
 FSLOT_HOOK = (LID_Y1 - LEDGE_T) - FSLOT_Y1       # lid underside in front of the slot that is not over the ledge: 1 in
 assert FSLOT_HOOK >= .75 - 1e-9, 'the fingertips would have no room under the lid in front of the slot'
-assert LID_Y0 - LEDGE_T >= .75 - 1e-9, 'the back ledge would hit the back rail'
-assert LID_X1 + LEDGE_T <= END_X[1] + 1e-9, 'the east ledge would hit the east end rail'
-assert LID_X0 - LEDGE_T >= CROSS_X[1] + .75 - 1e-9, 'the west ledge would hit the cross rail'
-assert LID_Y1 + LEDGE_T <= FR_Y - .75 + 1e-9, 'the front ledge would hit the front rail'
+assert abs(LID_Y0 - RAIL_T) < 1e-9, 'the back ledge stands on the back rail\'s front face, so the opening starts there'
+assert abs(LID_X1 - END_X[1]) < 1e-9, 'the east ledge stands on the east end rail\'s west face, so the opening ends there'
+assert LID_X0 - LEDGE_T >= CROSS_X[1] + RAIL_T - 1e-9, 'the west ledge would hit the cross rail'
+assert LID_Y1 + LEDGE_T <= FR_Y - RAIL_T + 1e-9, 'the front ledge would hit the front rail'
+assert all(abs(l[1] - l[0]) > 0 and abs(l[3] - l[2]) > 0 for l in LEDGES)
 # the backboard (user, 2026-11-30: 'I will have a piece of plywood at the end by the back door that will be like a backboard for the couch', then 'the backboard is half moon and prevents a pillow from falling between the couch and back door';
 # the size, the place and the fixing are mine, none was given): a half disc of 3/4 in plywood, its flat edge down on the deck at the rear end of the couch (5 to 5 3/4 in along, over the west end rail), as wide as the deck (the wall to the front edge, 26 in),
 # so its radius is 13 in and its top is 13 in above the deck (34 in up, 8 in over the seat cushion), where the pillow stops. It is glued to the deck and held by two flat steel mending plates on its rear (door side) face, each straddling the joint with the end rail

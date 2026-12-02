@@ -92,9 +92,9 @@ const script = `
   box(74, 74.75, 0, 78, 0, 25, 0xc9ccd1, null, { transparent: true, opacity: .55, depthWrite: false });
   box(74.75, 99, 0, 78, 0, 25, 0xc9ccd1, null, { transparent: true, opacity: .3, depthWrite: false });   // the closet
   const frameG = new THREE.Group(); scene.add(frameG);
-  box(5, 74, 16.75, DU, 0, .75, WOOD, frameG);
-  [5, 73.25, 26, 46].forEach(x => box(x, x + .75, 16.75, DU, .75, FR - .75, WOOD, frameG));
-  box(5, 74, 16.75, DU, FR - .75, FR, WOOD, frameG);
+  box(5, 74, 16.75, DU, 0, 1.5, WOOD, frameG);      // the rails are 2x4 (1 1/2 thick) since 2026-12-02
+  [5, 72.5, 26, 46].forEach(x => box(x, x + 1.5, 16.75, DU, 1.5, FR - 1.5, WOOD, frameG));
+  box(5, 74, 16.75, DU, FR - 1.5, FR, WOOD, frameG);
   box(5, 6.5, 0, 16.75, FR - 1, FR + .5, WOOD2, frameG); box(41.5, 43, 0, 16.75, FR - 1, FR + .5, WOOD2, frameG); box(71.75, 73.25, 0, 16.75, FR - 1, FR + .5, WOOD2, frameG);
   box(73.25, 74, 15.75, 16.75, 0, FR, HARD, frameG);
   box(49, 49.75, 0, 11.75, 0, 20, WOOD2, frameG); box(73.25, 74, 0, 11.75, 0, 20, WOOD2, frameG); box(49, 74, 11.75, 12.5, 0, 20, 0xd6b27a, frameG);

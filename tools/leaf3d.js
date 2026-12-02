@@ -81,9 +81,9 @@ const script = `
   const wall = box(-8, 88, 0, 62, -.7, -.1, 0xcfd5db, null, { transparent: true, opacity: .55, depthWrite: false });
   const frameG = new THREE.Group(); scene.add(frameG);
   [8, 20, 41].forEach(b => { box(b - .75, b + .75, 0, 16.75, 0, 1.5, WOOD2, frameG); [3, 12].forEach(z => [-.4, .4].forEach(dx => box(b + dx - .18, b + dx + .18, z - .18, z + .18, 1.5, 1.6, DARK, frameG))); });   // the three back legs of the base, each screwed to the wall with 4 screws (the dark heads)
-  box(5, 74, 16.75, DU, 0, .75, WOOD, frameG);                                                              // back rail, full length
-  [5, 73.25, 26, 46].forEach(x => box(x, x + .75, 16.75, DU, .75, FR - .75, WOOD, frameG));                 // two end rails and two cross rails
-  box(5, 74, 16.75, DU, FR - .75, FR, WOOD, frameG);                                                        // front rail, full length, 1 1/2 in behind the hinge strip
+  box(5, 74, 16.75, DU, 0, 1.5, WOOD, frameG);                                                              // back rail (2x4), full length
+  [5, 72.5, 26, 46].forEach(x => box(x, x + 1.5, 16.75, DU, 1.5, FR - 1.5, WOOD, frameG));                 // two end rails and two cross rails (2x4, 21 1/2 long)
+  box(5, 74, 16.75, DU, FR - 1.5, FR, WOOD, frameG);                                                        // front rail (2x4), full length, 1 1/2 in behind the hinge strip
   box(5, 6.5, 0, 16.75, FR - 1, FR + .5, WOOD2, frameG); box(41.5, 43, 0, 16.75, FR - 1, FR + .5, WOOD2, frameG); box(71.75, 73.25, 0, 16.75, FR - 1, FR + .5, WOOD2, frameG);    // the three posts, 1/2 in proud of the rail's face
   box(73.25, 74, 15.75, 16.75, 0, FR, HARD, frameG);                                                        // the cleat on the closet's west face
   box(74, 74.75, 0, 40, 0, FRONT - 1, 0xc9ccd1, frameG, { transparent: true, opacity: .5, depthWrite: false });   // the closet's side (stays)
@@ -91,7 +91,7 @@ const script = `
   box(5, 50, DU, DT, 0, FR, DECK, frameG); box(72.5, 74, DU, DT, 0, FR, DECK, frameG);                      // the deck plywood around the lid
   box(50, 72.5, DU, DT, 0, 1.5, DECK, frameG); box(50, 72.5, DU, DT, 21.5, FR, DECK, frameG);
   box(5, 74, DU, DT, FR, FRONT, HARD, frameG);                                                              // the hinge strip: 3/4 x 1 1/2 hardwood, the deck's front rim
-  [[49.25, 73.25, .75, 2.25], [49.25, 73.25, 20.75, 22.25], [49.25, 50.75, 2.25, 20.75], [71.75, 73.25, 2.25, 20.75]].forEach(r => box(r[0], r[1], DU - .75, DU, r[2], r[3], HARD, frameG));   // the four lid ledges under the deck
+  [[49.25, 72.5, 1.5, 2.25, 1.5], [49.25, 72.5, 20.75, 22.25, .75], [49.25, 50.75, 2.25, 20.75, .75], [71.75, 72.5, 2.25, 20.75, 1.5]].forEach(r => box(r[0], r[1], DU - r[4], DU, r[2], r[3], HARD, frameG));   // the four lid ledges: front and west flat under the deck, back and east on edge on the 2x4 rails' faces
   box(50.125, 72.375, DU, DT, 1.625, 21.375, 0xf0e2bd, frameG); box(58.75, 63.75, DT, DT + .02, 18.25, 19.75, 0x2b2d31, frameG);       // the finger slot in the lid: 1 1/2 x 5 in                                             // the gear lid
 
   { // the half-moon backboard at the rear end of the couch (user, 2026-11-30; size and fixing mine, shelfdata.py BB_*): 3/4 in plywood on the deck over the west end rail, 26 wide, 13 high, it lifts out with the frame

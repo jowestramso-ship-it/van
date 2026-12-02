@@ -105,12 +105,12 @@ class _CSFig:
 def _cs_scene(f, name, mode='n', dz=0, dy=0):
     """the couch base and its surroundings, part by part (the numbers are shelfdata.py's)"""
     b = lambda *a, fill=_CS_WOOD: f.box(*a, fill, mode, dz=dz, dy=dy)
-    if name == 'back': b(COUCH_X0, C0, 0, .75, BR_Z0, DECK_U)
+    if name == 'back': b(COUCH_X0, C0, 0, RAIL_T, BR_Z0, DECK_U)
     elif name == 'end':
-        for x in END_X: b(x, x + .75, .75, FR_Y - .75, BR_Z0, DECK_U)
+        for x in END_X: b(x, x + RAIL_T, RAIL_T, FR_Y - RAIL_T, BR_Z0, DECK_U)
     elif name == 'cross':
-        for x in CROSS_X: b(x, x + .75, .75, FR_Y - .75, BR_Z0, DECK_U)
-    elif name == 'front': b(COUCH_X0, C0, FR_Y - .75, FR_Y, BR_Z0, DECK_U)
+        for x in CROSS_X: b(x, x + RAIL_T, RAIL_T, FR_Y - RAIL_T, BR_Z0, DECK_U)
+    elif name == 'front': b(COUCH_X0, C0, FR_Y - RAIL_T, FR_Y, BR_Z0, DECK_U)
     elif name == 'posts':
         for px in POST_X: b(px, px + POST, POST_Y[0], POST_Y[1], .6, BR_Z0, fill=_CS_HARD); f.box(px + .15, px + POST - .15, POST_Y[0] + .15, POST_Y[1] - .15, 0, .6, _CS_DK, mode, dz=dz, dy=dy)
     elif name == 'deck':
@@ -118,8 +118,10 @@ def _cs_scene(f, name, mode='n', dz=0, dy=0):
     elif name == 'strip': b(COUCH_X0, C0, HS_Y0, CB_Y1, DECK_U, DECK_T, fill=_CS_HARD)
     elif name == 'lid':
         b(LID_X0 + .125, LID_X1 - .125, LID_Y0 + .125, LID_Y1 - .125, DECK_U, DECK_T, fill='#F3E6C2'); b(FSLOT_X0, FSLOT_X1, FSLOT_Y0, FSLOT_Y1, DECK_T, DECK_T + .06, fill='#2B2D31')      # with its finger slot (a dark mark on top)
-    elif name == 'ledges':
-        for x0, x1, y0, y1 in LEDGES: b(x0, x1, y0, y1, DECK_U - LEDGE_T, DECK_U, fill='#9A6B3A')
+    elif name in ('ledges', 'ledgesf', 'ledgesr'):      # all four, or only the flat ones (front, west: they go with the deck) or only the two on edge on the rails' faces (back, east: they stay on the frame)
+        for (x0, x1, y0, y1), lh, onr in zip(LEDGES, LEDGE_H, LEDGE_ON_RAIL):
+            if (name == 'ledgesf' and onr) or (name == 'ledgesr' and not onr): continue
+            b(x0, x1, y0, y1, DECK_U - lh, DECK_U, fill='#9A6B3A')
     elif name == 'hinges':
         for hc in HINGE_C: b(hc - HINGE_L / 2, hc + HINGE_L / 2, HS_Y0, CB_Y1 + .1, DECK_U - .35, DECK_U, fill='#55595F')
     elif name == 'leaf': b(LEAF_X0, LEAF_X0 + LEAF_W, CB_Y1 + .12, CB_Y1 + .87, .25, DECK_U - .12, fill=_CS_AMB)
@@ -167,9 +169,9 @@ def _cs_f_cut():
     o.append(_cs_t(X0 + 96 * S - 10, Y0 + 48 * S - 8, 'scrap', 11.5, _CS_MUT, 'end', 400))
     o.append(_cs_dim(X0, Y0 + 48 * S, X0 + 96 * S, Y0 + 48 * S, '96', 18, _CS_MUT)); o.append(_cs_dim(X0 + 96 * S, Y0, X0 + 96 * S, Y0 + 48 * S, '48', -18, _CS_MUT))
     # the boards
-    B0 = 404; S2 = 5.4; o.append(_cs_t(X0, B0 - 14, 'Hardwood boards (poplar, oak or maple), each drawn at its length; the 1/8 in saw cut between pieces is allowed for', 13, _CS_INK, 'start', 700))
-    rows = [('1x4 x 8 ft  (1)', 96, [('RB1  back rail', 69), ('RB4  rail', 23)]), ('1x4 x 8 ft  (2)', 96, [('RB3  front rail', 69), ('RB4  rail', 23)]), ('1x4 x 4 ft  (3)', 48, [('RB4  rail', 23), ('RB4  rail', 23)]),
-            ('1x2 x 8 ft  (1)', 96, [('RB15  hinge strip', 69)]), ('1x2 x 8 ft  (2)', 96, [('RB17  ledge', 24), ('RB17  ledge', 24), ('ledge', 18.5), ('ledge', 18.5)]), ('2x2 x 8 ft', 96, [('RB5  post', 15.75), ('RB5  post', 15.75), ('RB5  post', 15.75), ('RB20  back leg', 15.75), ('RB20  back leg', 15.75), ('RB20  back leg', 15.75)])]
+    B0 = 404; S2 = 5.4; o.append(_cs_t(X0, B0 - 14, 'Boards: 2x4 pine for the rails, hardwood (poplar, oak or maple) for the rest, each drawn at its length; the 1/8 in saw cut between pieces is allowed for', 13, _CS_INK, 'start', 700))
+    rows = [('2x4 x 8 ft  (1)', 96, [('RB1  back rail', 69), ('RB4  rail', RAIL_SHORT)]), ('2x4 x 8 ft  (2)', 96, [('RB3  front rail', 69), ('RB4  rail', RAIL_SHORT)]), ('2x4 x 8 ft  (3)', 96, [('RB4  rail', RAIL_SHORT), ('RB4  rail', RAIL_SHORT)]),
+            ('1x2 x 8 ft  (1)', 96, [('RB15  hinge strip', 69)]), ('1x2 x 8 ft  (2)', 96, [('RB17  ledge', LID_X1 - LID_X0 + LEDGE_T), ('RB17  ledge', LID_X1 - LID_X0 + LEDGE_T), ('ledge', LID_Y1 - LID_Y0 - 2 * LEDGE_T), ('ledge', LID_Y1 - LID_Y0 - 2 * LEDGE_T)]), ('2x2 x 8 ft', 96, [('RB5  post', 15.75), ('RB5  post', 15.75), ('RB5  post', 15.75), ('RB20  back leg', 15.75), ('RB20  back leg', 15.75), ('RB20  back leg', 15.75)])]
     y = B0
     for name, total, pcs in rows:
         hh = 20; o.append(_cs_t(X0, y + 14, name, 11.5, _CS_MUT, 'start', 600)); x = X0 + 112
@@ -181,7 +183,7 @@ def _cs_f_cut():
             o.append(_cs_t(xx + ln * S2 - 3, y + hh + 11, fr8(ln), 10, _CS_MUT, 'end', 400))
             xx += ln * S2 + .125 * S2
         y += 36
-    o.append(_cs_t(X0, y + 14, 'Also from the 1x4 (1) and (2) offcuts if you like: nothing else is needed from the boards. The cleat and the gear box are on the earlier pages.', 11.5, _CS_MUT, 'start', 400))
+    o.append(_cs_t(X0, y + 14, 'Left over: about 5 in of 2x4 on boards (1) and (2) and about 52 in on board (3). The cleat and the gear box are on the earlier pages.', 11.5, _CS_MUT, 'start', 400))
     o.append('</svg>')
     return ''.join(o)
 
@@ -189,8 +191,8 @@ def _cs_f_cut():
 def _cs_f_ladder():
     f = _cs_base_fig(); f.parts(['floor'])
     f.parts(['back', 'end', 'cross', 'front'], hl=_CS_FRAME)
-    f.label(40, 0.4, DECK_U, 'back rail RB1: 69 long, 3/4 x 3 1/2 on edge', dx=80, dy=-34)
-    f.label(COUCH_X0 + .4, 12, DECK_U, 'end rail RB4 (one at each end)', dx=-44, dy=-30)
+    f.label(40, 0.4, DECK_U, 'back rail RB1: 69 long, 2x4 on edge', dx=80, dy=-34)
+    f.label(COUCH_X0 + .4, 12, DECK_U, 'end rail RB4 (one at each end)', dx=34, dy=-40)
     f.label(CROSS_X[0] + .4, 12, DECK_U, 'cross rail RB4 (at 26 and 46)', dx=10, dy=-52)
     f.label(20, FR_Y, DECK_U, 'front rail RB3: 69 long', dx=-30, dy=62)
     a, b = f.p(COUCH_X0 - 2.2, 0, DECK_U + .3), f.p(COUCH_X0 - 2.2, FR_Y, DECK_U + .3)
@@ -234,7 +236,7 @@ def _cs_f_deck():
     o.append(_cs_r(X(LID_X0), Y(LID_Y0), S * (LID_X1 - LID_X0), S * (LID_Y1 - LID_Y0), '#fff', _CS_RED, 1.6, '6 4'))
     for lx0, lx1, ly0, ly1 in LEDGES: o.append(_cs_r(X(lx0), Y(ly0), S * (lx1 - lx0), S * (ly1 - ly0), '#9A6B3A', '#3E230B', 1, '', .55))
     o.append(_cs_t(X((LID_X0 + LID_X1) / 2), Y((LID_Y0 + LID_Y1) / 2), 'opening for the gear lid', 12.5, _CS_RED, 'middle', 700)); o.append(_cs_t(X((LID_X0 + LID_X1) / 2), Y((LID_Y0 + LID_Y1) / 2) + 17, f'{fr16(LID_X1 - LID_X0)} x {fr16(LID_Y1 - LID_Y0)}', 12, _CS_RED, 'middle', 400))
-    o.append(_cs_t(X(LID_X0) - 6, Y(LID_Y0) - 6, 'brown: the 4 lid ledges, glued flat under the deck', 11, '#5A3A00', 'end', 600))
+    o.append(_cs_t(X(LID_X0) - 6, Y(LID_Y0) - 6, 'brown: the 4 lid ledges (2 flat under the deck, 2 on the rails)', 11, '#5A3A00', 'end', 600))
     # the screws through the strip's front face into the plywood edge (HW33), between the hinge halves
     for bx in HS_SCREW_X:
         o.append(_cs_l(X(bx), Y(HS_Y0 + HS_W), X(bx), Y(HS_Y0 - 1), _CS_INK, 1.6, '4 2')); o.append(f'<circle cx="{X(bx):.1f}" cy="{Y(HS_Y0 + HS_W):.1f}" r="3.4" fill="{_CS_INK}"/>')
@@ -251,9 +253,9 @@ def _cs_f_deck():
 
 def _cs_f_deckon():
     f = _cs_base_fig(h=620, oy=565); f.parts(['floor'])
-    f.parts(['back', 'end', 'cross', 'front', 'posts'])
+    f.parts(['back', 'end', 'cross', 'front', 'posts', 'ledgesr'])      # the back and east ledges are already on the rails' faces
     lift = 9
-    f.parts(['deck', 'strip', 'ledges'], hl=('deck', 'strip'), dz={'deck': lift, 'strip': lift, 'ledges': lift})
+    f.parts(['deck', 'strip', 'ledgesf'], hl=('deck', 'strip'), dz={'deck': lift, 'strip': lift, 'ledgesf': lift})
     for x in (14, 30, 46, 62):
         f.line((x, .4, DECK_U + lift - .2), (x, .4, DECK_U), '#6B675C', 1, '4 3', under=True)
     f.line((COUCH_X0 + .4, 12, DECK_U + lift), (COUCH_X0 + .4, 12, DECK_U + .2), _CS_BLU, 1.4, '5 4'); f.line((C0 - .4, 12, DECK_U + lift), (C0 - .4, 12, DECK_U + .2), _CS_BLU, 1.4, '5 4')
@@ -262,7 +264,7 @@ def _cs_f_deckon():
     f.label(BB_X0 + .4, BB_CY, BB_Z1 + lift - 1, 'backboard RB19 (half moon), glued on|the deck over the west end rail', dx=40, dy=-12)
     f.label(60, 3, DECK_T + lift, 'deck RB7 with the hinge strip RB15 glued on', dx=-130, dy=-30)
     f.label(24, FR_Y - .4, DECK_U - .2, 'the front rail stands 1 1/2 in back:|the strip overhangs it', dx=70, dy=100)
-    f.label(LID_X1, LID_Y1, DECK_U + lift - .4, 'lid ledges RB17 under the deck', dx=-10, dy=60)
+    f.label(LID_X1, LID_Y1, DECK_U + lift - .4, 'lid ledges RB17: two flat under the deck,|two on edge on the back and east rails', dx=-10, dy=60)
     f.note(600, 455, 'Glue the rail tops, then screw down:|#8 x 1 1/4 in every 8 in, pilot holes,|countersunk, into every rail', 12)
     f.note(40, 600, 'The deck\'s back edge is flush with the back face of the back rail. Keep the glue off the underside of the strip.', 12, _CS_INK, 'start', 400)
     return f.render('The deck laid on the frame')
@@ -377,11 +379,11 @@ def _cs_f_hinges():
     o = [f'<svg viewBox="0 0 {W} {H}" role="img" xmlns="http://www.w3.org/2000/svg"><title>The five hinge halves on the underside of the hinge strip</title><rect width="{W}" height="{H}" fill="#fff"/>']
     o.append(_cs_t(X0, 28, 'The hinge strip seen from below (rear doors on the left, closet on the right)', 13, _CS_INK, 'start', 700)); o.append(_cs_t(X0, 46, 'five hinge halves, centers 5, 19 3/4, 34 1/2, 49 1/4 and 63 3/4 in from the rear end of the leaf (it starts 1/8 in in from the couch end)', 12, _CS_MUT, 'start', 400))
     o.append(_cs_r(X(COUCH_X0), Y(HS_Y0), S * COUCH_LEN, S * HS_W, _CS_HARD, '#5A3A00', 1.6))
-    o.append(_cs_r(X(COUCH_X0), Y(FR_Y - .75), S * COUCH_LEN, S * .75, _CS_WOOD, _CS_INK, 1))
+    o.append(_cs_r(X(COUCH_X0), Y(FR_Y - RAIL_T), S * COUCH_LEN, S * RAIL_T, _CS_WOOD, _CS_INK, 1))
     for px in POST_X: o.append(_cs_r(X(px), Y(POST_Y[0]), S * POST, S * (POST_Y[1] - POST_Y[0]), _CS_HARD, _CS_INK, 1))
     for k, hc in enumerate(HINGE_C):
         o.append(_cs_r(X(hc - HINGE_L / 2), Y(HS_Y0), S * HINGE_L, S * HS_W, _CS_HIF, _CS_HI, 2.2)); o.append(_cs_t(X(hc), Y(26) + 18, f'hinge {k + 1}', 11.5, _CS_INK, 'middle', 700)); o.append(_cs_t(X(hc), Y(26) + 32, fr16(hc), 10.5, _CS_MUT, 'middle', 400))
-    o.append(_cs_t(X(COUCH_X0) + 6, Y(FR_Y - .75) - 6, 'front rail RB3, right behind the strip (nothing is in the way of any hinge)', 11, _CS_INK, 'start', 600))
+    o.append(_cs_t(X(COUCH_X0) + 6, Y(FR_Y - RAIL_T) - 6, 'front rail RB3, right behind the strip (nothing is in the way of any hinge)', 11, _CS_INK, 'start', 600))
     # the section of one hinge
     S2 = 52; bx, by = 120, 470
     sx = lambda y: bx + S2 * (y - 24.0); sz = lambda z: by - S2 * (z - 19.4)
@@ -418,7 +420,7 @@ def _cs_f_test():
     o.append(_cs_r(Y(0), Z(BR_Z0 + 0), S * BLK_D, S * BR_Z0, _CS_HARD, '#5A3A00', 1.2, '', .95)); o.append(_cs_t(Y(1.8), Z(7), 'back leg RB20', 11.5, '#5A3A00', 'start', 700))
     for zz in BLK_SCREW_Z: o.append(_cs_l(Y(BLK_D + .5), Z(zz), Y(-1.2), Z(zz), _CS_RED, 2.6))
     o.append(_cs_t(Y(BLK_D + .8), Z(12) - 6, '2 screws #8 x 3 into S2', 11, _CS_RED, 'start', 700)); o.append(_cs_t(Y(BLK_D + .8), Z(3) - 6, '2 screws #8 x 3 into S1', 11, _CS_RED, 'start', 700))
-    o.append(_cs_r(Y(0), Z(DECK_U), S * .75, S * BR_H, _CS_WOOD, _CS_INK, 1.2)); o.append(_cs_r(Y(FR_Y - .75), Z(DECK_U), S * .75, S * BR_H, _CS_WOOD, _CS_INK, 1.2)); o.append(_cs_t(Y(FR_Y - .75) - 4, Z(DECK_U - 1.75) + 4, 'front rail', 11, _CS_INK, 'end', 600))
+    o.append(_cs_r(Y(0), Z(DECK_U), S * RAIL_T, S * BR_H, _CS_WOOD, _CS_INK, 1.2)); o.append(_cs_r(Y(FR_Y - RAIL_T), Z(DECK_U), S * RAIL_T, S * BR_H, _CS_WOOD, _CS_INK, 1.2)); o.append(_cs_t(Y(FR_Y - RAIL_T) - 4, Z(DECK_U - 1.75) + 4, 'front rail', 11, _CS_INK, 'end', 600))
     o.append(_cs_r(Y(0), Z(DECK_T), S * HS_Y0, S * .75, _CS_PLY, _CS_INK, 1.2)); o.append(_cs_r(Y(HS_Y0), Z(DECK_T), S * HS_W, S * .75, _CS_HARD, '#5A3A00', 1.5))
     o.append(_cs_r(Y(0), Z(SEAT_T), S * CB_Y1, S * CUSH, '#E6E1F3', '#7B3FA0', 1, '', .6)); o.append(_cs_t(Y(10), Z(PLAT + 2.5) + 3, 'seat cushion', 11.5, '#7B3FA0', 'middle', 600))
     o.append(_cs_r(Y(CB_Y1 + .12), Z(DECK_U - .12), S * .75, S * (DECK_U - .37), _CS_AMB, '#5A3A00', 1.2, '', .9))
@@ -484,11 +486,11 @@ def _cs_steps():
         ('Cut the wood', _cs_f_cut(), [
             'Mark every piece with its tag (RB1, RB3 and so on, as in the parts list of diagram C6) in pencil as you cut it. Saw kerf is about 1/8 in: the layout above allows for it.',
             '<b>Plywood:</b> from the one 3/4 in birch sheet cut the deck blank, 69 x 24 1/2 in, and the leaf, 68 3/4 x 20 in. The sheet is 48 in wide, so both fit with about 3 in to spare. Cut the long pieces along the 8 ft edge.',
-            '<b>Boards:</b> from the first 1x4 (8 ft) cut RB1, the back rail (69 in), and one RB4 (23 in). From the second 1x4 cut RB3, the front rail (69 in), and a second RB4 (23 in). From a 4 ft 1x4 cut the last two RB4 (23 in each). From the first 1x2 cut RB15, the hinge strip (69 in). From the second 1x2 cut the four lid ledges, RB17: two 24 in and two 18 1/2 in. From the 8 ft 2x2 cut three posts, RB5, and three back legs, RB20 (the old wall blocks), 15 3/4 in each: six pieces, which just fit with the saw cuts.',
+            '<b>Boards:</b> the rails are 2x4 (user, 2026-12-02: "for the front and back rail and sides I\'ll use 2x4"; pine studs, 1 1/2 x 3 1/2 in actual: pick straight, dry ones). From the first 2x4 (8 ft) cut RB1, the back rail (69 in), and one RB4 (21 1/2 in). From the second 2x4 cut RB3, the front rail (69 in), and a second RB4 (21 1/2 in). From the third 2x4 cut the last two RB4 (21 1/2 in each). From the first 1x2 cut RB15, the hinge strip (69 in). From the second 1x2 cut the four lid ledges, RB17: two 23 1/4 in and two 18 1/2 in. From the 8 ft 2x2 cut three posts, RB5, and three back legs, RB20 (the old wall blocks), 15 3/4 in each: six pieces, which just fit with the saw cuts.',
             '<b>Check:</b> every piece square and the right length. Lay them out by tag against the parts list; the cuts decide how well every joint closes.']),
         ('Build the ladder: back rail, end rails, cross rails and front rail', _cs_f_ladder(), [
-            f'Work on a flat bench with the rails on edge. Stand the back rail (RB1) on edge. Glue and screw an end rail (RB4) to each end of it (at 5 and 73 1/4 in along) and the two cross rails at 26 and 46 in along: glue on the end grain and two #8 x 2 1/2 in screws through the back rail into each (pilot holes, or use pocket screws). Then glue and screw the front rail (RB3, 69 in) across the other ends of the four rails the same way.',
-            'The front rail\'s front face ends up 24 1/2 in from the back face of the back rail: the rails stand 1 1/2 in back from where the deck\'s front edge will be, which leaves room for the hinges. Keep all the tops flush.',
+            f'Work on a flat bench with the rails on edge. Stand the back rail (RB1) on edge. Glue and screw an end rail (RB4, 21 1/2 in) to each end of it (the west one at 5 to 6 1/2 in along and the east one at 72 1/2 to 74) and the two cross rails at 26 and 46 in along (each 1 1/2 in thick): glue on the end grain and two #8 x 3 in screws through the back rail into each (pilot holes, or use pocket screws). Then glue and screw the front rail (RB3, 69 in) across the other ends of the four rails the same way.',
+            'The front rail\'s front face ends up 24 1/2 in from the back face of the back rail (1 1/2 + 21 1/2 + 1 1/2 in, because every rail is 1 1/2 in thick): the rails stand 1 1/2 in back from where the deck\'s front edge will be, which leaves room for the hinges. Keep all the tops flush.',
             '<b>Check:</b> measure both diagonals of the whole ladder (69 x 24 1/2 in). If they differ, rack it square before the glue sets.']),
         ('Fit the posts, the back legs and their feet', _cs_f_posts(), [
             'Drill a 1/4 in hole in the bottom end of each post, tap in a 1/4-20 T-nut and screw in a leveling foot. The foot adds about 1 in, so post and foot together reach the floor from the underside of the rails (16 3/4 in up).',
@@ -499,7 +501,7 @@ def _cs_steps():
             'The deck is the 69 x 24 1/2 in blank. The plan draws it as four plywood pieces around the lid opening; cutting the opening out of the middle of one blank gives the same thing (my suggestion), and the piece that falls out is the lid.',
             '<b>No hand slot:</b> the plan no longer has one in the deck (user, 2026-11-30: "I don\'t need the hand slot. I will have a piece of plywood at the end by the back door that will be like a backboard for the couch and the hand slots will be under that."). The handholds for lifting the base go under your rear backboard, which you make yourself: it is not drawn here and its size and fixing were not given. The gear lid opening is the other handhold.',
             f'<b>Lid opening:</b> {fr16(LID_X1 - LID_X0)} x {fr16(LID_Y1 - LID_Y0)} in, from {fr16(LID_X0)} to {fr16(LID_X1)} in along and from {fr16(LID_Y0)} to {fr16(LID_Y1)} in out. Drill a hole in each corner, then cut the four sides with a jigsaw or a track saw plunged in. The piece that falls out is the lid blank (step 7).',
-            f'<b>Lid ledges (RB17):</b> glue and screw the four 3/4 x 1 1/2 in ledges flat under the plywood, centered on the opening\'s edges: 3/4 in under the plywood and 3/4 in into the opening, the two 24 in ones along the back and front edges and the two 18 1/2 in ones between them on the sides. #8 x 1 1/4 in screws every 6 in up from below, in pilot holes. The opening is placed so they clear the back rail, the east end rail, the first cross rail and the front rail. They are what the loose lid rests on.',
+            f'<b>Lid ledges (RB17):</b> the four 3/4 x 1 1/2 in ledges are what the loose lid rests on, each with its top at the plywood\'s underside. With the 2x4 rails the opening\'s back edge is the back rail\'s front face and its east edge is the east end rail\'s west face (user, 2026-12-02: 2x4 rails), so those two ledges do not go under the plywood: <b>the back ledge (23 1/4 in) and the east ledge (18 1/2 in) stand on edge against the rails\' faces</b>, 3/4 in proud into the opening and 1 1/2 in tall, glued and screwed through into the rail (#8 x 1 1/2 in every 6 in, from the opening side, pilot holes; do this after the rails are built and before the deck goes on, with the top of the ledge flush with the top of the rail). <b>The front ledge (23 1/4 in) and the west ledge (18 1/2 in) lie flat under the plywood</b>, centered on the opening\'s edges: 3/4 in under the plywood and 3/4 in into the opening, #8 x 1 1/4 in screws every 6 in up from below, in pilot holes. They clear the first cross rail and the front rail.',
             f"<b>Hinge strip (RB15):</b> spread waterproof glue on the front edge of the plywood and the strip's back edge, clamp the strip flush with the plywood top and bottom and flush at both ends, and wipe the squeeze-out off the underside before it sets. While it is clamped, drive the 10 #8 x 2 1/2 in screws (HW33) straight back through the strip's front face into the plywood edge, 3/8 in up from the underside, at {_hs_pos} in from the rear end: each in a 1/8 in pilot hole in the plywood and a 5/32 in clearance hole through the strip, countersunk, then filled or plugged. They fall in the gaps between the five hinge halves, so none is in the way of a hinge screw. (No biscuit joiner needed, user 2026-12-02: my suggestion; 3/8 in dowels would also do.) The deck is now 69 x 26 in."]),
         ('Glue and screw the deck to the frame (permanent)', _cs_f_deckon(), [
             'Put glue on the top edges of every rail, lay the deck on with its back edge flush with the back face of the back rail, and clamp. Drive #8 x 1 1/4 in screws down through the deck into the rails every 8 in (pilot holes, countersunk), keeping clear of the lid ledges.',
@@ -541,12 +543,12 @@ def _cs_steps():
             'Fit two turn buttons or magnetic catches on two of the front posts (the west one and the new east one; my suggestion) to hold the hanging leaf against the front while you drive.']),
         ('Set it in place and test it', _cs_f_test(), [
             'With the base screwed to the wall (step 6), put the lid on its ledges and hang the leaf. Check the top of the deck is level along its length.',
-            '<b>Test the front edge:</b> before the cushions go on, put a person on the front edge of the deck over the gear box (here the front rail now spans only about 28 3/4 in, from the second post to the new east post; the longest span anywhere is about 35 in, along the front rail from the first post to the second). It should feel solid with no more than about 1/16 in of give (a rough hand figure, not a measurement). If it springs more, glue a second 3/4 x 3 1/2 rail under the deck beside the front rail.',
+            '<b>Test the front edge:</b> before the cushions go on, put a person on the front edge of the deck over the gear box (here the front rail now spans only about 28 3/4 in, from the second post to the new east post; the longest span anywhere is about 35 in, along the front rail from the first post to the second). It should feel solid with no more than about 1/16 in of give (a rough hand figure, not a measurement). If it springs more, glue a second 2x4 rail under the deck beside the front rail.',
             'The base is attached to the van by the three back legs\' wall screws (step 6) and by nothing else: the two dowels in the cleat only keep the east end from sliding. If a hard stop makes it creak or shift, check those 12 screws first; if you ever want more, a strap or a latch at the front posts is the next thing to add, but the legs and the wall carry it as drawn.',
             'Last, the cushions: the seat cushion (5 in, 26 x 69) lies on the deck; the back cushion (5 in, 20 x 69) leans against the wall.']),
         ('Taking it out and putting it back', _cs_f_out(), [
             'Unscrew the three back legs from the wall (the 4 screws in each: 12, or 8 without the middle leg; the holes in S1 and S2 stay) and take the cushions off. Pull the five hinge pins with pliers and lift the leaf off (about 33 lb with its legs; one person can, two is easier). Lift the gear lid out (about 10 lb).',
-            'Then two people lift the whole couch base (the frame, the deck and the backboard) straight up off the cleat\'s dowels, one with a hand in the handhold under the backboard (the handholds are not drawn) and the other through the lid opening (about 40 lb), and carry it out end first through the rear doors. The three back legs along the wall (RB20) are part of the base and come out with it; only their screw holes stay in the furring rails S1 and S2. The gear, the battery, the gear box and the cleat stay.',
+            'Then two people lift the whole couch base (the frame, the deck and the backboard) straight up off the cleat\'s dowels, one with a hand in the handhold under the backboard (the handholds are not drawn) and the other through the lid opening (about 45 lb), and carry it out end first through the rear doors. The three back legs along the wall (RB20) are part of the base and come out with it; only their screw holes stay in the furring rails S1 and S2. The gear, the battery, the gear box and the cleat stay.',
             'Put it back the other way round: base on the dowels with the back legs against the wall, the legs screwed to S1 and S2 again, lid in, leaf on its hinges, pins in.']),
     ]
 

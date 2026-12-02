@@ -42,7 +42,7 @@ def _front():
     # the couch base stands over it: deck in pieces around the lid's opening, the front rail under the deck, the cleat on the closet's panel, a post west of the clear zone
     a(_r(X(38),Z(DECK_T),S*(LID_X0-38),S*.75,BRN,'#3E230B',1,'',.9)); a(_r(X(LID_X1),Z(DECK_T),S*(74-LID_X1),S*.75,BRN,'#3E230B',1,'',.9))
     a(_r(X(LID_X0),Z(DECK_T),S*(LID_X1-LID_X0),S*.75,HRD,'#3E230B',1.4,'',.95)); a(_t(X((LID_X0+LID_X1)/2),Z(DECK_T)-6,'loose lid (lifts straight up and off)',9.5,INK,'middle',700))
-    a(_r(X(38),Z(DECK_U),S*(74-38),S*BR_H,'none',BRN,1.1,'3 3',1)); a(_t(X(38.3),Z(DECK_U)+S*BR_H/2+3,f'front rail 3/4 x 3 1/2 under the deck ({fr8(BR_Z0)} to {fr8(DECK_U)} up)',9.5,INK,'start'))
+    a(_r(X(38),Z(DECK_U),S*(74-38),S*BR_H,'none',BRN,1.1,'3 3',1)); a(_t(X(38.3),Z(DECK_U)+S*BR_H/2+3,f'front rail 2x4 under the deck ({fr8(BR_Z0)} to {fr8(DECK_U)} up)',9.5,INK,'start'))
     a(_r(X(CLEAT_X0),Z(CLEAT_Z1),S*CLEAT_T,S*CLEAT_H,HRD,INK,1.2,'',1)); a(_t(X(74)+3,Z(CLEAT_Z0)+9,'cleat',9,INK,'start',700))
     a(_r(X(POST_X[1]),Z(BR_Z0),S*1.5,S*BR_Z0,HRD,INK,1.2,'',.9)); a(_t(X(POST_X[1]+.75),Z(BR_Z0/2)+3,'post',9,INK,'middle',400,f'transform="rotate(-90 {X(POST_X[1]+.75):.1f} {Z(BR_Z0/2)+3:.1f})"'))
     a(_r(X(POST_X[2]),Z(BR_Z0),S*1.5,S*BR_Z0,HRD,INK,1.2,'',.9)); a(_t(X(POST_X[2]+.75),Z(BR_Z0/2)+3,'east post',9,INK,'middle',400,f'transform="rotate(-90 {X(POST_X[2]+.75):.1f} {Z(BR_Z0/2)+3:.1f})"'))      # the east front post, in front of the gear box (user, 2026-12-01)
@@ -99,9 +99,9 @@ def _section(OX,label,ymax,lifted):
     lift=0 if not lifted else 6.0
     for ly0,ly1 in ((LID_Y0+.125,FSLOT_Y0),(FSLOT_Y1,LID_Y1-.125)): a(_r(Y(ly0),Z(DECK_T+lift),S*(ly1-ly0),S*.75,HRD,'#3E230B',1.4,'',.95))      # the lid, cut through its finger slot
     a(_t(Y((LID_Y0+FSLOT_Y0)/2),Z(DECK_T+lift)-6,'lid',9.5,INK,'middle',700)); a(_t(Y((FSLOT_Y0+FSLOT_Y1)/2),Z(DECK_U)+24,'finger slot',8.5,'#2B2D31','middle',700)); a(_l(Y((FSLOT_Y0+FSLOT_Y1)/2),Z(DECK_U)+14,Y((FSLOT_Y0+FSLOT_Y1)/2),Z(DECK_T+lift)+S*.75+2,'#2B2D31',.8,'2 2'))
-    for ly0,ly1 in ((LID_Y0-LEDGE_T,LID_Y0+LEDGE_T),(LID_Y1-LEDGE_T,LID_Y1+LEDGE_T)): a(_r(Y(ly0),Z(DECK_U),S*(ly1-ly0),S*LEDGE_T,HRD,'#5A3A00',1,'',.9))      # the lid ledges under the deck (front and back)
+    for (_lx0,_lx1,ly0,ly1),_lh in ((LEDGES[0],LEDGE_H[0]),(LEDGES[1],LEDGE_H[1])): a(_r(Y(ly0),Z(DECK_U),S*(ly1-ly0),S*_lh,HRD,'#5A3A00',1,'',.9))      # the lid ledges (back: on edge against the 2x4 back rail's face; front: flat under the deck)
     # the front rail under the deck (behind the hinge strip), the hinge strip and the hanging leaf
-    a(_r(Y(FR_Y-.75),Z(DECK_U),S*.75,S*3.5,'none',BRN,1,'3 3',1)); a(_r(Y(HS_Y0),Z(DECK_T),S*HS_W,S*.75,HRD,'#5A3A00',1.2,'',1))
+    a(_r(Y(FR_Y-RAIL_T),Z(DECK_U),S*RAIL_T,S*3.5,'none',BRN,1,'3 3',1)); a(_r(Y(HS_Y0),Z(DECK_T),S*HS_W,S*.75,HRD,'#5A3A00',1.2,'',1))
     a(_r(Y(26),Z(DECK_U),S*.75,S*(DECK_U-.25),'#B07A2A','#5A3A00',1,'',.85)); a(f'<circle cx="{Y(26):.1f}" cy="{Z(DECK_U):.1f}" r="3.2" fill="{INK}"/>'); a(_t(Y(26.9),Z(DECK_U/2),'leaf',9.5,'#5A3A00','start'))
     if not lifted:
         a(_r(Y(0),Z(DECK_T+CUSH),S*26,S*CUSH,PUR,PUR,1,'',.18)); a(_t(Y(13),Z(DECK_T+2.5),'seat cushion',9.5,PUR))
