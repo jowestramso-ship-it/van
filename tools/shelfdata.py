@@ -121,6 +121,22 @@ FR_Y = HS_Y0                     # the front face of the rails and posts under t
 # where the leaf and its five 3 1/2 in hinges are along the wall (leaf.py, C3): the leaf is 68 3/4 long from 5 1/8, the hinge centers 5, 19 3/4, 34 1/2, 49 1/4 and 63 3/4 in from its rear end; a hinge half is about 1 1/2 in wide (HINGE_W), so it lies on the strip's underside
 LEAF_X0, LEAF_W = COUCH_X0 + .125, 68.75
 HINGE_C = tuple(LEAF_X0 + v for v in (5, 19.75, 34.5, 49.25, 63.75)); HINGE_L, HINGE_W = 3.5, 1.5
+# how the hinge strip is fixed to the deck plywood (user, 2026-12-02: 'I don't have a biscuit thing'; the #20 biscuits were my suggestion, HW20, now retired; the screws are my suggestion, HW33):
+# waterproof glue on the joint, and #8 x 2 1/2 in screws driven straight back from the strip's front (aisle) face, through its 1 1/2 in and 1 in into the plywood's front edge, centered in the 3/4 in thickness (HS_SCREW_Z up),
+# countersunk in pilot holes (1/8 in in the plywood, 5/32 in clearance through the strip so it draws up tight) and filled or plugged. They sit in the gaps between the five hinge halves (never in line with a hinge
+# screw coming up from below): two in each long gap, 3 in in from the hinge halves, one in the middle of each short end gap, 10 in all.
+HS_SCREW_L = 2.5
+HS_SCREW_Z = DECK_U + HS_T / 2
+_hh = [(c - HINGE_L / 2, c + HINGE_L / 2) for c in HINGE_C]
+_hg = [(COUCH_X0, _hh[0][0])] + [(_hh[i][1], _hh[i + 1][0]) for i in range(len(_hh) - 1)] + [(_hh[-1][1], COUCH_X0 + COUCH_LEN)]
+HS_SCREW_X = []
+for _a, _b in _hg:
+    HS_SCREW_X += [(_a + _b) / 2] if _b - _a < 6 else [_a + 3, _b - 3]
+HS_SCREW_X = tuple(HS_SCREW_X)
+assert len(HS_SCREW_X) == 10
+assert all(x - COUCH_X0 >= 1.5 and COUCH_X0 + COUCH_LEN - x >= 1.5 for x in HS_SCREW_X)                      # not nearer the strip's ends than 1 1/2 in
+assert all(abs(x - (a + b) / 2) >= HINGE_L / 2 + 1.25 for x in HS_SCREW_X for a, b in [(h[0], h[1]) for h in _hh]) # 1 1/4 in clear of every hinge half
+assert max(b - a for a, b in zip(HS_SCREW_X, HS_SCREW_X[1:])) < 10                                            # never more than 10 in apart
 # the vent in the hanging leaf (user, 2026-11-30: 'The vent in the leaf.'): the leaf closes the front of the couch 6 in in front of the gear box, so the gear needs air. One 4 x 14 in louvered grille (a standard
 # 4 x 14 register, opening 4 x 14) in the leaf high up in front of the gear, as an exhaust (the hot air collects under the deck above the gear), with the 1/4 in gap along the bottom of the leaf as the intake.
 # It sits clear of the legs and the cord corridor on the back of the leaf (user, 2026-12-01: there are no leg slots now), 53 to 67 along (centered 60, in front of the DC-DC charger and the east end of the inverter), its top 3 in under the hinge line (so 3 in of solid plywood is left at the hinges),

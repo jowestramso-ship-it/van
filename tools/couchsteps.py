@@ -221,6 +221,7 @@ def _cs_f_posts():
     return f.render('The three posts and three back legs with their T-nuts and feet')
 
 
+_hs_pos = ', '.join(fr16(x - COUCH_X0) for x in HS_SCREW_X[:-1]) + ' and ' + fr16(HS_SCREW_X[-1] - COUCH_X0)
 def _cs_f_deck():
     """step 4: the deck blank from above, with the ledges and the hinge strip"""
     W, H = 940, 450; S = 10.2; X0, Y0 = 62, 70
@@ -234,10 +235,12 @@ def _cs_f_deck():
     for lx0, lx1, ly0, ly1 in LEDGES: o.append(_cs_r(X(lx0), Y(ly0), S * (lx1 - lx0), S * (ly1 - ly0), '#9A6B3A', '#3E230B', 1, '', .55))
     o.append(_cs_t(X((LID_X0 + LID_X1) / 2), Y((LID_Y0 + LID_Y1) / 2), 'opening for the gear lid', 12.5, _CS_RED, 'middle', 700)); o.append(_cs_t(X((LID_X0 + LID_X1) / 2), Y((LID_Y0 + LID_Y1) / 2) + 17, f'{fr16(LID_X1 - LID_X0)} x {fr16(LID_Y1 - LID_Y0)}', 12, _CS_RED, 'middle', 400))
     o.append(_cs_t(X(LID_X0) - 6, Y(LID_Y0) - 6, 'brown: the 4 lid ledges, glued flat under the deck', 11, '#5A3A00', 'end', 600))
-    # biscuit marks along the whole strip
-    xs = [COUCH_X0 + 3 + 6 * i for i in range(11)] + [73]
-    for bx in xs: o.append(f'<ellipse cx="{X(bx):.1f}" cy="{Y(HS_Y0):.1f}" rx="{S * .7:.1f}" ry="3" fill="{_CS_INK}"/>')
-    o.append(_cs_t(X(23), Y(14), 'black ovals: biscuit slots every 6 in along the strip', 11.5, _CS_INK, 'middle', 400))
+    # the screws through the strip's front face into the plywood edge (HW33), between the hinge halves
+    for bx in HS_SCREW_X:
+        o.append(_cs_l(X(bx), Y(HS_Y0 + HS_W), X(bx), Y(HS_Y0 - 1), _CS_INK, 1.6, '4 2')); o.append(f'<circle cx="{X(bx):.1f}" cy="{Y(HS_Y0 + HS_W):.1f}" r="3.4" fill="{_CS_INK}"/>')
+    for hx in HINGE_C: o.append(_cs_r(X(hx - HINGE_L / 2), Y(HS_Y0), S * HINGE_L, S * HS_W, 'none', _CS_MUT, 1, '3 3'))
+    for k, tx in enumerate(['black dots: the 10 screws (HW33), driven back through', "the strip's front face 1 in into the plywood edge;", 'dotted boxes: where the five hinge halves go later,', 'so no screw is in line with one']):
+        o.append(_cs_t(X(COUCH_X0 + 5), Y(9) + 16 * k, tx, 11.5, _CS_INK if k < 2 else _CS_MUT, 'start', 400))
     o.append(_cs_t(X(COUCH_X0), Y(26) + 18, 'hinge strip RB15, 3/4 x 1 1/2 hardwood (orange), glued on after the opening is cut', 12, _CS_INK, 'start', 700))
     o.append(_cs_dim(X(COUCH_X0), Y(26), X(C0), Y(26), '69', 36, _CS_MUT)); o.append(_cs_dim(X(COUCH_X0), Y(0), X(COUCH_X0), Y(HS_Y0), '24 1/2', -16, _CS_MUT))
     o.append(_cs_dim(X(C0), Y(HS_Y0), X(C0), Y(26), '1 1/2', 14, _CS_MUT)); o.append(_cs_dim(X(COUCH_X0), Y(0), X(LID_X0), Y(0), '45 to the opening', -22, _CS_MUT))
@@ -495,7 +498,7 @@ def _cs_steps():
             '<b>No hand slot:</b> the plan no longer has one in the deck (user, 2026-11-30: "I don\'t need the hand slot. I will have a piece of plywood at the end by the back door that will be like a backboard for the couch and the hand slots will be under that."). The handholds for lifting the base go under your rear backboard, which you make yourself: it is not drawn here and its size and fixing were not given. The gear lid opening is the other handhold.',
             f'<b>Lid opening:</b> {fr16(LID_X1 - LID_X0)} x {fr16(LID_Y1 - LID_Y0)} in, from {fr16(LID_X0)} to {fr16(LID_X1)} in along and from {fr16(LID_Y0)} to {fr16(LID_Y1)} in out. Drill a hole in each corner, then cut the four sides with a jigsaw or a track saw plunged in. The piece that falls out is the lid blank (step 7).',
             f'<b>Lid ledges (RB17):</b> glue and screw the four 3/4 x 1 1/2 in ledges flat under the plywood, centered on the opening\'s edges: 3/4 in under the plywood and 3/4 in into the opening, the two 24 in ones along the back and front edges and the two 18 1/2 in ones between them on the sides. #8 x 1 1/4 in screws every 6 in up from below, in pilot holes. The opening is placed so they clear the back rail, the east end rail, the first cross rail and the front rail. They are what the loose lid rests on.',
-            '<b>Hinge strip (RB15):</b> cut #20 biscuit slots every 6 in in the front edge of the plywood and in the strip, along the whole 69 in. Glue, clamp the strip flush with the plywood top and bottom and flush at both ends, and wipe the squeeze-out off the underside before it sets. The deck is now 69 x 26 in.']),
+            f"<b>Hinge strip (RB15):</b> spread waterproof glue on the front edge of the plywood and the strip's back edge, clamp the strip flush with the plywood top and bottom and flush at both ends, and wipe the squeeze-out off the underside before it sets. While it is clamped, drive the 10 #8 x 2 1/2 in screws (HW33) straight back through the strip's front face into the plywood edge, 3/8 in up from the underside, at {_hs_pos} in from the rear end: each in a 1/8 in pilot hole in the plywood and a 5/32 in clearance hole through the strip, countersunk, then filled or plugged. They fall in the gaps between the five hinge halves, so none is in the way of a hinge screw. (No biscuit joiner needed, user 2026-12-02: my suggestion; 3/8 in dowels would also do.) The deck is now 69 x 26 in."]),
         ('Glue and screw the deck to the frame (permanent)', _cs_f_deckon(), [
             'Put glue on the top edges of every rail, lay the deck on with its back edge flush with the back face of the back rail, and clamp. Drive #8 x 1 1/4 in screws down through the deck into the rails every 8 in (pilot holes, countersunk), keeping clear of the lid ledges.',
             'The strip overhangs the front rail by 1 1/2 in; that is on purpose, it is where the hinges go. Keep glue off the underside of the strip.',
@@ -550,7 +553,7 @@ def couchsteps_html():
     steps = _cs_steps()
     o = ['<h3>Building the couch base, step by step</h3>',
          '<p>The couch base is the part that lifts out of the van (diagram C6, parts RB1 to RB22): the frame (a ladder of rails), the deck with its hinge strip, lid ledges and gear lid, and the hanging leaf with its legs, vent grille and hinges. It stands on its own on three back legs (the old wall blocks, now part of the base: screwed to the furring rails on the wall, user 2026-12-01), three front posts and the cleat on the closet\'s side panel (built on the earlier pages), with two dowels at the east end; it does not touch the gear box. Build it on the bench in this order: the frame (steps 2 and 3), the deck (4 and 5), the lid (7), the leaf, its vent and legs (8 and 9), then the hinges (10 and 11). Step 6 needs the gear box and the cleat in the van; steps 1 to 5 and 7 to 10 can be done before.</p>',
-         '<p><b>Tools:</b> a saw that cuts square (a track saw, table saw or circular saw with a guide), a jigsaw, a drill/driver with countersink, 1/4 in, 3/8 in and 1 1/2 in bits, a biscuit joiner (or 3/8 in dowels and a doweling jig), 6 or more clamps at least 3 ft long, a square, a tape, a straightedge, a hammer, pliers, and a router with a 1/4 in roundover bit (or sandpaper). A pocket-hole jig (for the posts, and optionally for the rail joints).</p>',
+         '<p><b>Tools:</b> a saw that cuts square (a track saw, table saw or circular saw with a guide), a jigsaw, a drill/driver with countersink, 1/4 in, 3/8 in and 1 1/2 in bits, 6 or more clamps at least 3 ft long, a square, a tape, a straightedge, a hammer, pliers, and a router with a 1/4 in roundover bit (or sandpaper). A pocket-hole jig (for the posts, and optionally for the rail joints).</p>',
          '<p><b>What is the plan\'s and what is not:</b> the sizes, the order of parts and the hardware are the plan\'s (diagrams C3, C5 and C6 and the hardware table). Anything marked <i>my suggestion</i> is not in the plan: check it against the real parts. The lid ledges (RB17) are my addition (2026-11-30), because with the old cabinet\'s rail and tray gone nothing under the deck carried the lid, and so are the size and the place of the vent grille (RB18). The shopping list is a separate page.</p>']
     for n, (title, svg, texts) in enumerate(steps, 1):
         o.append(f'<h3>{n}. {title}</h3>')
