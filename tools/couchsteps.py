@@ -209,7 +209,7 @@ def _cs_f_posts():
     f.label(POST_X[0] + .7, POST_Y[1] - .7, 7, 'post RB5 (3): 15 3/4 long, 1 1/2 square,|under the corner of the end and front rails', dx=60, dy=104, sz=11.5)
     f.label(POST_X[1] + .75, POST_Y[1] - .7, 7, 'the second post: at 41 1/2 to 43 in along', dx=60, dy=70)
     f.label(POST_X[2] + .75, POST_Y[1] - .7, 7, 'the third post, at the east front corner:|71 3/4 to 73 1/4 in along, in front of the gear box', dx=-60, dy=104, sz=11.5)
-    f.label(POST_X[1] + .75, POST_Y[1] - .75, .3, 'T-nut and leveling foot', dx=70, dy=52)
+    f.label(POST_X[1] + .75, POST_Y[1] - .75, .3, '3/8-16 T-nut and leveling foot', dx=70, dy=52)
     # the inset: the foot
     x0, y0 = 650, 40
     o = [_cs_r(x0, y0, 250, 190, '#fff', '#B5B0A0', 1)]
@@ -217,9 +217,9 @@ def _cs_f_posts():
     px, pw = x0 + 95, 60
     o.append(_cs_r(px, y0 + 36, pw, 100, _CS_HARD, _CS_INK, 1.3)); o.append(_cs_t(px + pw / 2, y0 + 90, 'post', 12, _CS_INK, 'middle', 600))
     o.append(_cs_r(px + pw / 2 - 12, y0 + 122, 24, 14, '#8A8F96', _CS_INK, 1.2)); o.append(_cs_l(px + pw / 2, y0 + 136, px + pw / 2, y0 + 168, '#8A8F96', 5))
-    o.append(_cs_r(px + pw / 2 - 22, y0 + 168, 44, 8, _CS_DK, _CS_INK, 1)); o.append(_cs_t(px + pw + 12, y0 + 133, '1/4-20 T-nut', 11, _CS_INK, 'start', 600)); o.append(_cs_t(px + pw + 12, y0 + 172, 'leveling foot', 11, _CS_INK, 'start', 600))
+    o.append(_cs_r(px + pw / 2 - 22, y0 + 168, 44, 8, _CS_DK, _CS_INK, 1)); o.append(_cs_t(px + pw + 12, y0 + 133, '3/8-16 T-nut', 11, _CS_INK, 'start', 600)); o.append(_cs_t(px + pw + 12, y0 + 172, 'leveling foot', 11, _CS_INK, 'start', 600))
     f.over.append(''.join(o))
-    f.note(40, 490, 'Fit the T-nut and the foot before you glue: drill a 1/4 in hole in the bottom end of each post, tap the T-nut in,', 12, _CS_INK, 'start', 400); f.note(40, 506, 'then screw the foot in until the post and foot together are about 16 3/4 in long.', 12, _CS_INK, 'start', 400)
+    f.note(40, 490, 'Fit the T-nut and the foot before you glue: drill a 7/16 in hole in the bottom end of each post, tap the T-nut in,', 12, _CS_INK, 'start', 400); f.note(40, 506, 'then screw the foot in until the post and foot together are about 16 3/4 in long.', 12, _CS_INK, 'start', 400)
     return f.render('The three posts and three back legs with their T-nuts and feet')
 
 
@@ -494,7 +494,7 @@ def _cs_steps():
             'The front rail\'s front face ends up 24 1/2 in from the back face of the back rail (1 1/2 + 21 1/2 + 1 1/2 in, because every rail is 1 1/2 in thick): the rails stand 1 1/2 in back from where the deck\'s front edge will be, which leaves room for the hinges. Keep all the tops flush.',
             '<b>Check:</b> measure both diagonals of the whole ladder (69 x 24 1/2 in). If they differ, rack it square before the glue sets.']),
         ('Fit the posts, the back legs and their feet', _cs_f_posts(), [
-            'Drill a 1/4 in hole in the bottom end of each post, tap in a 1/4-20 T-nut and screw in a leveling foot. The foot adds about 1 in, so post and foot together reach the floor from the underside of the rails (16 3/4 in up).',
+            'Drill a 7/16 in hole in the bottom end of each post (check the barrel of the T-nuts in your kit and drill to match), tap in a 3/8-16 T-nut and screw in a heavy-duty 3/8-16 leveling foot (user, 2026-12-03: the 3/8-16 T-nut kit with a large base, about 1 3/8 in across, which sits inside the 1 1/2 in post). The foot adds about 1 in (its height range is about 3/4 to 1 3/4 in), so post and foot together reach the floor from the underside of the rails (16 3/4 in up).',
             f'Stand the first post under the corner where the west end rail meets the front rail (5 to 6 1/2 in along). Stand the second under the front rail at 41 1/2 to 43 in along, and the third (user, 2026-12-01: "Put another leg in front corner of the couch where the gear box is") at the east front corner, 71 3/4 to 73 1/4 in along, just west of where the closet cleat will be and in front of the gear box (the box is 20 in deep, so its front edge is 3 1/2 in behind the post). Each stands 1/2 in proud of the front rail\'s face (23 1/2 to 25 in out from the wall), so the lawn chairs clear it. The posts are fixed permanently (user, 2026-11-30: "the deck can be put on permanent to the legs"): glue each post to the rail bottom and fix it with two pocket-hole screws (#8 x 1 1/4 in, fine thread for hardwood) drilled up from the post\'s back face into the rail\'s bottom edge (my suggestion: it makes the joint real; the plan only said glued and screwed). They are not removable legs: only the screw-out feet turn.',
             f'<b>The three back legs (RB20; user, 2026-12-01: "the three wall blocks are what I mean, instead of wall blocks, they\'ll be legs that I will screw into the furring strip on the wall. I\'ll unscrew it if the couch needs to be removed"):</b> make them exactly like the posts (the same T-nut and foot), and fix each under the back rail with glue and two pocket-hole screws drilled up from its aisle face: against the wall (flush with the back face of the back rail), centered at {BLK_X[0]}, {BLK_X[1]} and {BLK_X[2]} in from the back mark. The one at {BLK_X[1]} in is the one you said "maybe, if needed": fit it only if the frame feels springy. They are part of the base and lift out with it; step 6 screws them to the wall.',
             'Stand the frame on its feet and turn the feet until the tops of all the rails are level.']),
