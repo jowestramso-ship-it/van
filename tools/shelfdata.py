@@ -132,6 +132,18 @@ HINGE_C = tuple(LEAF_X0 + v for v in (5, 19.75, 34.5, 49.25, 63.75)); HINGE_L, H
 # countersunk in pilot holes (1/8 in in the plywood, 5/32 in clearance through the strip so it draws up tight) and filled or plugged. They sit in the gaps between the five hinge halves (never in line with a hinge
 # screw coming up from below): two in each long gap, 3 in in from the hinge halves, one in the middle of each short end gap, 10 in all.
 HS_SCREW_L = 2.5
+# THE HINGE RODS (user, 2026-12-02: 'can I just get a couple long rods that go through more than one hinge to save money and to help with not backing out', then 'yes change the plan to two rods, but one can pull out one way and the other the other way'):
+# two 1/4 in stainless rods (the size must match the pin hole of the hinges bought: measure their pin) go through the five hinges' knuckles IN PLACE OF the hinges' own loose pins (the ball-lock quick-release pins of the same day, HW13, are dropped). The LONG rod
+# goes through hinges 1 to 3 and pulls out toward the rear doors; the SHORT rod goes through hinges 4 and 5 and pulls out toward the closet, along the front of the closet (the hinge axis is 1 1/8 in in front of its face), so they never meet. Each has a 90 degree
+# handle bend, 1 1/2 in long, at its pulling end (it stops the rod going further in) and a set-screw shaft collar on its inner end, 1/2 in past the last knuckle (it stops the rod sliding out; unscrew it to pull the rod): my suggestions.
+_HX = [(c - HINGE_L / 2, c + HINGE_L / 2) for c in HINGE_C]          # the hinge halves' ends along the wall
+ROD_HANDLE = 1.5
+ROD_W_X0, ROD_W_X1 = COUCH_X0 + .4, _HX[2][1] + .5                    # the long rod: 5 2/5 to 41 7/8 in along (hinges 1 to 3)
+ROD_E_X0, ROD_E_X1 = _HX[3][0] - .5, C0 - .6                          # the short rod: 52 1/8 to 73 2/5 in along (hinges 4 and 5)
+ROD_W_L, ROD_E_L = ROD_W_X1 - ROD_W_X0 + ROD_HANDLE, ROD_E_X1 - ROD_E_X0 + ROD_HANDLE       # about 38 and 22 3/4 in with the handle bends
+ROD_W_PULL, ROD_E_PULL = ROD_W_X1 - _HX[0][0], _HX[4][1] - ROD_E_X0   # how far each must slide out to clear its hinges: 33 1/2 and 18 1/2 in
+assert ROD_W_X1 + 5 <= ROD_E_X0, 'the two rods would meet'
+assert ROD_W_X0 - _HX[0][0] < -2 and ROD_E_X1 - _HX[4][1] > 2, 'a rod must stick out far enough past its end hinge to get hold of'
 HS_SCREW_Z = DECK_U + HS_T / 2
 _hh = [(c - HINGE_L / 2, c + HINGE_L / 2) for c in HINGE_C]
 _hg = [(COUCH_X0, _hh[0][0])] + [(_hh[i][1], _hh[i + 1][0]) for i in range(len(_hh) - 1)] + [(_hh[-1][1], COUCH_X0 + COUCH_LEN)]
