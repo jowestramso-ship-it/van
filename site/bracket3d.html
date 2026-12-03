@@ -45,7 +45,7 @@ th { color: var(--mut); font-weight: 600; font-size: 12.5px; text-transform: upp
     <tr><td>RB21</td><td>Bracket: base plate and two ears</td><td>Stainless steel. Plate 2 3/8 x 1 7/8 in, <b>1/16 in</b> thick; two 1/8 in ears 1 1/2 in long, 11/16 in tall, bent up from the plate or welded, 1 5/16 in apart inside (the leg is 1 1/4 in wide). The pin holes are 7/16 in under the leaf. Four brackets, legs 1 and 3 3 1/2 in up from the free edge and legs 2 and 4 8 in up; leg 4's is the mirror image.</td></tr>
     <tr><td>HW14</td><td>Pin and stop: 1/4-20 x 2 in stainless bolts with nyloc nuts</td><td>The pin goes through both ears and the leg's 1/4 in hole, 3/8 in from its rounded top end; the nut is snug but not tight so the leg swings freely. The stop is a second bolt 15/32 in from the pin on the side away from the fold: the leg rests on it at 90 degrees. Eight in all.</td></tr>
     <tr><td>HW28</td><td>#6 x 1/2 in stainless pan head screws</td><td>Four to a plate, one at each corner, outside the leg's path, into pilot holes: 1/2 in into the 3/4 in plywood, so nothing comes through to the sleeping face.</td></tr>
-    <tr><td>RB13</td><td>The leg</td><td>Pine 11/16 x 1 1/4 in, 19 1/8 in long, the top end rounded, 18 3/4 in of wood below the pin, then a 1/4-20 rod epoxied in with a 3/4 in pad nut (the foot, about 1 in out, set once) and a small screw eye beside it for the cord (HW29).</td></tr>
+    <tr><td>RB13</td><td>The leg</td><td>Pine 11/16 x 1 1/4 in, 19 1/8 in long, the top end rounded, 18 3/4 in of wood below the pin, then a ready-made leveling foot with a wood-screw stem (a 3/16 in pilot hole 1 in deep, a drop of epoxy; 3/4 in base, about 1 in out, set once) and a small screw eye beside it for the cord (HW29).</td></tr>
   </table></div>
   <div class="open"><b>What drawing it in 3D found (all in the plan now):</b>
     <ul>
@@ -94,15 +94,16 @@ th { color: var(--mut); font-weight: 600; font-size: 12.5px; text-transform: upp
     screws.push(g);
   });
 
-  // ---- the leg: pine, the top end rounded round the pin, a 1/4 in hole, the foot rod and pad, the screw eye for the cord
+  // ---- the leg: pine, the top end rounded round the pin, a 1/4 in hole, the leveling foot, the screw eye for the cord
   const legG = new THREE.Group(); legG.position.set(0, -PIN, 0); world.add(legG);             // the pin axis is z; the leg swings about it, folding toward +x
   { const s = new THREE.Shape(), r = LEGT / 2, c = TOP - r;
     s.moveTo(-r, -BAR); s.lineTo(r, -BAR); s.lineTo(r, c); s.absarc(0, c, r, 0, Math.PI, false); s.lineTo(-r, -BAR);
     const h = new THREE.Path(); h.absarc(0, 0, HOLE, 0, Math.PI * 2, true); s.holes.push(h);
     const g = new THREE.ExtrudeGeometry(s, { depth: LEGW, bevelEnabled: false, curveSegments: 24 }); g.translate(0, 0, -LEGW / 2);
     const m = edge(new THREE.Mesh(g, WOODM), .3); legG.add(m); }
-  const rod = new THREE.Mesh(new THREE.CylinderGeometry(.125, .125, FOOT, 12), STEELM); rod.position.set(0, -BAR - FOOT / 2, .1); legG.add(rod);
-  const pad = new THREE.Mesh(new THREE.CylinderGeometry(PADR, PADR, .25, 24), mat(0x151618)); pad.position.set(0, -BAR - FOOT - .12, .1); legG.add(pad);
+  const shd = new THREE.Mesh(new THREE.CylinderGeometry(.25, .25, .2, 6), STEELM); shd.position.set(0, -BAR - .1, 0); legG.add(shd);                                    // the leveling foot: hex shoulder .2, stud .6, base .25 thick and .75 across = 1.05 out
+  const stud = new THREE.Mesh(new THREE.CylinderGeometry(.125, .125, FOOT - .45, 12), STEELM); stud.position.set(0, -BAR - .2 - (FOOT - .45) / 2, 0); legG.add(stud);
+  const pad = new THREE.Mesh(new THREE.CylinderGeometry(PADR, PADR, .25, 24), mat(0x151618)); pad.position.set(0, -BAR - FOOT + .125, 0); legG.add(pad);
   const eye = new THREE.Mesh(new THREE.TorusGeometry(.13, .035, 8, 16), mat(0xd93025)); eye.position.set(0, -BAR - .02, -.42); eye.rotation.y = Math.PI / 2; legG.add(eye);
 
   // ---- the two bolts (head on the +z side, the free edge side; the nyloc nut on the other): the pin through the leg, the stop beside it
@@ -154,7 +155,7 @@ th { color: var(--mut); font-weight: 600; font-size: 12.5px; text-transform: upp
     ["pine leg 11/16 x 1 1/4, top end rounded", "wd", () => wp(aEnd), () => P.fold < .5, { close: [150, 70], swing: [120, 40], end: [130, 80] }],
     ["pine leg, 18 3/4 in below the pin", "wd", () => wp(aLeg), () => true, { whole: [110, 0], explode: [100, 30] }],
     ["screw eye for the cord", "lf", () => wp(aEye), () => true, { whole: [-100, 0], explode: [-110, 30] }],
-    ["foot: 1/4-20 rod and 3/4 in pad", "wd", () => wp(aPad), () => true, { whole: [110, 14], explode: [100, 20] }],
+    ["foot: leveling foot, wood-screw stem, 3/4 in base", "wd", () => wp(aPad), () => true, { whole: [110, 14], explode: [100, 20] }],
     ["the leaf: 3/4 in plywood (its back face is down)", "lf", () => wp(leafLbl), () => true, { close: [-30, -90], swing: [0, -20], whole: [0, -20], explode: [0, -30] }]
   ].map(a => { const d = document.createElement("div"); d.className = "lbl " + a[1]; d.textContent = a[0]; labelsEl.appendChild(d); return { el: d, get: a[2], when: a[3], offs: a[4] }; });
 

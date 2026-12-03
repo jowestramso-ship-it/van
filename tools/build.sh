@@ -26,19 +26,14 @@ python3 window.py
 python3 wtemplate.py
 node wallmap.js 2>/dev/null || echo 'wall-map.html not rebuilt (node + playwright needed)'
 node electric.js 2>/dev/null || echo 'electric.html not rebuilt (node + playwright needed)'
-# the 3D pages are ON HOLD while the file HOLD_3D is here (user, 2026-12-03: 'don't build or redo anymore 3d until i say'): delete it when the user lifts the hold
-if [ -f HOLD_3D ]; then
-  echo '3D pages NOT rebuilt: on hold (tools/HOLD_3D)'
-else
-  node interior.js 2>/dev/null || echo 'interior.html not rebuilt (node + playwright needed)'
-  node tray3d.js >/dev/null 2>&1 || echo 'tray3d.html not rebuilt'
-  node valve3d.js >/dev/null 2>&1 || echo 'valve3d.html not rebuilt'
-  node leaf3d.js >/dev/null 2>&1 || echo 'leaf3d.html not rebuilt'
-  node legfold3d.js >/dev/null 2>&1 || echo 'legfold3d.html not rebuilt'
-  node bracket3d.js >/dev/null 2>&1 || echo 'bracket3d.html not rebuilt'
-  node cord3d.js >/dev/null 2>&1 || echo 'cord3d.html not rebuilt'
-  node foot3d.js >/dev/null 2>&1 || echo 'foot3d.html not rebuilt'
-  node legswing3d.js >/dev/null 2>&1 || echo 'legswing3d.html not rebuilt'
-fi
+node interior.js 2>/dev/null || echo 'interior.html not rebuilt (node + playwright needed)'
+node tray3d.js >/dev/null 2>&1 || echo 'tray3d.html not rebuilt'
+node valve3d.js >/dev/null 2>&1 || echo 'valve3d.html not rebuilt'
+node leaf3d.js >/dev/null 2>&1 || echo 'leaf3d.html not rebuilt'
+node legfold3d.js >/dev/null 2>&1 || echo 'legfold3d.html not rebuilt'
+node bracket3d.js >/dev/null 2>&1 || echo 'bracket3d.html not rebuilt'
+node cord3d.js >/dev/null 2>&1 || echo 'cord3d.html not rebuilt'
+node foot3d.js >/dev/null 2>&1 || echo 'foot3d.html not rebuilt'
+node legswing3d.js >/dev/null 2>&1 || echo 'legswing3d.html not rebuilt'
 cd ..
 python3 make-site.py

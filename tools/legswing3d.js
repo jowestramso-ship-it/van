@@ -1,5 +1,5 @@
 /* Builds ../legswing3d.html: ONE whole leaf leg folding in 3D, from standing on the floor to lying flat under the level leaf (user, 2026-12-02: 'show me the whole leg folding in 3D').
-   It is the plan's leg 1 (shelfdata.py LEG_*, BRK_*, FOOT_*, CORD_*): the pine leg on its bracket and pin, the foot with its pad nut, the screw eye and the cord that runs from it to the ring eye in the leaf and on east to the knob. Pull the knob and the leg swings up
+   It is the plan's leg 1 (shelfdata.py LEG_*, BRK_*, FOOT_*, CORD_*): the pine leg on its bracket and pin, the leveling foot, the screw eye and the cord that runs from it to the ring eye in the leaf and on east to the knob. Pull the knob and the leg swings up
    about the pin and lies along the back of the leaf; lift the cord out of the cleat and gravity swings it back down. Side view first (the swing is in the plane along the wall), with the path of the foot and ghost positions of the leg, then three-quarter, from below,
    and close-ups of the bracket and of the foot as it moves. MY SKETCH (nothing built or tested). Units are inches. Scene X runs along the wall (the leg folds toward +x), Y is up (the leaf's back face is y = 0, the pin is .45 under it, the floor 19.8 under the pin),
    Z runs across the leaf toward the free edge. Run:  SC=<scratchpad> node tools/legswing3d.js  (writes ../legswing3d.html, and with SC set SC/three3d/legswing3d_local.html for stills and SC/legswing3d/index.html for the artifact) */
@@ -53,15 +53,15 @@ const body = `<div class="wrap">
   <h2>What happens, in order</h2>
   <div class="tbl"><table>
     <tr><th>Step</th><th>Leg</th><th>Cord</th></tr>
-    <tr><td>1. The bed is made up (leaf level)</td><td>Hangs from the pin and rests on the stop bolt, upright. The pad nut stands on the floor, 19.8 in below the pin; the leaf's back face is .45 in above the pin.</td><td>Slack: the knot on the screw eye runs up to the ring eye in the leaf (11 in along from the pin, 2 1/4 in toward the wall) and on east along the leaf to the knob.</td></tr>
+    <tr><td>1. The bed is made up (leaf level)</td><td>Hangs from the pin and rests on the stop bolt, upright. The foot stands on the floor, 19.8 in below the pin; the leaf's back face is .45 in above the pin.</td><td>Slack: the knot on the screw eye runs up to the ring eye in the leaf (11 in along from the pin, 2 1/4 in toward the wall) and on east along the leaf to the knob.</td></tr>
     <tr><td>2. Pull the knob 14 in west and cleat it</td><td>The cord pulls the foot up and back toward the pin; the leg swings about the pin, its foot rising along a circle 19.8 in across.</td><td>It runs east through the ring eye, around the turn-around eye at the east end and back west to the knob: pulling the knob west feeds the cord east, 14 in in all (the yellow bead).</td></tr>
-    <tr><td>3. Folded</td><td>The leg lies flat along the back of the leaf, .11 in under it, its end 19 in east of the pin and the 3/4 in pad .075 in under the leaf. The cleat holds it there while the leaf swings down for the day.</td><td>Taut and short: about 8 in from the screw eye to the ring eye. It is held by the cam cleat, not by the bracket.</td></tr>
+    <tr><td>3. Folded</td><td>The leg lies flat along the back of the leaf, .11 in under it, its end 19 in east of the pin and the 3/4 in base .075 in under the leaf. The cleat holds it there while the leaf swings down for the day.</td><td>Taut and short: about 8 in from the screw eye to the ring eye. It is held by the cam cleat, not by the bracket.</td></tr>
     <tr><td>4. Lift the cord out of the cleat (leaf level)</td><td>Gravity swings the leg down about the pin until it rests on the stop bolt, upright, in about a second.</td><td>It runs back out through the ring eye as the leg falls; the stopper knot sets how much is left slack.</td></tr>
   </table></div>
   <div class="open"><b>What to look at (all my figures, nothing tested):</b>
     <ul>
       <li>The foot rises 19.8 in along an arc, so the cord has to shorten by about 14 in: the pull is steepest at the start, when the leg hangs straight down and the cord is almost vertical, and it gets easy toward the end. About 7 lb at the worst point for a 6 oz pine leg is my rough figure.</li>
-      <li>The leg's top end, rounded round the pin, stays clear of the leaf all the way (the pin is .45 in under it) and the pad never comes within .075 in of it.</li>
+      <li>The leg's top end, rounded round the pin, stays clear of the leaf all the way (the pin is .45 in under it) and the foot's base never comes within .075 in of it.</li>
       <li>Only the leg's own weight swings it down, so friction in the ring eyes matters; smooth eyes or tiny pulleys are the fix if a leg sticks.</li>
     </ul></div>
   <p class="note">Not settled: the friction of the eyes against the cord, the pull (a test with the first leg will show it), whether something small (a magnet or a turn button at the foot) should hold the folded leg while driving, and about 1/3 in of clearance between a folded leg and bracket and the three posts behind the hanging leaf.</p>
@@ -81,8 +81,8 @@ const script = `
   const RUBM = mat(0x1a1b1d, { roughness: .9 }), CORDM = mat(0xd93025, { roughness: .8 });
   const edge = (m, op) => { m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry, 30), new THREE.LineBasicMaterial({ color: 0x22262b, transparent: true, opacity: op == null ? .35 : op }))); return m; };
 
-  // ---- the numbers (shelfdata.py LEG_*, FOOT_*, BRK_*, EYE_*): the pin is .45 under the leaf's back face (y = 0), 18 3/4 in of pine below it, the foot 1.05 out, the pad nut .45 tall, the stop bolt .47 on the side away from the fold
-  const PIN = .45, LEGT = .6875, LEGW = 1.25, BAR = 18.75, TOP = .4, FOOT = 1.05, PADR = .375, PADH = .45, NUTH = .35, NUTR = .25, RUBH = .1, ROD_R = .125, ROD_L = 2.5, EMBED = 1.5;
+  // ---- the numbers (shelfdata.py LEG_*, FOOT_*, BRK_*, EYE_*): the pin is .45 under the leaf's back face (y = 0), 18 3/4 in of pine below it, the foot 1.05 out (hex shoulder .2, stud .6, base .25), the stop bolt .47 on the side away from the fold
+  const PIN = .45, LEGT = .6875, LEGW = 1.25, BAR = 18.75, TOP = .4, FOOT = 1.05, PADR = .375, SHR = .25, SHH = .2, BASEH = .25;
   const EYEOFF = .42, RING_R = .13, WIRE = .035, PINH = .13, STOP = .47, R = BAR + FOOT, EYE_LP = BAR + WIRE + RING_R;     // R: pin to the floor (19.8)
   const world = new THREE.Group(); scene.add(world);
 
@@ -110,10 +110,9 @@ const script = `
     const h = new THREE.Path(); h.absarc(0, 0, PINH, 0, Math.PI * 2, true); s.holes.push(h);
     const g = new THREE.ExtrudeGeometry(s, { depth: LEGW, bevelEnabled: false, curveSegments: 24 }); g.translate(0, 0, -LEGW / 2);
     legG.add(edge(new THREE.Mesh(g, WOODM), .3)); }
-  const rod = new THREE.Mesh(new THREE.CylinderGeometry(ROD_R, ROD_R, ROD_L, 16), STEELM); rod.position.y = -BAR + EMBED - ROD_L / 2; legG.add(rod);
-  const nutTop = FOOT - PADH;
-  const nut = edge(new THREE.Mesh(new THREE.CylinderGeometry(NUTR, NUTR, NUTH, 6), NUTM), .4); nut.position.y = -BAR - nutTop - NUTH / 2; legG.add(nut);
-  const rub = new THREE.Mesh(new THREE.CylinderGeometry(PADR, PADR, RUBH, 32), RUBM); rub.position.y = -BAR - nutTop - NUTH - RUBH / 2; legG.add(rub);
+  const shd = edge(new THREE.Mesh(new THREE.CylinderGeometry(SHR, SHR, SHH, 6), NUTM), .4); shd.position.y = -BAR - SHH / 2; legG.add(shd);                                  // the leveling foot: hex shoulder, stud, base (wood-screw stem inside the leg)
+  const stud = new THREE.Mesh(new THREE.CylinderGeometry(.125, .125, FOOT - BASEH - SHH, 12), STEELM); stud.position.y = -BAR - SHH - (FOOT - BASEH - SHH) / 2; legG.add(stud);
+  const rub = new THREE.Mesh(new THREE.CylinderGeometry(PADR, PADR, BASEH, 32), RUBM); rub.position.y = -BAR - FOOT + BASEH / 2; legG.add(rub);
   const eyeG = new THREE.Group(); eyeG.position.set(0, 0, -EYEOFF); legG.add(eyeG);
   const ring = new THREE.Mesh(new THREE.TorusGeometry(RING_R, WIRE, 8, 20), STEELM); ring.rotation.y = Math.PI / 2; ring.position.y = -BAR - WIRE - RING_R; eyeG.add(ring);
   const knot = new THREE.Mesh(new THREE.SphereGeometry(.09, 10, 8), CORDM); knot.position.y = -BAR - WIRE - 2 * RING_R + WIRE + .05; eyeG.add(knot);
@@ -155,9 +154,9 @@ const script = `
   }
   let phase = -1, dirty = true, anim = null;
   const TEXT = [
-    ["Standing: the bed is made up", "The leaf is level and the leg hangs from the pin through both ears of the bracket, resting against the stop bolt on its left so it cannot swing on past upright. The pad nut stands on the floor 19.8 in below the pin. The red cord is slack: from the knot on the screw eye it runs up to the ring eye in the leaf and on east to the knob. Press Pull the knob."],
+    ["Standing: the bed is made up", "The leaf is level and the leg hangs from the pin through both ears of the bracket, resting against the stop bolt on its left so it cannot swing on past upright. The foot stands on the floor 19.8 in below the pin. The red cord is slack: from the knot on the screw eye it runs up to the ring eye in the leaf and on east to the knob. Press Pull the knob."],
     ["Swinging", "The cord shortens and pulls the foot up and back toward the pin, so the leg swings about the pin and the foot follows the dashed circle. The yellow bead on the cord shows how far the cord has run east through the ring eye: that is how far the knob has been pulled west. Nothing else moves: the bracket, the pin and the stop stay put."],
-    ["Folded: the leg lies flat under the leaf", "The leg lies along the back of the leaf, .11 in under it, between the two ears of the bracket and under its plate; the 3/4 in pad is .075 in under the leaf. The cord has run 14 in and the cam cleat holds it, which is all that keeps the leg up. Press Release the cord and gravity swings the leg back down."]
+    ["Folded: the leg lies flat under the leaf", "The leg lies along the back of the leaf, .11 in under it, between the two ears of the bracket and under its plate; the 3/4 in base is .075 in under the leaf. The cord has run 14 in and the cam cleat holds it, which is all that keeps the leg up. Press Release the cord and gravity swings the leg back down."]
   ];
   const SPEED = { fold: 6, drop: 1.1 };
   function play(kind) { const to = kind === "fold" ? 1 : 0, d = Math.abs(to - P.th); if (d < .005) return; anim = { kind, from: P.th, to, t: 0, dur: SPEED[kind] * d }; }
@@ -170,7 +169,7 @@ const script = `
     ["bracket and pin (RB21)", "st", () => wp(aPin), () => true, { side: [-96, -26], three: [-100, -30], under: [-100, 30], bracket: [-120, -50] }],
     ["stop bolt: the leg rests on it", "bo", () => wp(aStop), () => P.th < .3, { bracket: [-170, 10] }],
     ["pine leg 11/16 x 1 1/4, 19 1/8 long", "wd", () => wp(aLeg), () => true, { side: [-120, 0], three: [-120, 0], under: [-130, 20], bracket: [150, 60] }],
-    ["foot: 1/4-20 rod, pad nut, 3/4 in pad", "st", () => wp(aFoot), () => true, { side: [110, 40], three: [110, 30], under: [60, 30], foot: [120, 40] }],
+    ["foot: leveling foot, wood-screw stem, 3/4 in base", "st", () => wp(aFoot), () => true, { side: [110, 40], three: [110, 30], under: [60, 30], foot: [120, 40] }],
     ["screw eye and knot", "cd", () => wp(knot), () => true, { foot: [-110, 20], three: [-110, 30], under: [-150, 50] }],
     ["cord", "cd", () => wp(cord1).clone(), () => true, { side: [-60, 0], three: [-60, 0] }],
     ["ring eye in the leaf: the cord turns here", "cd", () => V(RING_PT.x, RING_PT.y, RING_PT.z), () => true, { side: [60, -44], three: [80, -40], under: [100, 20] }],

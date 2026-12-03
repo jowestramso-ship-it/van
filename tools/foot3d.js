@@ -1,8 +1,7 @@
-/* Builds ../foot3d.html: the foot of a leaf leg and its screw eye, in 3D (user, 2026-12-01: 'show me the foot and screw eye in 3D').
-   The foot is the bottom end of one of the four pine legs of the bed leaf (shelfdata.py LEG_*, FOOT_*, EYE_*): a 1/4-20 stainless rod epoxied 1 1/2 in into a 17/64 in hole in the end grain, a pad nut (3/4 in across) on the 1 in that sticks out, and a small screw eye in the
-   end grain .42 in beside the rod that the cord is tied to. It is MY SKETCH (nothing is bought or tested). Drawing it in 3D found four things that are now in the plan: a 3/8-16 rod in a 3/8 in hole would leave only 5/32 in of pine each side of the 11/16 in leg, so the rod is
-   1/4-20 in a 17/64 in hole; a 1 1/2 in pad would poke .3 in into the leaf when the leg folds (the leg lies only .45 in under it), so the pad is 3/4 in; the cord's tie point is a screw eye in the end grain beside the rod; and the pad nut has only about 1/5 in of travel because the rod
-   ends inside it, so the foot is set at its shortest and turned out to level. Units are inches. Scene X is across the leg's thickness (the leg folds toward +x), Y is up (the leaf's back face is y = 0, the pin is .45 under it), Z runs across the leaf toward the free edge.
+/* Builds ../foot3d.html: the foot of a leaf leg and its screw eye, in 3D (user, 2026-12-01: 'show me the foot and screw eye in 3D'; redone 2026-12-03 for the wood-screw foot: 'The leaf legs, I'll use feet that screw into wood').
+   The foot is the bottom end of one of the four pine legs of the bed leaf (shelfdata.py LEG_*, FOOT_*, EYE_*): a READY-MADE leveling foot with a wood-screw stem (about 1/4 in across, 1 in long) screwed into a 3/16 in pilot hole 1 in deep in the end grain with a drop of epoxy, a
+   small hex shoulder against the end grain, a short stud and a base 3/4 in across or smaller, 1.05 in out in all; and a small screw eye in the end grain .42 in beside the foot that the cord is tied to. It is MY SKETCH (the stem size is a guess: match the pilot hole to the foot bought;
+   nothing is bought or tested). Units are inches. Scene X is across the leg's thickness (the leg folds toward +x), Y is up (the leaf's back face is y = 0, the pin is .45 under it), Z runs across the leaf toward the free edge.
    Run:  SC=<scratchpad> node tools/foot3d.js  (writes ../foot3d.html, and with SC set SC/three3d/foot3d_local.html for stills and SC/foot3d/index.html for the artifact) */
 const fs = require('fs');
 const CDN = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
@@ -37,16 +36,16 @@ th { color: var(--mut); font-weight: 600; font-size: 12.5px; text-transform: upp
 
 const body = `<div class="wrap">
   <h1>The foot and screw eye, in 3D</h1>
-  <p class="lead">The bottom end of one of the four pine legs of the bed leaf (RB13): a stainless rod epoxied into the end grain, the pad nut on it that stands on the floor, and the small screw eye that the cord is tied to. Drag to turn it, cut it open, take it apart, or fold the leg flat under the leaf to see that the pad clears it. This is my sketch: nothing is bought or tested, so check it against the real parts.</p>
+  <p class="lead">The bottom end of one of the four pine legs of the bed leaf (RB13): the ready-made leveling foot with a wood-screw stem that stands on the floor, and the small screw eye that the cord is tied to. Drag to turn it, cut it open, take it apart, or fold the leg flat under the leaf as it is by day.</p>
   <div class="bar" id="modes">
     <button type="button" data-m="stand" class="on">On the floor (the bed)</button>
     <button type="button" data-m="cut">Cut open</button>
     <button type="button" data-m="apart">Taken apart</button>
     <button type="button" data-m="fold">Folded under the leaf (by day)</button>
-    <label>pad nut turned out <input type="range" id="sw" min="0" max="100" value="0"></label><span class="sep" id="swv"></span>
+    <span class="sep" id="swv"></span>
   </div>
   <div class="bar"><span class="sep">View:</span>
-    <button type="button" data-v="foot" class="on">Close up</button><button type="button" data-v="sideA">Side, eye face on</button><button type="button" data-v="sideB">Thin side</button><button type="button" data-v="below">From below, pad off</button><button type="button" data-v="whole">The whole leg</button>
+    <button type="button" data-v="foot" class="on">Close up</button><button type="button" data-v="sideA">Side, eye face on</button><button type="button" data-v="sideB">Thin side</button><button type="button" data-v="below">From below, foot off</button><button type="button" data-v="whole">The whole leg</button>
     <label><input type="checkbox" id="cLab" checked> labels</label>
   </div>
   <div class="stage" id="stage"><canvas id="c"></canvas><div id="labels"></div></div>
@@ -54,20 +53,19 @@ const body = `<div class="wrap">
   <h2>The parts</h2>
   <div class="tbl"><table>
     <tr><th>Tag</th><th>Part</th><th>Size and place</th></tr>
-    <tr><td>RB13</td><td>The leg: pine</td><td>11/16 x 1 1/4 in, 19 1/8 in long, 18 3/4 in of wood below the pin. A <b>17/64 in hole 1 1/2 in deep</b> in the middle of the bottom end (end grain) for the rod, and a <b>1/16 in pilot hole 5/8 in deep</b> {EYE} in toward the cord side of it for the screw eye.</td></tr>
-    <tr><td>HW15</td><td>Rod and pad nut</td><td>A 1/4-20 stainless threaded rod 2 1/2 in long, roughened and epoxied 1 1/2 in into the hole, so 1 in sticks out; a pad nut on it: a 1/4-20 nut about 3/8 in tall with a 3/4 in rubber disc under it, tapped about 3/8 in deep so the rod ends inside it. The foot is 1.05 in out at its shortest and turns out about 1/5 in more; you set it once with the leaf level.</td></tr>
+    <tr><td>RB13</td><td>The leg: pine</td><td>11/16 x 1 1/4 in, 19 1/8 in long, 18 3/4 in of wood below the pin. A <b>3/16 in pilot hole 1 in deep</b> in the middle of the bottom end (end grain) for the foot's wood-screw stem, and a <b>1/16 in pilot hole 5/8 in deep</b> {EYE} in toward the cord side of it for the screw eye.</td></tr>
+    <tr><td>HW15</td><td>Leveling foot, wood-screw stem</td><td>A ready-made leveling foot (the kind that screws into wood, nothing to make): a coarse wood-screw stem about 1/4 in across and 1 in long, a small shoulder, a short stud and a base <b>3/4 in across or smaller</b>. Screwed into the pilot hole with a drop of epoxy on the thread; sticks out 1.05 in. Set it once with the leaf level.</td></tr>
     <tr><td>HW29</td><td>Screw eye (and the ring eyes in the leaf)</td><td>A small zinc or stainless screw eye, about 1/4 in ring, 5/8 in of thread, turned into the pilot hole with a dab of epoxy. The cord is tied to it (a figure eight knot or a bowline, snug).</td></tr>
     <tr><td>HW32</td><td>Cord</td><td>Low-stretch cord about 1/8 in thick (the red line): from the knot on the screw eye up to the ring eye in the leaf 11 in along from the pin, then along the corridor to the knob.</td></tr>
   </table></div>
   <div class="open"><b>What drawing it in 3D found (all in the plan now):</b>
     <ul>
-      <li>A 3/8-16 rod in a 3/8 in hole would leave only 5/32 in of pine on each thin side of the 11/16 in leg, and no room for the screw eye. The rod is 1/4-20 in a 17/64 in hole: 7/32 in of pine on each thin side, and 1/2 in on each wide side.</li>
-      <li>A folded leg lies only .45 in under the leaf, so a pad wider than .9 in would poke into it: the pad is 3/4 in across and clears the leaf by about 1/16 in.</li>
-      <li>The cord is tied to a screw eye in the end grain {EYE} in beside the rod, toward the corridor, so the pull is straight along the leaf when the leg is folded and the cord never rubs the pad.</li>
-      <li>The rod ends inside the pad nut, so the nut only has about 1/5 in of travel. Cut the pine so that the foot sits near its shortest, then turn the pad out to level the leaf.</li>
-      <li>Rough load (my figures): the leg pushes down through the rod's glue line, about 1.2 sq in (1 1/2 in of a 1/4 in rod); at 600 psi that is over 700 lb for a leg that carries about 50 lb. The screw eye only has to take about 7 lb of cord pull.</li>
+      <li>A folded leg lies only .45 in under the leaf, so a foot base wider than .9 in would poke into it: the base must be 3/4 in across or smaller, and it then clears the leaf by about 1/16 in. A foot with a 1 in base (a common size) does not work here.</li>
+      <li>A 3/16 in pilot hole leaves about 1/4 in of pine on each thin side of the 11/16 in leg, and 1/2 in on each wide side, and there is still room for the screw eye beside it.</li>
+      <li>The cord is tied to a screw eye in the end grain {EYE} in beside the foot, toward the corridor, so the pull is straight along the leaf when the leg is folded and the cord never rubs the base.</li>
+      <li>The foot's own screw thread is what carries the leg's load into the pine end grain: a wood screw in end grain holds worse than in side grain, so keep the stem 1 in long and use a drop of epoxy on it. A leg carries about 50 lb.</li>
     </ul></div>
-  <p class="note">Not settled: whether a ready-made pad nut of this size exists (a 3/4 in rubber foot with a 1/4-20 tapped insert, or a 1/4-20 acorn nut with a rubber disc glued under it, would do), the epoxy (a slow 2-part, with the rod roughened and the holes cleaned), how well a small screw eye holds in end grain (an epoxied one should hold far more than the cord's pull, but pull on the first one to see), and whether a jam nut is needed to keep the foot from turning while the leg folds.</p>
+  <p class="note">Not settled: which foot to buy (I did not find one with a base 3/4 in across or smaller, and the stem size is my guess: match the pilot hole to the foot you buy; if the base is bigger, a plain non-adjustable wood-screw glide or a 1/4-20 foot in a small T-nut are the fallbacks), how well a small screw eye holds in end grain (it only takes the cord's pull, about 7 lb), and the epoxy (slow 2-part).</p>
 </div>`.replace(/\{EYE\}/g, '7/16');
 
 const script = `
@@ -84,9 +82,9 @@ const script = `
   const RUBM = mat(0x1a1b1d, { roughness: .9 }), CORDM = mat(0xd93025, { roughness: .8 }), EPOXM = mat(0xe3a417, { roughness: .5, transparent: true, opacity: .9 });
   const edge = (m, op) => { m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry, 30), new THREE.LineBasicMaterial({ color: 0x22262b, transparent: true, opacity: op == null ? .35 : op }))); return m; };
 
-  // ---- the numbers (shelfdata.py LEG_*, FOOT_*, EYE_*): the pin is .45 under the leaf's back face (y = 0); 18 3/4 in of pine below it; the rod 2 1/2 in, 1 1/2 in of it in the leg; the pad nut .45 tall
-  const PIN = .45, LEGT = .6875, LEGW = 1.25, BAR = 18.75, TOP = .4, FOOT = 1.05, PADR = .375, PADH = .45, NUTH = .35, NUTR = .25, RUBH = .1, TRAVEL = .2;
-  const ROD_R = .125, ROD_L = 2.5, EMBED = 1.5, HOLE_R = 17 / 128, T = ROD_L - EMBED, EYEOFF = .42, PILOT_R = 1 / 32, SHANK_R = .035, SHANK_L = .625, RING_R = .13, WIRE = .035, PINH = .13;
+  // ---- the numbers (shelfdata.py LEG_*, FOOT_*, EYE_*): the pin is .45 under the leaf's back face (y = 0); 18 3/4 in of pine below it; the foot is 1.05 in out in all: a hex shoulder .2, a stud .6, a base .25 thick and .75 across; the wood-screw stem 1 in in the leg
+  const PIN = .45, LEGT = .6875, LEGW = 1.25, BAR = 18.75, TOP = .4, FOOT = 1.05, PADR = .375, BASEH = .25, SHH = .2, SHR = .25, STUDR = .125, STUDH = FOOT - BASEH - SHH;
+  const STEM_R = .125, STEM_L = 1.0, HOLE_R = 3 / 32, EYEOFF = .42, PILOT_R = 1 / 32, SHANK_R = .035, SHANK_L = .625, RING_R = .13, WIRE = .035, PINH = .13;
   const world = new THREE.Group(); scene.add(world);
 
   // ---- a piece of the leaf: 3/4 in plywood, its back face down at y = 0, the free edge toward +z (the pin is 3 1/2 in in from it); the ring eye in the corridor 11 in along from the pin, 2 1/4 in further in
@@ -114,14 +112,14 @@ const script = `
     const g = new THREE.ExtrudeGeometry(s, { depth: LEGW, bevelEnabled: false, curveSegments: 24 }); g.translate(0, 0, -LEGW / 2);
     const m = edge(new THREE.Mesh(g, WOODM), .3); legG.add(m); return m; })();
 
-  // the rod: 2 1/2 in long, 1 1/2 in in the hole (its top at BAR - 1.5 up), its end 1 in below the wood
-  const rodG = new THREE.Group(); legG.add(rodG);
-  const rod = new THREE.Mesh(new THREE.CylinderGeometry(ROD_R, ROD_R, ROD_L, 16), STEELM); rod.position.y = -BAR + EMBED - ROD_L / 2; rodG.add(rod);
-  // the pad nut: a hex nut with the rubber disc under it, its top (toward the wood) n below the wood's end
-  const nutG = new THREE.Group(); legG.add(nutG);
-  const nut = edge(new THREE.Mesh(new THREE.CylinderGeometry(NUTR, NUTR, NUTH, 6), NUTM), .4); nut.position.y = -NUTH / 2; nutG.add(nut);
-  const rub = new THREE.Mesh(new THREE.CylinderGeometry(PADR, PADR, RUBH, 32), RUBM); rub.position.y = -NUTH - RUBH / 2; nutG.add(rub);
-  // the screw eye: its thread in the end grain .42 in toward the cord side (-z) of the rod, the ring below it in the plane of the leg's width (the cord pulls along the leaf)
+  // the foot: a wood-screw stem (1 in, in the 3/16 in pilot hole), a hex shoulder against the end grain, a short stud and the base; footG sits at the end grain (y = -BAR)
+  const footG = new THREE.Group(); footG.position.y = -BAR; legG.add(footG);
+  const stem = new THREE.Mesh(new THREE.CylinderGeometry(STEM_R, STEM_R, STEM_L, 12), STEELM); stem.position.y = STEM_L / 2; footG.add(stem);
+  for (let k = 0; k < 8; k++) { const th = new THREE.Mesh(new THREE.TorusGeometry(STEM_R, .018, 5, 14), NUTM); th.rotation.x = Math.PI / 2; th.position.y = .06 + k * .12; footG.add(th); }   // the screw thread, as rings
+  const shoulder = edge(new THREE.Mesh(new THREE.CylinderGeometry(SHR, SHR, SHH, 6), NUTM), .4); shoulder.position.y = -SHH / 2; footG.add(shoulder);
+  const stud = new THREE.Mesh(new THREE.CylinderGeometry(STUDR, STUDR, STUDH, 14), STEELM); stud.position.y = -SHH - STUDH / 2; footG.add(stud);
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(PADR, PADR, BASEH, 32), RUBM); base.position.y = -SHH - STUDH - BASEH / 2; footG.add(base);
+  // the screw eye: its thread in the end grain .42 in toward the cord side (-z) of the foot, the ring below it in the plane of the leg's width (the cord pulls along the leaf)
   const eyeG = new THREE.Group(); eyeG.position.set(0, 0, -EYEOFF); legG.add(eyeG);
   const shank = new THREE.Mesh(new THREE.CylinderGeometry(SHANK_R, SHANK_R, SHANK_L, 8), STEELM); shank.position.y = -BAR + SHANK_L / 2; eyeG.add(shank);
   const ring = new THREE.Mesh(new THREE.TorusGeometry(RING_R, WIRE, 8, 20), STEELM); ring.rotation.y = Math.PI / 2; ring.position.y = -BAR - WIRE - RING_R; eyeG.add(ring);
@@ -130,7 +128,7 @@ const script = `
   const Yax = new THREE.Vector3(0, 1, 0);
   function setSeg(m, a, b) { const d = new THREE.Vector3().subVectors(b, a), len = d.length(); m.position.copy(a).addScaledVector(d, .5); m.scale.set(1, Math.max(.001, len), 1); m.quaternion.setFromUnitVectors(Yax, d.normalize()); }
 
-  const mouth = new THREE.Mesh(new THREE.CircleGeometry(HOLE_R, 24), new THREE.MeshBasicMaterial({ color: 0xe3a417, side: THREE.DoubleSide })); mouth.rotation.x = Math.PI / 2; mouth.position.y = -BAR - .003; legG.add(mouth);   // the hole's mouth in the end grain: epoxy round the rod, or the empty hole when the rod is out
+  const mouth = new THREE.Mesh(new THREE.CircleGeometry(HOLE_R, 24), new THREE.MeshBasicMaterial({ color: 0x4a3412, side: THREE.DoubleSide })); mouth.rotation.x = Math.PI / 2; mouth.position.y = -BAR - .003; legG.add(mouth); mouth.visible = false;   // the pilot hole in the end grain, seen when the foot is out
   const pilot = new THREE.Mesh(new THREE.CircleGeometry(PILOT_R, 12), new THREE.MeshBasicMaterial({ color: 0x4a3412, side: THREE.DoubleSide })); pilot.rotation.x = Math.PI / 2; pilot.position.set(0, -BAR - .003, -EYEOFF); legG.add(pilot);
 
   // ---- the floor
@@ -140,17 +138,18 @@ const script = `
   const clip = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0);
   const CUTM = [wood.material, STEELM, NUTM, RUBM], capG = new THREE.Group(); legG.add(capG);
   const cap = (z0, z1, y0, y1, c, x) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(z1 - z0, y1 - y0), new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide })); m.rotation.y = Math.PI / 2; m.position.set(x, (y0 + y1) / 2, (z0 + z1) / 2); capG.add(m); return m; };
-  let capNut, capRub, capRod, capEpoxy;
+  let capSh, capStud, capBase, capStem, capEpoxy;
   cap(-LEGW / 2, LEGW / 2, -BAR, TOP - .4, 0xe6cb94, .002);                                                  // the pine, cut across
-  capEpoxy = cap(-.17, .17, -BAR, -BAR + EMBED, 0xe3a417, .004);                                      // the epoxy in the hole (drawn wider than the real gap so it shows)
+  capEpoxy = cap(-.15, .15, 0, STEM_L, 0xe3a417, .004); capEpoxy.position.y = -BAR + STEM_L / 2;             // the epoxy round the stem in the hole (drawn wider than the real film so it shows)
   cap(-EYEOFF - SHANK_R, -EYEOFF + SHANK_R, -BAR, -BAR + SHANK_L, 0xc9ced4, .004);                          // the screw eye's thread
-  capRod = cap(-ROD_R, ROD_R, -BAR + EMBED - ROD_L, -BAR + EMBED, 0xc9d0d7, .007);                           // the rod
-  capNut = cap(-NUTR, NUTR, -NUTH, 0, 0x8d939b, .004); capRub = cap(-PADR, PADR, -NUTH - RUBH, -NUTH, 0x2b2c2f, .004);
-  nutG.add(capNut, capRub);
-  function setCut(on) { CUTM.forEach(m => { m.clippingPlanes = on ? [clip] : null; m.side = on ? THREE.DoubleSide : THREE.FrontSide; m.needsUpdate = true; }); capG.visible = on; capNut.visible = capRub.visible = on; }
+  capStem = cap(-STEM_R, STEM_R, 0, STEM_L, 0xc9d0d7, .007); capStem.position.y = STEM_L / 2;                // the wood-screw stem in the hole
+  capSh = cap(-SHR, SHR, -SHH, 0, 0x8d939b, .004); capSh.position.y = -SHH / 2; capStud = cap(-STUDR, STUDR, -STUDH, 0, 0xc9d0d7, .004); capStud.position.y = -SHH - STUDH / 2;
+  capBase = cap(-PADR, PADR, -BASEH, 0, 0x2b2c2f, .004); capBase.position.y = -SHH - STUDH - BASEH / 2;
+  footG.add(capSh, capStud, capBase, capStem);
+  function setCut(on) { CUTM.forEach(m => { m.clippingPlanes = on ? [clip] : null; m.side = on ? THREE.DoubleSide : THREE.FrontSide; m.needsUpdate = true; }); capG.visible = on; capSh.visible = capStud.visible = capBase.visible = capStem.visible = on; }
 
-  // ---- the motion: fold (0 standing .. 1 folded flat), ex (0 together .. 1 apart), out (0 foot at its shortest .. 1 turned out the whole travel)
-  const P = { fold: 0, ex: 0, out: 0 };
+  // ---- the motion: fold (0 standing .. 1 folded flat), ex (0 together .. 1 apart)
+  const P = { fold: 0, ex: 0 };
   const dims = [];
   function dim(a, b, tick, text, views) {      // a and b are functions that give world points; tick is a unit vector for the end ticks
     const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(18), 3));
@@ -159,10 +158,9 @@ const script = `
   }
   function apply() {
     legG.rotation.z = P.fold * Math.PI / 2;
-    const n = FOOT - PADH + P.out * TRAVEL;                    // the nut's top below the wood
-    nutG.position.y = -BAR - n - P.ex * 5.4; rodG.position.y = -P.ex * 2.3; eyeG.position.y = -P.ex * 1.1;
-    floor.position.set(0, -PIN - BAR - n - PADH - .15, 0); mouth.material.color.setHex(P.ex > .05 ? 0x4a3412 : 0xe3a417);
-    document.getElementById("swv").textContent = "foot " + (n + PADH).toFixed(2) + " in out";
+    footG.position.y = -BAR - P.ex * 3.2; eyeG.position.y = -P.ex * 1.1;
+    floor.position.set(0, -PIN - BAR - FOOT - .15, 0); mouth.visible = P.ex > .05;
+    document.getElementById("swv").textContent = "foot " + FOOT.toFixed(2) + " in out (set once, with the leaf level)";
     scene.updateMatrixWorld(true);
     const a = knot.getWorldPosition(new THREE.Vector3()), b = RING_PT.clone();
     setSeg(cord1, a, b); setSeg(cord2, b, new THREE.Vector3(b.x + 4, b.y, b.z)); cord1.visible = cord2.visible = P.ex < .05 && mode !== "cut";
@@ -170,16 +168,16 @@ const script = `
       const q = d.l.geometry.attributes.position; q.setXYZ(0, A.x, A.y, A.z); q.setXYZ(1, B.x, B.y, B.z); q.setXYZ(2, A.x - t.x * .12, A.y - t.y * .12, A.z - t.z * .12); q.setXYZ(3, A.x + t.x * .12, A.y + t.y * .12, A.z + t.z * .12); q.setXYZ(4, B.x - t.x * .12, B.y - t.y * .12, B.z - t.z * .12); q.setXYZ(5, B.x + t.x * .12, B.y + t.y * .12, B.z + t.z * .12); q.needsUpdate = true; d.o.position.copy(A).add(B).multiplyScalar(.5); });
     dirty = true;
   }
-  const SPEED = { fold: .9, ex: .9, out: 2 };
-  let goalP = { fold: 0, ex: 0, out: 0 }, mode = "stand", dirty = true, floorOn = true;
+  const SPEED = { fold: .9, ex: .9 };
+  let goalP = { fold: 0, ex: 0 }, mode = "stand", dirty = true, floorOn = true;
 
   const TEXT = {
-    stand: ["On the floor: the bed", "The leaf is level and the leg has dropped to upright, so the pad nut stands on the floor, 1.05 in below the end of the pine. The rod is 1 in out of the wood and ends inside the nut. The small screw eye sits in the end grain 7/16 in beside the rod, and the red cord is tied to it: from the knot it runs up to the ring eye in the leaf, 11 in along from the pin, then along the leaf to the knob. With the bed made up the cord hangs slack and the leg's load goes straight down the rod."],
-    cut: ["Cut open", "A section through the middle of the foot, seen from the side: the 17/64 in hole 1 1/2 in deep in the end grain, filled with epoxy (amber, drawn wider than the 1/128 in it really is), with the 1/4-20 rod in it; the pad nut threaded onto the rod's last 3/8 in, with the rubber disc under it; and the screw eye's 5/8 in thread in its pilot hole beside it, with 1/4 in of pine between its pilot hole and the rod's hole."],
-    apart: ["Taken apart", "From the top: the leg's end with the hole in the middle and the pilot hole beside it; the stainless rod; the pad nut with its rubber disc; and the screw eye. The rod and the screw eye are epoxied in (roughen the rod and clean the holes); the nut is the only part that turns."],
-    fold: ["By day: the leg lies flat under the leaf", "The cord has pulled the foot up and the leg lies along the back of the leaf, 0.11 in below it. The pad is 3/4 in across, so its top is about 1/16 in below the leaf: it clears. The cord now runs only a short way from the screw eye back to the ring eye in the leaf. A 1 1/2 in pad would have poked .3 in into the leaf."]
+    stand: ["On the floor: the bed", "The leaf is level and the leg has dropped to upright, so the base of the leveling foot stands on the floor, 1.05 in below the end of the pine. The foot's wood-screw stem is inside the leg (1 in, in a 3/16 in pilot hole); you see the hex shoulder, the stud and the 3/4 in base. The small screw eye sits in the end grain 7/16 in beside the foot, and the red cord is tied to it: from the knot it runs up to the ring eye in the leaf, 11 in along from the pin, then along the leaf to the knob. With the bed made up the cord hangs slack and the leg's load goes straight down through the foot."],
+    cut: ["Cut open", "A section through the middle of the foot, seen from the side: the 3/16 in pilot hole 1 in deep in the end grain with the wood-screw stem turned into it (a drop of epoxy on the thread, drawn amber and wider than the thin film it really is); the hex shoulder against the end grain, the stud and the base below it; and the screw eye's 5/8 in thread in its pilot hole beside it, with about 1/4 in of pine between the two holes."],
+    apart: ["Taken apart", "From below: the leg's end with the pilot hole in the middle and the screw eye's pilot hole beside it; the ready-made leveling foot with its wood-screw stem; and the screw eye. The foot and the screw eye are turned in with a drop of epoxy; there is nothing to make."],
+    fold: ["By day: the leg lies flat under the leaf", "The cord has pulled the foot up and the leg lies along the back of the leaf, 0.45 in under it. The base is 3/4 in across, so its top is about 1/16 in below the leaf: it clears. The cord now runs only a short way from the screw eye back to the ring eye in the leaf. A base 1 in across or more would poke into the leaf."]
   };
-  function setMode(m) { mode = m; goalP = { stand: { fold: 0, ex: 0 }, cut: { fold: 0, ex: 0 }, apart: { fold: 0, ex: 1 }, fold: { fold: 1, ex: 0 } }[m]; goalP.out = P.out;
+  function setMode(m) { mode = m; goalP = { stand: { fold: 0, ex: 0 }, cut: { fold: 0, ex: 0 }, apart: { fold: 0, ex: 1 }, fold: { fold: 1, ex: 0 } }[m]; 
     setCut(m === "cut"); floorOn = m === "stand" || m === "cut";
     apply(); document.getElementById("stepText").innerHTML = "<b>" + TEXT[m][0] + "</b>" + TEXT[m][1]; document.querySelectorAll("#modes [data-m]").forEach(b => b.classList.toggle("on", b.dataset.m === m));
     const foldViews = { fold: "fold" }; if (m === "fold") setView(vname === "whole" ? "whole" : "foldend"); else if (m === "cut") setView("cut"); else if (m === "apart") setView("apart"); else if (["fold", "foldend", "cut", "apart"].indexOf(vname) >= 0) setView("foot"); }
@@ -187,27 +185,28 @@ const script = `
   // ---- labels and dimensions
   const V = (x, y, z) => new THREE.Vector3(x, y, z), wp = o => o.getWorldPosition(new THREE.Vector3());
   const lblObj = (parent, x, y, z) => { const o = new THREE.Object3D(); o.position.set(x, y, z); parent.add(o); return o; };
-  const aWood = lblObj(legG, 0, -BAR + .7, LEGW / 2), aRod = lblObj(rodG, ROD_R, -BAR - .5, 0), aNut = lblObj(nutG, NUTR, -.18, 0), aRub = lblObj(nutG, PADR, -NUTH - RUBH / 2, 0), aEye = lblObj(eyeG, 0, -BAR - WIRE - 2 * RING_R, 0), aShank = lblObj(eyeG, 0, -BAR + .35, 0), aHole = lblObj(legG, 0, -BAR + 1.2, 0), aEpoxy = lblObj(legG, 0, -BAR + 1.45, HOLE_R), aEnd = lblObj(legG, 0, -BAR, LEGW / 2), aPilot = lblObj(eyeG, 0, -BAR + .5, 0);
+  const aWood = lblObj(legG, 0, -BAR + .7, LEGW / 2), aStem = lblObj(footG, STEM_R, .55, 0), aSh = lblObj(footG, SHR, -SHH / 2, 0), aStud = lblObj(footG, STUDR, -SHH - STUDH / 2, 0), aBase = lblObj(footG, PADR, -SHH - STUDH - BASEH / 2, 0), aEye = lblObj(eyeG, 0, -BAR - WIRE - 2 * RING_R, 0), aShank = lblObj(eyeG, 0, -BAR + .35, 0), aHole = lblObj(legG, 0, -BAR + .5, 0), aEpoxy = lblObj(legG, 0, -BAR + .8, STEM_R), aEnd = lblObj(legG, 0, -BAR, LEGW / 2), aPilot = lblObj(eyeG, 0, -BAR + .5, 0);
   const endPt = () => wp(aEnd), footPt = () => { const e = wp(legG).clone(); return e; };
   // the two dimension lines: how far the foot sticks out (beside the leg, +x +z), how deep the hole is (in the cut view)
-  const dFoot = dim(() => { const p = legG.localToWorld(V(.8, -BAR, .9)); return p; }, () => { const n = FOOT - PADH + P.out * TRAVEL; return legG.localToWorld(V(.8, -BAR - n - PADH, .9)); }, V(1, 0, 0), "foot", ["foot", "sideA", "sideB", "cut"]);
-  const dHole = dim(() => legG.localToWorld(V(0, -BAR, .95)), () => legG.localToWorld(V(0, -BAR + EMBED, .95)), V(0, 0, 1), "hole", ["cut"]);
+  const dFoot = dim(() => { const p = legG.localToWorld(V(.8, -BAR, .9)); return p; }, () => legG.localToWorld(V(.8, -BAR - FOOT, .9)), V(1, 0, 0), "foot", ["foot", "sideA", "sideB", "cut"]);
+  const dHole = dim(() => legG.localToWorld(V(0, -BAR, .95)), () => legG.localToWorld(V(0, -BAR + STEM_L, .95)), V(0, 0, 1), "hole", ["cut"]);
   const dOff = dim(() => legG.localToWorld(V(.55, -BAR - .02, 0)), () => legG.localToWorld(V(.55, -BAR - .02, -EYEOFF)), V(1, 0, 0), "off", ["below"]);
-  const dGap = dim(() => legG.localToWorld(V(0, -PIN * 0, 0)).setY(0).setX(legG.localToWorld(V(0, -BAR - FOOT + PADH * .5, 0)).x).setZ(.55), () => legG.localToWorld(V(0, -BAR - FOOT + PADH * .5, 0)).setZ(.55).setY(-.075), V(1, 0, 0), "gap", ["foldend"]);
+  const dGap = dim(() => legG.localToWorld(V(0, -PIN * 0, 0)).setY(0).setX(legG.localToWorld(V(0, -BAR - FOOT + BASEH * .5, 0)).x).setZ(.55), () => legG.localToWorld(V(0, -BAR - FOOT + BASEH * .5, 0)).setZ(.55).setY(-.075), V(1, 0, 0), "gap", ["foldend"]);
 
   // [text, class, anchor, when, {view: [dx, dy]}]: a label shows only in the views listed, at that pixel offset from its anchor
   const LAB = [
     ["pine leg 11/16 x 1 1/4", "wd", () => wp(aWood), () => P.ex < .5 && P.fold < .5, { foot: [-120, 0], sideA: [-130, 0], sideB: [-120, 0], whole: [-110, -70] }],
-    ["1/4-20 stainless rod, 1 in out", "st", () => wp(aRod), () => P.fold < .5 && P.ex < .5, { foot: [150, -25], sideA: [140, -20], sideB: [140, -20], whole: [120, -35], below: [140, 20] }],
-    ["rod: 2 1/2 in long, 1 1/2 in goes in the hole", "st", () => wp(aRod), () => P.ex > .5, { apart: [150, 0] }],
-    ["pad nut: 1/4-20 nut with a 3/4 in rubber disc", "st", () => wp(aNut), () => vname !== "below" || P.ex > .5, { foot: [150, 45], sideA: [150, 45], sideB: [150, 45], cut: [-120, 55], apart: [-150, 10], whole: [150, 5], foldend: [150, 40] }],
-    ["screw eye, 7/16 in beside the rod", "lf", () => wp(aEye), () => true, { foot: [-150, -15], sideA: [-150, -25], below: [-150, 30], apart: [-170, 20], whole: [-160, -25], foldend: [-170, 40], fold: [-150, 30] }],
+    ["hex shoulder", "st", () => wp(aSh), () => P.fold < .5 && P.ex < .5, { foot: [150, -35], sideA: [140, -30], sideB: [140, -30], whole: [120, -45], cut: [170, 5] }],
+    ["stud", "st", () => wp(aStud), () => P.fold < .5, { foot: [150, 5], sideA: [140, 5], sideB: [140, 5], whole: [120, -5], cut: [150, 40], apart: [150, 0] }],
+    ["base: 3/4 in across (ready-made leveling foot)", "st", () => wp(aBase), () => vname !== "below" || P.ex > .5, { foot: [160, 45], sideA: [160, 45], sideB: [160, 45], cut: [-130, 60], apart: [-170, 40], whole: [150, 20], foldend: [150, 40] }],
+    ["wood-screw stem: 1/4 in x 1 in, inside the leg", "st", () => wp(aStem), () => P.ex > .5, { apart: [170, -10] }],
+    ["screw eye, 7/16 in beside the foot", "lf", () => wp(aEye), () => true, { foot: [-150, -15], sideA: [-150, -25], below: [-150, 30], apart: [-170, 20], whole: [-160, -25], foldend: [-170, 40], fold: [-150, 30] }],
     ["screw eye: 5/8 in of thread in a 1/16 in hole", "lf", () => wp(aShank), () => true, { cut: [170, -30] }],
-    ["17/64 in hole, 1 1/2 in deep, epoxied", "wd", () => wp(aEpoxy), () => true, { cut: [170, -70] }],
-    ["rod: ends inside the nut", "st", () => wp(aRod), () => true, { cut: [170, 40] }],
-    ["cord, knotted to the eye", "cd", () => wp(knot), () => P.ex < .05, { foot: [-140, 40], sideA: [-150, 30], sideB: [-150, 30], whole: [-160, 10], foldend: [140, -50], fold: [-130, -50] }],
-    ["foot: 1.05 in out (shortest)", "dm", () => wp(dFoot), () => P.ex < .05 && P.fold < .5, { foot: [-90, 90], sideA: [-80, 0], sideB: [-80, 0], cut: [-100, 0] }],
-    ["hole: 1 1/2 in", "dm", () => wp(dHole), () => P.ex < .05 && P.fold < .5, { cut: [-70, 0] }],
+    ["wood-screw stem: turned into the hole", "st", () => wp(aStem), () => P.ex < .05, { cut: [170, -30] }],
+    ["3/16 in pilot hole, 1 in deep, stem turned in with epoxy", "wd", () => wp(aEpoxy), () => true, { cut: [170, -70] }],
+        ["cord, knotted to the eye", "cd", () => wp(knot), () => P.ex < .05, { foot: [-140, 40], sideA: [-150, 30], sideB: [-150, 30], whole: [-160, 10], foldend: [140, -50], fold: [-130, -50] }],
+    ["foot: 1.05 in out", "dm", () => wp(dFoot), () => P.ex < .05 && P.fold < .5, { foot: [-90, 90], sideA: [-80, 0], sideB: [-80, 0], cut: [-100, 0] }],
+    ["hole: 1 in", "dm", () => wp(dHole), () => P.ex < .05 && P.fold < .5, { cut: [-70, 0] }],
     ["7/16 in off center", "dm", () => wp(dOff), () => true, { below: [90, -10] }],
     ["about 1/16 in clear of the leaf", "dm", () => wp(dGap), () => P.fold > .5, { foldend: [130, 20] }],
     ["wood ends here: the end grain", "wd", () => wp(aEnd), () => P.ex > .5, { apart: [120, -40] }],
@@ -232,7 +231,7 @@ const script = `
     whole: { yaw: 28, pitch: -8, dist: 62, tx: 4, ty: -10, tz: 0 }
   };
   let vname = "foot";
-  function setView(name) { vname = name; ctx.visible = ["whole", "fold", "foldend"].indexOf(name) >= 0; Object.assign(goal, PRESET[name]); document.querySelectorAll("[data-v]").forEach(x => x.classList.toggle("on", x.dataset.v === name)); nutG.visible = name !== "below" || P.ex > .5 ? true : false; dirty = true; }
+  function setView(name) { vname = name; ctx.visible = ["whole", "fold", "foldend"].indexOf(name) >= 0; Object.assign(goal, PRESET[name]); document.querySelectorAll("[data-v]").forEach(x => x.classList.toggle("on", x.dataset.v === name)); footG.visible = name !== "below" || P.ex > .5 ? true : false; dirty = true; }
   function setCam() {
     const yaw = view.yaw * Math.PI / 180, pit = view.pitch * Math.PI / 180, dist = view.dist * Math.max(1, 1.5 / camera.aspect);
     camera.position.set(view.tx + dist * Math.cos(pit) * Math.sin(yaw), view.ty + dist * Math.sin(pit), view.tz + dist * Math.cos(pit) * Math.cos(yaw));
@@ -267,10 +266,9 @@ const script = `
   stage.addEventListener("wheel", e => { e.preventDefault(); goal.dist = Math.max(1.8, Math.min(120, goal.dist * (1 + Math.sign(e.deltaY) * .08))); }, { passive: false });
   document.querySelectorAll("#modes [data-m]").forEach(b => b.addEventListener("click", () => setMode(b.dataset.m)));
   document.querySelectorAll("[data-v]").forEach(b => b.addEventListener("click", () => setView(b.dataset.v)));
-  document.getElementById("sw").addEventListener("input", e => { goalP.out = P.out = e.target.value / 100; apply(); });
   document.getElementById("cLab").addEventListener("change", () => { dirty = true; });
   window.addEventListener("resize", resize); resize(); apply(); setMode("stand"); setCam(); requestAnimationFrame(frame);
-  window.__foot3d = { P, view, goal, PRESET, setMode, setView, set: (f, e, o) => { goalP = { fold: f, ex: e, out: o || 0 }; P.fold = f; P.ex = e; P.out = o || 0; apply(); } };
+  window.__foot3d = { P, view, goal, PRESET, setMode, setView, set: (f, e) => { goalP = { fold: f, ex: e }; P.fold = f; P.ex = e; apply(); } };
 })();
 `;
 

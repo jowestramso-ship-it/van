@@ -21,20 +21,20 @@ h1 { font-size: 24px; margin: 4px 0 2px; } .lead { color: var(--mut); margin: 4p
 .note { font-size: 13.5px; color: var(--mut); max-width: 86ch; }
 </style><meta name="robots" content="noindex, nofollow"><style>.vannav{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;margin:0;padding:8px max(12px,env(safe-area-inset-left,0px));font:14px/1.3 -apple-system,"Segoe UI",system-ui,sans-serif;background:#f3f1ea;border-bottom:1px solid #cfcbbd;color:#26241f}.vannav a{color:#185FA5;text-decoration:none;padding:4px 9px;border-radius:14px;white-space:nowrap}.vannav a:hover{background:#e3e0d4}.vannav a[aria-current=page]{background:#26241f;color:#fff;font-weight:600}@media (prefers-color-scheme:dark){.vannav{background:#26241f;border-bottom-color:#4a473e;color:#ece9e0}.vannav a{color:#8fc2f0}.vannav a:hover{background:#3a372f}.vannav a[aria-current=page]{background:#ece9e0;color:#1b1a17}}</style></head><body><nav class="vannav" aria-label="All pages"><a href="index.html">Home</a><a href="build/index.html">Build guide</a><a href="interactive.html">Plan</a><a href="diagrams.html">Diagrams</a><a href="interior.html">3D view</a><a href="tray3d.html">Tray 3D</a><a href="valve3d.html">Valve 3D</a><a href="leaf3d.html" aria-current="page">Leaf 3D</a><a href="legfold3d.html">Legs 3D</a><a href="bracket3d.html">Bracket 3D</a><a href="cord3d.html">Cord 3D</a><a href="foot3d.html">Foot 3D</a><a href="legswing3d.html">Leg fold 3D</a><a href="wall-map.html">Wall map</a><a href="electric.html">Electrical</a><a href="wires.html">Wire by wire</a><a href="cheatsheet.html">Wire cheat sheet</a><a href="install.html">Fan and A/C</a><a href="window.html">Side window</a><a href="window-template.html">Window template</a></nav><div class="wrap">
   <h1>The bed leaf and its hinges, in 3D</h1>
-  <p class="lead">The driver side couch seen from the aisle (the rear doors on the left, the closet on the right). The leaf, the 20 in plywood part that makes the bed, hangs from five loose-pin hinges under the front edge of the deck. Click the four steps to see how it swings up and how it comes off, then drag to turn the view.</p>
+  <p class="lead">The driver side couch seen from the aisle (the rear doors on the left, the closet on the right). The leaf, the 20 in plywood part that makes the bed, hangs from five hinges under the front edge of the deck, held on by two long rods. Click the four steps to see how it swings up and how it comes off, then drag to turn the view.</p>
   <div class="bar" id="steps">
     <button type="button" data-s="1" class="on">1 &nbsp;Day: it hangs</button>
     <button type="button" data-s="2">2 &nbsp;Bed: swing it up</button>
-    <button type="button" data-s="3">3 &nbsp;Take it off: pull the pins</button>
+    <button type="button" data-s="3">3 &nbsp;Take it off: pull the two rods</button>
     <button type="button" data-s="4">4 &nbsp;Take it off: lift it away</button>
   </div>
   <div class="bar"><span class="sep">View:</span>
-    <button type="button" data-v="front">The whole front</button><button type="button" data-v="side">From the rear doors (the swing)</button><button type="button" data-v="close">One hinge, close up</button><button type="button" data-v="above">From above</button>
+    <button type="button" data-v="front">The whole front</button><button type="button" data-v="side">From the rear doors (the swing)</button><button type="button" data-v="close">One hinge, close up</button><button type="button" data-v="rods">The two rods</button><button type="button" data-v="above">From above</button>
     <label><input type="checkbox" id="cFrame" checked> frame and gear box</label><label><input type="checkbox" id="cLab" checked> labels</label>
   </div>
   <div class="stage" id="stage"><canvas id="c"></canvas><div id="labels"></div></div>
   <div class="step" id="stepText"></div>
-  <div class="key"><span><i class="sw" style="background:#e0a94b"></i>the leaf (goes with you when it comes off)</span><span><i class="sw" style="background:#9aa1a8"></i>hinge halves: the half on the deck stays, the half on the leaf goes</span><span><i class="sw" style="background:#d93025"></i>pins and their clips</span><span><i class="sw" style="background:#d6b56f"></i>the four pine legs (lying flat on the back of the leaf; see Legs 3D for the cord)</span><span><i class="sw" style="background:#d9bf86"></i>the deck and frame (they stay until the couch base is lifted out)</span><span><i class="sw" style="background:#e6d2a4"></i>the half-moon backboard at the rear end</span></div>
+  <div class="key"><span><i class="sw" style="background:#e0a94b"></i>the leaf (goes with you when it comes off)</span><span><i class="sw" style="background:#9aa1a8"></i>hinge halves: the half on the deck stays, the half on the leaf goes</span><span><i class="sw" style="background:#d93025"></i>the two hinge rods and their collars</span><span><i class="sw" style="background:#d6b56f"></i>the four pine legs (lying flat on the back of the leaf; see Legs 3D for the cord)</span><span><i class="sw" style="background:#d9bf86"></i>the deck and frame (they stay until the couch base is lifted out)</span><span><i class="sw" style="background:#e6d2a4"></i>the half-moon backboard at the rear end</span></div>
   <p class="note">Drawn from the plan: the 3/4 in leaf is 20 x 68 3/4 in and hangs 1/4 in off the floor; the five 3 1/2 in hinges are 14 3/4 in apart (centers 5, 19 3/4, 34 1/2, 49 1/4 and 63 3/4 in from the rear end of the leaf); the four legs are 11/16 x 1 1/4 in pine, 18 3/4 in below the pin, with a 1 in leveling foot, each on a locking bracket 3 1/2 or 8 in from the free edge; they lie flat on the back of the leaf (there are no slots in it) and drop by gravity once the leaf is level (the cords that fold them again are on the Legs 3D page; here they are shown too). The hinge opens from 90 degrees (hanging) to 180 (level). The hinge shown is a simple one: the real knuckle sizes depend on the hinge you buy. <b>The hinge strip</b> (your idea: a blocking strip for the hinges) is a 3/4 x 1 1/2 in hardwood board that forms the front rim of the deck, glued edge to edge to the plywood and flush with it, so the hinge line stays where it was and the leaf stays 20 in; the hinge halves screw up into it, the front rail and the posts stand 1 1/2 in behind it so the halves lie on bare strip, and the front rail runs the whole 69 in right behind it, so the strip has no unsupported span. The frame stands on three back legs (screwed to the wall), three posts and a cleat on the closet; the gear box under the deck (a top plate on two sides) does not touch it. The leaf weighs about 33 lb with its legs (an estimate).</p>
 </div><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script>
 (function () {
@@ -86,7 +86,7 @@ h1 { font-size: 24px; margin: 4px 0 2px; } .lead { color: var(--mut); margin: 4p
   // ---- the hinges: the deck half and its knuckles stay; the leaf half goes with the leaf
   const leafOuter = new THREE.Group(); scene.add(leafOuter);                    // lifts the leaf away
   const leafG = new THREE.Group(); leafG.position.set(0, YB, ZB); leafOuter.add(leafG);   // swings about the hinge axis (rotation.x: 0 hanging, -pi/2 level)
-  const pinGs = [], clipGs = [];
+  
   HC.forEach((xc, i) => {
     box(xc - HL / 2, xc + HL / 2, DU - .1, DU, FRONT - 1.5, FRONT, STEEL, null);                               // the deck half: a plate screwed up into the underside of the hinge strip
     const lp = new THREE.Mesh(new THREE.BoxGeometry(HL, 1.6, .1), mat(STEEL)); lp.position.set(xc, -.8, LZ - .05); edges(lp, lp.geometry); leafG.add(lp);   // the leaf half: a plate on the leaf's inner face
@@ -95,14 +95,19 @@ h1 { font-size: 24px; margin: 4px 0 2px; } .lead { color: var(--mut); margin: 4p
       if (j % 2 === 0) cylX(x0, x1, YB, ZB, .17, 0x7f868e, null, 14);
       else cylX(x0, x1, 0, 0, .17, 0x6b7279, leafG, 14);
     }
-    const pg = new THREE.Group(); pg.position.set(0, YB, ZB); scene.add(pg);                                   // the loose pin, with its head at the rear-door end
-    cylX(xc - HL / 2, xc + HL / 2 + .3, 0, 0, .125, 0xeeeeee, pg, 10); cylX(xc - HL / 2 - .42, xc - HL / 2, 0, 0, .3, 0xcfd2d6, pg, 14); cylX(xc - HL / 2 - .62, xc - HL / 2 - .42, 0, 0, .17, 0x333333, pg, 12);   // the ball-lock quick-release pin (user, 2026-12-02): 1/4 in shaft, a button handle at the rear-door end
-    { const ball = new THREE.Mesh(new THREE.SphereGeometry(.09, 10, 8), mat(0xb9bcc2)); ball.position.set(xc + HL / 2 + .22, .125, 0); pg.add(ball); }   // a locking ball showing past the last knuckle
-    pinGs.push(pg);
-    const cg = new THREE.Group(); cg.position.set(xc - HL / 2 - .3, YB, ZB); cg.userData.x0 = cg.position.x; scene.add(cg);                   // the lanyard on the pin's handle (it stays with the pin)
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(.16, .028, 6, 14), mat(RED)); ring.rotation.x = 0; ring.position.set(0, 0, .5); cg.add(ring);
-    const wire = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, .42, 6), mat(RED)); wire.rotation.x = Math.PI / 2; wire.position.set(0, 0, .25); cg.add(wire);
-    clipGs.push(cg);
+  });
+  // the two hinge rods (HW13, shelfdata.py ROD_*): 1/4 in stainless; the long one goes through hinges 1 to 3 and pulls out toward the rear doors, the short one through hinges 4 and 5 and pulls out toward the closet; each has a 90 degree handle bend (1 1/2 in, toward the aisle) at its pulling end and a set-screw collar on its inner end (HW36) that is taken off first
+  const RODS = [{ x0: 5.4, x1: 41.875, dir: -1, pull: 33.5 }, { x0: 52.125, x1: 73.4, dir: 1, pull: 18.5 }];
+  const rodGs = [], collarGs = [];
+  RODS.forEach(r => {
+    const rg = new THREE.Group(); rg.position.set(0, YB, ZB); scene.add(rg); cylX(r.x0, r.x1, 0, 0, .125, 0xeeeeee, rg, 12);
+    const hx = r.dir < 0 ? r.x0 : r.x1;
+    const hd = new THREE.Mesh(new THREE.CylinderGeometry(.125, .125, 1.5, 10), mat(0xeeeeee)); hd.rotation.x = Math.PI / 2; hd.position.set(hx, 0, .75); rg.add(hd);                       // the handle bend, toward the aisle
+    { const kb = new THREE.Mesh(new THREE.SphereGeometry(.125, 10, 8), mat(0xeeeeee)); kb.position.set(hx, 0, 1.5); rg.add(kb); const kc = kb.clone(); kc.position.set(hx, 0, 0); rg.add(kc); }
+    rodGs.push(rg);
+    const cx0 = r.dir < 0 ? r.x1 - .4 : r.x0, cg = new THREE.Group(); scene.add(cg); cg.userData.x0 = (cx0 + cx0 + .4) / 2;
+    cylX(cx0, cx0 + .4, YB, ZB, .3, 0x8d939b, cg, 18); { const ss1 = new THREE.Mesh(new THREE.CylinderGeometry(.07, .07, .2, 8), mat(0x333333)); ss1.rotation.x = Math.PI / 2; ss1.position.set(cg.userData.x0, YB, ZB + .35); cg.add(ss1); }   // its set screw, toward the aisle
+    collarGs.push(cg);
   });
 
   // ---- the leaf: 3/4 in plywood with four slots for the legs (built from pieces round each slot)
@@ -128,8 +133,9 @@ h1 { font-size: 24px; margin: 4px 0 2px; } .lead { color: var(--mut); margin: 4p
   const legs = LEGS.map(L => {
     const yp = -LH + L.u, g = new THREE.Group(); g.position.set(L.x, yp, ZPIV); leafG.add(g);
     const bar = new THREE.Mesh(new THREE.BoxGeometry(LEGT, LEGW, BARP + BARTOP), mat(LEGC)); bar.position.z = (BARTOP - BARP) / 2; edges(bar, bar.geometry, .5); g.add(bar);
-    const rod = new THREE.Mesh(new THREE.CylinderGeometry(.125, .125, FOOT, 10), mat(0x6b7077)); rod.rotation.x = Math.PI / 2; rod.position.z = -BARP - FOOT / 2; g.add(rod);
-    const pad = new THREE.Mesh(new THREE.CylinderGeometry(PADR, PADR, .25, 18), mat(0x151618)); pad.rotation.x = Math.PI / 2; pad.position.z = -BARP - FOOT - .12; g.add(pad);
+    const shd = new THREE.Mesh(new THREE.CylinderGeometry(.25, .25, .2, 6), mat(0x8d939b)); shd.rotation.x = Math.PI / 2; shd.position.z = -BARP - .1; g.add(shd);          // the ready-made leveling foot (wood-screw stem inside the leg): hex shoulder .2, stud .6, base .25 thick and .75 across = 1.05 out
+    const stud = new THREE.Mesh(new THREE.CylinderGeometry(.125, .125, FOOT - .45, 10), mat(0xc9d0d7)); stud.rotation.x = Math.PI / 2; stud.position.z = -BARP - .2 - (FOOT - .45) / 2; g.add(stud);
+    const pad = new THREE.Mesh(new THREE.CylinderGeometry(PADR, PADR, .25, 18), mat(0x151618)); pad.rotation.x = Math.PI / 2; pad.position.z = -BARP - FOOT + .125; g.add(pad);
     const pin = new THREE.Mesh(new THREE.CylinderGeometry(.13, .13, 1.9, 10), mat(0xdddddd)); g.add(pin);
     box(L.x - 1.2, L.x + 1.2, yp - .95, yp + .95, LZ - .0625, LZ, STEEL, leafG);                                          // the bracket's base plate on the back of the leaf (1/16 in sheet)
     [-1, 1].forEach(s => box(L.x - (L.dir > 0 ? .9 : .6), L.x + (L.dir > 0 ? .6 : .9), yp + s * .7175 - .0625, yp + s * .7175 + .0625, ZPIV - .3, LZ - .0625, STEEL, leafG));   // its two ears (1/8 in, 1 1/2 in long), the pin through them
@@ -170,16 +176,16 @@ h1 { font-size: 24px; margin: 4px 0 2px; } .lead { color: var(--mut); margin: 4p
 
 
   // ---- the motion: four numbers, each 0 to 1
-  const P = { swing: 0, legs: 0, pins: 0, lift: 0 };
+  const P = { swing: 0, legs: 0, pins: 0, lift: 0 };      // pins: 0 the rods are in, 0 to .3 the two collars come off, .3 to 1 the rods slide out
   const ss = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
   function apply() {
     leafG.rotation.x = -P.swing * Math.PI / 2;
     placeLegs(P.legs);
-    pinGs.forEach(pg => { pg.position.x = -ss(.3, 1, P.pins) * 6.2; });
-    clipGs.forEach((cg, i) => { cg.position.x = cg.userData.x0 - ss(.3, 1, P.pins) * 6.2; });      // the lanyard goes with the pin
+    rodGs.forEach((rg, i) => { rg.position.x = RODS[i].dir * ss(.3, 1, P.pins) * RODS[i].pull; });
+    collarGs.forEach((cg, i) => { const c = ss(0, .3, P.pins); cg.position.set(-RODS[i].dir * 3.2 * c, 1.4 * c, 1.8 * c); });      // the collar is loosened and slid off the rod's inner end first
     leafOuter.position.set(0, 30 * ss(.18, 1, P.lift), 3 * ss(0, .3, P.lift) + 9 * P.lift);
   }
-  const SPEED = { swing: .8, legs: 1.2, pins: .9, lift: .7 };
+  const SPEED = { swing: .8, legs: 1.2, pins: .55, lift: .7 };
   let queue = [], cur = null, step = 1;
   const STEPS = {
     1: [{ lift: 0 }, { pins: 0 }, { legs: 0 }, { swing: 0 }],
@@ -190,8 +196,8 @@ h1 { font-size: 24px; margin: 4px 0 2px; } .lead { color: var(--mut); margin: 4p
   const TEXT = {
     1: ['Day: the leaf hangs straight down', 'The leaf hangs from the five hinges over the front of the couch and the gear box, its lower edge 1/4 in off the floor. The four legs lie flat on the back of the leaf (tick "see through" on the Legs 3D page to see them). Two turn buttons or magnets on two of the front posts hold its lower edge against the front while driving. (Tap step 4 to see it come off; tap this step again later to put it back.)'],
     2: ['Bed: swing the leaf up on the hinges', 'Release the catches and swing the leaf up on the hinges until it is level with the deck: the hinge opens from 90 to 180 degrees. Then lift the cord out of its cam cleat at the east end and the four legs drop to upright by themselves (each leg is 18 3/4 in of pine plus a 1 in foot on a bracket 3 1/2 or 8 in from the free edge, so they stand 42 1/2 and 38 in out from the wall). The back cushion goes on the leaf; the bed is 69 x 46 in.'],
-    3: ['Take it off, 1: pull the five pins', 'With the leaf hanging and the legs folded flat on its back, press the button on the handle of each of the five quick-release pins and pull it out sideways toward the rear doors (the red lanyard keeps it with its hinge; no tools). Hold the leaf up while you do the last ones: it weighs about 33 lb with its legs, and with the pins out nothing but your hands keeps it on.'],
-    4: ['Take it off, 2: lift it away', 'Lift the leaf forward and straight up off the hinges. The knuckles of its two leaf halves slide out from between the three knuckles on the deck, so the hinge half on the deck stays screwed to the deck and the other half goes with the leaf. Carry it out through the rear doors. To put it back, hang it on the deck halves, line up the knuckles and push the five pins in, head toward the rear doors, then fit the clips.']
+    3: ['Take it off, 1: pull the two rods', 'With the leaf hanging and the legs folded flat on its back, loosen the set screw of the collar on each rod (a hex key, from the front, in the gap between hinges 3 and 4) and slide the collar off the rod\'s inner end. Then pull the long rod out toward the rear doors (33 1/2 in, its tail comes out of the rear doors) and the short rod out toward the closet, along the front of the closet (18 1/2 in), by their handle bends. Hold the leaf up while you do it: it weighs about 33 lb with its legs, and with the rods out nothing but your hands keeps it on.'],
+    4: ['Take it off, 2: lift it away', 'Lift the leaf forward and straight up off the hinges. The knuckles of its two leaf halves slide out from between the three knuckles on the deck, so the hinge half on the deck stays screwed to the deck and the other half goes with the leaf. Carry it out through the rear doors. To put it back, hang it on the deck halves, line up the knuckles and push the long rod in from the rear-door end and the short rod in from the closet end, then clamp a collar on the inner end of each.']
   };
   function setText() { document.getElementById('stepText').innerHTML = '<b>' + TEXT[step][0] + '</b>' + TEXT[step][1]; document.querySelectorAll('#steps [data-s]').forEach(b => b.classList.toggle('on', +b.dataset.s === step)); }
   const VIEWFOR = { 1: 'front', 2: 'side', 3: 'close', 4: 'wide' };
@@ -224,9 +230,13 @@ h1 { font-size: 24px; margin: 4px 0 2px; } .lead { color: var(--mut); margin: 4p
     ['hinge half screwed up into the strip: it stays', 'hng', () => V(HC[1], DU - .25, FRONT - .8), () => true, ['close'], -70, -50],
     ['hinge half on the leaf: it goes with the leaf', 'hng', () => wp(leafG, HC[1], -1.0, LZ), () => P.swing < .5 && P.lift < .5, ['close'], 40, 56],
     ['hinge half on the leaf: it goes with the leaf', 'hng', () => wp(leafG, HC[1], -1.0, LZ), () => P.lift >= .5, ['close', 'wide', 'front'], 40, 20],
-    ['ball-lock quick-release pin: button toward the rear doors', 'pin', () => pinGs[1].localToWorld(V(HC[1] - 1.9, 0, 0)), () => P.pins < .3, ['close'], -40, -34],
-    ['pulled-out pin', 'pin', () => pinGs[1].localToWorld(V(HC[1] - 1.9, 0, 0)), () => P.pins >= .3, ['close'], -10, -26],
-    ['lanyard (stays with the pin)', 'pin', () => clipGs[1].localToWorld(V(0, 0, .55)), () => true, ['close'], 40, 40],
+    ['hinge rod: 1/4 in stainless through the knuckles', 'pin', () => rodGs[0].localToWorld(V(HC[1] - 2.2, 0, 0)), () => P.pins < .3, ['close'], -50, -40],
+    ['long rod: hinges 1 to 3, pulls out toward the rear doors', 'pin', () => rodGs[0].localToWorld(V(31, 0, 0)), () => true, ['front', 'wide', 'rods'], -20, -42],
+    ['short rod: hinges 4 and 5, pulls out toward the closet', 'pin', () => rodGs[1].localToWorld(V(61.5, 0, 0)), () => true, ['front', 'wide', 'rods'], 30, 52],
+    ['collar (set screw): take it off first', 'pin', () => collarGs[0].localToWorld(V(collarGs[0].userData.x0, YB, ZB)), () => P.pins < .9, ['front', 'wide', 'rods'], 60, -48],
+    ['collar', 'pin', () => collarGs[1].localToWorld(V(collarGs[1].userData.x0, YB, ZB)), () => P.pins < .9, ['rods'], -30, 54],
+    ['handle bend, toward the aisle', 'pin', () => rodGs[0].localToWorld(V(RODS[0].x0, 0, 1.5)), () => true, ['rods'], -40, -36],
+    ['handle bend', 'pin', () => rodGs[1].localToWorld(V(RODS[1].x1, 0, 1.5)), () => true, ['rods'], 40, -36],
     ['knuckles: 3 on the deck half, 2 on the leaf half', 'hng', () => V(HC[1], YB - .2, ZB + .2), () => P.lift < .5, ['close'], 120, 70],
     ['the leaf: 3/4 in plywood, 20 x 68 3/4 in', 'leaf', () => wp(leafG, 40, P.swing > .5 ? -8 : -9, LZ + LT), () => P.lift < .5, ['front', 'wide', 'above'], 0, 0],
     ['the leaf, lifted off', 'leaf', () => wp(leafG, 40, -9, LZ + LT), () => P.lift > .8, ['front', 'wide'], 0, 0],
@@ -241,6 +251,7 @@ h1 { font-size: 24px; margin: 4px 0 2px; } .lead { color: var(--mut); margin: 4p
     side: { yaw: -80, pitch: 10, dist: 100, tx: 14, ty: 13, tz: 26 },
     close: { yaw: 22, pitch: 26, dist: 15, tx: 24.9, ty: 20, tz: 26 },
     above: { yaw: 10, pitch: 72, dist: 130, tx: 40, ty: 14, tz: 24 },
+    rods: { yaw: 14, pitch: 12, dist: 100, tx: 40, ty: 21, tz: 25 },
     wide: { yaw: 30, pitch: 18, dist: 190, tx: 40, ty: 22, tz: 28 }
   };
   let vname = 'front';

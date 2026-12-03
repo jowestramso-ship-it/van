@@ -101,8 +101,9 @@ th { color: var(--mut); font-weight: 600; font-size: 12.5px; text-transform: upp
   const legs = LEGS.map(L => {
     const yp = -LH + L.u, g = new THREE.Group(); g.position.set(L.x, yp, ZPIV); leafG.add(g);
     const bar = new THREE.Mesh(new THREE.BoxGeometry(LEGT, LEGW, BARP + BARTOP), mat(LEGC)); bar.position.z = (BARTOP - BARP) / 2; edges(bar, bar.geometry, .5); g.add(bar);
-    const rod = new THREE.Mesh(new THREE.CylinderGeometry(.125, .125, FOOT, 10), mat(0x6b7077)); rod.rotation.x = Math.PI / 2; rod.position.z = -BARP - FOOT / 2; g.add(rod);
-    const pad = new THREE.Mesh(new THREE.CylinderGeometry(PADR, PADR, .25, 18), mat(0x151618)); pad.rotation.x = Math.PI / 2; pad.position.z = -BARP - FOOT - .12; g.add(pad);
+    const shd = new THREE.Mesh(new THREE.CylinderGeometry(.25, .25, .2, 6), mat(0x8d939b)); shd.rotation.x = Math.PI / 2; shd.position.z = -BARP - .1; g.add(shd);          // the ready-made leveling foot (wood-screw stem inside the leg): hex shoulder .2, stud .6, base .25 thick and .75 across = 1.05 out
+    const stud = new THREE.Mesh(new THREE.CylinderGeometry(.125, .125, FOOT - .45, 10), mat(0xc9d0d7)); stud.rotation.x = Math.PI / 2; stud.position.z = -BARP - .2 - (FOOT - .45) / 2; g.add(stud);
+    const pad = new THREE.Mesh(new THREE.CylinderGeometry(PADR, PADR, .25, 18), mat(0x151618)); pad.rotation.x = Math.PI / 2; pad.position.z = -BARP - FOOT + .125; g.add(pad);
     const pin = new THREE.Mesh(new THREE.CylinderGeometry(.13, .13, 1.9, 10), mat(0xdddddd)); g.add(pin);
     box(L.x - 1.2, L.x + 1.2, yp - .95, yp + .95, LZ - .0625, LZ, STEEL, leafG);                                          // the bracket's base plate on the back of the leaf (1/16 in sheet)
     [-1, 1].forEach(s => box(L.x - (L.dir > 0 ? .9 : .6), L.x + (L.dir > 0 ? .6 : .9), yp + s * .7175 - .0625, yp + s * .7175 + .0625, ZPIV - .3, LZ - .0625, STEEL, leafG));   // its two ears (1/8 in, 1 1/2 in long), the pin through them

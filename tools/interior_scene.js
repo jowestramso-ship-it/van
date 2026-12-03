@@ -195,10 +195,11 @@
     deckOld = bxIn(lidG, X0c, X1c, DU, DT, 0, P.bedD, MT.low, 36);          // the deck lid
     bxIn(frameG, X0c, X1c, rz0, DU, 0, cm.railT, MT.low, 36);                    // the back rail (2x4), full length, on the back legs
     bxIn(frameG, X0c, X1c, rz0, DU, cm.fy - cm.railT, cm.fy, MT.low, 36);        // the front rail (2x4), full length, standing behind the hinge strip (the deck's front rim)
+    const FOOTH = 1.25, FOOTBASE = .5;      // the 3/8-16 heavy-duty leveling feet of the posts and back legs (user, 2026-12-03): a base about 1 3/8 in across and 1/2 in thick, a 3/8 in stud, 1 1/4 in tall at mid travel (3/4 to 1 3/4 in)
     cm.endX.forEach(x => bxIn(frameG, x, x + cm.railT, rz0, DU, cm.railT, cm.fy - cm.railT, MT.low, 36));         // an end rail at each end (2x4; the east one rests on the cleat)
     cm.ledges.forEach(ld => bxIn(frameG, ld.x0, ld.x1, ld.z0, ld.z1, ld.y0, ld.y1, MT.lowH, 36));   // the four lid ledges: front and west flat under the deck, back and east on edge against the 2x4 rails' faces (their z0/z1 come from L.cmod.ledges): the loose lid rests on them
     cm.crossX.forEach(x => bxIn(frameG, x, x + cm.railT, rz0, DU, cm.railT, cm.fy - cm.railT, MT.low, 36));       // the two cross rails (2x4)
-    cm.posts.forEach(px => { bxIn(frameG, px, px + 1.5, .6, rz0, cm.postY[0], cm.postY[1], MT.low, 36); bxIn(frameG, px + .15, px + 1.35, 0, .6, cm.postY[0] + .15, cm.postY[1] - .15, MT.black, 6); });   // the posts with their screw-out feet
+    cm.posts.forEach(px => { const ym = (cm.postY[0] + cm.postY[1]) / 2; bxIn(frameG, px, px + 1.5, FOOTH, rz0, cm.postY[0], cm.postY[1], MT.low, 36); bxIn(frameG, px + .5625, px + .9375, FOOTBASE, FOOTH, ym - .1875, ym + .1875, MT.steel, 6); bxIn(frameG, px + .0625, px + 1.4375, 0, FOOTBASE, ym - .6875, ym + .6875, MT.black, 6); });   // the posts with their screw-out feet
     bx(cm.cleat.x0, cm.cleat.x1, cm.cleat.z0, cm.cleat.z1, cm.cleat.y0, cm.cleat.y1, MT.woodH, 36);   // the cleat on the closet's side panel
     if (cm.bb) {      // the backboard (user, 2026-11-30: half moon): a half disc of 3/4 in plywood standing on the deck at the rear end of the couch, flat edge down; it lifts out with the frame (it is glued to the deck)
       const b = cm.bb, sh = new THREE.Shape(); sh.moveTo(-b.r, 0); sh.absarc(0, 0, b.r, Math.PI, 0, true); sh.lineTo(-b.r, 0);
@@ -210,7 +211,7 @@
     const nY = 7.25, nZ = 7.75, W = cb.t;
     [cb.x0, cb.x1 - W].forEach(x => { bx(x, x + W, nZ, cb.z1, 0, cb.y1, MT.low, 36); bx(x, x + W, 0, nZ, nY, cb.y1, MT.low, 36); });
     L.cblk.forEach(b => {      // the three back legs (user, 2026-12-01): legs of the couch base like the front posts (screw-out feet), screwed through the planks into the furring rails S1 and S2; they lift out with the base once the screws are out
-      bxIn(frameG, b.x0, b.x1, .6, rz0, b.y0, b.y1, MT.low, 36); bxIn(frameG, b.x0 + .15, b.x1 - .15, 0, .6, b.y0 + .15, b.y1 - .15, MT.black, 6);
+      const ym = (b.y0 + b.y1) / 2; bxIn(frameG, b.x0, b.x1, FOOTH, rz0, b.y0, b.y1, MT.low, 36); bxIn(frameG, (b.x0 + b.x1) / 2 - .1875, (b.x0 + b.x1) / 2 + .1875, FOOTBASE, FOOTH, ym - .1875, ym + .1875, MT.steel, 6); bxIn(frameG, (b.x0 + b.x1) / 2 - .6875, (b.x0 + b.x1) / 2 + .6875, 0, FOOTBASE, ym - .6875, ym + .6875, MT.black, 6);
       cm.legScrewZ.forEach(z => [-.4, .4].forEach(dx => { const h = bx(b.x + dx - .18, b.x + dx + .18, z - .18, z + .18, b.y1, b.y1 + .1, MT.black, 4, { cast: false }); scene.remove(h); screwsG.add(h); }));
     });
   } else if (G) {
@@ -246,8 +247,9 @@
   const LGPIN = .45, LGT = 11 / 16, LGW = 1.25, PADR = .375, CORD = L.cord, LEGSP = L.legs;
   const legsN = LEGSP.map((l, i) => { const zc = LHn - l.u, g = new THREE.Group(); g.position.set(l.x, -LGPIN, zc); leafN.add(g);
     const barL = .4 + P.legBar, bar = new THREE.Mesh(new THREE.BoxGeometry(LGT, barL, LGW), MT.woodH); bar.position.set(0, (.4 - P.legBar) / 2, 0); bar.castShadow = true; g.add(bar);
-    const rod = new THREE.Mesh(new THREE.CylinderGeometry(.125, .125, l.foot, 10), MT.steel); rod.position.set(0, -P.legBar - l.foot / 2, 0); g.add(rod);
-    const pad = new THREE.Mesh(new THREE.CylinderGeometry(PADR, PADR, .25, 16), MT.black); pad.position.set(0, -P.legBar - l.foot - .12, 0); g.add(pad);
+    const shd = new THREE.Mesh(new THREE.CylinderGeometry(.25, .25, .2, 6), MT.steel); shd.position.set(0, -P.legBar - .1, 0); g.add(shd);          // the ready-made leveling foot (wood-screw stem inside the leg): hex shoulder .2, stud, base .25 thick and 3/4 in across; 1.05 out in all
+    const stud = new THREE.Mesh(new THREE.CylinderGeometry(.125, .125, l.foot - .45, 10), MT.steel); stud.position.set(0, -P.legBar - .2 - (l.foot - .45) / 2, 0); g.add(stud);
+    const pad = new THREE.Mesh(new THREE.CylinderGeometry(PADR, PADR, .25, 16), MT.black); pad.position.set(0, -P.legBar - l.foot + .125, 0); g.add(pad);
     const plate = new THREE.Mesh(new THREE.BoxGeometry(2.4, .0625, 1.9), MT.steel); plate.position.set(l.x, -.03, zc); leafN.add(plate);          // the bracket's base plate on the leaf's back face (1/16 in sheet)
     [-.7175, .7175].forEach(dz => { const ear = new THREE.Mesh(new THREE.BoxGeometry(1.5, .7, .125), MT.steel); ear.position.set(l.x - l.dir * .15, -.41, zc + dz); leafN.add(ear); });   // its two ears, the pin through them
     return { g, l, zc, eye: CORD.eyes[CORD.eyeOf[i]] }; });
@@ -319,7 +321,7 @@
     draw();
   }
   // the couch/bed frame, deck included, lifts straight up and out in one piece; the cabinet, the shelf and the battery stay
-  const LIFTCAPS = [[.06, '1. Unscrew the three back legs from the wall: four #8 x 3 in screws in each (the black heads), into the furring rails S1 and S2.'], [.18, '2. The seat cushion and the back cushion come off.'], [.4, '3. The five hinge pins are pulled (pliers) and the leaf, hanging over the front, lifts off its hinges: about 33 lb with its legs.'], [.55, '4. The leaf is carried out of the rear doors and the loose lid over the gear lifts off.'], [1.01, '5. Two people lift the whole couch base (the frame, the deck and the half-moon backboard, about 46 lb): one hand in the handhold under the backboard (not drawn), the other in the opening the lid left. Straight up off the two dowels in the cleat, then out end first through the rear doors. The gear box, the gear and the battery stay; setting it down is the same in reverse and it stands on its three back legs (screwed back to the wall), the two posts and the cleat on the closet.']];
+  const LIFTCAPS = [[.06, '1. Unscrew the three back legs from the wall: four #8 x 3 in screws in each (the black heads), into the furring rails S1 and S2.'], [.18, '2. The seat cushion and the back cushion come off.'], [.4, '3. The collars on the two hinge rods are loosened and slid off, the long rod is pulled out toward the rear doors and the short rod out toward the closet, and the leaf, hanging over the front, lifts off its hinges: about 33 lb with its legs.'], [.55, '4. The leaf is carried out of the rear doors and the loose lid over the gear lifts off.'], [1.01, '5. Two people lift the whole couch base (the frame, the deck and the half-moon backboard, about 45 lb): one hand in the handhold under the backboard (not drawn), the other in the opening the lid left. Straight up off the two dowels in the cleat, then out end first through the rear doors. The gear box, the gear and the battery stay; setting it down is the same in reverse and it stands on its three back legs (screwed back to the wall), the three posts and the cleat on the closet.']];
   function applyLift(s) {
     applyBed(0); screwsG.visible = s < .05; const c = cl3((s - .06) / .12), lf = ease3(cl3((s - .18) / .22)), lo = ease3(cl3((s - .4) / .15)), lid = ease3(cl3((s - .4) / .15)), up = ease3(cl3((s - .55) / .45));
     seatMat.opacity = backMat.opacity = 1 - c; seatG.visible = backG.visible = c < .99; pilG.visible = c < .01;
