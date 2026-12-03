@@ -1,7 +1,7 @@
 /* Builds ../foot3d.html: the foot of a leaf leg and its screw eye, in 3D (user, 2026-12-01: 'show me the foot and screw eye in 3D'; redone 2026-12-03 for the wood-screw foot: 'The leaf legs, I'll use feet that screw into wood').
    The foot is the bottom end of one of the four pine legs of the bed leaf (shelfdata.py LEG_*, FOOT_*, EYE_*): a READY-MADE leveling foot with a wood-screw stem (about 1/4 in across, 1 in long) screwed into a 3/16 in pilot hole 1 in deep in the end grain with a drop of epoxy, a
-   small hex shoulder against the end grain, a short stud and a base 3/4 in across or smaller, 1.05 in out in all; and a small screw eye in the end grain .42 in beside the foot that the cord is tied to. It is MY SKETCH (the stem size is a guess: match the pilot hole to the foot bought;
-   nothing is bought or tested). Units are inches. Scene X is across the leg's thickness (the leg folds toward +x), Y is up (the leaf's back face is y = 0, the pin is .45 under it), Z runs across the leaf toward the free edge.
+   small hex shoulder against the end grain, a short stud and a base 3/4 in across or smaller, 1.0 in out in all; and a small screw eye in the end grain .42 in beside the foot that the cord is tied to. It is MY SKETCH (the stem size is a guess: match the pilot hole to the foot bought;
+   nothing is bought or tested). Units are inches. Scene X is across the leg's thickness (the leg folds toward +x), Y is up (the leaf's back face is y = 0, the pin is .5 under it), Z runs across the leaf toward the free edge.
    Run:  SC=<scratchpad> node tools/foot3d.js  (writes ../foot3d.html, and with SC set SC/three3d/foot3d_local.html for stills and SC/foot3d/index.html for the artifact) */
 const fs = require('fs');
 const CDN = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
@@ -53,15 +53,15 @@ const body = `<div class="wrap">
   <h2>The parts</h2>
   <div class="tbl"><table>
     <tr><th>Tag</th><th>Part</th><th>Size and place</th></tr>
-    <tr><td>RB13</td><td>The leg: pine</td><td>11/16 x 1 1/4 in, 19 1/8 in long, 18 3/4 in of wood below the pin. A <b>3/16 in pilot hole 1 in deep</b> in the middle of the bottom end (end grain) for the foot's wood-screw stem, and a <b>1/16 in pilot hole 5/8 in deep</b> {EYE} in toward the cord side of it for the screw eye.</td></tr>
-    <tr><td>HW15</td><td>Leveling foot, wood-screw stem</td><td>A ready-made leveling foot (the kind that screws into wood, nothing to make): a coarse wood-screw stem about 1/4 in across and 1 in long, a small shoulder, a short stud and a base <b>3/4 in across or smaller</b>. Screwed into the pilot hole with a drop of epoxy on the thread; sticks out 1.05 in. Set it once with the leaf level.</td></tr>
+    <tr><td>RB13</td><td>The leg: pine</td><td>A 1x2 as sold, 3/4 x 1 1/2 in, 19 1/8 in long, 18 3/4 in of wood below the pin. A <b>3/16 in pilot hole 1 in deep</b> in the middle of the bottom end (end grain) for the foot's wood-screw stem, and a <b>1/16 in pilot hole 5/8 in deep</b> {EYE} in toward the cord side of it for the screw eye.</td></tr>
+    <tr><td>HW15</td><td>Leveling foot, wood-screw stem</td><td>A ready-made leveling foot (the kind that screws into wood, nothing to make): a coarse wood-screw stem about 1/4 in across and 1 in long, a small shoulder, a short stud and a base <b>3/4 in across or smaller</b>. Screwed into the pilot hole with a drop of epoxy on the thread; sticks out 1.0 in. Set it once with the leaf level.</td></tr>
     <tr><td>HW29</td><td>Screw eye (and the ring eyes in the leaf)</td><td>A small zinc or stainless screw eye, about 1/4 in ring, 5/8 in of thread, turned into the pilot hole with a dab of epoxy. The cord is tied to it (a figure eight knot or a bowline, snug).</td></tr>
     <tr><td>HW32</td><td>Cord</td><td>Low-stretch cord about 1/8 in thick (the red line): from the knot on the screw eye up to the ring eye in the leaf 11 in along from the pin, then along the corridor to the knob.</td></tr>
   </table></div>
   <div class="open"><b>What drawing it in 3D found (all in the plan now):</b>
     <ul>
-      <li>A folded leg lies only .45 in under the leaf, so a foot base wider than .9 in would poke into it: the base must be 3/4 in across or smaller, and it then clears the leaf by about 1/16 in. A foot with a 1 in base (a common size) does not work here.</li>
-      <li>A 3/16 in pilot hole leaves about 1/4 in of pine on each thin side of the 11/16 in leg, and 1/2 in on each wide side, and there is still room for the screw eye beside it.</li>
+      <li>A folded leg's pin is 1/2 in under the leaf, so a foot base 1 in across or more would touch the leaf: the base must be 3/4 in across or smaller, and it then clears the leaf by about 1/8 in. A foot with a 1 in base (a common size) does not work here.</li>
+      <li>A 3/16 in pilot hole leaves about 9/32 in of pine on each thin side of the 3/4 in leg, and about 21/32 in on each wide side, and there is still room for the screw eye beside it.</li>
       <li>The cord is tied to a screw eye in the end grain {EYE} in beside the foot, toward the corridor, so the pull is straight along the leaf when the leg is folded and the cord never rubs the base.</li>
       <li>The foot's own screw thread is what carries the leg's load into the pine end grain: a wood screw in end grain holds worse than in side grain, so keep the stem 1 in long and use a drop of epoxy on it. A leg carries about 50 lb.</li>
     </ul></div>
@@ -82,8 +82,8 @@ const script = `
   const RUBM = mat(0x1a1b1d, { roughness: .9 }), CORDM = mat(0xd93025, { roughness: .8 }), EPOXM = mat(0xe3a417, { roughness: .5, transparent: true, opacity: .9 });
   const edge = (m, op) => { m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry, 30), new THREE.LineBasicMaterial({ color: 0x22262b, transparent: true, opacity: op == null ? .35 : op }))); return m; };
 
-  // ---- the numbers (shelfdata.py LEG_*, FOOT_*, EYE_*): the pin is .45 under the leaf's back face (y = 0); 18 3/4 in of pine below it; the foot is 1.05 in out in all: a hex shoulder .2, a stud .6, a base .25 thick and .75 across; the wood-screw stem 1 in in the leg
-  const PIN = .45, LEGT = .6875, LEGW = 1.25, BAR = 18.75, TOP = .4, FOOT = 1.05, PADR = .375, BASEH = .25, SHH = .2, SHR = .25, STUDR = .125, STUDH = FOOT - BASEH - SHH;
+  // ---- the numbers (shelfdata.py LEG_*, FOOT_*, EYE_*): the pin is .5 under the leaf's back face (y = 0); 18 3/4 in of pine below it; the foot is 1.0 in out in all: a hex shoulder .2, a stud .55, a base .25 thick and .75 across; the wood-screw stem 1 in in the leg
+  const PIN = .5, LEGT = .75, LEGW = 1.5, BAR = 18.75, TOP = .4, FOOT = 1.0, PADR = .375, BASEH = .25, SHH = .2, SHR = .25, STUDR = .125, STUDH = FOOT - BASEH - SHH;
   const STEM_R = .125, STEM_L = 1.0, HOLE_R = 3 / 32, EYEOFF = .42, PILOT_R = 1 / 32, SHANK_R = .035, SHANK_L = .625, RING_R = .13, WIRE = .035, PINH = .13;
   const world = new THREE.Group(); scene.add(world);
 
@@ -99,8 +99,8 @@ const script = `
 
   // ---- the bracket, simplified (its own page shows it in full): the plate and the two ears with the pin through them
   const bracket = new THREE.Group(); ctx.add(bracket);
-  { const pl = edge(new THREE.Mesh(new THREE.BoxGeometry(2.4, .0625, 1.9), STEELM), .5); pl.position.set(0, -.03, 0); bracket.add(pl);
-    [-1, 1].forEach(sg => { const e = edge(new THREE.Mesh(new THREE.BoxGeometry(1.5, .75 - .0625, .125), STEELM), .4); e.position.set(-.15, -.0625 - (.75 - .0625) / 2, sg * .7175); bracket.add(e); });
+  { const pl = edge(new THREE.Mesh(new THREE.BoxGeometry(2.4, .0625, 2.3), STEELM), .5); pl.position.set(0, -.03, 0); bracket.add(pl);
+    [-1, 1].forEach(sg => { const e = edge(new THREE.Mesh(new THREE.BoxGeometry(1.5, .8125 - .0625, .125), STEELM), .4); e.position.set(-.15, -.0625 - (.8125 - .0625) / 2, sg * .8425); bracket.add(e); });
     const pn = new THREE.Mesh(new THREE.CylinderGeometry(.125, .125, 1.9, 12), STEELM); pn.rotation.x = Math.PI / 2; pn.position.set(0, -PIN, 0); bracket.add(pn); }
   const aBrk = new THREE.Object3D(); aBrk.position.set(1.1, -.0625, .5); bracket.add(aBrk);
 
@@ -172,10 +172,10 @@ const script = `
   let goalP = { fold: 0, ex: 0 }, mode = "stand", dirty = true, floorOn = true;
 
   const TEXT = {
-    stand: ["On the floor: the bed", "The leaf is level and the leg has dropped to upright, so the base of the leveling foot stands on the floor, 1.05 in below the end of the pine. The foot's wood-screw stem is inside the leg (1 in, in a 3/16 in pilot hole); you see the hex shoulder, the stud and the 3/4 in base. The small screw eye sits in the end grain 7/16 in beside the foot, and the red cord is tied to it: from the knot it runs up to the ring eye in the leaf, 11 in along from the pin, then along the leaf to the knob. With the bed made up the cord hangs slack and the leg's load goes straight down through the foot."],
+    stand: ["On the floor: the bed", "The leaf is level and the leg has dropped to upright, so the base of the leveling foot stands on the floor, 1.0 in below the end of the pine. The foot's wood-screw stem is inside the leg (1 in, in a 3/16 in pilot hole); you see the hex shoulder, the stud and the 3/4 in base. The small screw eye sits in the end grain 7/16 in beside the foot, and the red cord is tied to it: from the knot it runs up to the ring eye in the leaf, 11 in along from the pin, then along the leaf to the knob. With the bed made up the cord hangs slack and the leg's load goes straight down through the foot."],
     cut: ["Cut open", "A section through the middle of the foot, seen from the side: the 3/16 in pilot hole 1 in deep in the end grain with the wood-screw stem turned into it (a drop of epoxy on the thread, drawn amber and wider than the thin film it really is); the hex shoulder against the end grain, the stud and the base below it; and the screw eye's 5/8 in thread in its pilot hole beside it, with about 1/4 in of pine between the two holes."],
     apart: ["Taken apart", "From below: the leg's end with the pilot hole in the middle and the screw eye's pilot hole beside it; the ready-made leveling foot with its wood-screw stem; and the screw eye. The foot and the screw eye are turned in with a drop of epoxy; there is nothing to make."],
-    fold: ["By day: the leg lies flat under the leaf", "The cord has pulled the foot up and the leg lies along the back of the leaf, 0.45 in under it. The base is 3/4 in across, so its top is about 1/16 in below the leaf: it clears. The cord now runs only a short way from the screw eye back to the ring eye in the leaf. A base 1 in across or more would poke into the leaf."]
+    fold: ["By day: the leg lies flat under the leaf", "The cord has pulled the foot up and the leg lies along the back of the leaf, its centerline 1/2 in under it (the 1x2's flat face is 1/8 in under the leaf). The base is 3/4 in across, so its top is about 1/8 in below the leaf: it clears. The cord now runs only a short way from the screw eye back to the ring eye in the leaf. A base 1 in across or more would poke into the leaf."]
   };
   function setMode(m) { mode = m; goalP = { stand: { fold: 0, ex: 0 }, cut: { fold: 0, ex: 0 }, apart: { fold: 0, ex: 1 }, fold: { fold: 1, ex: 0 } }[m]; 
     setCut(m === "cut"); floorOn = m === "stand" || m === "cut";
@@ -195,7 +195,7 @@ const script = `
 
   // [text, class, anchor, when, {view: [dx, dy]}]: a label shows only in the views listed, at that pixel offset from its anchor
   const LAB = [
-    ["pine leg 11/16 x 1 1/4", "wd", () => wp(aWood), () => P.ex < .5 && P.fold < .5, { foot: [-120, 0], sideA: [-130, 0], sideB: [-120, 0], whole: [-110, -70] }],
+    ["pine 1x2 leg, 3/4 x 1 1/2", "wd", () => wp(aWood), () => P.ex < .5 && P.fold < .5, { foot: [-120, 0], sideA: [-130, 0], sideB: [-120, 0], whole: [-110, -70] }],
     ["hex shoulder", "st", () => wp(aSh), () => P.fold < .5 && P.ex < .5, { foot: [150, -35], sideA: [140, -30], sideB: [140, -30], whole: [120, -45], cut: [170, 5] }],
     ["stud", "st", () => wp(aStud), () => P.fold < .5, { foot: [150, 5], sideA: [140, 5], sideB: [140, 5], whole: [120, -5], cut: [150, 40], apart: [150, 0] }],
     ["base: 3/4 in across (ready-made leveling foot)", "st", () => wp(aBase), () => vname !== "below" || P.ex > .5, { foot: [160, 45], sideA: [160, 45], sideB: [160, 45], cut: [-130, 60], apart: [-170, 40], whole: [150, 20], foldend: [150, 40] }],
@@ -205,10 +205,10 @@ const script = `
     ["wood-screw stem: turned into the hole", "st", () => wp(aStem), () => P.ex < .05, { cut: [170, -30] }],
     ["3/16 in pilot hole, 1 in deep, stem turned in with epoxy", "wd", () => wp(aEpoxy), () => true, { cut: [170, -70] }],
         ["cord, knotted to the eye", "cd", () => wp(knot), () => P.ex < .05, { foot: [-140, 40], sideA: [-150, 30], sideB: [-150, 30], whole: [-160, 10], foldend: [140, -50], fold: [-130, -50] }],
-    ["foot: 1.05 in out", "dm", () => wp(dFoot), () => P.ex < .05 && P.fold < .5, { foot: [-90, 90], sideA: [-80, 0], sideB: [-80, 0], cut: [-100, 0] }],
+    ["foot: 1 in out", "dm", () => wp(dFoot), () => P.ex < .05 && P.fold < .5, { foot: [-90, 90], sideA: [-80, 0], sideB: [-80, 0], cut: [-100, 0] }],
     ["hole: 1 in", "dm", () => wp(dHole), () => P.ex < .05 && P.fold < .5, { cut: [-70, 0] }],
     ["7/16 in off center", "dm", () => wp(dOff), () => true, { below: [90, -10] }],
-    ["about 1/16 in clear of the leaf", "dm", () => wp(dGap), () => P.fold > .5, { foldend: [130, 20] }],
+    ["about 1/8 in clear of the leaf", "dm", () => wp(dGap), () => P.fold > .5, { foldend: [130, 20] }],
     ["wood ends here: the end grain", "wd", () => wp(aEnd), () => P.ex > .5, { apart: [120, -40] }],
     ["the leaf: 3/4 in plywood (back face down)", "lf", () => wp(leafLbl), () => true, { foldend: [-170, -30], fold: [120, -30], whole: [-190, 0] }],
     ["bracket (RB21)", "st", () => wp(aBrk), () => true, { whole: [-120, 35] }],
@@ -227,7 +227,7 @@ const script = `
     cut: { yaw: 90, pitch: 2, dist: 6.2, tx: 0, ty: -PIN - BAR + .2, tz: 0 },
     apart: { yaw: 40, pitch: -22, dist: 15.5, tx: 0, ty: -PIN - BAR - 3.1, tz: 0 },
     fold: { yaw: -8, pitch: -62, dist: 21, tx: 11, ty: -.4, tz: -1.2 },
-    foldend: { yaw: 90, pitch: 4, dist: 4.4, tx: 19.8, ty: -.3, tz: 0 },
+    foldend: { yaw: 90, pitch: 4, dist: 4.4, tx: 19.75, ty: -.3, tz: 0 },
     whole: { yaw: 28, pitch: -8, dist: 62, tx: 4, ty: -10, tz: 0 }
   };
   let vname = "foot";

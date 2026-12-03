@@ -94,16 +94,16 @@ BR_Z0 = DECK_U - BR_H            # 16 3/4
 # where the shower and fridge is to close them by hand', 'I only have the area in the hallway in front of the bed next to the closet and fridge', and after the 3D proposal 'go ahead and change the plan to this'): the four pine legs no longer fold into
 # slots in the leaf (there are NO slots now). They LIE FLAT on the back of the leaf (the face toward the couch while it hangs), along the free edge, each on a locking bracket whose pin points up the width of the leaf. While the leaf hangs the pins stand
 # upright, so gravity cannot drop a leg; with the leaf level they lie flat and gravity swings a folded leg down to upright, where a stop pin holds it at 90 degrees. One cord per leg runs from the foot, through eyes along a corridor on the back of the leaf, to a
-# turn-around eye at the east end and back to one knob; a cam cleat holds the knob when you pull it. Everything is done from the hallway at the east end, reaching under the free edge. The pine bar is 11/16 x 1 1/4 in (as before), cut 19 1/8 in long with the
-# pin hole 3/8 in from the rounded top end, so 18 3/4 in of wood below the pin, plus a leveling foot that sticks out about 1 in (set once). The pin is 0.45 in below the leaf's back face (the ears of the bracket), so it is 19.8 in from pin to floor with the leaf
+# turn-around eye at the east end and back to one knob; a cam cleat holds the knob when you pull it. Everything is done from the hallway at the east end, reaching under the free edge. The pine bar is a 1x2, 3/4 x 1 1/2 in (user, 2026-12-03; it was 11/16 x 1 1/4 in), cut 19 1/8 in long with the
+# pin hole 3/8 in from the rounded top end, so 18 3/4 in of wood below the pin, plus a leveling foot that sticks out about 1 in (set once). The pin is 0.5 in below the leaf's back face (the ears of the bracket; it was .45 with the thinner leg), so it is 19.75 in from pin to floor with the leaf
 # level (the same as the leg in the 3D proposal). Same numbers as legBar, legIn, legIn2 in ia_core.js (and typed in leaf3d.js, legfold3d.js), so change all of them.
-LEG_T, LEG_W = 11 / 16, 1.25
+LEG_T, LEG_W = .75, 1.5                              # a 1x2 pine board as sold (user, 2026-12-03: 'yes change the plan to 1x2 legs, i'll buy 1x2 pine'; I had advised against a 2x2, 1 1/2 in thick, which will not fit the 1 1/8 in behind the hanging leaf): 3/4 x 1 1/2 in actual; it was 11/16 x 1 1/4 ripped from a board. If the real board is thinner, the gap to the plate and the posts only grows
 LEG_BAR = 18.75                                      # from the pin to the end of the wood
 LEG_PIN_END = .4                                     # the pin hole is 3/8 in from the rounded top end, so the end clears the leaf's back face (the pin is .45 under it); the load pushes the pin toward the foot, not toward this end
 LEG_CUT = LEG_BAR + LEG_PIN_END                      # 19.15: the pine bar, cut length (19 1/8 in)
-LEG_PIN_DROP = .45                                   # the pin is this far below the leaf's back face (the bracket's ears)
-LEG_PIN_Z = DECK_U - LEG_PIN_DROP                    # 19.8 up with the leaf level: pin to floor
-LEG_FOOT = round(LEG_PIN_Z - LEG_BAR, 3)             # 1.05: the leveling foot sticks out about 1 in (adjust it once with the leaf level)
+LEG_PIN_DROP = .5                                    # the pin is this far below the leaf's back face (the bracket's ears); it was .45 with the 11/16 in leg: a 3/4 in leg lying under a 1/16 in plate leaves .0625 in above it and .25 in to the posts (1 1/8 in behind the hanging leaf) with the pin at .5; at .45 it would have been only 1/80 in under the plate
+LEG_PIN_Z = DECK_U - LEG_PIN_DROP                    # 19.75 up with the leaf level: pin to floor
+LEG_FOOT = round(LEG_PIN_Z - LEG_BAR, 3)             # 1.0: the leveling foot sticks out about 1 in (adjust it once with the leaf level; it was 1.05 with the pin .45 under the leaf)
 LEG_PAD_R = .375                                     # the foot's pad is 3/4 in across (user, 2026-12-01, 'show me the foot and screw eye in 3D': a 1 1/2 in pad would poke .3 in into the leaf when the leg folds, because the leg lies only .45 in under it)
 LEG_PAD_T = .25                                      # the pad nut's pad is 1/4 in thick
 LEG_PAD_H, FOOT_NUT_CAV, FOOT_TRAVEL = .45, .4, .2   # the pad nut is .45 tall (a .35 steel nut with a .1 rubber disc under it) with a .4 deep blind thread, so the rod ends inside it; the foot is set at its SHORTEST at 1.05 out and the nut turns out about .2 in more (the rod must keep .2 in in the thread)
@@ -169,17 +169,17 @@ LEG_X = tuple(LEAF_X0 + v for v in (1.75, 23.5, 45.25, 67))
 LEG_U = (3.5, 8.0, 3.5, 8.0)                                # the pins' distance in from the free edge: legs 1 and 3 land 42 1/2 in out (1 1/8 in short of the shower pan's front edge at 44 with the 3/4 in pad), legs 2 and 4 land 38 in out
 LEG_DIR = (1, 1, 1, -1)                                     # +1: the leg lies toward the east (the closet), -1 toward the rear doors: legs 1, 2 and 3 fold east, leg 4 (at the closet end) folds west because there is no room east of it
 LEG_BAND = {3.5: 'A', 8.0: 'B'}
-LEG_L = LEG_BAR + LEG_FOOT                                  # 19.8: from the pin to the pad, which is how far a folded leg reaches along the leaf (plus the pad's radius)
+LEG_L = LEG_BAR + LEG_FOOT                                  # 19.75: from the pin to the pad, which is how far a folded leg reaches along the leaf (plus the pad's radius)
 def _legspan(i): a, b = LEG_X[i], LEG_X[i] + LEG_DIR[i] * (LEG_L + LEG_PAD_R); return (min(a, b) - LEG_T / 2, max(a, b) + LEG_T / 2)
 LEG_SPAN = tuple(_legspan(i) for i in range(4))             # the x range each folded leg lies over
 for _i in range(4):
     for _k in range(_i + 1, 4):
         if LEG_U[_i] == LEG_U[_k]: assert LEG_SPAN[_i][1] + 1 <= LEG_SPAN[_k][0] or LEG_SPAN[_k][1] + 1 <= LEG_SPAN[_i][0], 'two folded legs in one band would meet'
 assert all(LEAF_X0 + .5 <= a and b <= LEAF_X1 - .5 for a, b in LEG_SPAN), 'a folded leg would stick out past the end of the leaf'
-# the locking leg bracket (my sketch; shown in 3D on the Leg bracket page): a 1/16 in stainless base plate on the back of the leaf with two 1/8 in ears either side of the leg, a 1/4-20 x 2 in stainless bolt as the pin and a second one as the stop (on the side away from the fold: the leg rests on it when upright)
-BRK_PLATE_W, BRK_PLATE_U, BRK_PLATE_T = 2.4, 1.9, .0625    # along the wall, across the leaf, thick: 1/16 in sheet (user, 2026-12-01, 'show me the leg brackets in 3D': a 1/8 in plate would touch the top of a folded leg, which lies .11 in under the leaf's back face)
-BRK_EAR_T, BRK_EAR_W, BRK_EAR_H = .125, 1.5, .7            # an ear: thick, along the wall (from .9 on the stop side of the pin to .6 on the other: both bolt holes need 1/4 in or more of metal round them), tall (from the plate to .3 below the pin)
-BRK_STOP_OFF = .47                                          # the stop bolt is this far from the pin, on the side away from the fold
+# the locking leg bracket (my sketch; shown in 3D on the Leg bracket page): a 1/16 in stainless base plate on the back of the leaf with two 1/8 in ears either side of the leg, a 1/4-20 x 2 1/4 in stainless bolt as the pin and a second one as the stop (on the side away from the fold: the leg rests on it when upright)
+BRK_PLATE_W, BRK_PLATE_U, BRK_PLATE_T = 2.4, 2.3, .0625    # along the wall, across the leaf, thick: 1/16 in sheet (user, 2026-12-01, 'show me the leg brackets in 3D': a 1/8 in plate would touch the top of a folded leg, which lies .11 in under the leaf's back face)
+BRK_EAR_T, BRK_EAR_W, BRK_EAR_H = .125, 1.5, .75           # an ear: thick, along the wall (from .9 on the stop side of the pin to .6 on the other: both bolt holes need 1/4 in or more of metal round them), tall (from the plate to .3 below the pin)
+BRK_STOP_OFF = .5                                           # the stop bolt is this far from the pin, on the side away from the fold
 # the cord (my sketch): one cord per leg from the foot, through a ring eye in the corridor between the two rows of legs (5 3/4 in from the free edge), east to the turn-around eye at the east end and back to the knob; a cam cleat holds the knob when it is pulled
 CORR_U = 5.75                                               # the corridor's center line, in from the free edge (the rows of legs are 3 1/2 and 8 in in, so it has about 2 1/2 in clear between the brackets)
 CORD_EOFF = 11                                              # each leg's eye is this far along the wall from its pin, toward the way the leg folds
@@ -191,6 +191,9 @@ CCL_X = CORD_J1 - 2.5                                       # the cam cleat, 2 1
 EYES_X = (LEG_X[0] + CORD_EOFF, (LEG_X[0] + CORD_EOFF + LEG_X[1] + CORD_EOFF) / 2, LEG_X[1] + CORD_EOFF, (LEG_X[1] + CORD_EOFF + (LEG_X[2] + CORD_EOFF + LEG_X[3] - CORD_EOFF) / 2) / 2, (LEG_X[2] + CORD_EOFF + LEG_X[3] - CORD_EOFF) / 2, CORD_X)   # the six ring eyes in the corridor: legs 3 and 4 share the one at 61 1/4
 assert CORD_J1 > CCL_X + 1 and all(abs(e - CCL_X) > 3 for e in EYES_X), 'the cam cleat would sit on a cord eye'
 assert BRK_PLATE_T <= LEG_PIN_DROP - LEG_T / 2 + 1e-9, 'a folded leg would touch the bracket plate'
+assert BRK_STOP_OFF >= LEG_T / 2 + .125 - 1e-9, 'the stop bolt would be inside the leg'
+BRK_BOLT_L = 2.25                                           # the pin and stop bolts are 1/4-20 x 2 1/4 in (with the 1x2 leg the ears are 1.81 in apart outside; a 2 in bolt would not get through the ears and a nyloc nut)
+assert LEG_W + 2 * (.03 + BRK_EAR_T) + .3125 + .1 <= BRK_BOLT_L, 'the bolt is too short for the ears and the nyloc nut'
 # (the T-nut checks are gone, 2026-12-03)
 # 
 # 

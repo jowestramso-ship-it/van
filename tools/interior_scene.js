@@ -223,8 +223,8 @@
   const leafG = new THREE.Group(); leafG.position.set(0, DT, HZ); lidG.add(leafG);
   { const m = bx(.3, P.bedLen - .3, DT, P.platform, HZ - LWd, HZ - .3, MT.lowH, 36); scene.remove(m); m.position.sub(leafG.position); leafG.add(m); }
   const legs = (() => { const k = (P.bedLen - 3.25) / 3, xs = [1, 1 + k, 1 + 2 * k, P.bedLen - 2.25];
-    return xs.map(lx => { const g = new THREE.Group(); g.position.set(lx + .625, .375, -(LWd - 3)); leafG.add(g);
-      const bar = new THREE.Mesh(new THREE.BoxGeometry(1.25, .6875, P.legBar), MT.woodH); bar.position.set(0, 0, P.legBar / 2); bar.castShadow = true; g.add(bar);
+    return xs.map(lx => { const g = new THREE.Group(); g.position.set(lx + .75, .375, -(LWd - 3)); leafG.add(g);
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(1.5, .75, P.legBar), MT.woodH); bar.position.set(0, 0, P.legBar / 2); bar.castShadow = true; g.add(bar);
       const FL = Math.max(2, DT - .625 - P.legBar + .2), foot = new THREE.Mesh(new THREE.CylinderGeometry(.5, .5, FL, 14), MT.black); foot.rotation.x = Math.PI / 2; foot.position.set(0, 0, P.legBar + FL / 2); foot.visible = false; g.add(foot);
       return { g, foot }; }); })();
   // THE NEW COUCH IDEA: the deck with a loose lid over the gear that just sits in its opening (lifted up and off after the seat cushion is lifted), and a leaf that hangs down over the front of the couch (hinged on its underside) and swings up level for the bed
@@ -244,14 +244,14 @@
     mk(v.x0, v.x1, DT - .75 + .746, DT - .75 + .752, HZ + v.r0, HZ + v.r1, MT.black);
     for (let k = 0; k < 5; k++) { const z = HZ + v.r0 + (k + .5) * v.h / 5; mk(v.x0 + .15, v.x1 - .15, DT - .75 + .752, DT - .75 + .78, z - .12, z + .12, MT.steel); } }
   // the four pine legs (user, 2026-12-01: they lie FLAT on the back of the leaf along the free edge on locking brackets and drop by gravity once the leaf is level; one cord per leg to a knob at the east end): leaf coordinates here are x along the wall, y up from the leaf's back face (the sleeping face is y = .75), z along the leaf's width from the hinge line to the free edge
-  const LGPIN = .45, LGT = 11 / 16, LGW = 1.25, PADR = .375, CORD = L.cord, LEGSP = L.legs;
+  const LGPIN = .5, LGT = .75, LGW = 1.5, PADR = .375, CORD = L.cord, LEGSP = L.legs;
   const legsN = LEGSP.map((l, i) => { const zc = LHn - l.u, g = new THREE.Group(); g.position.set(l.x, -LGPIN, zc); leafN.add(g);
     const barL = .4 + P.legBar, bar = new THREE.Mesh(new THREE.BoxGeometry(LGT, barL, LGW), MT.woodH); bar.position.set(0, (.4 - P.legBar) / 2, 0); bar.castShadow = true; g.add(bar);
     const shd = new THREE.Mesh(new THREE.CylinderGeometry(.25, .25, .2, 6), MT.steel); shd.position.set(0, -P.legBar - .1, 0); g.add(shd);          // the ready-made leveling foot (wood-screw stem inside the leg): hex shoulder .2, stud, base .25 thick and 3/4 in across; 1.05 out in all
     const stud = new THREE.Mesh(new THREE.CylinderGeometry(.125, .125, l.foot - .45, 10), MT.steel); stud.position.set(0, -P.legBar - .2 - (l.foot - .45) / 2, 0); g.add(stud);
     const pad = new THREE.Mesh(new THREE.CylinderGeometry(PADR, PADR, .25, 16), MT.black); pad.position.set(0, -P.legBar - l.foot + .125, 0); g.add(pad);
-    const plate = new THREE.Mesh(new THREE.BoxGeometry(2.4, .0625, 1.9), MT.steel); plate.position.set(l.x, -.03, zc); leafN.add(plate);          // the bracket's base plate on the leaf's back face (1/16 in sheet)
-    [-.7175, .7175].forEach(dz => { const ear = new THREE.Mesh(new THREE.BoxGeometry(1.5, .7, .125), MT.steel); ear.position.set(l.x - l.dir * .15, -.41, zc + dz); leafN.add(ear); });   // its two ears, the pin through them
+    const plate = new THREE.Mesh(new THREE.BoxGeometry(2.4, .0625, 2.3), MT.steel); plate.position.set(l.x, -.03, zc); leafN.add(plate);          // the bracket's base plate on the leaf's back face (1/16 in sheet)
+    [-.8425, .8425].forEach(dz => { const ear = new THREE.Mesh(new THREE.BoxGeometry(1.5, .75, .125), MT.steel); ear.position.set(l.x - l.dir * .15, -.4375, zc + dz); leafN.add(ear); });   // its two ears, the pin through them
     return { g, l, zc, eye: CORD.eyes[CORD.eyeOf[i]] }; });
   const cordZ = LHn - CORD.corrU, cordY = -.26, cordMat = new THREE.LineBasicMaterial({ color: 0xd93025 });
   const cordLines = legsN.map((c, i) => { const geo = new THREE.BufferGeometry().setFromPoints([0, 1, 2, 3, 4].map(() => new THREE.Vector3())), ln = new THREE.Line(geo, cordMat); leafN.add(ln); return { ln, geo }; });

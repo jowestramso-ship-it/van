@@ -39,7 +39,7 @@ const PD = [
   { k: 'mattress', g: 'Bed / couch', l: 'Seat and back cushion thickness (5 since the couch was raised 3 1/2 in, to keep a seated head under the wall cabinets)', d: 5, s: .5, a: 2, b: 12 },
   { k: 'legIn', g: 'Bed / couch', l: 'Legs 1 and 3: how far their pins are in from the leaf free edge (user, 2026-12-01: the legs lie flat on the back of the leaf, along the free edge, and fold down by gravity)', d: 3.5, s: .5, a: 1, b: 8 },
   { k: 'legIn2', g: 'Bed / couch', l: 'Legs 2 and 4: how far their pins are in from the free edge (further in than 1 and 3, so no two folded legs meet; about 2 1/2 in clear between the brackets of the two rows is needed for the cord corridor)', d: 8, s: .5, a: 2, b: 10 },
-  { k: 'legBar', g: 'Bed / couch', l: 'Folding leg (pine, 11/16 x 1 1/4 in; user 2026-12-01): from its pin to the end of the wood (19 1/8 in cut, the pin hole 3/8 in from the top end); the rest to the floor is the leveling foot, about 1 in', d: 18.75, s: .125, a: 12, b: 19.8 },
+  { k: 'legBar', g: 'Bed / couch', l: 'Folding leg (pine 1x2, 3/4 x 1 1/2 in; user 2026-12-03, it was 11/16 x 1 1/4 ripped): from its pin to the end of the wood (19 1/8 in cut, the pin hole 3/8 in from the top end); the rest to the floor is the leveling foot, about 1 in', d: 18.75, s: .125, a: 12, b: 19.75 },
   { k: 'closetW', g: 'Closet', l: 'Width', d: 15, s: .25, a: 8, b: 40 },
   { k: 'closetD', g: 'Closet', l: 'Depth', d: 25, s: .5, a: 10, b: 40 },
   { k: 'rodHi', g: 'Closet', l: 'Rod for the hanging clothes, up from floor', d: 71, s: .5, a: 40, b: 85 },
@@ -765,7 +765,7 @@ function toggleIds(ids) {
 function animating(now) { for (const id in ANIM) if (now - ANIM[id].t0 < DUR) return true; return false; }
 // the four folding legs (user, 2026-12-01: 'go ahead and change the plan to this'): the pins are the old leg-slot places, 21 3/4 in apart (1 3/4 in from each end of the leaf); the legs lie flat on the back of the leaf along the free edge, 1, 2 and 3 toward the
 // closet (east), 4 toward the rear doors; 1 and 3 are in the row P.legIn from the free edge, 2 and 4 in the row P.legIn2. Same numbers as LEG_* and the cord in shelfdata.py. legXs gives the pins' x, legSpec the whole leg.
-const LEGPIN = .45, LEGPAD = .375, LEGT = 11 / 16, LEGW = 1.25, LEGDIR = [1, 1, 1, -1];     // the pin is .45 below the leaf's back face; the foot's pad is 3/4 in across
+const LEGPIN = .5, LEGPAD = .375, LEGT = .75, LEGW = 1.5, LEGDIR = [1, 1, 1, -1];     // a 1x2 leg, 3/4 x 1 1/2 in (user, 2026-12-03); the pin is .5 below the leaf's back face (it was .45 with the 11/16 in leg); the foot's pad is 3/4 in across
 const legXs = P => { const x0 = P.bedX0 + .125, k = (P.bedLen - .25 - 3.5) / 3; return [0, 1, 2, 3].map(i => x0 + 1.75 + i * k); };
 function legSpec(P) {
   const pinZ = P.platform - .75 - LEGPIN, foot = Math.max(0, pinZ - P.legBar), reach = P.legBar + foot;      // pinZ: the pin's height with the leaf level; reach: from the pin to the pad

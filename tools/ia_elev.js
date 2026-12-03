@@ -132,7 +132,7 @@ function drawDriver(L, V) {
       legSpec(P).forEach(l => {
         if (lvl) {
           const d = l.dir * th, zp = pz - LEGPIN, ux = Math.sin(d), uz = -Math.cos(d), nx = Math.cos(d), nz = Math.sin(d);
-          g += Poly([[-.625, -h], [l.reach, -h], [l.reach, h], [-.625, h]].map(c => [xx(l.x + c[0] * ux + c[1] * nx), yy(zp + c[0] * uz + c[1] * nz)]), { fill: COL.G, fo: .8, stroke: COL.G, sw: 1 });
+          g += Poly([[-.4, -h], [l.reach, -h], [l.reach, h], [-.4, h]].map(c => [xx(l.x + c[0] * ux + c[1] * nx), yy(zp + c[0] * uz + c[1] * nz)]), { fill: COL.G, fo: .8, stroke: COL.G, sw: 1 });
           if (bs.legs > .98) g += box(l.x - LEGPAD, l.x + LEGPAD, 0, .25, { fill: '#151618' });
           g += box(l.x - 1.2, l.x + 1.2, pz - .12, pz, { fill: '#9AA1A8', fo: .9, stroke: '#555', sw: .6 });
         } else { const z = pz - (LW - l.u) * cs - LEGPIN * sn; g += box(l.x, l.x + l.dir * l.reach, z - h, z + h, { fill: COL.G, fo: .25, stroke: COL.G, sw: .8, dash: '3 2', so: .6 }); }
@@ -775,7 +775,7 @@ function drawBedEnd(L, V) {
     const lgs = legSpec(P), thL = (1 - bs.legs * bs.legs) * Math.PI / 2, h = LEGT / 2;
     [0, 1].forEach(k => {
       const l0 = lgs[k], r = LW - l0.u, pc = pt(r, -LEGPIN);
-      o.push(Poly([pt(r - .625, -LEGPIN - h), pt(r + .625, -LEGPIN - h), pt(r + .625, -LEGPIN + h), pt(r - .625, -LEGPIN + h)], { fill: COL.G, fo: .85, stroke: COL.G, sw: 1 }));
+      o.push(Poly([pt(r - LEGW / 2, -LEGPIN - h), pt(r + LEGW / 2, -LEGPIN - h), pt(r + LEGW / 2, -LEGPIN + h), pt(r - LEGW / 2, -LEGPIN + h)], { fill: COL.G, fo: .85, stroke: COL.G, sw: 1 }));
       if (bs.legs > .01) { const tipY = hy + r, tipZ = pz - LEGPIN - l0.reach * Math.cos(thL); o.push(Ln(pc[0], pc[1], xx(tipY), yy(tipZ), { stroke: COL.G, sw: 3.75, cap: 'round' })); if (bs.legs > .9) { o.push(bx(tipY - LEGPAD, tipY + LEGPAD, 0, .25, { fill: COL.G })); o.push(T(xx(tipY + (k ? -1.4 : 1.4)), yy(k ? 9 : 5.5), `legs ${k ? '2 and 4' : '1 and 3'} land ${fmt(tipY)} in out`, { anchor: k ? 'end' : 'start', size: 10, fill: COL.G, halo: false })); } }
     });
   }
