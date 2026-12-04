@@ -401,6 +401,150 @@ def _cs_f_lid():
     return f.render('The gear lid in its opening')
 
 
+def _cs_angle(xh, yb, S, foot, h=BRK_EAR_H, L=BRK_LEGL, t=BRK_EAR_T, fill='#D5DADF', stroke=_CS_INK, sw=1.3, dash=''):
+    """one piece of angle seen end-on (user, 2026-12-04): the heel corner at screen (xh, yb), the foot pointing right (foot = 1) or left (-1), the upright h tall, S px per inch"""
+    pts = [(xh, yb), (xh + foot * L * S, yb), (xh + foot * L * S, yb - t * S), (xh + foot * t * S, yb - t * S), (xh + foot * t * S, yb - h * S), (xh, yb - h * S)]
+    return _cs_poly(pts, fill, stroke, sw, dash)
+
+
+def _cs_svg(W, H, title):
+    return f'<svg viewBox="0 0 {W} {H}" role="img" xmlns="http://www.w3.org/2000/svg"><title>{title}</title><rect width="{W}" height="{H}" fill="#fff"/>'
+
+
+def _cs_f_brk_cut():
+    """leg brackets, step 1: mark and cut eight pieces of angle, trim each upright (user, 2026-12-04: 'add more instruction images')"""
+    W, H = 940, 450; o = [_cs_svg(W, H, 'Leg brackets: cut eight pieces of angle and trim the uprights')]
+    o.append(_cs_t(30, 30, '1  Mark and cut eight pieces, each 1 1/2 in long', 13.5, _CS_INK, 'start', 700))
+    S = 21; x0, y0 = 40, 120; kerf = 1 / 16; step = BRK_EAR_W + kerf
+    o.append(_cs_t(x0, 66, 'The 2 ft stick of 1 x 1 x 1/8 in angle, seen from above (foot down, upright along the top edge)', 11.5, _CS_MUT, 'start', 400))
+    n = 8; total = n * step * S
+    o.append(_cs_r(x0, y0, total, S * 1.0, '#E3E7EB', _CS_INK, 1.3)); o.append(_cs_r(x0, y0, total, S * BRK_EAR_T, '#9AA3AB', _CS_INK, 1))
+    for k in range(n):
+        xa = x0 + k * step * S
+        if k: o.append(_cs_l(xa - kerf * S / 2, y0 - 12, xa - kerf * S / 2, y0 + S + 12, _CS_RED, 1.6))
+        o.append(_cs_t(xa + BRK_EAR_W * S / 2, y0 + S * .66, str(k + 1), 12, _CS_INK, 'middle', 700))
+    xb = x0 + total
+    o.append(_cs_poly([(xb, y0), (xb + 10, y0 + S * .25), (xb + 2, y0 + S * .5), (xb + 12, y0 + S * .75), (xb + 6, y0 + S)], 'none', _CS_INK, 1.3))
+    o.append(_cs_t(xb + 18, y0 + S * .66, 'spare', 11.5, _CS_MUT, 'start', 500))
+    o.append(_cs_dim(x0, y0, x0 + BRK_EAR_W * S, y0, '1 1/2 in', -18, _CS_INK, 11.5))
+    o.append(_cs_t(x0, y0 + S + 40, 'Mark every 1 1/2 in with a square.', 12, _CS_INK, 'start', 600))
+    o.append(_cs_t(x0, y0 + S + 56, 'Saw just outside each line (the saw takes about 1/16 in),', 12, _CS_INK, 'start', 400))
+    o.append(_cs_t(x0, y0 + S + 72, 'then file the burrs off. Eight pieces make four brackets.', 12, _CS_INK, 'start', 400))
+    # the profile of the stock
+    S2 = 64; hx, hy = 70, 350
+    o.append(_cs_t(hx - 30, hy - 1 * S2 - 30, 'The stock, end-on', 11.5, _CS_MUT, 'start', 400))
+    o.append(_cs_angle(hx, hy, S2, 1, h=1.0))
+    o.append(_cs_dim(hx, hy, hx + S2, hy, '1 in', 16, _CS_INK, 11)); o.append(_cs_dim(hx, hy, hx, hy - S2, '1 in', -16, _CS_INK, 11))
+    o.append(_cs_t(hx + 1.35 * S2, hy - S2 / 2, 'thickness 1/8 in', 11, _CS_MUT, 'start', 400)); o.append(_cs_l(hx + 1.3 * S2, hy - S2 / 2 - 4, hx + BRK_EAR_T * S2 + 2, hy - S2 / 2 - 4, _CS_MUT, 1))
+    # ---- 2: trim the upright
+    px = 510
+    o.append(_cs_t(px, 30, '2  Trim each upright from 1 in to 3/4 in tall', 13.5, _CS_INK, 'start', 700))
+    S3 = 150; hx, hy = px + 90, 320
+    o.append(_cs_angle(hx, hy, S3, 1, h=1.0, fill='#E3E7EB'))
+    o.append(_cs_r(hx, hy - 1.0 * S3, BRK_EAR_T * S3, .25 * S3, '#F3C9C6', _CS_RED, 1.3, '', .85))         # the 1/4 in strip that comes off
+    o.append(_cs_l(hx - 40, hy - BRK_EAR_H * S3, hx + 1.3 * S3, hy - BRK_EAR_H * S3, _CS_RED, 1.6, '7 4'))
+    o.append(_cs_t(hx + 1.3 * S3 + 6, hy - BRK_EAR_H * S3 + 4, 'cut here', 12, _CS_RED, 'start', 700))
+    o.append(_cs_t(hx + 1.3 * S3 + 6, hy - 1.0 * S3 + 14, '1/4 in comes off', 12, _CS_RED, 'start', 600))
+    o.append(_cs_r(hx - 70, hy - .52 * S3, 70, .52 * S3, '#8A9098', _CS_INK, 1.3)); o.append(_cs_r(hx + BRK_EAR_T * S3, hy - .52 * S3, 70, (.52 - BRK_EAR_T) * S3, '#8A9098', _CS_INK, 1.3))
+    o.append(_cs_t(hx - 70, hy - .52 * S3 - 8, 'vise jaws', 11.5, _CS_MUT, 'start', 600))
+    o.append(_cs_dim(hx - 70, hy, hx - 70, hy - BRK_EAR_H * S3, '3/4 in', -16, _CS_INK, 11.5))
+    o.append(_cs_dim(hx, hy, hx + S3, hy, '1 in', 16, _CS_INK, 11.5))
+    o.append(_cs_t(hx - 70, hy + 54, 'Scribe the line 3/4 in up from the foot\'s underside, clamp the piece', 11.5, _CS_INK, 'start', 400))
+    o.append(_cs_t(hx - 70, hy + 69, 'in a vise with the line just above the jaws, and hacksaw along it;', 11.5, _CS_INK, 'start', 400))
+    o.append(_cs_t(hx - 70, hy + 84, 'file the cut smooth and ease the sharp corners.', 11.5, _CS_INK, 'start', 400))
+    o.append('</svg>')
+    return ''.join(o)
+
+
+def _cs_f_brk_drill():
+    """leg brackets, step 2: the pin and stop holes, the foot holes and the drill press (user, 2026-12-04)"""
+    W, H = 940, 400; o = [_cs_svg(W, H, 'Leg brackets: drill the pin and stop holes and the foot holes')]
+    c1, c2, c3 = 60, 400, 690
+    o.append(_cs_t(30, 30, '1  Pin and stop holes (all eight the same)', 13.5, _CS_INK, 'start', 700))
+    S = 120; x0, yb = c1, 230
+    o.append(_cs_r(x0, yb - BRK_EAR_H * S, BRK_EAR_W * S, BRK_EAR_H * S, '#E3E7EB', _CS_INK, 1.4)); o.append(_cs_r(x0, yb - BRK_EAR_T * S, BRK_EAR_W * S, BRK_EAR_T * S, '#9AA3AB', _CS_INK, 1.2))
+    for hxv in (BRK_PIN_END, BRK_PIN_END + BRK_STOP_OFF):
+        o.append(f'<circle cx="{x0 + hxv * S:.1f}" cy="{yb - LEG_PIN_DROP * S:.1f}" r="{S / 8:.1f}" fill="#fff" stroke="{_CS_INK}" stroke-width="1.5"/>')
+    yt = yb - BRK_EAR_H * S
+    o.append(_cs_dim(x0, yt, x0 + BRK_PIN_END * S, yt, '1/2', -22, _CS_INK, 11.5)); o.append(_cs_dim(x0 + BRK_PIN_END * S, yt, x0 + (BRK_PIN_END + BRK_STOP_OFF) * S, yt, '1/2', -22, _CS_INK, 11.5)); o.append(_cs_dim(x0 + (BRK_PIN_END + BRK_STOP_OFF) * S, yt, x0 + BRK_EAR_W * S, yt, '1/2', -22, _CS_INK, 11.5))
+    o.append(_cs_dim(x0 + BRK_EAR_W * S, yb, x0 + BRK_EAR_W * S, yb - LEG_PIN_DROP * S, '1/2 in up', 16, _CS_INK, 11.5)); o.append(_cs_dim(x0, yb, x0, yt, '3/4', -16, _CS_INK, 11.5))
+    for k, tx in enumerate(('Two 1/4 in holes, centered 1/2 in up from the', "foot's underside (the piece seen from the side).", 'The piece is symmetric, so any piece goes on', 'either side of the leg.')): o.append(_cs_t(30, yb + 34 + 15 * k, tx, 11.5, _CS_INK, 'start', 600 if k == 0 else 400))
+    o.append(_cs_t(c2 - 30, 30, '2  Foot holes, seen from above', 13.5, _CS_INK, 'start', 700))
+    S = 120; fx, fy = c2, 100
+    o.append(_cs_r(fx, fy, BRK_EAR_W * S, BRK_LEGL * S, '#E3E7EB', _CS_INK, 1.4)); o.append(_cs_r(fx, fy, BRK_EAR_W * S, BRK_EAR_T * S, '#9AA3AB', _CS_INK, 1.2)); o.append(_cs_t(fx, fy - 6, 'upright (its edge)', 11, _CS_MUT, 'start', 400))
+    yc = fy + (BRK_EAR_T + BRK_SCREW_OUT) * S
+    for xs in BRK_SCREW_X:
+        o.append(f'<circle cx="{fx + xs * S:.1f}" cy="{yc:.1f}" r="{5 / 64 * S:.1f}" fill="#fff" stroke="{_CS_INK}" stroke-width="1.5"/>')
+    yf = fy + BRK_LEGL * S
+    o.append(_cs_dim(fx, yf, fx + BRK_SCREW_X[0] * S, yf, '3/8', 16, _CS_INK, 11.5)); o.append(_cs_dim(fx + BRK_SCREW_X[0] * S, yf, fx + BRK_SCREW_X[1] * S, yf, '3/4', 16, _CS_INK, 11.5)); o.append(_cs_dim(fx + BRK_SCREW_X[1] * S, yf, fx + BRK_EAR_W * S, yf, '3/8', 16, _CS_INK, 11.5))
+    o.append(_cs_dim(fx, fy, fx, yc, '9/16', -16, _CS_INK, 11.5))
+    for k, tx in enumerate(('Two 5/32 in holes in each foot, in the middle of', 'the foot beyond the upright (clearance for the', '#6 pan head screws). Deburr both sides.')): o.append(_cs_t(c2 - 30, yf + 56 + 15 * k, tx, 11.5, _CS_INK, 'start', 600 if k == 0 else 400))
+    o.append(_cs_t(c3 - 30, 30, '3  On the drill press', 13.5, _CS_INK, 'start', 700))
+    S = 100; bx, by = c3 + 10, 280
+    o.append(_cs_r(bx - 30, by, 250, 18, _CS_HARD, _CS_INK, 1.2)); o.append(_cs_t(bx + 110, by + 14, 'scrap board', 11, _CS_INK, 'start', 500))
+    o.append(_cs_r(bx, by - BRK_EAR_T * S, BRK_EAR_H * S, BRK_EAR_T * S, '#9AA3AB', _CS_INK, 1.3))
+    o.append(_cs_r(bx, by - BRK_LEGL * S, BRK_EAR_T * S, BRK_LEGL * S, '#9AA3AB', _CS_INK, 1.3))
+    bitx = bx + LEG_PIN_DROP * S
+    o.append(_cs_r(bitx - S / 8, by - 200, S / 4, 200 - BRK_EAR_T * S, '#B8BEC4', _CS_INK, 1.2)); o.append(_cs_r(bitx - 30, by - 244, 60, 44, '#5E636A', _CS_INK, 1.2))
+    o.append(_cs_t(bitx + 36, by - 218, 'chuck', 11.5, _CS_INK, 'start', 500)); o.append(_cs_t(bitx + 22, by - 110, '1/4 in bit', 11.5, _CS_INK, 'start', 600))
+    o.append(_cs_dim(bx, by + 20, bitx, by + 20, '1/2 in', 16, _CS_INK, 11.5))
+    o.append(_cs_t(bx - 28, by - BRK_LEGL * S - 8, 'foot points up', 11.5, _CS_INK, 'start', 600))
+    for k, tx in enumerate(('Piece on its upright, foot up, on a scrap', 'board, clamped. Center punch, drill 1/8 in,', 'then 1/4 in. Deburr both sides.')): o.append(_cs_t(c3 - 30, by + 72 + 15 * k, tx, 11.5, _CS_INK, 'start', 600 if k == 0 else 400))
+    o.append('</svg>')
+    return ''.join(o)
+
+
+def _cs_f_brk_fit():
+    """leg brackets, step 3: put a bracket together round a leg and fix it to the leaf (user, 2026-12-04)"""
+    W, H = 940, 600; o = [_cs_svg(W, H, 'Leg brackets: set the two pieces round the leg, mark, drill, screw down, bolt on')]
+    # ---- 1: end view, the leg as the gauge
+    o.append(_cs_t(30, 30, '1  The leg is the gauge (end-on)', 13.5, _CS_INK, 'start', 700))
+    S = 70; cx, yb = 195, 215; g2 = BRK_GAP / 2 * S
+    o.append(_cs_r(cx - 2.4 * S, yb, 4.8 * S, 22, _CS_PLY, _CS_INK, 1.3)); o.append(_cs_t(cx, yb + 40, 'the leaf, back face up on the bench', 11.5, _CS_MUT, 'middle', 500))
+    o.append(_cs_angle(cx - g2, yb, S, -1)); o.append(_cs_angle(cx + g2, yb, S, 1))
+    o.append(_cs_r(cx - LEG_W / 2 * S, yb - (LEG_PIN_DROP + LEG_T / 2) * S, LEG_W * S, LEG_T * S, _CS_WOOD, _CS_INK, 1.3))
+    for sg in (-1, 1): o.append(_cs_r(cx + sg * (LEG_W / 2) * S - (0 if sg > 0 else 2), yb - BRK_EAR_H * S, 2, BRK_EAR_H * S, '#fff', _CS_BLU, .8))
+    o.append(_cs_t(30, 150, 'a sheet of paper each side', 11.5, _CS_BLU, 'start', 600)); o.append(_cs_l(110, 156, cx - g2 - 2, yb - 30, _CS_BLU, 1))
+    o.append(_cs_dim(cx - g2, yb - BRK_EAR_H * S, cx + g2, yb - BRK_EAR_H * S, '1 9/16 in apart inside', -34, _CS_INK, 11.5))
+    for k, tx in enumerate(('Lay the leg between the two pieces with paper', 'each side. Clamp both feet, mark the foot holes,', 'take it apart, drill 1/16 in pilot holes 3/8 in deep', '(tape on the bit) and screw both feet down.')): o.append(_cs_t(30, yb + 70 + 15 * k, tx, 11.5, _CS_INK, 'start', 600 if k == 0 else 400))
+    # ---- 2: the leaf from the back
+    px = 450
+    o.append(_cs_t(px, 30, '2  Where it goes: the back of the leaf, looking at it', 13.5, _CS_INK, 'start', 700))
+    S = 48; ox, oy = px + 130, 130; fe = oy + LEG_U[0] * S
+    o.append(_cs_r(px, oy - 70, 440, fe - (oy - 70), _CS_PLY, _CS_INK, 1.3, '', .6)); o.append(_cs_l(px, fe, px + 440, fe, _CS_INK, 2.2)); o.append(_cs_t(px + 4, fe + 16, 'free edge (the edge you reach from the hallway)', 11.5, _CS_MUT, 'start', 400))
+    xa, xb = ox - (BRK_EAR_W - BRK_PIN_END) * S, ox + BRK_PIN_END * S          # fold side to the right
+    o.append(_cs_r(ox - BRK_PIN_END * S * 0 - .375 * S, oy - LEG_W / 2 * S, 4.6 * S, LEG_W * S, _CS_WOOD, _CS_INK, 1.2, '5 3', .75))
+    o.append(_cs_poly([(ox + 4.2 * S, oy - LEG_W / 2 * S), (ox + 4.2 * S + 8, oy - LEG_W / 4 * S), (ox + 4.2 * S, oy), (ox + 4.2 * S + 8, oy + LEG_W / 4 * S), (ox + 4.2 * S, oy + LEG_W / 2 * S)], 'none', _CS_INK, 1.2))
+    o.append(_cs_t(ox + 1.3 * S, oy + 4, 'the folded leg lies along here', 11.5, _CS_INK, 'start', 600))
+    for sg in (-1, 1):
+        zi = oy + sg * BRK_GAP / 2 * S; zt = zi + sg * BRK_LEGL * S
+        o.append(_cs_r(xa, min(zi, zt), xb - xa, abs(zt - zi), '#D5DADF', _CS_INK, 1.2)); o.append(_cs_r(xa, min(zi, zi + sg * BRK_EAR_T * S), xb - xa, BRK_EAR_T * S, '#6B7178', _CS_INK, 1))
+        for xs in BRK_SCREW_X:
+            sx = xb - xs * S; sy = oy + sg * (BRK_GAP / 2 + BRK_EAR_T + BRK_FOOT / 2) * S
+            o.append(f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="4" fill="{_CS_DK}"/>')
+    ext = (BRK_GAP / 2 + BRK_EAR_T + .15) * S
+    for bxv, lab in ((ox, 'pin'), (ox - BRK_STOP_OFF * S, 'stop')):
+        o.append(_cs_r(bxv - 3, oy - ext, 6, 2 * ext, '#555', _CS_INK, 1)); o.append(_cs_t(bxv + (4 if lab == 'pin' else -4), oy - ext - 6, lab, 11.5, _CS_RED, 'start' if lab == 'pin' else 'end', 700))
+    o.append(f'<circle cx="{ox:.1f}" cy="{oy:.1f}" r="3.4" fill="{_CS_RED}" stroke="#fff" stroke-width="1"/>')
+    yd = oy + BRK_SPAN_U / 2 * S + 26
+    o.append(_cs_dim(xa, yd, ox, yd, '1 in', 14, _CS_INK, 11.5)); o.append(_cs_dim(ox, yd, xb, yd, '1/2', 14, _CS_INK, 11.5))
+    o.append(_cs_dim(px + 400, fe, px + 400, oy, '3 1/2 in', 14, _CS_INK, 11.5))
+    for k, tx in enumerate(('Red dot: the pin mark, 3 1/2 in up from the free edge (legs 1 and 3;', '8 in for legs 2 and 4). Legs 1 to 3 fold toward the closet (right, as drawn),', 'leg 4 toward the rear doors: its bracket is the mirror image.')): o.append(_cs_t(px, fe + 40 + 15 * k, tx, 11.5, _CS_INK, 'start', 600 if k == 0 else 400))
+    # ---- 3: the bolts
+    qy = 430
+    o.append(_cs_t(30, qy - 14, '3  Bolt it', 13.5, _CS_INK, 'start', 700))
+    S = 70; cx = 215; yb = qy + 120; g2 = BRK_GAP / 2 * S
+    o.append(_cs_angle(cx - g2, yb, S, -1, fill='#E3E7EB')); o.append(_cs_angle(cx + g2, yb, S, 1, fill='#E3E7EB'))
+    o.append(_cs_r(cx - LEG_W / 2 * S, yb - (LEG_PIN_DROP + LEG_T / 2) * S, LEG_W * S, LEG_T * S, _CS_WOOD, _CS_INK, 1.3))
+    yp = yb - LEG_PIN_DROP * S; xl = cx - g2 - BRK_EAR_T * S; xr = cx + g2 + BRK_EAR_T * S
+    o.append(_cs_r(xl - 40, yp - 8, (xr - xl) + 40 + 22, 16, '#C9CFD5', _CS_INK, 1.2))
+    o.append(_cs_r(xl - 52, yp - 14, 12, 28, '#8A9098', _CS_INK, 1.2, '', 1, 2)); o.append(_cs_r(xr + 22, yp - 14, 22, 28, '#8A9098', _CS_INK, 1.2, '', 1, 7))
+    o.append(_cs_t(xl - 52, yp - 22, 'bolt head', 11, _CS_INK, 'start', 600)); o.append(_cs_t(xr + 10, yp - 22, 'nyloc nut', 11, _CS_INK, 'start', 600))
+    for k, tx in enumerate(('Slide the leg between the uprights and line up the holes. Push the', '1/4-20 x 2 1/4 in pin bolt through (the hole nearer the fold side) and fit', 'the nyloc nut: turn it until it just grips, then back off a little so the leg', 'falls from flat by its own weight. Fit the stop bolt the same way, on the', 'side away from the fold, and tighten its nut: the leg rests on it at 90 degrees.')): o.append(_cs_t(450, qy + 20 + 16 * k, tx, 11.5, _CS_INK, 'start', 600 if k == 0 else 400))
+    o.append('</svg>')
+    return ''.join(o)
+
+
 def _cs_f_leaf():
     """the leaf, seen from the back (inside) face with the hinge edge at the top: hinges, vent, the four bracket places and the cord corridor (user, 2026-12-01: there are no leg slots now)"""
     W, H = 940, 440; S = 12.0; X0, Y0 = 50, 84
@@ -418,8 +562,11 @@ def _cs_f_leaf():
     for i in range(4):
         c = LEG_X[i] - LEAF_X0; d = 20 - LEG_U[i]
         o.append(_cs_r(X(min(c, c + LEG_DIR[i] * LEG_L)), Y(d - LEG_W / 2), S * LEG_L, S * LEG_W, '#D6B56F', _CS_INK, 1, '4 3', .35))
-        o.append(_cs_r(X(c - BRK_PLATE_W / 2), Y(d - BRK_PLATE_U / 2), S * BRK_PLATE_W, S * BRK_PLATE_U, '#9AA1A8', '#555', 1.2))
-        o.append(f'<circle cx="{X(c):.1f}" cy="{Y(d):.1f}" r="3.5" fill="{_CS_INK}"/>'); o.append(_cs_t(X(c) + (-BRK_PLATE_W / 2 * S if i == 0 else (-BRK_PLATE_W / 2 * S - 4 if i == 3 else 0)), Y(d - BRK_PLATE_U / 2) + 15 if i % 2 == 0 else Y(d - BRK_PLATE_U / 2) - 5, f'leg {i + 1}: pin at {fr16(c)}', 11, _CS_INK, 'start' if i == 0 else ('end' if i == 3 else 'middle'), 700))
+        xa_, xb_ = BRK_SPAN_X[i][0] - LEAF_X0, BRK_SPAN_X[i][1] - LEAF_X0
+        for sg in (-1, 1):
+            zi = d + sg * BRK_GAP / 2; zt = zi + sg * BRK_LEGL
+            o.append(_cs_r(X(xa_), Y(min(zi, zt)), S * (xb_ - xa_), S * abs(zt - zi), '#B9C0C7', '#555', 1.1)); o.append(_cs_r(X(xa_), Y(min(zi, zi + sg * BRK_EAR_T)), S * (xb_ - xa_), S * BRK_EAR_T, '#555', '#555', .8))
+        o.append(f'<circle cx="{X(c):.1f}" cy="{Y(d):.1f}" r="3.5" fill="{_CS_INK}"/>'); o.append(_cs_t(X(c) + (-BRK_EAR_W / 2 * S if i == 0 else (-BRK_EAR_W / 2 * S - 4 if i == 3 else 0)), Y(d + BRK_SPAN_U / 2) + 14 if i % 2 == 0 else Y(d - BRK_SPAN_U / 2) - 5, f'leg {i + 1}: pin at {fr16(c)}', 11, _CS_INK, 'start' if i == 0 else ('end' if i == 3 else 'middle'), 700))
     o.append(_cs_t(X(8), Y(20) + 46, 'dashed: where each folded leg lies (legs 1, 2 and 3 fold toward the closet, leg 4 toward the rear doors)', 11.5, _CS_MUT, 'start', 400))
     o.append(_cs_dim(X(0), Y(20), X(LEAF_W), Y(20), '68 3/4', 18, _CS_MUT)); o.append(_cs_dim(X(LEAF_W), Y(0), X(LEAF_W), Y(20), '20', 26, _CS_MUT))
     o.append(_cs_dim(X(0), Y(0) - 30, X(5), Y(0) - 30, '5', -2, _CS_MUT, 10.5)); o.append(_cs_dim(X(5), Y(0) + 30, X(19.75), Y(0) + 30, '14 3/4 between hinges', 12, _CS_MUT, 10.5))
@@ -440,10 +587,11 @@ def _cs_f_leg():
     o.append(_cs_r(x0, top, .75 * S, ht, _CS_AMB, _CS_INK, 1.5, '', .9))
     for u in sorted(set(LEG_U)):
         yc = top + ht - u * S
-        o.append(_cs_r(x0 - BRK_PLATE_T * S, yc - BRK_PLATE_U / 2 * S, BRK_PLATE_T * S, BRK_PLATE_U * S, '#9AA1A8', '#555', 1))
-        for sg in (-1, 1): o.append(_cs_r(x0 - (BRK_PLATE_T + .6) * S, yc + sg * (LEG_W / 2 + .03) * S - (BRK_EAR_T * S if sg > 0 else 0), .6 * S, BRK_EAR_T * S, '#9AA1A8', '#555', 1))
+        for sg in (-1, 1):       # the two pieces of angle seen from the rear: upright 3/4 tall beside the leg, foot along the back face pointing away from it
+            yi = yc + sg * BRK_GAP / 2 * S; yt = yi + sg * BRK_LEGL * S
+            o.append(_cs_r(x0 - BRK_EAR_T * S, min(yi, yt), BRK_EAR_T * S, abs(yt - yi), '#9AA1A8', '#555', 1)); o.append(_cs_r(x0 - BRK_EAR_H * S, min(yi, yi + sg * BRK_EAR_T * S), BRK_EAR_H * S, BRK_EAR_T * S, '#9AA1A8', '#555', 1))
         o.append(_cs_r(x0 - (LEG_PIN_DROP + LEG_T / 2) * S, yc - LEG_W / 2 * S, LEG_T * S, LEG_W * S, '#D6B56F', _CS_INK, 1.2))
-        o.append(_cs_l(x0 - LEG_PIN_DROP * S, yc - (BRK_PLATE_U / 2 + .15) * S, x0 - LEG_PIN_DROP * S, yc + (BRK_PLATE_U / 2 + .15) * S, _CS_INK, 2.2))
+        o.append(_cs_l(x0 - LEG_PIN_DROP * S, yc - (BRK_GAP / 2 + BRK_EAR_T + .15) * S, x0 - LEG_PIN_DROP * S, yc + (BRK_GAP / 2 + BRK_EAR_T + .15) * S, _CS_INK, 2.2))
     o.append(_cs_t(gx, top + ht - LEG_U[1] * S - 10, 'legs 2 and 4: 8 in up', 11.5, _CS_INK, 'start', 600)); o.append(_cs_t(gx, top + ht - LEG_U[0] * S + 4, 'legs 1 and 3: 3 1/2 in up', 11.5, _CS_INK, 'start', 600))
     o.append(_cs_t(gx, top + 20, 'the pin (the dark line) points up', 11.5, _CS_INK, 'start', 400)); o.append(_cs_t(gx, top + 34, 'the leaf: upright while it hangs,', 11.5, _CS_INK, 'start', 400)); o.append(_cs_t(gx, top + 48, 'so gravity cannot drop a leg', 11.5, _CS_INK, 'start', 400))
     o.append(_cs_t(x0 + 22, top + 10, 'hinge', 11, _CS_MUT, 'start', 600)); o.append(_cs_l(gx, top + ht, 420, top + ht, _CS_INK, 2)); o.append(_cs_t(x0 + 22, top + ht - 8, 'floor, 1/4 in under the free edge', 11, _CS_MUT, 'start', 400))
@@ -452,13 +600,13 @@ def _cs_f_leg():
     o.append(_cs_r(ox, top, 20 * S, .75 * S, _CS_AMB, _CS_INK, 1.5, '', .9))
     for u, op in ((LEG_U[1], .5), (LEG_U[0], 1)):
         px = ox + (20 - u) * S
-        o.append(_cs_r(px - LEG_T / 2 * S, top + (.75 + LEG_PIN_DROP - LEG_PIN_END) * S, LEG_T * S, (LEG_BAR + LEG_PIN_END) * S, '#D6B56F', _CS_INK, 1, '', op))
+        o.append(_cs_r(px - LEG_W / 2 * S, top + (.75 + LEG_PIN_DROP - LEG_PIN_END) * S, LEG_W * S, (LEG_BAR + LEG_PIN_END) * S, '#D6B56F', _CS_INK, 1, '', op))   # seen from the rear the leg is 1 1/2 in wide across the leaf (the pin goes through that width)
         o.append(_cs_l(px, top + (.75 + LEG_PIN_DROP + LEG_BAR) * S, px, floor - 4, '#8A8F96', 4)); o.append(_cs_r(px - LEG_PAD_R * S, floor - 4, 2 * LEG_PAD_R * S, 4, _CS_DK, _CS_INK, 1))
         o.append(f'<circle cx="{px:.1f}" cy="{top + (.75 + LEG_PIN_DROP) * S:.1f}" r="4" fill="#fff" stroke="{_CS_INK}" stroke-width="1.6"/>')
     px1 = ox + (20 - LEG_U[0]) * S
     o.append(_cs_t(px1 + 22, top + 5 * S, 'pine leg, 18 3/4 below the pin', 11.5, _CS_INK, 'start', 600)); o.append(_cs_t(px1 + 22, top + 15 * S, 'foot sticks out about 1 in, set once', 11.5, _CS_INK, 'start', 600))
     o.append(_cs_l(ox - 40, floor, ox + 20 * S + 50, floor, _CS_INK, 2)); o.append(_cs_t(ox + 2, top - 6, 'hinge', 11, _CS_MUT, 'start', 600)); o.append(_cs_t(px1 + 4, top - 6, f'land {fr8(46 - LEG_U[0])} and {fr8(46 - LEG_U[1])} in out', 11.5, _CS_INK, 'start', 600))
-    o.append(_cs_t(gx, 340, 'Each leg swings on a 1/4 in bolt through the bracket\'s ears; a second bolt beside it, on the side away from the fold, stops the leg at 90 degrees.', 12, _CS_INK, 'start', 400))
+    o.append(_cs_t(gx, 340, 'Each leg swings on a 1/4 in bolt through the bracket\'s two uprights; a second bolt beside it, on the side away from the fold, stops the leg at 90 degrees.', 12, _CS_INK, 'start', 400))
     o.append(_cs_t(gx, 358, 'Folded, a leg and its bracket take about 7/8 in off the back of the leaf; the leaf stays flat on both faces.', 12, _CS_INK, 'start', 400))
     o.append('</svg>')
     return ''.join(o)
@@ -633,11 +781,18 @@ def _cs_steps():
             f"<b>Vent (RB18):</b> a {fr16(VENT_W)} x {fr16(VENT_H)} in opening for the louvered grille, {fr16(VENT_X0 - LEAF_X0)} to {fr16(VENT_X1 - LEAF_X0)} in from the leaf's rear end (53 to 67 in along the wall), {fr8(VENT_DROP)} to {fr8(VENT_DROP + VENT_H)} in down from the hinge edge. That leaves {fr8(VENT_DROP)} in of solid plywood at the hinges and {fr8(VENT_Z0 - .25 - LEG_U[1] - LEG_W / 2)} in clear of legs 2 and 4. Drill a 1/2 in hole in each corner and join them with a jigsaw.",
             "Band the edges, including the vent opening (iron-on birch; my suggestion), sand, and finish like the deck. Fit the grille from the back face with four #6 x 5/8 in pan head screws in pilot holes (my suggestion), so nothing is proud on the sleeping surface.",
             "Mark the five hinge positions on the top edge: 5, 19 3/4, 34 1/2, 49 1/4 and 63 3/4 in from the rear end."]),
-        ("Fit the legs and their brackets", _cs_f_leg(), [
+        ("Make the four leg brackets (two pieces of angle each)", [_cs_f_brk_cut(), _cs_f_brk_drill()], [
+            f"<b>Buy</b> {BRK_STOCK_FT} ft of 1 x 1 x 1/8 in angle: aluminum from a hardware store, or stainless from an online metals seller (the same size either way). The eight pieces need only 12 in, so the rest is spare. Bolts: eight 1/4-20 x 2 1/4 in stainless with nyloc nuts (HW14). Screws: sixteen pan head #6 x 1/2 in stainless (HW28). Both are in the shopping list.",
+            f"<b>Cut and trim:</b> mark eight pieces {fr16(BRK_EAR_W)} in long with a square and saw just outside each line. Clamp each piece in a vise and trim its upright from 1 in to {fr16(BRK_EAR_H)} in tall (a line {fr16(BRK_EAR_H)} in up from the foot's underside); file the cut smooth and ease the sharp corners, which would scratch the leg.",
+            f"<b>Pin and stop holes:</b> two 1/4 in holes in each upright, {fr16(BRK_PIN_END)} in from each end ({fr16(BRK_STOP_OFF)} in apart), centered {fr16(LEG_PIN_DROP)} in up from the foot's underside. They are the same on all eight pieces, so any piece goes on either side of a leg. Lay the piece on its upright with the foot pointing up on a scrap board under a drill press, clamp it, center punch, drill 1/8 in and then 1/4 in. Aluminum: a sharp bit and a drop of oil. Stainless: a cobalt bit, slow speed and cutting oil. Deburr both sides of every hole.",
+            f"<b>Foot holes:</b> two {BRK_FOOT_HOLE} in holes in each foot, {fr16(BRK_SCREW_X[0])} in from each end and {fr16(BRK_EAR_T + BRK_SCREW_OUT)} in from the heel edge (in the middle of the foot beyond the upright).",
+            "<b>Check:</b> the eight pieces are identical. Lay one on another with the ends flush: the holes line up. A 1 1/2 in wide pine leg fits between two uprights held 1 9/16 in apart with a little play. These brackets are my suggestion: nothing is tested, so build one first."]),
+        ("Fit the legs and their brackets", [_cs_f_brk_fit(), _cs_f_leg()], [
             f"<b>Leg:</b> 1x2 pine, 3/4 x 1 1/2 in, {fr16(LEG_CUT)} in long, rounded top end, 1/4 in pin hole {fr16(LEG_PIN_END)} in from it ({fr16(LEG_BAR)} in of wood below the pin). Choose straight, knot-free pieces (buy a spare) and seal every face.",
             f"<b>Foot</b> (my sizes; check against the real parts): a ready-made leveling foot with a wood-screw stem (about 1/4 in across, 1 in long) and a base 3/4 in across or smaller (wider pokes into the leaf when the leg folds). Drill a pilot hole centered in the leg's bottom end, 1 in deep, to suit the thread (about 3/16 in; test in scrap). Put epoxy on the thread and screw the foot in straight until its shoulder meets the end. About {fr16(LEG_FOOT)} in should stick out: set it once with the leaf level. Never drag the leg sideways by its foot.",
             f"<b>Screw eye:</b> drill a 1/16 in pilot hole 5/8 in deep in the end grain {LEG_EYE_OFF:g} in beside the foot, on the cord side (legs 1 and 3: hinge side; legs 2 and 4: free-edge side), and turn in a small screw eye with a dab of epoxy.",
-            f"<b>Brackets (RB21, my sketch):</b> screw each base plate (1/16 in stainless, two 1/8 in ears) to the leaf's back face at its pin mark with four #6 x 1/2 in stainless screws, one at each corner, clear of the folded leg's path (1/2 in into the plywood), ears toward the leg. Put the leg between the ears, lying flat along the free edge (legs 1, 2 and 3 toward the closet, leg 4 toward the rear doors). <b>Pin:</b> a 1/4-20 x 2 1/4 in stainless bolt through ears and leg, {fr16(LEG_PIN_DROP)} in under the leaf, nyloc nut snug so the leg swings freely. <b>Stop:</b> a second bolt {fr16(BRK_STOP_OFF)} in from the pin, on the side away from the fold.",
+            f"<b>Brackets (RB21):</b> at each pin mark put two pieces on the leaf's back face, feet pointing outward, the leg between them with a sheet of paper on each side (so the uprights end up {fr16(BRK_GAP)} in apart) and the pieces' ends flush; the leg lies flat along the free edge (legs 1, 2 and 3 toward the closet, leg 4 toward the rear doors), its pin hole over the hole nearer the fold side. Each bracket reaches 1/2 in toward the fold from the pin mark and 1 in away from it. Clamp both feet, mark the four foot holes on the plywood, take it apart, drill {BRK_SCREW_PILOT} in pilot holes 3/8 in deep (tape on the bit as a stop) and screw both feet down with pan head #6 x 1/2 in screws (4 a bracket, 16 in all; 3/8 in into the plywood, nothing comes through to the sleeping face).",
+            f"<b>Pin:</b> a 1/4-20 x 2 1/4 in stainless bolt through both uprights and the leg ({fr16(LEG_PIN_DROP)} in under the leaf), nyloc nut turned until it just grips and then backed off so the leg falls from flat by its own weight. <b>Stop:</b> a second bolt {fr16(BRK_STOP_OFF)} in from the pin, on the side away from the fold: the leg lands on it at 90 degrees. The two pieces take up {fr16(BRK_SPAN_U)} in across the leaf, so {fr16(LEG_U[1] - LEG_U[0] - BRK_SPAN_U)} in is left between the feet of the two rows for the cord.",
             "<b>Check:</b> each leg swings freely from flat to upright and stops at exactly 90 degrees (prop the leaf level on the bench). Folded legs in a row never touch (rows 4 1/2 in apart). A folded leg and bracket stand about 7/8 in off the leaf, leaving about 1/4 in to the front posts (tightest at leg 2 by the middle post and leg 4 by the east post). If a leg touches a post, trim the post's face or move that bracket 1/4 in."]),
         ("Run the cord, the knob and the cam cleat", _cs_f_cord(), [
             f"<b>Ring eyes (HW29):</b> screw six small ring eyes into the leaf's back along the corridor, {fr8(CORR_U)} in up from the free edge, at " + ", ".join(fr16(e) for e in EYES_X[:-1]) + f" in along the wall; the last (the turn-around eye) at {fr16(CORD_X)} in, {fr8(LEAF_X1 - CORD_X)} in from the east end. Legs 1 and 2 use the first and third eye, legs 3 and 4 share the fifth; the rest are guides. The turn-around eye is about 5/8 in (eight strands pass through it); the others about 3/8 in. Use smooth eyes or tiny pulleys: each leg weighs only about 6 oz, so the cord must run freely (see the Cord 3D page).",
@@ -675,13 +830,13 @@ def _cs_steps():
 def couchsteps_html():
     steps = _cs_steps()
     o = ["<h3>Building the couch base, step by step</h3>",
-         "<p>The couch base lifts out of the van (diagram C6, parts RB1 to RB22): the frame (a ladder of rails), the deck with its hinge strip, lid ledges and gear lid, and the hanging leaf with its legs, vent grille and hinges. It stands on three back legs (screwed to the furring rails on the wall), three front posts and the cleat on the closet's side panel (earlier pages), with two dowels at the east end. It does not touch the gear box. Build on the bench in this order: frame (steps 2 and 3), deck (4 and 5), backboard (6), lid (8), leaf, vent and legs (9 and 10), cord (11), hinges (12). Step 7 needs the gear box and cleat in the van; steps 1 to 6 and 8 to 12 can be done before.</p>",
+         "<p>The couch base lifts out of the van (diagram C6, parts RB1 to RB22): the frame (a ladder of rails), the deck with its hinge strip, lid ledges and gear lid, and the hanging leaf with its legs, vent grille and hinges. It stands on three back legs (screwed to the furring rails on the wall), three front posts and the cleat on the closet's side panel (earlier pages), with two dowels at the east end. It does not touch the gear box. Build on the bench in this order: frame (steps 2 and 3), deck (4 and 5), backboard (6), lid (8), leaf and vent (9), the leg brackets (10), the legs on their brackets (11), cord (12), hinges (13). Step 7 needs the gear box and cleat in the van; steps 1 to 6 and 8 to 13 can be done before.</p>",
          f"<p><b>Reading the measurements:</b> \"in along\" is a position along the van's driver wall, measured from the back mark, not a distance from the end of your board. The couch runs from {COUCH_X0:g} to 74 in along (69 in long), so subtract {COUCH_X0:g} to measure from its west (rear-door) end: the lid opening at 50 to 72 1/2 along is 45 to 67 1/2 in from the west end of the deck. \"Out\" is the distance from the wall (the deck's back edge). The bench steps give both numbers.</p>",
          "<p><b>Tools:</b> a saw that cuts square (track saw, table saw or circular saw with a guide), a jigsaw, a drill/driver with countersink, 1/4, 3/8 and 1 1/2 in bits, 6 or more clamps at least 3 ft long, a square, tape, straightedge, hammer, pliers, a router with a 1/4 in roundover bit (or sandpaper), and a pocket-hole jig.</p>",
          "<p><b>What is the plan's:</b> the sizes, the order of parts and the hardware (diagrams C3, C5 and C6 and the hardware table). Anything marked <i>my suggestion</i> is not in the plan: check it against the real parts. The lid ledges (RB17) and the size and place of the vent grille (RB18) are also mine.</p>"]
     for n, (title, svg, texts) in enumerate(steps, 1):
         o.append(f"<h3>{n}. {title}</h3>")
-        o.append('<div class="wide">' + svg + '</div>')
+        for fig in (svg if isinstance(svg, (list, tuple)) else [svg]): o.append('<div class="wide">' + fig + '</div>')
         o.append('<ul>' + ''.join(f'<li>{t}</li>' for t in texts) + '</ul>')
     o.append("<p><b>Not settled:</b> the leg brackets and the cord (untested: build one leg first); the cleat (the closet's panel is only 1/2 in, so its screws bite 1/4 in and the glue does the work: test it with a person on the end); and the frame's stiffness over its longest span (about 32 in): test before the cushions go on. Weights are estimates.</p>")
     return '\n'.join(o)

@@ -1,0 +1,287 @@
+diff --git a/tools/bracket3d.js b/tools/bracket3d.js
+index bfbbeee..c55bcd9 100644
+--- a/tools/bracket3d.js
++++ b/tools/bracket3d.js
+@@ -1,7 +1,8 @@
+-/* Builds ../bracket3d.html: one of the four locking leg brackets of the bed leaf, with its leg, in 3D (user, 2026-12-01: 'show me the leg brackets in 3D').
+-   It is a close-up of the part the plan calls RB21 (shelfdata.py BRK_*, LEG_*): a 1/16 in stainless base plate screwed to the back of the leaf, two 1/8 in ears either side of the pine leg, a 1/4-20 x 2 1/4 in bolt with a nyloc nut as the pin and a
+-   second one beside it as the stop, four #6 x 1/2 in screws. The bracket is MY SKETCH (nothing is bought or tested); drawing it in 3D found three things that are now in the plan: a 1/8 in plate would touch the top of a folded leg (the 1x2 leg
+-   lies .125 in under the leaf), so the plate is 1/16 in; the stop bolt is only .5 in from the pin, so the ears need to be 1 1/2 in long to leave metal round both holes; and the screws go at the corners, outside the leg's path.
++/* Builds ../bracket3d.html: one of the four leg brackets of the bed leaf, with its leg, in 3D (user, 2026-12-01: 'show me the leg brackets in 3D'; redone 2026-12-04: 'go ahead with B').
++   It is a close-up of the part the plan calls RB21 (shelfdata.py BRK_*, LEG_*): TWO PIECES OF 1 x 1 x 1/8 in ANGLE (aluminum or stainless), each 1 1/2 in long with the upright trimmed to 3/4 in, screwed to the back of the leaf with the feet pointing outward
++   (two pan head #6 x 1/2 in screws in each foot) and the uprights 1 9/16 in apart either side of the pine leg; a 1/4-20 x 2 1/4 in bolt with a nyloc nut is the pin and a second one 1/2 in beside it is the stop. The bracket is MY SKETCH (nothing is bought or tested).
++   It used to be a 1/16 in stainless base plate with two ears (nobody sells that, and ordinary corner braces are too narrow for the stop bolt and too tall beside the posts). Drawing it found: the feet point outward so nothing lies under the leg (a folded 1x2 leg lies .125 in under the leaf);
++   the stop bolt is only .5 in from the pin, so each upright is 1 1/2 in long with both holes 1/2 in from an end (all eight pieces are drilled the same); and the two pieces take up 3 9/16 in across the leaf.
+    Drawn for legs 1, 2 and 3 (they fold toward the closet); leg 4's bracket is the mirror image. Units are inches. Scene X runs along the leaf (the leg folds toward +x), Y is up (the leaf is level, its back face down at y = 0),
+    Z is toward the free edge. Run:  SC=<scratchpad> node tools/bracket3d.js  (writes ../bracket3d.html, and with SC set SC/three3d/bracket3d_local.html for stills and SC/bracket3d/index.html for the artifact) */
+ const fs = require('fs');
+@@ -37,7 +38,7 @@ th { color: var(--mut); font-weight: 600; font-size: 12.5px; text-transform: upp
+ 
+ const body = `<div class="wrap">
+   <h1>A leg bracket, in 3D</h1>
+-  <p class="lead">One of the four brackets (part RB21) that hold the bed leaf's pine legs, seen from underneath the level leaf: the leaf's back face is the grey-brown plywood at the top, the leg hangs from the bracket and folds flat along it. Drag to turn it, slide the leg through its swing, or take it apart. This is my sketch of the bracket: nothing is bought or tested, so check it against the real parts.</p>
++  <p class="lead">One of the four brackets (part RB21, two pieces of 1 in angle) that hold the bed leaf's pine legs, seen from underneath the level leaf: the leaf's back face is the grey-brown plywood at the top, the leg hangs from the bracket and folds flat along it. Drag to turn it, slide the leg through its swing, or take it apart. This is my sketch of the bracket: nothing is bought or tested, so check it against the real parts.</p>
+   <div class="bar" id="modes">
+     <button type="button" data-m="stand" class="on">The bed: leg standing on its stop</button>
+     <button type="button" data-m="fold">By day: leg folded flat</button>
+@@ -53,18 +54,19 @@ const body = `<div class="wrap">
+   <h2>The parts</h2>
+   <div class="tbl"><table>
+     <tr><th>Tag</th><th>Part</th><th>Size and place</th></tr>
+-    <tr><td>RB21</td><td>Bracket: base plate and two ears</td><td>Stainless steel. Plate 2 3/8 x 2 5/16 in, <b>1/16 in</b> thick; two 1/8 in ears 1 1/2 in long, 3/4 in tall, bent up from the plate or welded, 1 9/16 in apart inside (the leg is 1 1/2 in wide). The pin holes are 1/2 in under the leaf. Four brackets, legs 1 and 3 3 1/2 in up from the free edge and legs 2 and 4 8 in up; leg 4's is the mirror image.</td></tr>
++    <tr><td>RB21</td><td>Bracket: two pieces of angle</td><td>1 x 1 x 1/8 in angle, aluminum (hardware store) or stainless (user, 2026-12-04: 'go ahead with B'). Each piece 1 1/2 in long, its upright trimmed from 1 in to 3/4 in, the foot 1 in; two 1/4 in holes 1/2 in from each end and 1/2 in up from the foot (all eight pieces the same). The feet point outward; the uprights are 1 9/16 in apart inside (the leg is 1 1/2 in wide), 3 9/16 in across the leaf, foot tip to foot tip. The pin holes are 1/2 in under the leaf. Four brackets (eight pieces, 2 ft of angle): legs 1 and 3 are 3 1/2 in up from the free edge and legs 2 and 4 8 in up; leg 4's is the mirror image.</td></tr>
+     <tr><td>HW14</td><td>Pin and stop: 1/4-20 x 2 1/4 in stainless bolts with nyloc nuts</td><td>The pin goes through both ears and the leg's 1/4 in hole, 3/8 in from its rounded top end; the nut is snug but not tight so the leg swings freely. The stop is a second bolt 1/2 in from the pin on the side away from the fold: the leg rests on it at 90 degrees. Eight in all.</td></tr>
+-    <tr><td>HW28</td><td>#6 x 1/2 in stainless pan head screws</td><td>Four to a plate, one at each corner, outside the leg's path, into pilot holes: 1/2 in into the 3/4 in plywood, so nothing comes through to the sleeping face.</td></tr>
++    <tr><td>HW28</td><td>#6 x 1/2 in stainless pan head screws</td><td>Two in each foot (four a bracket, sixteen in all), in the middle of the foot beyond the upright, 5/32 in clearance holes, 1/16 in pilot holes: 3/8 in into the 3/4 in plywood, so nothing comes through to the sleeping face.</td></tr>
+     <tr><td>RB13</td><td>The leg</td><td>Pine 1x2 (3/4 x 1 1/2 in as sold), 19 1/8 in long, the top end rounded, 18 3/4 in of wood below the pin, then a ready-made leveling foot with a wood-screw stem (a 3/16 in pilot hole 1 in deep, a drop of epoxy; 3/4 in base, about 1 in out, set once) and a small screw eye beside it for the cord (HW29).</td></tr>
+   </table></div>
+   <div class="open"><b>What drawing it in 3D found (all in the plan now):</b>
+     <ul>
+-      <li>A folded 1x2 leg lies 1/8 in under the back of the leaf, so a 1/8 in plate would touch it: the plate is 1/16 in sheet. The screw heads would touch it too, so the screws sit at the corners, outside the leg's path.</li>
+-      <li>The stop bolt is only 1/2 in from the pin, so the ears are 1 1/2 in long (3/4 in more on the stop side) to leave metal round both holes.</li>
+-      <li>Every load on a leg pushes the bracket up into the leaf, so the ears and the plate are in compression; the screws mostly hold it in place.</li>
++      <li>A folded 1x2 leg lies 1/8 in under the back of the leaf, so nothing may lie under it: the feet of the two angles point outward, away from the leg, and the screws sit in the feet.</li>
++      <li>The stop bolt is only 1/2 in from the pin, so each upright is 1 1/2 in long with both holes 1/2 in from an end: all eight pieces are drilled the same and a piece goes on either side.</li>
++      <li>Every load on a leg pushes the bracket up into the leaf, so the uprights and the feet are in compression; the screws mostly hold it in place.</li>
++      <li>The two pieces take up 3 9/16 in across the leaf, so 15/16 in is left between the feet of the two rows of brackets for the cord.</li>
+     </ul></div>
+-  <p class="note">Not settled: whether a ready-made bracket of this shape exists (a 1/16 in plate with 1/8 in ears is easy to bend or have cut and bent from 16 gauge stainless sheet), whether the stop bolt holds the leg at exactly 90 degrees (it only has to hold it from tipping further), and the clearance of about 1 in to the posts when the leg is folded.</p>
++  <p class="note">Not settled: whether aluminum or stainless angle is better here (aluminum is easier to cut and drill; stainless is stiffer and does not mark), whether the stop bolt holds the leg at exactly 90 degrees (it only has to hold it from tipping further), and the clearance of about 1 in to the posts when the leg is folded.</p>
+ </div>`;
+ 
+ const script = `
+@@ -81,7 +83,7 @@ const script = `
+   const edge = (m, op) => { m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry, 30), new THREE.LineBasicMaterial({ color: 0x22262b, transparent: true, opacity: op == null ? .35 : op }))); return m; };
+ 
+   // ---- the numbers (shelfdata.py LEG_*, BRK_*): the pin is .5 under the leaf's back face (y = 0), 18 3/4 in of wood below it, the stop bolt .5 from the pin on the side away from the fold
+-  const PIN = .5, LEGT = .75, LEGW = 1.5, BAR = 18.75, TOP = .4, FOOT = 1.0, PADR = .375, STOP = .5, PLATE_T = .0625, PLATE_W = 2.4, PLATE_U = 2.3, EAR_T = .125, EAR_X0 = -.9, EAR_X1 = .6, EAR_Z = .8425, HOLE = .13;
++  const PIN = .5, LEGT = .75, LEGW = 1.5, BAR = 18.75, TOP = .4, FOOT = 1.0, PADR = .375, STOP = .5, UPH = .75, FOOT_T = .125, EAR_T = .125, EAR_X0 = -1.0, EAR_X1 = .5, G2 = .78125, EAR_Z = G2 + .0625, HOLE = .13;
+   const world = new THREE.Group(); scene.add(world);
+ 
+   // ---- a piece of the leaf: 3/4 in plywood, its back face down at y = 0, the free edge toward +z (the pin is 3 1/2 in in from it)
+@@ -89,21 +91,21 @@ const script = `
+   const leaf = new THREE.Mesh(new THREE.BoxGeometry(31, .75, 8.5), leafMat); leaf.position.set(10, .375, -.75); edge(leaf, .4); world.add(leaf);
+   const leafLbl = new THREE.Object3D(); leafLbl.position.set(-3.5, .4, 2.6); world.add(leafLbl);
+ 
+-  // ---- the bracket: base plate, two ears with two holes each (the pin at the origin and the stop at -.5), four screws
++  // ---- the bracket: two pieces of angle (user, 2026-12-04), each an upright with two holes (the pin at the origin and the stop at -.5) and a foot with two flat head screws; the feet point outward
+   const bracket = new THREE.Group(); world.add(bracket);
+-  const plate = edge(new THREE.Mesh(new THREE.BoxGeometry(PLATE_W, PLATE_T, PLATE_U), STEELM), .5); plate.position.set(0, -PLATE_T / 2, 0); bracket.add(plate);
+   function earShape() {
+-    const x0 = EAR_X0, x1 = EAR_X1, yt = -PLATE_T, yb = -PIN - .3, r = .25, s = new THREE.Shape();
++    const x0 = EAR_X0, x1 = EAR_X1, yt = 0, yb = -UPH, r = .08, s = new THREE.Shape();
+     s.moveTo(x0, yt); s.lineTo(x1, yt); s.lineTo(x1, yb + r); s.absarc(x1 - r, yb + r, r, 0, -Math.PI / 2, true); s.lineTo(x0 + r, yb); s.absarc(x0 + r, yb + r, r, -Math.PI / 2, -Math.PI, true); s.lineTo(x0, yt);
+     [[0, -PIN], [-STOP, -PIN]].forEach(h => { const p = new THREE.Path(); p.absarc(h[0], h[1], HOLE, 0, Math.PI * 2, true); s.holes.push(p); });
+     return s;
+   }
+   const earGeo = new THREE.ExtrudeGeometry(earShape(), { depth: EAR_T, bevelEnabled: false, curveSegments: 20 });
+-  const ears = [-1, 1].map(sg => { const m = edge(new THREE.Mesh(earGeo, STEELM), .4); m.position.z = sg * EAR_Z - EAR_T / 2; bracket.add(m); return m; });
+-  const screws = []; [[-1.05, -.95], [-1.05, .95], [1.05, -.95], [1.05, .95]].forEach(c => {
+-    const g = new THREE.Group(); g.position.set(c[0], -PLATE_T, c[1]); bracket.add(g);
+-    const head = new THREE.Mesh(new THREE.CylinderGeometry(.135, .135, .08, 16), STEELM); head.position.y = -.04; g.add(head);
+-    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, .5, 8), STEELM); shaft.position.y = .25; g.add(shaft);      // 1/2 in into the plywood (seen when you tick "see into the leaf")
++  const ears = [-1, 1].map(sg => { const m = edge(new THREE.Mesh(earGeo, STEELM), .4); m.position.z = sg > 0 ? G2 : -G2 - EAR_T; bracket.add(m); return m; });
++  const feet = [-1, 1].map(sg => { const f = edge(new THREE.Mesh(new THREE.BoxGeometry(EAR_X1 - EAR_X0, FOOT_T, 1.0 - EAR_T), STEELM), .5); f.position.set((EAR_X0 + EAR_X1) / 2, -FOOT_T / 2, sg * (G2 + EAR_T + (1.0 - EAR_T) / 2)); bracket.add(f); return f; });
++  const screws = []; [[-.625, -1], [.125, -1], [-.625, 1], [.125, 1]].forEach(c => {
++    const g = new THREE.Group(); g.position.set(c[0], -FOOT_T, c[1] * (G2 + EAR_T + (1.0 - EAR_T) / 2)); bracket.add(g);
++    const head = new THREE.Mesh(new THREE.CylinderGeometry(.135, .135, .08, 16), STEELM); head.position.y = -.04; g.add(head);                                           // pan head, on the foot's outer face
++    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, .5, 8), STEELM); shaft.position.y = .25; g.add(shaft);      // 3/8 in into the plywood (seen when you tick "see into the leaf")
+     screws.push(g);
+   });
+ 
+@@ -138,16 +140,16 @@ const script = `
+   const P = { fold: 0, ex: 0 };
+   function apply() {
+     legG.rotation.z = P.fold * Math.PI / 2; legG.position.set(0, -PIN - 4.2 * P.ex, 0);
+-    bracket.position.y = -1.4 * P.ex; screws.forEach(g => { g.position.y = -PLATE_T - 2.4 * P.ex; });
++    bracket.position.y = -1.4 * P.ex; screws.forEach(g => { g.position.y = -FOOT_T - 2.4 * P.ex; });
+     [pinB, stopB].forEach(b => { b.head.position.set(b.x, b.y - 1.4 * P.ex, EAR_Z + EAR_T / 2 + 2.8 * P.ex); b.nut.position.set(b.x, b.y - 1.4 * P.ex, -EAR_Z - EAR_T / 2 - 2.6 * P.ex); });
+     leaf.position.y = .375;
+   }
+   const SPEED = { fold: .9, ex: .8 };
+   let goalP = { fold: 0, ex: 0 }, mode = "stand";
+   const TEXT = {
+-    stand: ["The bed: the leg stands on its stop", "With the leaf level the leg has dropped by gravity to upright: it hangs from the pin bolt (through both ears and its hole) and its left side rests against the stop bolt, so it cannot swing on past vertical. The load of the bed pushes the leg up into the bracket and the bracket up into the leaf, so the ears and the plate are pressed, not pulled."],
+-    fold: ["By day: the leg lies flat", "The cord pulls the foot up and the leg swings about the pin until it lies along the leaf, between the two ears and under the plate, about 3/16 in below the plate and 1/8 to 3/4 in under the leaf. The four corner screws are outside the leg's path. Nothing is forced: the leg is held up by the cord, not by the bracket."],
+-    ex: ["Taken apart", "From the top: the leaf; the four #6 screws; the base plate with its two ears (leg 4's is the mirror image); the pin bolt and the stop bolt (heads toward the free edge) and their nyloc nuts; the leg with its 1/4 in hole, the foot rod and pad and the screw eye for the cord."]
++    stand: ["The bed: the leg stands on its stop", "With the leaf level the leg has dropped by gravity to upright: it hangs from the pin bolt (through both uprights and its hole) and its left side rests against the stop bolt, so it cannot swing on past vertical. The load of the bed pushes the leg up into the bracket and the bracket up into the leaf, so the uprights and the feet are pressed, not pulled."],
++    fold: ["By day: the leg lies flat", "The cord pulls the foot up and the leg swings about the pin until it lies along the leaf, between the two uprights, 1/8 to 7/8 in under the leaf. The feet point away from it, so nothing lies under the leg. Nothing is forced: the leg is held up by the cord, not by the bracket."],
++    ex: ["Taken apart", "From the top: the leaf; the four pan head #6 screws; the two pieces of angle, uprights and feet (leg 4's is the mirror image); the pin bolt and the stop bolt (heads toward the free edge) and their nyloc nuts; the leg with its 1/4 in hole, the foot rod and pad and the screw eye for the cord."]
+   };
+   function setMode(m) { mode = m; goalP = { stand: { fold: 0, ex: 0 }, fold: { fold: 1, ex: 0 }, ex: { fold: 0, ex: 1 } }[m]; document.getElementById("sw").value = Math.round(goalP.fold * 100);
+     document.getElementById("stepText").innerHTML = "<b>" + TEXT[m][0] + "</b>" + TEXT[m][1]; document.querySelectorAll("#modes [data-m]").forEach(b => b.classList.toggle("on", b.dataset.m === m)); setView(m === "ex" ? "explode" : m === "fold" ? "foldv" : (vname === "explode" || vname === "foldv") ? "close" : vname); }
+@@ -155,13 +157,13 @@ const script = `
+   // ---- labels
+   const V = (x, y, z) => new THREE.Vector3(x, y, z), wp = o => o.getWorldPosition(new THREE.Vector3());
+   const lblObj = (parent, x, y, z) => { const o = new THREE.Object3D(); o.position.set(x, y, z); parent.add(o); return o; };
+-  const aPlate = lblObj(bracket, 1.1, -PLATE_T, .2), aEar = lblObj(bracket, .6, -.55, EAR_Z + EAR_T), aScrew = lblObj(screws[3], 0, -.1, 0), aPin = lblObj(pinB.head, 0, 0, .2), aStop = lblObj(stopB.head, 0, 0, .2), aNut = lblObj(pinB.nut, 0, 0, -.4), aLeg = lblObj(legG, 0, -5, LEGW / 2), aEnd = lblObj(legG, 0, TOP - .1, LEGW / 2), aEye = lblObj(legG, 0, -BAR, -.5), aPad = lblObj(legG, .6, -BAR - FOOT - .12, .1);
++  const aPlate = lblObj(bracket, -.25, -FOOT_T, G2 + EAR_T + .6), aEar = lblObj(bracket, .5, -.5, EAR_Z + EAR_T), aScrew = lblObj(screws[3], 0, -.1, 0), aPin = lblObj(pinB.head, 0, 0, .2), aStop = lblObj(stopB.head, 0, 0, .2), aNut = lblObj(pinB.nut, 0, 0, -.4), aLeg = lblObj(legG, 0, -5, LEGW / 2), aEnd = lblObj(legG, 0, TOP - .1, LEGW / 2), aEye = lblObj(legG, 0, -BAR, -.5), aPad = lblObj(legG, .6, -BAR - FOOT - .12, .1);
+   
+   // [text, class, anchor, when, {view: [dx, dy]}]: a label shows only in the views listed, at that pixel offset from its anchor
+   const LAB = [
+-    ["base plate: 1/16 in stainless, 2 3/8 x 2 5/16", "st", () => wp(aPlate), () => true, { close: [120, -70], foldv: [60, -120], under: [130, -90], end: [120, -60], explode: [110, -34] }],
+-    ["ear: 1/8 in stainless, 1 1/2 long, two holes", "st", () => wp(aEar), () => true, { close: [-150, 60], end: [-130, 50], explode: [-130, 40] }],
+-    ["#6 x 1/2 screw: four, at the corners", "st", () => wp(aScrew), () => true, { close: [140, 20], foldv: [170, -40], under: [150, 40], explode: [-120, 70] }],
++    ["foot: 1 in, 1/8 in thick, pointing outward", "st", () => wp(aPlate), () => true, { close: [120, -70], foldv: [60, -120], under: [130, -90], end: [120, -60], explode: [110, -34] }],
++    ["upright: 3/4 tall, 1 1/2 long, two holes", "st", () => wp(aEar), () => true, { close: [-150, 60], end: [-130, 50], explode: [-130, 40] }],
++    ["pan head #6 x 1/2 screw: two in each foot", "st", () => wp(aScrew), () => true, { close: [140, 20], foldv: [170, -40], under: [150, 40], explode: [-120, 70] }],
+     ["pin bolt 1/4-20 x 2 1/4", "bo", () => wp(aPin), () => true, { close: [-110, -10], foldv: [-160, 20], swing: [-60, -30], end: [-120, -20], explode: [-110, -40] }],
+     ["stop bolt: the leg rests on it", "bo", () => wp(aStop), () => true, { close: [-150, -50], foldv: [-150, -60], swing: [-100, -70], end: [-120, -64], explode: [-150, -78] }],
+     ["nyloc nuts (on the other side)", "bo", () => wp(aNut), () => true, { foldv: [90, 60], under: [-140, 60], explode: [110, 30] }],
+@@ -175,11 +177,11 @@ const script = `
+   // ---- the camera
+   const view = { yaw: 30, pitch: -22, dist: 13, tx: 0, ty: -.6, tz: 0 }, goal = Object.assign({}, view);
+   const PRESET = {
+-    close: { yaw: 38, pitch: -20, dist: 6.5, tx: 0, ty: -.6, tz: 0 },
+-    foldv: { yaw: -48, pitch: -26, dist: 8.5, tx: 1.5, ty: -.5, tz: 0 },
++    close: { yaw: 38, pitch: -20, dist: 9, tx: 0, ty: -.6, tz: 0 },
++    foldv: { yaw: -48, pitch: -26, dist: 11, tx: 1.5, ty: -.5, tz: 0 },
+     swing: { yaw: 6, pitch: -6, dist: 34, tx: 7, ty: -5, tz: 0 },
+-    under: { yaw: 15, pitch: -72, dist: 9, tx: 0, ty: 0, tz: 0 },
+-    end: { yaw: 90, pitch: -6, dist: 12, tx: 0, ty: -1.5, tz: 0 },
++    under: { yaw: 15, pitch: -72, dist: 13, tx: 0, ty: 0, tz: 0 },
++    end: { yaw: 90, pitch: -6, dist: 15, tx: 0, ty: -1.5, tz: 0 },
+     whole: { yaw: 28, pitch: -8, dist: 56, tx: 4, ty: -9, tz: 0 },
+     explode: { yaw: 34, pitch: -12, dist: 20, tx: 0, ty: -3, tz: 0 }
+   };
+diff --git a/tools/foot3d.js b/tools/foot3d.js
+index 50b31b6..b586313 100644
+--- a/tools/foot3d.js
++++ b/tools/foot3d.js
+@@ -97,10 +97,11 @@ const script = `
+     const sh = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, .5, 8), STEELM); sh.position.y = .25; g.add(sh);
+     const rg = new THREE.Mesh(new THREE.TorusGeometry(.12, .03, 8, 16), STEELM); rg.position.y = -.15; g.add(rg); }
+ 
+-  // ---- the bracket, simplified (its own page shows it in full): the plate and the two ears with the pin through them
++  // ---- the bracket, simplified (its own page shows it in full): the two pieces of angle with the pin through them
+   const bracket = new THREE.Group(); ctx.add(bracket);
+-  { const pl = edge(new THREE.Mesh(new THREE.BoxGeometry(2.4, .0625, 2.3), STEELM), .5); pl.position.set(0, -.03, 0); bracket.add(pl);
+-    [-1, 1].forEach(sg => { const e = edge(new THREE.Mesh(new THREE.BoxGeometry(1.5, .8125 - .0625, .125), STEELM), .4); e.position.set(-.15, -.0625 - (.8125 - .0625) / 2, sg * .8425); bracket.add(e); });
++  { [-1, 1].forEach(sg => {   // two pieces of 1 x 1 x 1/8 in angle (user, 2026-12-04): the upright 3/4 tall beside the leg and the foot pointing away from it
++      const up = edge(new THREE.Mesh(new THREE.BoxGeometry(1.5, .75, .125), STEELM), .4); up.position.set(-.25, -.375, sg * .84375); bracket.add(up);
++      const ft = edge(new THREE.Mesh(new THREE.BoxGeometry(1.5, .125, 1.0), STEELM), .4); ft.position.set(-.25, -.0625, sg * 1.28125); bracket.add(ft); });
+     const pn = new THREE.Mesh(new THREE.CylinderGeometry(.125, .125, 1.9, 12), STEELM); pn.rotation.x = Math.PI / 2; pn.position.set(0, -PIN, 0); bracket.add(pn); }
+   const aBrk = new THREE.Object3D(); aBrk.position.set(1.1, -.0625, .5); bracket.add(aBrk);
+ 
+diff --git a/tools/interior_scene.js b/tools/interior_scene.js
+index 81aab1b..f97a9e8 100644
+--- a/tools/interior_scene.js
++++ b/tools/interior_scene.js
+@@ -243,15 +243,16 @@
+   if (L.vent) { const v = L.vent, mk = (x0, x1, y0, y1, z0, z1, mat) => { const m = bx(x0, x1, y0, y1, z0, z1, mat, 6, { cast: false }); scene.remove(m); m.position.sub(new THREE.Vector3(0, DT - .75, HZ)); leafN.add(m); };      // the vent grille in the leaf: the opening (dark) on the face that hangs toward the aisle (the top face of the level leaf), set back from inside, with five louvers; leaf coordinates: z is down from the hinge line
+     mk(v.x0, v.x1, DT - .75 + .746, DT - .75 + .752, HZ + v.r0, HZ + v.r1, MT.black);
+     for (let k = 0; k < 5; k++) { const z = HZ + v.r0 + (k + .5) * v.h / 5; mk(v.x0 + .15, v.x1 - .15, DT - .75 + .752, DT - .75 + .78, z - .12, z + .12, MT.steel); } }
+-  // the four pine legs (user, 2026-12-01: they lie FLAT on the back of the leaf along the free edge on locking brackets and drop by gravity once the leaf is level; one cord per leg to a knob at the east end): leaf coordinates here are x along the wall, y up from the leaf's back face (the sleeping face is y = .75), z along the leaf's width from the hinge line to the free edge
++  // the four pine legs (user, 2026-12-01: they lie FLAT on the back of the leaf along the free edge on brackets of two pieces of angle and drop by gravity once the leaf is level; one cord per leg to a knob at the east end): leaf coordinates here are x along the wall, y up from the leaf's back face (the sleeping face is y = .75), z along the leaf's width from the hinge line to the free edge
+   const LGPIN = .5, LGT = .75, LGW = 1.5, PADR = .375, CORD = L.cord, LEGSP = L.legs;
+   const legsN = LEGSP.map((l, i) => { const zc = LHn - l.u, g = new THREE.Group(); g.position.set(l.x, -LGPIN, zc); leafN.add(g);
+     const barL = .4 + P.legBar, bar = new THREE.Mesh(new THREE.BoxGeometry(LGT, barL, LGW), MT.woodH); bar.position.set(0, (.4 - P.legBar) / 2, 0); bar.castShadow = true; g.add(bar);
+     const shd = new THREE.Mesh(new THREE.CylinderGeometry(.25, .25, .2, 6), MT.steel); shd.position.set(0, -P.legBar - .1, 0); g.add(shd);          // the ready-made leveling foot (wood-screw stem inside the leg): hex shoulder .2, stud, base .25 thick and 3/4 in across; 1.05 out in all
+     const stud = new THREE.Mesh(new THREE.CylinderGeometry(.125, .125, l.foot - .45, 10), MT.steel); stud.position.set(0, -P.legBar - .2 - (l.foot - .45) / 2, 0); g.add(stud);
+     const pad = new THREE.Mesh(new THREE.CylinderGeometry(PADR, PADR, .25, 16), MT.black); pad.position.set(0, -P.legBar - l.foot + .125, 0); g.add(pad);
+-    const plate = new THREE.Mesh(new THREE.BoxGeometry(2.4, .0625, 2.3), MT.steel); plate.position.set(l.x, -.03, zc); leafN.add(plate);          // the bracket's base plate on the leaf's back face (1/16 in sheet)
+-    [-.8425, .8425].forEach(dz => { const ear = new THREE.Mesh(new THREE.BoxGeometry(1.5, .75, .125), MT.steel); ear.position.set(l.x - l.dir * .15, -.4375, zc + dz); leafN.add(ear); });   // its two ears, the pin through them
++    [-1, 1].forEach(sg => {   // the bracket: two pieces of 1 x 1 x 1/8 in angle (user, 2026-12-04), 1 1/2 in long, the feet pointing outward, the uprights 1 9/16 in apart
++      const up = new THREE.Mesh(new THREE.BoxGeometry(1.5, .75, .125), MT.steel); up.position.set(l.x - l.dir * .25, -.375, zc + sg * .84375); leafN.add(up);
++      const ft = new THREE.Mesh(new THREE.BoxGeometry(1.5, .125, 1.0), MT.steel); ft.position.set(l.x - l.dir * .25, -.0625, zc + sg * 1.28125); leafN.add(ft); });
+     return { g, l, zc, eye: CORD.eyes[CORD.eyeOf[i]] }; });
+   const cordZ = LHn - CORD.corrU, cordY = -.26, cordMat = new THREE.LineBasicMaterial({ color: 0xd93025 });
+   const cordLines = legsN.map((c, i) => { const geo = new THREE.BufferGeometry().setFromPoints([0, 1, 2, 3, 4].map(() => new THREE.Vector3())), ln = new THREE.Line(geo, cordMat); leafN.add(ln); return { ln, geo }; });
+diff --git a/tools/leaf3d.js b/tools/leaf3d.js
+index 398b505..3f75269 100644
+--- a/tools/leaf3d.js
++++ b/tools/leaf3d.js
+@@ -50,7 +50,7 @@ const body = `<div class="wrap">
+   <div class="stage" id="stage"><canvas id="c"></canvas><div id="labels"></div></div>
+   <div class="step" id="stepText"></div>
+   <div class="key"><span><i class="sw" style="background:#e0a94b"></i>the leaf (goes with you when it comes off)</span><span><i class="sw" style="background:#9aa1a8"></i>hinge halves: the half on the deck stays, the half on the leaf goes</span><span><i class="sw" style="background:#d93025"></i>the two hinge rods and their collars</span><span><i class="sw" style="background:#d6b56f"></i>the four pine legs (lying flat on the back of the leaf; see Legs 3D for the cord)</span><span><i class="sw" style="background:#d9bf86"></i>the deck and frame (they stay until the couch base is lifted out)</span><span><i class="sw" style="background:#e6d2a4"></i>the half-moon backboard at the rear end</span></div>
+-  <p class="note">Drawn from the plan: the 3/4 in leaf is 20 x 68 3/4 in and hangs 1/4 in off the floor; the five 3 1/2 in hinges are 14 3/4 in apart (centers 5, 19 3/4, 34 1/2, 49 1/4 and 63 3/4 in from the rear end of the leaf); the four legs are 1x2 pine (3/4 x 1 1/2 in), 18 3/4 in below the pin, with a 1 in leveling foot, each on a locking bracket 3 1/2 or 8 in from the free edge; they lie flat on the back of the leaf (there are no slots in it) and drop by gravity once the leaf is level (the cords that fold them again are on the Legs 3D page; here they are shown too). The hinge opens from 90 degrees (hanging) to 180 (level). The hinge shown is a simple one: the real knuckle sizes depend on the hinge you buy. <b>The hinge strip</b> (your idea: a blocking strip for the hinges) is a 3/4 x 1 1/2 in hardwood board that forms the front rim of the deck, glued edge to edge to the plywood and flush with it, so the hinge line stays where it was and the leaf stays 20 in; the hinge halves screw up into it, the front rail and the posts stand 1 1/2 in behind it so the halves lie on bare strip, and the front rail runs the whole 69 in right behind it, so the strip has no unsupported span. The frame stands on three back legs (screwed to the wall), three posts and a cleat on the closet; the gear box under the deck (a top plate on two sides) does not touch it. The leaf weighs about 33 lb with its legs (an estimate).</p>
++  <p class="note">Drawn from the plan: the 3/4 in leaf is 20 x 68 3/4 in and hangs 1/4 in off the floor; the five 3 1/2 in hinges are 14 3/4 in apart (centers 5, 19 3/4, 34 1/2, 49 1/4 and 63 3/4 in from the rear end of the leaf); the four legs are 1x2 pine (3/4 x 1 1/2 in), 18 3/4 in below the pin, with a 1 in leveling foot, each on a bracket of two pieces of angle 3 1/2 or 8 in from the free edge; they lie flat on the back of the leaf (there are no slots in it) and drop by gravity once the leaf is level (the cords that fold them again are on the Legs 3D page; here they are shown too). The hinge opens from 90 degrees (hanging) to 180 (level). The hinge shown is a simple one: the real knuckle sizes depend on the hinge you buy. <b>The hinge strip</b> (your idea: a blocking strip for the hinges) is a 3/4 x 1 1/2 in hardwood board that forms the front rim of the deck, glued edge to edge to the plywood and flush with it, so the hinge line stays where it was and the leaf stays 20 in; the hinge halves screw up into it, the front rail and the posts stand 1 1/2 in behind it so the halves lie on bare strip, and the front rail runs the whole 69 in right behind it, so the strip has no unsupported span. The frame stands on three back legs (screwed to the wall), three posts and a cleat on the closet; the gear box under the deck (a top plate on two sides) does not touch it. The leaf weighs about 33 lb with its legs (an estimate).</p>
+ </div>`;
+ 
+ const script = `
+diff --git a/tools/legfold3d.js b/tools/legfold3d.js
+index 24b1b8c..1da4566 100644
+--- a/tools/legfold3d.js
++++ b/tools/legfold3d.js
+@@ -56,11 +56,11 @@ const body = `<div class="wrap">
+     <ul>
+       <li><b>Friction.</b> A leg weighs about 6 oz, and the cord runs through several eyes. If the friction is more than that, the legs will not drop on their own: use ring eyes or tiny pulleys and a slippery cord.</li>
+       <li><b>The pull.</b> About 14 in of cord at about 7 lb per leg at the very end of the fold (about 28 lb on the cleat, my hand figures). Use a low-stretch cord, or the stretch eats the pull.</li>
+-      <li><b>Clearance.</b> A folded leg with its bracket is about 1 in thick. The three posts stand 1 1/8 in behind the hanging leaf, so about 1/3 in is left; it is tight where leg 2 crosses the middle post (41 1/2 to 43 in along).</li>
++      <li><b>Clearance.</b> A folded leg with its bracket is about 7/8 in thick. The three posts stand 1 1/8 in behind the hanging leaf, so about 1/4 in is left; it is tight where leg 2 crosses the middle post (41 1/2 to 43 in along).</li>
+       <li><b>Leg places.</b> Legs 2 and 4 sit 8 in from the free edge instead of 3 1/2, so no two folded legs meet; they land 38 in out, 4 1/2 in short of the shower pan's edge.</li>
+       <li><b>Hold while driving.</b> The cord keeps the folded legs against the leaf. If you want more, a small turn button or magnet at each foot can be added.</li>
+     </ul></div>
+-  <p class="note">Numbers: the leaf is the plan's (3/4 in plywood, 20 x 68 3/4 in, hanging 1/4 in off the floor on five hinges); each leg is a pine 1x2 (3/4 x 1 1/2 in), 18 3/4 in below its 1/4 in pin plus a 1 in leveling foot set once, so 19 3/4 in from pin to floor; the pin is 1/2 in under the leaf on a locking bracket with a stop bolt beside it. Legs 1, 2 and 3 fold toward the closet and leg 4 toward the rear doors; legs 1 and 3 are 3 1/2 in up from the free edge and legs 2 and 4 are 8 in up. The four cords run through ring eyes in the corridor between the two rows (5 3/4 in up from the free edge) to a turn-around eye at the east end and back west to the knob; a pull cord from the knob runs west through a small cam cleat. The knob is reached under the free edge at the east end.</p>
++  <p class="note">Numbers: the leaf is the plan's (3/4 in plywood, 20 x 68 3/4 in, hanging 1/4 in off the floor on five hinges); each leg is a pine 1x2 (3/4 x 1 1/2 in), 18 3/4 in below its 1/4 in pin plus a 1 in leveling foot set once, so 19 3/4 in from pin to floor; the pin is 1/2 in under the leaf on a bracket of two pieces of 1 in angle with a stop bolt beside it. Legs 1, 2 and 3 fold toward the closet and leg 4 toward the rear doors; legs 1 and 3 are 3 1/2 in up from the free edge and legs 2 and 4 are 8 in up. The four cords run through ring eyes in the corridor between the two rows (5 3/4 in up from the free edge) to a turn-around eye at the east end and back west to the knob; a pull cord from the knob runs west through a small cam cleat. The knob is reached under the free edge at the east end.</p>
+ </div>`;
+ 
+ const script = `
+@@ -130,7 +130,7 @@ ${legparts}
+     4: [{ swing: 1 }, { legs: 0 }, { swing: 0 }]
+   };
+   const TEXT = {
+-    1: ["Day: the leaf hangs, the four legs lie flat on its back", "The leaf hangs from its five hinges. On its back (the face toward the couch) each leg lies along the free edge on a locking bracket, held there by its cord; the cord is jammed in the small cam cleat under the free edge at the east end. With the leaf hanging the bracket pins stand upright, so even a loose leg could not drop. Tick or untick 'see through the leaf' to see them. Nothing shows from the aisle and nothing hangs in front of the closet."],
++    1: ["Day: the leaf hangs, the four legs lie flat on its back", "The leaf hangs from its five hinges. On its back (the face toward the couch) each leg lies along the free edge on a bracket of two pieces of angle, held there by its cord; the cord is jammed in the small cam cleat under the free edge at the east end. With the leaf hanging the bracket pins stand upright, so even a loose leg could not drop. Tick or untick 'see through the leaf' to see them. Nothing shows from the aisle and nothing hangs in front of the closet."],
+     2: ["Bed: swing the leaf up", "You swing the leaf up on the hinges until it is level, as in the old plan. The legs stay folded: the cord holds them up as the leaf comes round, and the leaf comes up with nothing hanging under it."],
+     3: ["Lift the cord out of the cleat: the legs drop", "With the leaf level the bracket pins now lie flat, so gravity pulls every folded leg down. Stand in the hallway next to the closet, reach in under the free edge at the east end and lift the cord out of the cam cleat: all four legs fall to upright and the brackets' stop bolts hold each at 90 degrees, and the knob runs back to the east end. You never go anywhere but the hallway at the east end."],
+     4: ["Pull the knob: the legs fold, then lower the leaf", "To put the bed away, reach under the free edge at the east end and pull the knob about 14 in west; the four cords run through their ring eyes and lift every leg flat against the leaf (legs 1, 2 and 3 fold toward the closet, leg 4 toward the rear doors). Press the cord into the cam cleat so it holds, then lower the leaf: the legs go up with it."]
+diff --git a/tools/legparts3d.js b/tools/legparts3d.js
+index aeb3262..6e82d66 100644
+--- a/tools/legparts3d.js
++++ b/tools/legparts3d.js
+@@ -14,8 +14,11 @@
+     const stud = new THREE.Mesh(new THREE.CylinderGeometry(.125, .125, FOOT - .45, 10), mat(0xc9d0d7)); stud.rotation.x = Math.PI / 2; stud.position.z = -BARP - .2 - (FOOT - .45) / 2; g.add(stud);
+     const pad = new THREE.Mesh(new THREE.CylinderGeometry(PADR, PADR, .25, 18), mat(0x151618)); pad.rotation.x = Math.PI / 2; pad.position.z = -BARP - FOOT + .125; g.add(pad);
+     const pin = new THREE.Mesh(new THREE.CylinderGeometry(.13, .13, 2.25, 10), mat(0xdddddd)); g.add(pin);
+-    box(L.x - 1.2, L.x + 1.2, yp - 1.15, yp + 1.15, LZ - .0625, LZ, STEEL, leafG);                                          // the bracket's base plate on the back of the leaf (1/16 in sheet)
+-    [-1, 1].forEach(s => box(L.x - (L.dir > 0 ? .9 : .6), L.x + (L.dir > 0 ? .6 : .9), yp + s * .8425 - .0625, yp + s * .8425 + .0625, ZPIV - .3, LZ - .0625, STEEL, leafG));   // its two ears (1/8 in, 1 1/2 in long), the pin through them
++    { const xa = L.x - (L.dir > 0 ? 1.0 : .5), xb = L.x + (L.dir > 0 ? .5 : 1.0), g2 = .78125;           // the bracket: two pieces of 1 x 1 x 1/8 in angle (user, 2026-12-04), 1 1/2 in long, the feet outward, the uprights 1 9/16 in apart
++      [-1, 1].forEach(s => {
++        box(xa, xb, Math.min(yp + s * g2, yp + s * (g2 + .125)), Math.max(yp + s * g2, yp + s * (g2 + .125)), LZ - .75, LZ, STEEL, leafG);                           // the upright, trimmed to 3/4 in
++        box(xa, xb, Math.min(yp + s * g2, yp + s * (g2 + 1)), Math.max(yp + s * g2, yp + s * (g2 + 1)), LZ - .125, LZ, STEEL, leafG);                               // the foot, 1 in from the heel
++      }); }
+     const st = new THREE.Mesh(new THREE.CylinderGeometry(.1, .1, 2.25, 8), mat(0xdddddd)); st.position.set(L.x - L.dir * .5, yp, ZPIV); leafG.add(st);   // the stop bolt, on the side away from the fold
+     return { g, L, yp, tw: L.u < CORRU ? 1 : -1 };
+   });
+diff --git a/tools/legswing3d.js b/tools/legswing3d.js
+index 72865e6..4c4ae3b 100644
+--- a/tools/legswing3d.js
++++ b/tools/legswing3d.js
+@@ -94,10 +94,11 @@ const script = `
+     const rg = new THREE.Mesh(new THREE.TorusGeometry(.12, .03, 8, 16), STEELM); rg.position.set(11, -.15, -2.25); world.add(rg); }
+   const aLeaf = new THREE.Object3D(); aLeaf.position.set(27, .4, 3.5); world.add(aLeaf);
+ 
+-  // ---- the bracket (plate, two ears, pin bolt, stop bolt) on the back of the leaf
++  // ---- the bracket (two pieces of angle, pin bolt, stop bolt) on the back of the leaf
+   const bracket = new THREE.Group(); world.add(bracket);
+-  { const pl = edge(new THREE.Mesh(new THREE.BoxGeometry(2.4, .0625, 2.3), STEELM), .5); pl.position.set(0, -.03, 0); bracket.add(pl);
+-    [-1, 1].forEach(sg => { const e = edge(new THREE.Mesh(new THREE.BoxGeometry(1.5, .8125 - .0625, .125), STEELM), .4); e.position.set(-.15, -.0625 - (.8125 - .0625) / 2, sg * .8425); bracket.add(e); });
++  { [-1, 1].forEach(sg => {   // two pieces of 1 x 1 x 1/8 in angle, 1 1/2 in long (from -1 to +.5 along the leg's way), the feet pointing outward, the uprights 1 9/16 in apart (user, 2026-12-04)
++      const up = edge(new THREE.Mesh(new THREE.BoxGeometry(1.5, .75, .125), STEELM), .4); up.position.set(-.25, -.375, sg * .84375); bracket.add(up);
++      const ft = edge(new THREE.Mesh(new THREE.BoxGeometry(1.5, .125, 1.0), STEELM), .4); ft.position.set(-.25, -.0625, sg * 1.28125); bracket.add(ft); });
+     [[0, "pin"], [-STOP, "stop"]].forEach(b => { const bo = new THREE.Mesh(new THREE.CylinderGeometry(.11, .11, 2.25, 12), STEELM); bo.rotation.x = Math.PI / 2; bo.position.set(b[0], -PIN, 0); bracket.add(bo);
+       const hd = new THREE.Mesh(new THREE.CylinderGeometry(.25, .25, .17, 6), STEELM); hd.rotation.x = Math.PI / 2; hd.position.set(b[0], -PIN, 1.03); bracket.add(hd); }); }
+   const aPin = new THREE.Object3D(); aPin.position.set(0, -PIN, 1.1); world.add(aPin);
+@@ -154,9 +155,9 @@ const script = `
+   }
+   let phase = -1, dirty = true, anim = null;
+   const TEXT = [
+-    ["Standing: the bed is made up", "The leaf is level and the leg hangs from the pin through both ears of the bracket, resting against the stop bolt on its left so it cannot swing on past upright. The foot stands on the floor 19.75 in below the pin. The red cord is slack: from the knot on the screw eye it runs up to the ring eye in the leaf and on east to the knob. Press Pull the knob."],
++    ["Standing: the bed is made up", "The leaf is level and the leg hangs from the pin through both uprights of the bracket, resting against the stop bolt on its left so it cannot swing on past upright. The foot stands on the floor 19.75 in below the pin. The red cord is slack: from the knot on the screw eye it runs up to the ring eye in the leaf and on east to the knob. Press Pull the knob."],
+     ["Swinging", "The cord shortens and pulls the foot up and back toward the pin, so the leg swings about the pin and the foot follows the dashed circle. The yellow bead on the cord shows how far the cord has run east through the ring eye: that is how far the knob has been pulled west. Nothing else moves: the bracket, the pin and the stop stay put."],
+-    ["Folded: the leg lies flat under the leaf", "The leg lies along the back of the leaf, .125 in under it, between the two ears of the bracket and under its plate; the 3/4 in base is .125 in under the leaf. The cord has run 14 in and the cam cleat holds it, which is all that keeps the leg up. Press Release the cord and gravity swings the leg back down."]
++    ["Folded: the leg lies flat under the leaf", "The leg lies along the back of the leaf, .125 in under it, between the two uprights of the bracket; the 3/4 in base is .125 in under the leaf. The cord has run 14 in and the cam cleat holds it, which is all that keeps the leg up. Press Release the cord and gravity swings the leg back down."]
+   ];
+   const SPEED = { fold: 6, drop: 1.1 };
+   function play(kind) { const to = kind === "fold" ? 1 : 0, d = Math.abs(to - P.th); if (d < .005) return; anim = { kind, from: P.th, to, t: 0, dur: SPEED[kind] * d }; }
+@@ -166,7 +167,7 @@ const script = `
+   // [text, class, anchor, when, {view: [dx, dy]}]: a label shows only in the views listed, at that pixel offset from its anchor
+   const LAB = [
+     ["bed leaf, level: 3/4 in plywood", "lf", () => wp(aLeaf), () => true, { side: [0, -34], three: [70, -30], under: [-60, 60] }],
+-    ["bracket and pin (RB21)", "st", () => wp(aPin), () => true, { side: [-96, -26], three: [-100, -30], under: [-100, 30], bracket: [-120, -50] }],
++    ["bracket (two pieces of angle) and pin (RB21)", "st", () => wp(aPin), () => true, { side: [-96, -26], three: [-100, -30], under: [-100, 30], bracket: [-120, -50] }],
+     ["stop bolt: the leg rests on it", "bo", () => wp(aStop), () => P.th < .3, { bracket: [-170, 10] }],
+     ["pine 1x2 leg (3/4 x 1 1/2), 19 1/8 long", "wd", () => wp(aLeg), () => true, { side: [-120, 0], three: [-120, 0], under: [-130, 20], bracket: [150, 60] }],
+     ["foot: leveling foot, wood-screw stem, 3/4 in base", "st", () => wp(aFoot), () => true, { side: [110, 40], three: [110, 30], under: [60, 30], foot: [120, 40] }],

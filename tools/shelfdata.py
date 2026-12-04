@@ -176,12 +176,24 @@ for _i in range(4):
     for _k in range(_i + 1, 4):
         if LEG_U[_i] == LEG_U[_k]: assert LEG_SPAN[_i][1] + 1 <= LEG_SPAN[_k][0] or LEG_SPAN[_k][1] + 1 <= LEG_SPAN[_i][0], 'two folded legs in one band would meet'
 assert all(LEAF_X0 + .5 <= a and b <= LEAF_X1 - .5 for a, b in LEG_SPAN), 'a folded leg would stick out past the end of the leaf'
-# the locking leg bracket (my sketch; shown in 3D on the Leg bracket page): a 1/16 in stainless base plate on the back of the leaf with two 1/8 in ears either side of the leg, a 1/4-20 x 2 1/4 in stainless bolt as the pin and a second one as the stop (on the side away from the fold: the leg rests on it when upright)
-BRK_PLATE_W, BRK_PLATE_U, BRK_PLATE_T = 2.4, 2.3, .0625    # along the wall, across the leaf, thick: 1/16 in sheet (user, 2026-12-01, 'show me the leg brackets in 3D': a 1/8 in plate would touch the top of a folded leg, which lies .11 in under the leaf's back face)
-BRK_EAR_T, BRK_EAR_W, BRK_EAR_H = .125, 1.5, .75           # an ear: thick, along the wall (from .9 on the stop side of the pin to .6 on the other: both bolt holes need 1/4 in or more of metal round them), tall (from the plate to .3 below the pin)
+# the locking leg bracket RB21 is TWO PIECES OF ANGLE (user, 2026-12-04: 'Cant i just do two l brackets into the plywood then one bolt that goes in the middle where it would bend? How would the stop portion work?', then 'which should i do?' and 'go ahead with B but add more instruction images'; it was
+# a 1/16 in stainless base plate with two 1/8 in ears, which nobody sells ready-made, and ordinary corner braces are only about 5/8 in wide, too narrow for the stop bolt, and 1 1/2 in tall, too tall beside the posts). Each bracket is two pieces of 1 x 1 x 1/8 in angle (aluminum from a hardware store, or stainless), cut 1 1/2 in long, the upright trimmed from 1 in to 3/4 in,
+# screwed to the back of the leaf with the feet pointing OUTWARD, the uprights 1 9/16 in apart inside with the leg between them. A 1/4-20 x 2 1/4 in bolt through both uprights and the leg is the pin, a second bolt 1/2 in beside it, on the side away from the fold, is the stop (the leg lands against it at exactly 90 degrees). My suggestion, nothing tested.
+BRK_EAR_T, BRK_EAR_W, BRK_EAR_H = .125, 1.5, .75           # an upright: thick, long along the wall (1/2 in on the fold side of the pin and 1 in on the stop side: both bolt holes are 1/2 in from an end), tall (trimmed from the angle's 1 in so it clears the posts)
+BRK_LEGL = 1.0                                              # the angle stock is 1 x 1 x 1/8 in: each leg is 1 in measured on the outside, so the foot reaches 1 in from the upright's inner face (the heel), pointing away from the leg
+BRK_FOOT = BRK_LEGL - BRK_EAR_T                             # the foot beyond the upright's outer face: 7/8 in
 BRK_STOP_OFF = .5                                           # the stop bolt is this far from the pin, on the side away from the fold
+BRK_GAP = LEG_W + .0625                                     # the uprights are 1 9/16 in apart inside (1/32 in each side of the leg)
+BRK_SPAN_U = BRK_GAP + 2 * BRK_LEGL                         # 3 9/16 in across the leaf, foot tip to foot tip
+BRK_SCREW_N = 2                                             # pan head #6 x 1/2 in screws in each foot (HW28; pan head, so nothing to countersink), centered on the exposed foot (7/16 in out from the upright's outer face), 3/8 and 1 1/8 in from the fold-side end
+BRK_SCREW_OUT = BRK_FOOT / 2
+BRK_SCREW_X = (.375, 1.125)                                 # along the piece, from its fold-side end
+BRK_FOOT_HOLE = '5/32'                                      # the clearance hole in the foot for the #6 screw
+BRK_SCREW_PILOT = '1/16'                                    # the pilot hole in the plywood
+BRK_STOCK_FT = 2                                            # buy 2 ft of angle (the eight pieces need a foot with the saw cuts)
+BRK_PIN_END = .5                                            # the pin hole is 1/2 in from the fold-side end of a piece, the stop hole 1/2 in on and 1/2 in from the other end: the two holes are symmetric, so all eight pieces are drilled the same and a piece can go on either side
 # the cord (my sketch): one cord per leg from the foot, through a ring eye in the corridor between the two rows of legs (5 3/4 in from the free edge), east to the turn-around eye at the east end and back to the knob; a cam cleat holds the knob when it is pulled
-CORR_U = 5.75                                               # the corridor's center line, in from the free edge (the rows of legs are 3 1/2 and 8 in in, so it has about 2 1/2 in clear between the brackets)
+CORR_U = 5.75                                               # the corridor's center line, in from the free edge (the rows of legs are 3 1/2 and 8 in in, so it has about 15/16 in clear between the feet of the two rows of brackets, 5/8 in or more is needed)
 CORD_EOFF = 11                                              # each leg's eye is this far along the wall from its pin, toward the way the leg folds
 CORD_X = LEAF_X1 - .6                                       # the turn-around eye at the east end
 CORD_PULL = 14                                              # pull the knob this far (west) to fold the legs
@@ -190,7 +202,13 @@ CORD_J1 = CORD_J0 - CORD_PULL                               # the knob pulled (l
 CCL_X = CORD_J1 - 2.5                                       # the cam cleat, 2 1/2 in west of the pulled knob
 EYES_X = (LEG_X[0] + CORD_EOFF, (LEG_X[0] + CORD_EOFF + LEG_X[1] + CORD_EOFF) / 2, LEG_X[1] + CORD_EOFF, (LEG_X[1] + CORD_EOFF + (LEG_X[2] + CORD_EOFF + LEG_X[3] - CORD_EOFF) / 2) / 2, (LEG_X[2] + CORD_EOFF + LEG_X[3] - CORD_EOFF) / 2, CORD_X)   # the six ring eyes in the corridor: legs 3 and 4 share the one at 61 1/4
 assert CORD_J1 > CCL_X + 1 and all(abs(e - CCL_X) > 3 for e in EYES_X), 'the cam cleat would sit on a cord eye'
-assert BRK_PLATE_T <= LEG_PIN_DROP - LEG_T / 2 + 1e-9, 'a folded leg would touch the bracket plate'
+assert LEG_PIN_DROP - LEG_T / 2 >= .0625, 'a folded leg would lie on the leaf'
+assert BRK_EAR_H - LEG_PIN_DROP >= BRK_EAR_T * 2 - 1e-9, 'the pin hole would be too close to the top of the upright'
+assert BRK_EAR_W - BRK_PIN_END - BRK_STOP_OFF >= .375 - 1e-9 and BRK_PIN_END >= .375 - 1e-9 and abs(BRK_PIN_END - (BRK_EAR_W - BRK_PIN_END - BRK_STOP_OFF)) < 1e-9, 'a bolt hole would be too close to the end of an upright'
+assert LEG_U[1] - LEG_U[0] - BRK_SPAN_U >= .6, 'the feet of the two rows of brackets would leave too little room for the cord between them'
+assert LEG_U[0] - BRK_SPAN_U / 2 >= 1.5, 'a foot would reach too near the free edge'
+BRK_SPAN_X = tuple((LEG_X[i] - (BRK_EAR_W - BRK_PIN_END if LEG_DIR[i] > 0 else BRK_PIN_END), LEG_X[i] + (BRK_PIN_END if LEG_DIR[i] > 0 else BRK_EAR_W - BRK_PIN_END)) for i in range(4))   # the x range of each bracket (1.5 long: the stop side is the longer, 1.0)
+assert all(LEAF_X0 + .5 <= a and b <= LEAF_X1 - .5 for a, b in BRK_SPAN_X), 'a bracket would stick out past the end of the leaf'
 assert BRK_STOP_OFF >= LEG_T / 2 + .125 - 1e-9, 'the stop bolt would be inside the leg'
 BRK_BOLT_L = 2.25                                           # the pin and stop bolts are 1/4-20 x 2 1/4 in (with the 1x2 leg the ears are 1.81 in apart outside; a 2 in bolt would not get through the ears and a nyloc nut)
 assert LEG_W + 2 * (.03 + BRK_EAR_T) + .3125 + .1 <= BRK_BOLT_L, 'the bolt is too short for the ears and the nyloc nut'
@@ -310,7 +328,9 @@ def leaf_back(oy, folded, S=8.4, OX=56):
     o.append(f'<rect x="{X(LEAF_X0+1):g}" y="{U(CORR_U+1.3):g}" width="{S*(CORD_X+.7-LEAF_X0-1):g}" height="{S*2.6:g}" fill="{red}" fill-opacity="0.07" stroke="{red}" stroke-width="0.8" stroke-dasharray="4 3"/>')
     for i in range(4):
         px, pu, d = LEG_X[i], LEG_U[i], LEG_DIR[i]
-        o.append(f'<rect x="{X(px-BRK_PLATE_W/2):g}" y="{U(pu+BRK_PLATE_U/2):g}" width="{S*BRK_PLATE_W:g}" height="{S*BRK_PLATE_U:g}" fill="#9AA1A8" stroke="#555" stroke-width="0.6"/>')
+        for _sg in (-1,1):                                             # the bracket: two pieces of angle, the foot pointing away from the leg, the upright (dark strip) beside it
+            _u0=pu+_sg*BRK_GAP/2; _u1=_u0+_sg*BRK_LEGL
+            o.append(f'<rect x="{X(BRK_SPAN_X[i][0]):g}" y="{U(max(_u0,_u1)):g}" width="{S*BRK_EAR_W:g}" height="{S*BRK_LEGL:g}" fill="#B9C0C7" stroke="#555" stroke-width="0.6"/><rect x="{X(BRK_SPAN_X[i][0]):g}" y="{U(max(_u0,_u0+_sg*BRK_EAR_T)):g}" width="{S*BRK_EAR_W:g}" height="{S*BRK_EAR_T:g}" fill="#555"/>')
         toward=1 if pu<CORR_U else -1                                  # the cord leaves the pad on the side of the corridor
         if folded:
             ex=px+d*LEG_L
