@@ -574,7 +574,7 @@ function layout(P0) {
     L.gcab = P.gcabOn ? { x0: bx0, x1: bx1, y1: boxD, z1: zb, zt, h: boxH, t: bt, leftParts: 4.75, leftClear: 6 } : null;    // the box: z1 the sides' height, zt the plate top
     L.cblk = P.gcabOn ? [[P.blkA, 1], [P.blkB, P.blkBOn ? 1 : 0], [P.blkC, 1]].filter(b => b[1]).map(b => ({ x: b[0], x0: b[0] - .75, x1: b[0] + .75, y0: 0, y1: 1.5, z0: 0, z1: bz1 })) : [];
     // the couch frame is a whole ladder that stands on its own: back and front rails the full length, an end rail at each end and two cross rails (3/4 x 3 1/2 on edge), on three back legs (screwed to the wall's furring rails) and two front posts, the east end on a cleat on the closet's side panel
-    L.cmod = P.gcabOn ? { du, rz0: bz1, west: bx0, posts: [P.bedX0, 41.5, L.c0 - .75 - 1.5], postY: [fy - 1, fy + .5], fy,
+    L.cmod = P.gcabOn ? { du, rz0: bz1, west: bx0, posts: [P.bedX0, 41.5, L.c0 - .75 - 1.5], postY: [fy - 1.5, fy], fy,
       hs: { x0: P.bedX0, x1: L.c0, y0: fy, y1: P.bedD, z0: du, z1: P.platform, w: P.hsW },            // the hinge strip: the deck's front rim, 3/4 x hsW hardwood
       hinges: [5, 19.75, 34.5, 49.25, 63.75].map(v => P.bedX0 + .125 + v), hingeL: 3.5,                // the five hinge centers (leaf.py, C3: from the rear end of the leaf, which starts 1/8 in in), each 3 1/2 in long
       legScrewZ: [3, 12], legScrews: 4, railT: 1.5, endX: [P.bedX0, L.c0 - 1.5], crossX: [26, 46],                                       // the rails are 2x4 (user, 2026-12-02): railT 1 1/2 thick (shelfdata.py RAIL_T); the end rails (left edges) and the two cross rails
