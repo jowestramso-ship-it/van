@@ -225,28 +225,36 @@ def _cs_f_posts():
 
 _hs_pos = ', '.join(fr16(x - COUCH_X0) for x in HS_SCREW_X[:-1]) + ' and ' + fr16(HS_SCREW_X[-1] - COUCH_X0)
 def _cs_f_deck():
-    """step 4: the deck blank from above, with the ledges and the hinge strip"""
-    W, H = 940, 450; S = 10.2; X0, Y0 = 62, 70
+    """step 4: the deck blank from above, with the opening measured from the west end and the back edge (user, 2026-12-04: 'where is the opening going to be?'), the ledges and the hinge strip"""
+    W, H = 940, 540; S = 10.2; X0, Y0 = 120, 112
     X = lambda x: X0 + S * (x - COUCH_X0); Y = lambda y: Y0 + S * y
-    o = [f'<svg viewBox="0 0 {W} {H}" role="img" xmlns="http://www.w3.org/2000/svg"><title>The deck from above: strip, opening, ledges</title><rect width="{W}" height="{H}" fill="#fff"/>']
-    o.append(_cs_t(X0, 28, 'The deck from above (the wall is at the top, the aisle at the bottom)', 13, _CS_INK, 'start', 700))
-    o.append(_cs_l(X0 - 6, Y0 - 6, X(C0) + 6, Y0 - 6, _CS_INK, 4)); o.append(_cs_t(X(C0), Y0 - 12, 'wall', 11, _CS_MUT, 'end', 400))
-    o.append(_cs_r(X(COUCH_X0), Y(0), S * COUCH_LEN, S * HS_Y0, _CS_PLY, _CS_INK, 1.4))
-    o.append(_cs_r(X(COUCH_X0), Y(HS_Y0), S * COUCH_LEN, S * HS_W, _CS_HIF, _CS_HI, 2))
-    o.append(_cs_r(X(LID_X0), Y(LID_Y0), S * (LID_X1 - LID_X0), S * (LID_Y1 - LID_Y0), '#fff', _CS_RED, 1.6, '6 4'))
+    A, B, C, D = X(COUCH_X0), X(LID_X0), X(LID_X1), X(C0)
+    o = [f'<svg viewBox="0 0 {W} {H}" role="img" xmlns="http://www.w3.org/2000/svg"><title>The deck from above: where the opening goes, strip, ledges</title><rect width="{W}" height="{H}" fill="#fff"/>']
+    o.append(_cs_t(X0 - 90, 26, 'The deck plywood from above (69 x 24 1/2): measure from its WEST end and from its BACK edge', 13, _CS_INK, 'start', 700))
+    o.append(_cs_t(A, 50, 'WEST end = the rear-door end', 11.5, _CS_RED, 'start', 700)); o.append(_cs_t(D, 50, 'EAST end = the closet end', 11.5, _CS_RED, 'end', 700))
+    o.append(_cs_l(X0 - 6, Y0 - 6, X(C0) + 6, Y0 - 6, _CS_INK, 4)); o.append(_cs_t(A, Y0 - 12, 'wall = the BACK edge of the deck', 11, _CS_MUT, 'start', 400))
+    o.append(_cs_r(A, Y(0), S * COUCH_LEN, S * HS_Y0, _CS_PLY, _CS_INK, 1.4))
+    o.append(_cs_r(A, Y(HS_Y0), S * COUCH_LEN, S * HS_W, _CS_HIF, _CS_HI, 2))
+    o.append(_cs_r(B, Y(LID_Y0), S * (LID_X1 - LID_X0), S * (LID_Y1 - LID_Y0), '#fff', _CS_RED, 1.6, '6 4'))
     for lx0, lx1, ly0, ly1 in LEDGES: o.append(_cs_r(X(lx0), Y(ly0), S * (lx1 - lx0), S * (ly1 - ly0), '#9A6B3A', '#3E230B', 1, '', .55))
-    o.append(_cs_t(X((LID_X0 + LID_X1) / 2), Y((LID_Y0 + LID_Y1) / 2), 'opening for the gear lid', 12.5, _CS_RED, 'middle', 700)); o.append(_cs_t(X((LID_X0 + LID_X1) / 2), Y((LID_Y0 + LID_Y1) / 2) + 17, f'{fr16(LID_X1 - LID_X0)} x {fr16(LID_Y1 - LID_Y0)}', 12, _CS_RED, 'middle', 400))
-    o.append(_cs_t(X(LID_X0) - 6, Y(LID_Y0) - 6, 'brown: the 4 lid ledges (2 flat under the deck, 2 on the rails)', 11, '#5A3A00', 'end', 600))
+    o.append(_cs_t((B + C) / 2, Y((LID_Y0 + LID_Y1) / 2), 'opening for the gear lid', 12.5, _CS_RED, 'middle', 700)); o.append(_cs_t((B + C) / 2, Y((LID_Y0 + LID_Y1) / 2) + 17, f'{fr16(LID_X1 - LID_X0)} x {fr16(LID_Y1 - LID_Y0)}', 12, _CS_RED, 'middle', 400))
+    # the chain along the back edge (from the west end): 45, 22 1/2, 1 1/2, and the chain down the west end (from the back edge): 1 1/2, 20, 3
+    for x0, x1, t in ((A, B, fr16(LID_X0 - COUCH_X0)), (B, C, fr16(LID_X1 - LID_X0)), (C, D, fr16(C0 - LID_X1))): o.append(_cs_dim(x0, Y(0), x1, Y(0), t, -30, _CS_RED if t != fr16(LID_X1 - LID_X0) else _CS_INK, 12.5))
+    for y0, y1, t in ((0, LID_Y0, fr16(LID_Y0)), (LID_Y0, LID_Y1, fr16(LID_Y1 - LID_Y0)), (LID_Y1, HS_Y0, fr16(HS_Y0 - LID_Y1))): o.append(_cs_dim(A, Y(y0), A, Y(y1), t, 40, _CS_RED if t != fr16(LID_Y1 - LID_Y0) else _CS_INK, 12.5))
+    for x in (B, C): o.append(_cs_l(x, Y(LID_Y0), x, Y(0) - 30, _CS_RED, 1, '3 3'))
+    for y in (LID_Y0, LID_Y1): o.append(_cs_l(A - 40, Y(y), B, Y(y), _CS_RED, 1, '3 3'))
+    o.append(_cs_t(B - 10, Y(LID_Y1) + 16, 'brown: the 4 lid ledges (2 flat under the deck, 2 on the rails)', 11, '#5A3A00', 'end', 600))
     # the screws through the strip's front face into the plywood edge (HW33), between the hinge halves
     for bx in HS_SCREW_X:
         o.append(_cs_l(X(bx), Y(HS_Y0 + HS_W), X(bx), Y(HS_Y0 - 1), _CS_INK, 1.6, '4 2')); o.append(f'<circle cx="{X(bx):.1f}" cy="{Y(HS_Y0 + HS_W):.1f}" r="3.4" fill="{_CS_INK}"/>')
     for hx in HINGE_C: o.append(_cs_r(X(hx - HINGE_L / 2), Y(HS_Y0), S * HINGE_L, S * HS_W, 'none', _CS_MUT, 1, '3 3'))
     for k, tx in enumerate(['black dots: the 10 screws (HW33), driven back through', "the strip's front face 1 in into the plywood edge;", 'dotted boxes: where the five hinge halves go later,', 'so no screw is in line with one']):
-        o.append(_cs_t(X(COUCH_X0 + 5), Y(9) + 16 * k, tx, 11.5, _CS_INK if k < 2 else _CS_MUT, 'start', 400))
-    o.append(_cs_t(X(COUCH_X0), Y(26) + 18, 'hinge strip RB15, 3/4 x 1 1/2 hardwood (orange), glued on after the opening is cut', 12, _CS_INK, 'start', 700))
-    o.append(_cs_dim(X(COUCH_X0), Y(26), X(C0), Y(26), '69', 36, _CS_MUT)); o.append(_cs_dim(X(COUCH_X0), Y(0), X(COUCH_X0), Y(HS_Y0), '24 1/2', -16, _CS_MUT))
-    o.append(_cs_dim(X(C0), Y(HS_Y0), X(C0), Y(26), '1 1/2', 14, _CS_MUT)); o.append(_cs_dim(X(COUCH_X0), Y(0), X(LID_X0), Y(0), '45 to the opening', -22, _CS_MUT))
-    o.append(_cs_t(X(COUCH_X0), Y(26) + 70, 'There is no hand slot in the deck: the handholds go under your rear backboard. The opening is 1 1/2 in from the back edge and 3 in from the front edge of the plywood.', 12, _CS_INK, 'start', 400))
+        o.append(_cs_t(A + 16, Y(9) + 16 * k, tx, 11.5, _CS_INK if k < 2 else _CS_MUT, 'start', 400))
+    o.append(_cs_t(A, Y(26) + 18, 'FRONT edge = the aisle side: hinge strip RB15, 3/4 x 1 1/2 hardwood (orange), glued on after the opening is cut', 12, _CS_INK, 'start', 700))
+    o.append(_cs_dim(A, Y(26), D, Y(26), '69', 36, _CS_MUT)); o.append(_cs_dim(D, Y(HS_Y0), D, Y(26), '1 1/2', 14, _CS_MUT))
+    o.append(_cs_t(A, Y(26) + 70, 'The numbers in red are what you measure on the bench: the opening starts 45 in from the west end and 1 1/2 in from the back edge,', 12, _CS_INK, 'start', 400))
+    o.append(_cs_t(A, Y(26) + 88, 'and leaves 1 1/2 in at the east end and 3 in at the front edge. (In the van that is 50 to 72 1/2 in along the wall, because the couch starts at 5.)', 12, _CS_INK, 'start', 400))
+    o.append(_cs_t(A, Y(26) + 106, 'There is no hand slot in the deck: the handholds go under your rear backboard.', 12, _CS_INK, 'start', 400))
     o.append('</svg>')
     return ''.join(o)
 
