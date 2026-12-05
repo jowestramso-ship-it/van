@@ -28,7 +28,7 @@ async function grab(page, side) {
     if (side === 'driver') {
       add('Couch frame and deck (removable)', P.bedX0, P.bedX1, 0, P.platform, `${F(P.bedLen)} long x ${F(P.bedD)} deep; rails ${F(P.platform - .75 - 3.5)} to ${F(P.platform - .75)} up, deck ${F(P.platform - .75)} to ${F(P.platform)}; it lifts out once the back legs\' wall screws are out (see the back legs and the gear box)`);
       add('Leaf, hanging (swings up for the bed)', P.bedX0, P.bedX1, P.platform - .75 - P.bedBack, P.platform - .75, `${F(P.bedBack)} x ${F(P.bedLen)} in of 3/4 in plywood hinged under the deck's front edge (${F(P.platform - .75)} up), hanging in front of the couch and the gear cabinet; lifts off its five loose-pin hinges`);
-      if (L.vent) add('Vent grille in the leaf', L.vent.x0, L.vent.x1, L.vent.z0, L.vent.z1, `a ${F(L.vent.h)} x ${F(L.vent.w)} in louvered grille (a standard 4 x 14 register) in the hanging leaf in front of the gear, ${F(P.ventDrop)} in under the hinge line, fitted from the inside face: the gear's exhaust (the 1/4 in gap under the leaf is the intake)`);
+      if (L.vent) add('Vent grille in the leaf', L.vent.x0, L.vent.x1, L.vent.z0, L.vent.z1, `a ${F(L.vent.h)} x ${F(L.vent.w)} in louvered grille (the 4 x 12 register, glued in: it has no screw holes) in the hanging leaf in front of the gear, ${F(P.ventDrop)} in under the hinge line, fitted from the inside face: the gear's exhaust (the 1/4 in gap under the leaf is the intake)`);
       if (L.cmod) {
         const m = L.cmod, ru = P.platform - .75, rb = ru - 3.5;
         add('Couch frame: back rail', P.bedX0, P.bedX1, rb, ru, `2x4 on edge (1 1/2 x 3 1/2 in actual), ${F(P.bedLen)} long, on the back legs' tops, top flush with the deck's underside (${F(ru)} up)`);

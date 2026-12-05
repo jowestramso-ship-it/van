@@ -155,11 +155,11 @@ assert len(HS_SCREW_X) == 10
 assert all(x - COUCH_X0 >= 1.5 and COUCH_X0 + COUCH_LEN - x >= 1.5 for x in HS_SCREW_X)                      # not nearer the strip's ends than 1 1/2 in
 assert all(abs(x - (a + b) / 2) >= HINGE_L / 2 + 1.25 for x in HS_SCREW_X for a, b in [(h[0], h[1]) for h in _hh]) # 1 1/4 in clear of every hinge half
 assert max(b - a for a, b in zip(HS_SCREW_X, HS_SCREW_X[1:])) < 10                                            # never more than 10 in apart
-# the vent in the hanging leaf (user, 2026-11-30: 'The vent in the leaf.'): the leaf closes the front of the couch 6 in in front of the gear box, so the gear needs air. One 4 x 14 in louvered grille (a standard
+# the vent in the hanging leaf (user, 2026-11-30: 'The vent in the leaf.'): the leaf closes the front of the couch 6 in in front of the gear box, so the gear needs air. One 4 x 12 in louvered grille (the register the user bought, 2026-12-05, with no screw holes, so it is glued in; it was a standard 4 x 14 held by four screws; a standard
 # 4 x 14 register, opening 4 x 14) in the leaf high up in front of the gear, as an exhaust (the hot air collects under the deck above the gear), with the 1/4 in gap along the bottom of the leaf as the intake.
-# It sits clear of the legs and the cord corridor on the back of the leaf (user, 2026-12-01: there are no leg slots now), 53 to 67 along (centered 60, in front of the DC-DC charger and the east end of the inverter), its top 3 in under the hinge line (so 3 in of solid plywood is left at the hinges),
+# It sits clear of the legs and the cord corridor on the back of the leaf (user, 2026-12-01: there are no leg slots now), 54 to 66 along (centered 60, in front of the DC-DC charger and the east end of the inverter), its top 3 in under the hinge line (so 3 in of solid plywood is left at the hinges),
 # 13 1/4 to 17 1/4 up when the leaf hangs. The same numbers as ventW, ventH, ventX, ventDrop in ia_core.js (L.vent), so change both.
-VENT_W, VENT_H, VENT_CX, VENT_DROP = 14, 4, 60, 3
+VENT_W, VENT_H, VENT_CX, VENT_DROP = 12, 4, 60, 3      # 4 x 12 (user, 2026-12-05: 'the register is 4 x12 and doesn't have wholes for screwing'; it was a 4 x 14 held by four screws, now glued)
 VENT_X0, VENT_X1 = VENT_CX - VENT_W / 2, VENT_CX + VENT_W / 2
 VENT_Z1 = DECK_U - VENT_DROP; VENT_Z0 = VENT_Z1 - VENT_H
 VENT_OPEN = .6                     # about 60 percent of a louvered grille's opening is open (my estimate)

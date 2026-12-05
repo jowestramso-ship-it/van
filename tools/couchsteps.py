@@ -555,7 +555,7 @@ def _cs_f_leaf():
     for k, hc in enumerate((5, 19.75, 34.5, 49.25, 63.75)):
         o.append(_cs_r(X(hc - 1.75), Y(0), S * 3.5, S * 1.5, '#55595F', '#111', 1.2)); o.append(_cs_t(X(hc), Y(0) - 8, f'hinge {k + 1}', 11, _CS_INK, 'middle', 600))
     vv0, vv1 = VENT_X0 - LEAF_X0, VENT_X1 - LEAF_X0
-    o.append(_cs_r(X(vv0), Y(VENT_DROP), S * (vv1 - vv0), S * VENT_H, '#fff', _CS_RED, 1.6, '', 1, 6)); o.append(_cs_t(X((vv0 + vv1) / 2), Y(VENT_DROP + VENT_H / 2) + 4, 'vent opening 4 x 14', 12, _CS_RED, 'middle', 700))
+    o.append(_cs_r(X(vv0), Y(VENT_DROP), S * (vv1 - vv0), S * VENT_H, '#fff', _CS_RED, 1.6, '', 1, 6)); o.append(_cs_t(X((vv0 + vv1) / 2), Y(VENT_DROP + VENT_H / 2) + 4, 'vent opening 4 x 12', 12, _CS_RED, 'middle', 700))
     o.append(_cs_t(X((vv0 + vv1) / 2), Y(VENT_DROP + VENT_H) + 15, '14 wide, top 3 in under the hinge edge', 11, _CS_MUT, 'middle', 400))
     o.append(_cs_r(X(1), Y(20 - CORR_U - 1.3), S * (CORD_X + .7 - LEAF_X0 - 1), S * 2.6, _CS_RED, _CS_RED, 1, '4 3', .07))
     o.append(_cs_t(X(1) + 4, Y(20 - CORR_U) + 4, f'cord corridor, {fr8(CORR_U)} in up from the free edge (the next step)', 11.5, _CS_RED, 'start', 600))
@@ -779,7 +779,7 @@ def _cs_steps():
         ("Make the leaf: vent, hinge and leg positions", _cs_f_leaf(), [
             "The leaf is a plain 3/4 in plywood slab, 20 x 68 3/4 in, with no leg slots. Mark the four leg pins on its back face (the face toward the couch): " + ", ".join(fr16(LEG_X[i] - LEAF_X0) for i in range(4)) + f" in from the rear end; legs 1 and 3 {fr8(LEG_U[0])} in up from the free edge, legs 2 and 4 {fr8(LEG_U[1])} in up.",
             f"<b>Vent (RB18):</b> a {fr16(VENT_W)} x {fr16(VENT_H)} in opening for the louvered grille, {fr16(VENT_X0 - LEAF_X0)} to {fr16(VENT_X1 - LEAF_X0)} in from the leaf's rear end, {fr8(VENT_DROP)} to {fr8(VENT_DROP + VENT_H)} in down from the hinge edge. That leaves {fr8(VENT_DROP)} in of solid plywood at the hinges and {fr8(VENT_Z0 - .25 - LEG_U[1] - LEG_W / 2)} in clear of legs 2 and 4. Drill a 1/2 in hole in each corner and join them with a jigsaw.",
-            "Band the edges, including the vent opening (iron-on birch; my suggestion), sand, and finish like the deck. Fit the grille from the back face with four #6 x 5/8 in pan head screws in pilot holes (my suggestion), so nothing is proud on the sleeping surface.",
+            "Band the edges, including the vent opening (iron-on birch; my suggestion), sand, and finish like the deck. The grille has no screw holes: lay a bead of polyurethane construction adhesive (or 2-part epoxy) on the back face round the opening, press the grille's flange on from the back and tape it until the adhesive cures (my suggestion), so nothing is proud on the sleeping surface. Check that its body is no deeper than the 3/4 in plywood, or it would poke through the sleeping face.",
             "Mark the five hinge positions on the top edge: 5, 19 3/4, 34 1/2, 49 1/4 and 63 3/4 in from the rear end."]),
         ("Make the four leg brackets (two pieces of angle each)", [_cs_f_brk_cut(), _cs_f_brk_drill()], [
             f"<b>Buy</b> {BRK_STOCK_FT} ft of 1 x 1 x 1/8 in angle: aluminum from a hardware store, or stainless from an online metals seller (the same size either way). The eight pieces need only 12 in, so the rest is spare. Bolts: eight 1/4-20 x 2 1/4 in stainless with nyloc nuts (HW14). Screws: sixteen pan head #6 x 1/2 in stainless (HW28). Both are in the shopping list.",

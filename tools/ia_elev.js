@@ -140,7 +140,7 @@ function drawDriver(L, V) {
     }
     const lf = zr(0, LW, 0, lt);
     g += box(P.bedX0, P.bedX1, lf[0], Math.max(lf[1], lf[0] + .3), { fill: '#B07A2A', fo: .55 + .3 * bs.lift, stroke: '#5A3A00', sw: 1.2 });
-    if (L.vent && bs.lift < .5) { const vz = zr(L.vent.r0, L.vent.r1, 0, lt); g += box(L.vent.x0, L.vent.x1, vz[0], Math.max(vz[1], vz[0] + .3), { fill: '#2B2D31', fo: .55, stroke: '#2B2D31', sw: 1.2 }); }   // the vent grille in the leaf (4 x 14 in), seen from the aisle while the leaf hangs
+    if (L.vent && bs.lift < .5) { const vz = zr(L.vent.r0, L.vent.r1, 0, lt); g += box(L.vent.x0, L.vent.x1, vz[0], Math.max(vz[1], vz[0] + .3), { fill: '#2B2D31', fo: .55, stroke: '#2B2D31', sw: 1.2 }); }   // the vent grille in the leaf (4 x 12 in), seen from the aisle while the leaf hangs
     g += box(P.bedX0, P.bedX1, deck, bt, { fill: COL.P, fo: .12, stroke: COL.P, sw: 1.4, rx: 3 });
     if (bs.back > .02) g += box(P.bedX0, P.bedX1, bt, bt + LW * bs.back, { fill: COL.P, fo: .1, stroke: COL.P, sw: 1.4, rx: 3 });
     if (bs.flat > .02) g += box(P.bedX0, P.bedX1, deck, deck + P.mattress, { fill: COL.P, fo: .2 * bs.flat, stroke: COL.P, sw: 2.2, rx: 3, so: bs.flat });
