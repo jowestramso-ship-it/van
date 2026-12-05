@@ -632,7 +632,7 @@ def _cs_f_hinges():
     o.append(_cs_r(X(COUCH_X0), Y(FR_Y - RAIL_T), S * COUCH_LEN, S * RAIL_T, _CS_WOOD, _CS_INK, 1))
     for px in POST_X: o.append(_cs_r(X(px), Y(POST_Y[0]), S * POST, S * (POST_Y[1] - POST_Y[0]), _CS_HARD, _CS_INK, 1))
     for k, hc in enumerate(HINGE_C):
-        o.append(_cs_r(X(hc - HINGE_L / 2), Y(HS_Y0), S * HINGE_L, S * HS_W, _CS_HIF, _CS_HI, 2.2)); o.append(_cs_t(X(hc), Y(26) + 18, f'hinge {k + 1}', 11.5, _CS_INK, 'middle', 700)); o.append(_cs_t(X(hc), Y(26) + 32, fr16(hc), 10.5, _CS_MUT, 'middle', 400))
+        o.append(_cs_r(X(hc - HINGE_L / 2), Y(HS_Y0), S * HINGE_L, S * HS_W, _CS_HIF, _CS_HI, 2.2)); o.append(_cs_t(X(hc), Y(26) + 18, f'hinge {k + 1}', 11.5, _CS_INK, 'middle', 700)); o.append(_cs_t(X(hc), Y(26) + 32, fr16(hc - COUCH_X0), 10.5, _CS_MUT, 'middle', 400))
     o.append(_cs_t(X(COUCH_X0) + 6, Y(FR_Y - RAIL_T) - 6, 'front rail RB3, right behind the strip (nothing is in the way of any hinge)', 11, _CS_INK, 'start', 600))
     # the section of one hinge
     S2 = 52; bx, by = 120, 470
