@@ -108,7 +108,7 @@ LEG_PAD_R = .375                                     # the foot's pad is 3/4 in 
 LEG_PAD_T = .25                                      # the pad nut's pad is 1/4 in thick
 LEG_PAD_H, FOOT_NUT_CAV, FOOT_TRAVEL = .45, .4, .2   # the pad nut is .45 tall (a .35 steel nut with a .1 rubber disc under it) with a .4 deep blind thread, so the rod ends inside it; the foot is set at its SHORTEST at 1.05 out and the nut turns out about .2 in more (the rod must keep .2 in in the thread)
 FOOT_SCREW_D, FOOT_SCREW_L, FOOT_HOLE, FOOT_HOLE_DEEP = .25, 1.0, 3 / 16, 1.0    # THE FOOT SINCE 2026-12-03 (user: 'Im not using the t-nut anymore', 'The leaf legs, I'll use feet that screw into wood'): a READY-MADE leveling foot with a WOOD-SCREW stem (coarse thread about 1/4 in across and 1 in long) screwed into a 3/16 in pilot hole 1 in deep in the leg's end grain (leaves about 1/4 in of pine each side of the 11/16 in leg), a drop of epoxy on the thread; the base 3/4 in across or smaller; it was a 1/4-20 leveling foot in a T-nut, before that a rod and a pad nut, before that a rod epoxied in a 17/64 in hole. The stem size is my guess: match the pilot hole to the foot bought
-LEG_EYE_OFF, EYE_PILOT, EYE_SHANK = .42, 1 / 16, .625   # the screw eye for the cord: in the end grain .42 in from the leg's middle, toward the cord corridor, in a 1/16 in pilot hole, 5/8 in of thread, epoxied
+LEG_EYE_UP, EYE_OUT, EYE_PILOT, EYE_SHANK = 1.5, .25, 1 / 16, .625   # THE SCREW EYE FOR THE CORD IS IN THE SIDE OF THE LEG (user, 2026-12-06: 'Can I put the screw eyes on the side? The foot levelers arent tall enough for the eye. the eye would hit the floor before the bottom of the leveler'; it was in the end grain .42 in beside the foot, where it stuck out 1/4 to 3/8 in below the wood and the floor could reach it): in the narrow face (3/4 in wide) of the leg that looks toward the cord corridor, 1 1/2 in up from the end of the wood, centered on the face, in a 1/16 in pilot hole 5/8 in deep (a screw in the side grain holds much better than one in the end grain; it stays 3/4 in short of the foot's pilot hole), a dab of epoxy; its ring is about 1/4 in outside the face (EYE_OUT, the cord's end point)
 # THE BACK LEGS (user, 2026-12-01: 'the three wall blocks are what I mean, instead of wall blocks, they'll be legs that I will screw into the furring strip on the wall. I'll unscrew it if the couch needs to be removed'): the three wall blocks are now LEGS OF THE COUCH BASE (RB20),
 # glued to the back rail's bottom edge and pocket-screwed like the front posts, with the same T-nut and screw-out foot, and they lift out with the base; the base is attached to the van by screwing each leg through the planks into the furring rails S1 (3 up) and S2 (12 up)
 # (4 #8 x 3 in screws a leg), which the user unscrews to take the couch out. The old names BLK_* stay (they were the wall blocks, GB10, now retired).
@@ -208,9 +208,9 @@ CORD_EYE_OF = (0, 2, 4, 4)                                  # the ring eye each 
 def cord_stand(i):
     """leg i's cord from its screw eye to its ring eye, with the leg standing and folded flat, in inches (a straight line in space)"""
     px, pu, d = LEG_X[i], LEG_U[i], LEG_DIR[i]; toward = 1 if pu < CORR_U else -1
-    lat = CORR_U - (pu + toward * LEG_EYE_OFF); ex = EYES_X[CORD_EYE_OF[i]]
-    st = _m.sqrt((ex - px) ** 2 + lat ** 2 + (LEG_PIN_DROP + LEG_BAR) ** 2)
-    fo = _m.sqrt((ex - (px + d * (LEG_BAR + .15))) ** 2 + lat ** 2 + LEG_PIN_DROP ** 2)
+    lat = CORR_U - (pu + toward * (LEG_W / 2 + EYE_OUT)); ex = EYES_X[CORD_EYE_OF[i]]     # the screw eye is in the corridor side of the leg, LEG_EYE_UP above the end of the wood
+    st = _m.sqrt((ex - px) ** 2 + lat ** 2 + (LEG_PIN_DROP + LEG_BAR - LEG_EYE_UP) ** 2)
+    fo = _m.sqrt((ex - (px + d * (LEG_BAR - LEG_EYE_UP))) ** 2 + lat ** 2 + LEG_PIN_DROP ** 2)
     return st, fo
 def cord_len(i):
     """leg i's cord from its screw eye (leg standing) to the knob at rest, in inches"""
@@ -235,7 +235,7 @@ assert LEG_W + 2 * (.03 + BRK_EAR_T) + .3125 + .1 <= BRK_BOLT_L, 'the bolt is to
 # 
 assert FOOT_SCREW_L <= FOOT_HOLE_DEEP, 'the foot stem would bottom out in its hole'
 assert LEG_PIN_DROP - LEG_PAD_R >= .05, 'the foot base would touch the leaf when the leg is folded (it must be 3/4 in across or smaller)'
-assert LEG_EYE_OFF + EYE_PILOT / 2 + .1 <= LEG_W / 2 and LEG_EYE_OFF - EYE_PILOT / 2 >= FOOT_HOLE / 2 + .1, 'the screw eye would be too close to the foot\'s pilot hole or the edge of the leg'
+assert LEG_EYE_UP - EYE_PILOT / 2 >= FOOT_HOLE_DEEP + .25 and LEG_EYE_UP <= 3 and EYE_SHANK < LEG_W - .5, 'the screw eye would be too close to the foot\'s pilot hole (or too far from the foot end), or its thread too long for the leg'
 assert VENT_Z0 - .25 >= LEG_U[1] + LEG_W / 2 + 1, 'the vent would be too close to the legs and cords'
 assert all(h - HINGE_L / 2 >= VENT_X1 or h + HINGE_L / 2 <= VENT_X0 or VENT_DROP >= HINGE_W + 1 for h in HINGE_C), 'the vent would hit a hinge half'
 END_X = (COUCH_X0, C0 - RAIL_T)                 # the two end rails (2x4, 1 1/2 thick): 5 to 6 1/2 and 72 1/2 to 74 (the east one rests on the closet cleat, which is 3/4 wide, under its east half)
@@ -356,10 +356,10 @@ def leaf_back(oy, folded, S=8.4, OX=56):
             ex=px+d*LEG_L
             o.append(f'<rect x="{X(min(px,ex)):g}" y="{U(pu+LEG_W/2):g}" width="{S*LEG_L:g}" height="{S*LEG_W:g}" fill="#D6B56F" stroke="{ink}" stroke-width="0.8"/>')
             o.append(f'<circle cx="{X(ex):g}" cy="{U(pu):g}" r="{S*LEG_PAD_R:g}" fill="#151618"/>')
-            ax,au=px+d*(LEG_BAR+.15),pu+toward*LEG_EYE_OFF
+            ax,au=px+d*(LEG_BAR-LEG_EYE_UP),pu+toward*(LEG_W/2+EYE_OUT)
         else:
             o.append(f'<circle cx="{X(px):g}" cy="{U(pu):g}" r="{S*LEG_PAD_R:g}" fill="#151618" fill-opacity="0.85"/><rect x="{X(px-LEG_T/2):g}" y="{U(pu+LEG_W/2):g}" width="{S*LEG_T:g}" height="{S*LEG_W:g}" fill="#D6B56F" stroke="{ink}" stroke-width="0.8"/>')
-            ax,au=px,pu+toward*LEG_EYE_OFF
+            ax,au=px,pu+toward*(LEG_W/2+EYE_OUT)
         o.append(f'<text class="th" x="{X(px):g}" y="{U(pu)+4:g}" text-anchor="middle" style="font-size:11px;fill:#fff;{"" if folded else "display:none"}">{i+1}</text>' if folded else f'<text class="th" x="{X(px):g}" y="{U(pu)-S*LEG_PAD_R-3:g}" text-anchor="middle" style="font-size:11px">{i+1}</text>')
         # the cord: foot, its ring eye, along the corridor to the turn-around eye, back to the knob
         ei=(0,2,4,4)[i]; ex_=EYES_X[ei]; ju=CORR_U+(i-1.5)*.25

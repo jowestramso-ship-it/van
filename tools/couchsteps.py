@@ -671,7 +671,7 @@ def _cs_f_cord_route():
         o.append(f'<circle cx="{bx:.1f}" cy="{by:.1f}" r="9" fill="{_CS_CCOL[i]}"/>' + _cs_t(bx, by + 4, str(i + 1), 11.5, '#fff', 'middle', 700).replace('paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round', ''))
     for i in range(4):                                       # the cords
         col = _CS_CCOL[i]; px, pu = LEG_X[i], LEG_U[i]; toward = 1 if pu < CORR_U else -1
-        au = pu + toward * LEG_EYE_OFF; ex = EYES_X[_CS_EYE_OF[i]]
+        au = pu + toward * (LEG_W / 2 + EYE_OUT); ex = EYES_X[_CS_EYE_OF[i]]
         o.append(_cs_path([(X(px), U(au)), (X(ex), U(CORD_OUT[i])), (X(CORD_X), U(CORD_OUT[i]))], col, 2.0, '', (0, 1)))
         o.append(f'<path d="M{X(CORD_X):.1f} {U(CORD_OUT[i]):.1f} C{X(CORD_X) + 12:.1f} {U(CORD_OUT[i]):.1f} {X(CORD_X) + 12:.1f} {U(CORD_RET[i]):.1f} {X(CORD_X):.1f} {U(CORD_RET[i]):.1f}" fill="none" stroke="{col}" stroke-width="2"/>')
         o.append(_cs_path([(X(CORD_X), U(CORD_RET[i])), (X(CORD_J0) + 4, U(CORR_U + (i - 1.5) * .12))], col, 2.0, '', (0,)))
@@ -690,7 +690,7 @@ def _cs_f_cord_route():
     for e in EYES_X:
         o.append(_cs_l(X(e), ry - 14, X(e), ry - 9, '#555', 1)); o.append(_cs_t(X(e), ry + 2, fr16(_cs_leaf_x(e)), 10.5, _CS_INK, 'middle', 700))
     ly = ry + 30
-    leg = (f'A  screw eye in the foot end of each leg (pad = the dark dot)', f'B  ring eye of leg 1, at {fr16(_cs_leaf_x(EYES_X[0]))} (leg 2 uses the third, at {fr16(_cs_leaf_x(EYES_X[2]))}; legs 3 and 4 the fifth, at {fr16(_cs_leaf_x(EYES_X[4]))})',
+    leg = (f'A  screw eye in the side of each leg, {fr8(LEG_EYE_UP)} in above the end (pad = the dark dot)', f'B  ring eye of leg 1, at {fr16(_cs_leaf_x(EYES_X[0]))} (leg 2 uses the third, at {fr16(_cs_leaf_x(EYES_X[2]))}; legs 3 and 4 the fifth, at {fr16(_cs_leaf_x(EYES_X[4]))})',
            'C  guide ring eyes: the cords just run straight through', f'D  turn-around ring at {fr16(_cs_leaf_x(CORD_X))}, 5/8 in: eight strands go through it',
            f'E  knob, a wood bead, at rest {fr16(_cs_leaf_x(CORD_J0))}: the four cords and the pull cord are tied to it', f'F  cam cleat at {fr16(_cs_leaf_x(CCL_X))}: the pull cord runs through its jaws',
            f'G  tail eye at {fr16(_cs_leaf_x(CORD_TAIL_X))}: a small ring eye the pull cord\'s tail runs through', 'H  stopper knot in the pull cord, just west of the tail eye')
@@ -740,11 +740,11 @@ def _cs_f_cord_leg():
     o.append(_cs_t(X(14) , Z(14) , 'the foot swings up this way', 10.5, _CS_MUT, 'start', 600))
     # the ring eye, the screw eye, the cord
     ex = CORD_EOFF
-    ax, az = X(0) + 8, Z(bot + .1)
+    ax, az = X(0), Z(bot - LEG_EYE_UP)
     o.append(_cs_l(X(ex), Z(0), X(ex), Z(.12), '#555', 1.4)); o.append(_cs_ring(X(ex), Z(.3), 5, '#444', 1.8))
     o.append(_cs_path([(ax, az), (X(ex), Z(.3))], col, 2.2, '', ())); o.append(_cs_arrowhead(X(ex / 2) + 4, (az + Z(.3)) / 2, _mcs.atan2(Z(.3) - az, X(ex) - ax), col, 6))
-    o.append(_cs_ring(ax, az, 3.5, '#444', 1.4)); o.append(_cs_num(ax + 24, az - 8, 'A')); o.append(_cs_num(X(ex), Z(-.75) - 20, 'B'))
-    fax, faz = X(LEG_BAR + .15), Z(LEG_PIN_DROP)
+    o.append(_cs_ring(ax, az, 3.5, '#444', 1.4, 'none')); o.append(_cs_num(ax + 30, az + 6, 'A')); o.append(_cs_num(X(ex), Z(-.75) - 20, 'B'))
+    fax, faz = X(LEG_BAR - LEG_EYE_UP), Z(LEG_PIN_DROP)
     o.append(_cs_path([(fax, faz), (X(ex), Z(.38))], col, 2.2, '5 3', ())); o.append(_cs_ring(fax, faz, 2.8, '#444', 1.2))
     st, fo = _cs_stand(0)
     o.append(_cs_t(X(ex / 2) + 18, (az + Z(.3)) / 2 + 28, f'cord standing: {fr8(st)} in', 11.5, col, 'start', 700))
@@ -754,12 +754,12 @@ def _cs_f_cord_leg():
     # dimensions
     o.append(_cs_dim(X(0), Z(-.75) - 40, X(ex), Z(-.75) - 40, '', 0, _CS_INK)); o.append(_cs_t(X(ex / 2), Z(-.75) - 47, '11 in: the ring eye is 11 in from the pin, toward the closet', 10.5, _CS_INK, 'middle', 600))
     o.append(_cs_dim(X(-3.2), Z(LEG_PIN_DROP), X(-3.2), Z(bot), '', 0, _CS_INK)); o.append(_cs_t(X(-3.5), Z(10), f'{fr8(LEG_BAR)} in of leg', 10.5, _CS_INK, 'end', 600)); o.append(_cs_t(X(-3.5), Z(10) + 13, 'below the pin', 10.5, _CS_INK, 'end', 600))
-    o.append(_cs_t(X(0) + 14, Z(20.25) + 15, 'A: screw eye in the end grain, beside the foot (on the corridor side)', 10.5, _CS_INK, 'start', 600))
+    o.append(_cs_t(X(0) + 14, Z(20.25) + 15, f'A: screw eye in the side of the leg, {fr8(LEG_EYE_UP)} in above the end (the face toward the corridor, so on the far side of the leg here)', 10.5, _CS_INK, 'start', 600))
     # the explanation, right
     tx = 520; ty = 250
     lines = (('How it works', 12.5, 700, _CS_INK),
              (f'Standing: {fr8(st)} in of cord from the screw eye (A)', 11.5, 500, _CS_INK), ('to the ring eye (B). Folded flat: only ' + fr8(fo) + ' in.', 11.5, 500, _CS_INK),
-             (f'The difference, about {round(st - fo)} in, has to come through', 11.5, 500, _CS_INK), ('the ring eye. Pull the knob: the cord slides through', 11.5, 500, _CS_INK), ('the ring eyes, drags the foot up and the leg swings', 11.5, 500, _CS_INK), ('90 degrees to lie flat on the leaf.', 11.5, 500, _CS_INK),
+             (f'The difference, about {fr8(st - fo)} in, has to come through', 11.5, 500, _CS_INK), ('the ring eye. Pull the knob: the cord slides through', 11.5, 500, _CS_INK), ('the ring eyes, drags the foot up and the leg swings', 11.5, 500, _CS_INK), ('90 degrees to lie flat on the leaf.', 11.5, 500, _CS_INK),
              ('Lift the cord out of the cleat: the leg\'s own weight', 11.5, 500, _CS_INK), ('swings it down and pulls the cord back out.', 11.5, 500, _CS_INK),
              ('So the ring eyes must be smooth: a leg weighs only', 11.5, 500, _CS_RED), ('about 6 oz and has to pull the cord back by itself.', 11.5, 500, _CS_RED))
     for k, (t_, sz, w, c) in enumerate(lines): o.append(_cs_t(tx, ty + k * 17 + (6 if k else 0), t_, sz, c, 'start', w))
@@ -777,25 +777,26 @@ def _cs_f_cord_steps():
     o = [_cs_svg(W, H, 'Rigging the cord, four close-ups: the knot at the foot, the ring eye, which ring eye each cord starts at, the turn-around ring')]
     o.append(_cs_l(PW, 8, PW, H - 8, '#D8D4C6', 1)); o.append(_cs_l(8, PH, W - 8, PH, '#D8D4C6', 1))
     col = _CS_CCOL[0]
-    # ---- 1: the knot at the foot (the foot end of a leg seen from the rear doors; the leg is 1 1/2 in wide)
-    S = 62; cx = 200; ey = 130
-    o.append(_cs_t(14, 24, '1  Tie the cord to the screw eye (the foot end of the leg)', 12.5, _CS_INK, 'start', 700))
+    # ---- 1: the knot at the foot (the foot end of a leg seen from the rear doors; the leg is 1 1/2 in wide and the eye is in its right-hand side, the face toward the corridor)
+    S = 50; cx = 170; ey = 160
+    o.append(_cs_t(14, 24, '1  Tie the cord to the screw eye (in the side of the leg)', 12.5, _CS_INK, 'start', 700))
     o.append(_cs_r(cx - LEG_W / 2 * S, 46, LEG_W * S, ey - 46, '#D6B56F', _CS_INK, 1.3)); o.append(f'<path d="M{cx - LEG_W / 2 * S - 3:.1f} 46 l{LEG_W * S / 4 + 2:.1f} -5 l{LEG_W * S / 2:.1f} 10 l{LEG_W * S / 4 + 2:.1f} -5" stroke="{_CS_INK}" stroke-width="1.3" fill="#fff"/>')
     o.append(_cs_r(cx - .125 * S, ey, .25 * S, .75 * S, '#8A8F96', _CS_INK, 1)); o.append(_cs_r(cx - LEG_PAD_R * S, ey + .75 * S, 2 * LEG_PAD_R * S, .25 * S, _CS_DK, _CS_INK, 1))
-    exx = cx - LEG_EYE_OFF * S
-    o.append(_cs_l(exx, ey, exx, ey + 20, '#555', 2.4)); o.append(_cs_ring(exx, ey + 29, 9, '#444', 2.2, 'none'))
-    ex_, ey_ = exx, ey + 29
-    o.append(_cs_path([(40, 60), (exx - 30, ey_ - 36), (ex_ - 4, ey_ - 9)], col, 3.0, '', ()))
-    o.append(f'<path d="M{ex_ + 7:.1f} {ey_ + 3:.1f} C{ex_ + 22:.1f} {ey_ + 24:.1f} {ex_ - 40:.1f} {ey_ + 30:.1f} {ex_ - 34:.1f} {ey_ - 24:.1f}" fill="none" stroke="{col}" stroke-width="3" stroke-linecap="round"/>')
-    for k in (0, 1): o.append(f'<ellipse cx="{ex_ - 24 + k * 6:.1f}" cy="{ey_ - 30 + k * 10:.1f}" rx="9" ry="4.5" transform="rotate(-60 {ex_ - 24 + k * 6:.1f} {ey_ - 30 + k * 10:.1f})" fill="none" stroke="{col}" stroke-width="3"/>')
-    o.append(_cs_path([(ex_ - 34, ey_ - 24), (ex_ - 50, ey_ - 8)], col, 3.0, '', ()))
-    o.append(_cs_num(cx + 74, ey + 38, 'A')); o.append(_cs_t(cx + 74, ey + 62, 'foot', 10.5, _CS_MUT, 'middle', 600)); o.append(_cs_t(14, 50, 'cord from the ring eye', 10.5, col, 'start', 700)); o.append(_cs_t(exx - 70, ey + 58, 'two half hitches', 10.5, col, 'end', 700))
-    _cs_lines(o, 14, 235, ('A  screw eye in the end grain, 0.42 in beside the foot: 1/16 in', '    pilot hole 5/8 in deep, a dab of epoxy.', 'Tie the cord on with two half hitches (or a bowline), pull it', 'tight and put a drop of glue on the tail.', 'Do it with the leg STANDING (leaf level on sawhorses, back face', 'down): the eye is then at the floor, easy to reach.', 'Keep the knot clear of the foot\'s pad (it sticks out about 1 in).'))
+    fx = cx + LEG_W / 2 * S; ry = ey - LEG_EYE_UP * S; ex_ = fx + EYE_OUT * S + 7; ey_ = ry
+    o.append(_cs_l(fx, ry, ex_ - 8, ry, '#555', 2.6)); o.append(_cs_ring(ex_, ey_, 9, '#444', 2.2, 'none'))
+    o.append(_cs_path([(440, 62), (ex_ + 28, ey_ - 30), (ex_ + 6, ey_ - 9)], col, 3.0, '', ()))
+    o.append(f'<path d="M{ex_ - 6:.1f} {ey_ + 6:.1f} C{ex_ + 2:.1f} {ey_ + 26:.1f} {ex_ + 44:.1f} {ey_ + 22:.1f} {ex_ + 36:.1f} {ey_ - 22:.1f}" fill="none" stroke="{col}" stroke-width="3" stroke-linecap="round"/>')
+    for k in (0, 1): o.append(f'<ellipse cx="{ex_ + 24 - k * 6:.1f}" cy="{ey_ - 26 + k * 10:.1f}" rx="9" ry="4.5" transform="rotate(60 {ex_ + 24 - k * 6:.1f} {ey_ - 26 + k * 10:.1f})" fill="none" stroke="{col}" stroke-width="3"/>')
+    o.append(_cs_path([(ex_ + 36, ey_ - 22), (ex_ + 52, ey_ - 6)], col, 3.0, '', ()))
+    o.append(_cs_num(ex_ + 4, ey_ + 38, 'A')); o.append(_cs_t(ex_ + 18, ey_ + 42, 'screw eye', 10.5, _CS_INK, 'start', 700)); o.append(_cs_t(cx - 46, ey + 40, 'foot', 10.5, _CS_MUT, 'end', 600))
+    o.append(_cs_t(PW - 14, 52, 'cord from the ring eye', 10.5, col, 'end', 700)); o.append(_cs_t(ex_ + 62, ey_ + 6, 'two half hitches', 10.5, col, 'start', 700))
+    o.append(_cs_dim(cx - 62, ry, cx - 62, ey, '', 0, _CS_INK)); o.append(_cs_t(cx - 68, (ry + ey) / 2 + 4, f'{fr8(LEG_EYE_UP)} in', 10.5, _CS_INK, 'end', 600))
+    _cs_lines(o, 14, 250, (f'A  screw eye in the SIDE of the leg, {fr8(LEG_EYE_UP)} in above the end: 1/16 in', '    pilot hole 5/8 in deep, a dab of epoxy (it is clear of the foot).', 'Tie the cord on with two half hitches (or a bowline), pull it', 'tight and put a drop of glue on the tail.', 'Do it with the leg STANDING (leaf level on sawhorses, back face', 'down): the eye is then low and easy to reach.', 'The ring sticks out about 1/4 in: keep the knot off the floor.'))
     # ---- 2: up to the ring eye, from underneath, leg 1
     ox = PW; S = 16
     o.append(_cs_t(ox + 14, 24, '2  Through the ring eye (B) and on east (seen from underneath)', 12.5, _CS_INK, 'start', 700))
     X = lambda x: ox + 24 + S * (x - LEG_X[0] + 2); U = lambda u: 205 - S * u
-    ex0 = EYES_X[0]; pu = LEG_U[0]; au = pu + LEG_EYE_OFF
+    ex0 = EYES_X[0]; pu = LEG_U[0]; au = pu + LEG_W / 2 + EYE_OUT
     o.append(_cs_l(X(LEG_X[0] - 2), U(0), X(LEG_X[0] + 22), U(0), _CS_INK, 1.8)); o.append(_cs_t(X(LEG_X[0] + 22), U(0) + 14, 'free edge', 10.5, _CS_MUT, 'end', 600))
     o.append(_cs_r(X(LEG_X[0] - 2), U(CORR_U + 1.3), S * 24, S * 2.6, '#B3261E', '#B3261E', .8, '4 3', .07)); o.append(_cs_t(X(LEG_X[0] - 1.6), U(CORR_U + 1.3) - 5, 'corridor', 10.5, _CS_RED, 'start', 600))
     for sg in (-1, 1):
@@ -805,7 +806,7 @@ def _cs_f_cord_steps():
     o.append(_cs_r(X(LEG_X[0] - LEG_T / 2), U(pu + LEG_W / 2), S * LEG_T, S * LEG_W, '#D6B56F', _CS_INK, 1.2)); o.append(f'<circle cx="{X(LEG_X[0]):.1f}" cy="{U(pu):.1f}" r="{S * LEG_PAD_R:.1f}" fill="#151618" fill-opacity=".85"/>')
     o.append(_cs_t(X(LEG_X[0]) - 12, U(pu) + 5, 'leg standing', 10.5, _CS_MUT, 'end', 600))
     o.append(_cs_ring(X(ex0), U(CORR_U), S * .38, '#444', 1.8)); o.append(_cs_num(X(ex0), U(CORR_U) - 26, 'B'))
-    fax = LEG_X[0] + LEG_BAR + .15
+    fax = LEG_X[0] + LEG_BAR - LEG_EYE_UP
     o.append(_cs_path([(X(LEG_X[0]), U(au)), (X(ex0), U(CORR_U) + 4)], col, 2.4, '', (0,)))
     o.append(_cs_path([(X(fax), U(au)), (X(ex0) + 4, U(CORR_U) + 2)], col, 2.0, '5 3', (0,)))
     o.append(_cs_path([(X(ex0) + 8, U(CORR_U) - 3), (X(LEG_X[0] + 21.7), U(CORR_U) - 3)], col, 2.4, '', ())); o.append(_cs_arrowhead(X(ex0 + 6), U(CORR_U) - 3, 0, col, 6)); o.append(_cs_arrowhead(X(ex0 + 13), U(CORR_U) - 3, 0, col, 6))
@@ -1065,7 +1066,7 @@ def _cs_steps():
         ("Fit the legs and their brackets", [_cs_f_brk_fit(), _cs_f_leg()], [
             f"<b>Leg:</b> 1x2 pine, 3/4 x 1 1/2 in, {fr16(LEG_CUT)} in long, rounded top end, 1/4 in pin hole {fr16(LEG_PIN_END)} in from it ({fr16(LEG_BAR)} in of wood below the pin). Choose straight, knot-free pieces (buy a spare) and seal every face.",
             f"<b>Foot</b> (my sizes; check against the real parts): a ready-made leveling foot with a wood-screw stem (about 1/4 in across, 1 in long) and a base 3/4 in across or smaller (wider pokes into the leaf when the leg folds). Drill a pilot hole centered in the leg's bottom end, 1 in deep, to suit the thread (about 3/16 in; test in scrap). Put epoxy on the thread and screw the foot in straight until its shoulder meets the end. About {fr16(LEG_FOOT)} in should stick out: set it once with the leaf level. Never drag the leg sideways by its foot.",
-            f"<b>Screw eye:</b> drill a 1/16 in pilot hole 5/8 in deep in the end grain {LEG_EYE_OFF:g} in beside the foot, on the cord side (legs 1 and 3: hinge side; legs 2 and 4: free-edge side), and turn in a small screw eye with a dab of epoxy.",
+            f"<b>Screw eye:</b> in the SIDE of the leg, not the end (an eye in the end grain would hit the floor before the foot does): mark the narrow face that looks toward the cord corridor (legs 1 and 3: the hinge side; legs 2 and 4: the free-edge side), {fr8(LEG_EYE_UP)} in up from the end of the wood and centered on the face. Drill a 1/16 in pilot hole 5/8 in deep straight into the leg, put a dab of epoxy on the thread and turn in a small screw eye; line its ring up with the leg's length. It sits well clear of the foot's hole (1 in deep).",
             f"<b>Brackets (RB21):</b> at each pin mark put two pieces on the leaf's back face, feet pointing outward, the leg between them with a sheet of paper on each side (so the uprights end up {fr16(BRK_GAP)} in apart) and the pieces' ends flush; the leg lies flat along the free edge (legs 1, 2 and 3 toward the closet, leg 4 toward the rear doors), its pin hole over the hole nearer the fold side. Each bracket reaches 1/2 in toward the fold from the pin mark and 1 in away from it. Clamp both feet, mark the four foot holes on the plywood, take it apart, drill {BRK_SCREW_PILOT} in pilot holes 3/8 in deep (tape on the bit as a stop) and screw both feet down with pan head #6 x 1/2 in screws (4 a bracket, 16 in all; 3/8 in into the plywood, nothing comes through to the sleeping face).",
             f"<b>Pin:</b> a 1/4-20 x 2 1/4 in stainless bolt through both uprights and the leg ({fr16(LEG_PIN_DROP)} in under the leaf), nyloc nut turned until it just grips and then backed off so the leg falls from flat by its own weight. <b>Stop:</b> a second bolt {fr16(BRK_STOP_OFF)} in from the pin, on the side away from the fold: the leg lands on it at 90 degrees. The two pieces take up {fr16(BRK_SPAN_U)} in across the leaf, so {fr16(LEG_U[1] - LEG_U[0] - BRK_SPAN_U)} in is left between the feet of the two rows for the cord.",
             "<b>Check:</b> each leg swings freely from flat to upright and stops at exactly 90 degrees (prop the leaf level on the bench). Folded legs in a row never touch (rows 4 1/2 in apart). A folded leg and bracket stand about 7/8 in off the leaf, leaving about 3/4 in to the front posts."]),
@@ -1079,7 +1080,7 @@ def _cs_steps():
             f"<b>4 The knob (E, HW31):</b> a wood bead about 1 1/2 in with a 3/8 in hole. Put it {fr8(CORD_X - CORD_J0)} in west of the big ring and feed the four returning cords through it from the east side, with the pull cord's end. Pull each cord just taut with the legs hanging straight down (no slack, but the legs not tipped toward folding), then tie all five ends in one double overhand knot against the bead's west face.",
             f"<b>5 Cam cleat (F, HW30):</b> screw it at {fr16(_cs_leaf_x(CCL_X))} in, {fr8(CORR_U)} in up from the free edge (two #6 x 1/2 in screws), with its jaws opening toward the knob. Run the pull cord west through it and through the tail eye (G, {fr16(_cs_leaf_x(CORD_TAIL_X))} in), and tie a figure-eight stopper knot (H) just west of the tail eye. When you pull the knob {CORD_PULL} in the knot travels {CORD_PULL} in west with the cord; the tail eye keeps the loose end up under the leaf.",
             "<b>Try ONE leg first</b> (untested; the friction and the pull are my estimates): one bracket, leg and cord on a scrap of plywood, held level; let go of the cord. If the leg will not drop, cut the friction: smoother eyes or tiny pulleys, a slipperier cord, fewer bends. The pull should be about 7 lb at the end of the fold (rough figure), about 28 lb on the cleat for all four legs; if it is much more, move the leg's eye closer to its pin. Then make all four.",
-            f"<b>Check,</b> leaf level on the sawhorses: with the legs standing the cords are just taut and the knob rests {fr8(CORD_X - CORD_J0)} in from the big ring. Pull the knob {CORD_PULL} in west and press the pull cord into the cleat: all four legs lie flat (1, 2 and 3 toward the closet, 4 toward the rear doors). Lift the cord out of the cleat: all four drop to upright and stop at 90 degrees, the knob running back east. The last drawing is what you should see from underneath, folded and standing."]),
+            f"<b>Check,</b> leaf level on the sawhorses: with the legs standing the cords are just taut and the knob rests {fr8(CORD_X - CORD_J0)} in from the big ring. Pull the knob about {CORD_PULL} in west (up to {CORD_PULL + .5:g} in if a leg is a few degrees short of flat: the folded legs need about 14 1/2 in of cord, and the cleat has room for it) and press the pull cord into the cleat: all four legs lie flat (1, 2 and 3 toward the closet, 4 toward the rear doors). Lift the cord out of the cleat: all four drop to upright and stop at 90 degrees, the knob running back east. The last drawing is what you should see from underneath, folded and standing."]),
         ("Fit the hinges", _cs_f_hinges(), [
             "Turn the base upside down. Mark the five hinge centers on the underside of the hinge strip: 5 1/8, 19 7/8, 34 5/8, 49 3/8 and 63 7/8 in from the west end of the strip (the leaf starts 1/8 in in). Set each hinge half with the knuckles at the strip's front edge, drill pilot holes and screw it up into the strip with four #8 x 5/8 in screws.",
             "Screw the other half of each hinge to the leaf's inner face at its top edge, knuckles lined up.",
