@@ -202,6 +202,24 @@ CORD_J1 = CORD_J0 - CORD_PULL                               # the knob pulled (l
 CCL_X = CORD_J1 - 2.5                                       # the cam cleat, 2 1/2 in west of the pulled knob
 EYES_X = (LEG_X[0] + CORD_EOFF, (LEG_X[0] + CORD_EOFF + LEG_X[1] + CORD_EOFF) / 2, LEG_X[1] + CORD_EOFF, (LEG_X[1] + CORD_EOFF + (LEG_X[2] + CORD_EOFF + LEG_X[3] - CORD_EOFF) / 2) / 2, (LEG_X[2] + CORD_EOFF + LEG_X[3] - CORD_EOFF) / 2, CORD_X)   # the six ring eyes in the corridor: legs 3 and 4 share the one at 61 1/4
 assert CORD_J1 > CCL_X + 1 and all(abs(e - CCL_X) > 3 for e in EYES_X), 'the cam cleat would sit on a cord eye'
+CORD_TAIL_X = EYES_X[3] - .15                                # the pull cord's tail guide eye (user, 2026-12-06: the rigging guide; my suggestion, the Cord 3D page has it at the same place): a small ring eye next to the fourth ring eye, in line with the cleat, so the tail and its stopper knot hang from the leaf instead of dangling; the stopper knot sits just west of it and travels CORD_PULL west when the knob is pulled
+assert CORD_TAIL_X < CCL_X - 2 and CORD_J0 > CCL_X, 'the pull cord must run knob, cleat, tail eye going west'
+CORD_EYE_OF = (0, 2, 4, 4)                                  # the ring eye each leg's cord goes through: the 1st, 3rd, 5th, 5th (L.cord.eyeOf in ia_core.js)
+def cord_stand(i):
+    """leg i's cord from its screw eye to its ring eye, with the leg standing and folded flat, in inches (a straight line in space)"""
+    px, pu, d = LEG_X[i], LEG_U[i], LEG_DIR[i]; toward = 1 if pu < CORR_U else -1
+    lat = CORR_U - (pu + toward * LEG_EYE_OFF); ex = EYES_X[CORD_EYE_OF[i]]
+    st = _m.sqrt((ex - px) ** 2 + lat ** 2 + (LEG_PIN_DROP + LEG_BAR) ** 2)
+    fo = _m.sqrt((ex - (px + d * (LEG_BAR + .15))) ** 2 + lat ** 2 + LEG_PIN_DROP ** 2)
+    return st, fo
+def cord_len(i):
+    """leg i's cord from its screw eye (leg standing) to the knob at rest, in inches"""
+    return cord_stand(i)[0] + (CORD_X - EYES_X[CORD_EYE_OF[i]]) + (CORD_X - CORD_J0)
+CORD_CUT = tuple(cord_len(i) + 12 for i in range(4))         # cut lengths (user, 2026-12-06: the rigging guide; my estimate): the path and 12 in for the two knots and the adjustment: 7 ft 7 in, 5 ft 9 in, 4 ft, 4 ft
+CORD_PULL_CUT = (CORD_J0 - CORD_TAIL_X) + CORD_PULL + 8      # the pull cord: knob to the tail eye, the 14 in the stopper knot travels past it, and 8 in of knots: 3 ft 8 in
+def ftin(v):
+    """inches as feet and inches: 91.0 -> '7 ft 7 in'"""
+    n = round(v); f, i = divmod(n, 12); return f'{f} ft {i} in' if f else f'{i} in'
 assert LEG_PIN_DROP - LEG_T / 2 >= .0625, 'a folded leg would lie on the leaf'
 assert BRK_EAR_H - LEG_PIN_DROP >= BRK_EAR_T * 2 - 1e-9, 'the pin hole would be too close to the top of the upright'
 assert BRK_EAR_W - BRK_PIN_END - BRK_STOP_OFF >= .375 - 1e-9 and BRK_PIN_END >= .375 - 1e-9 and abs(BRK_PIN_END - (BRK_EAR_W - BRK_PIN_END - BRK_STOP_OFF)) < 1e-9, 'a bolt hole would be too close to the end of an upright'
@@ -351,6 +369,7 @@ def leaf_back(oy, folded, S=8.4, OX=56):
     jx=CORD_J1 if folded else CORD_J0
     o.append(f'<line x1="{X(jx):g}" y1="{U(CORR_U):g}" x2="{X(CCL_X):g}" y2="{U(CORR_U):g}" stroke="{red}" stroke-width="1.6"/><line x1="{X(CCL_X):g}" y1="{U(CORR_U):g}" x2="{X(CCL_X-CORD_PULL*.6):g}" y2="{U(CORR_U):g}" stroke="{red}" stroke-width="1.6" stroke-dasharray="2 2"/>')
     o.append(f'<rect x="{X(CCL_X-1.2):g}" y="{U(CORR_U+.5):g}" width="{S*2.4:g}" height="{S:g}" fill="{"#2F7D4F" if folded else "#9AA1A8"}" stroke="#333" stroke-width="0.8"/>')
+    o.append(f'<circle cx="{X(CORD_TAIL_X):g}" cy="{U(CORR_U+.5):g}" r="{S*.3:g}" fill="#fff" stroke="{red}" stroke-width="1.2"/><circle cx="{X(CORD_TAIL_X-.55-(CORD_PULL if folded else 0)):g}" cy="{U(CORR_U+.5):g}" r="{max(2,S*.3):g}" fill="#333"/>')   # the tail eye and the stopper knot (it travels CORD_PULL west when the knob is pulled)
     o.append(f'<circle cx="{X(jx):g}" cy="{U(CORR_U):g}" r="{S*.75:g}" fill="#A8794A" stroke="#5A3A00" stroke-width="1"/>')
     return '\n'.join(o)
 def leaf_back_panel(oy, folded, S=8.4, OX=56):
