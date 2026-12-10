@@ -260,7 +260,7 @@ def _nook_sec(FD):
     import math
     S = 17; X0 = 30; ZB = 760
     Y = lambda y: X0 + S * (y + 1.5); Z = lambda z: ZB - S * (z - 23)
-    FACE, D, LN = FD['CN_FACE'], FD['CN_D'], FD['CN_LINE']; OZ0, OZ1 = FD['CN_OZ0'], FD['CN_OZ1']
+    FACE, D, LN = FD['CN_FACE'], FD['CN_D'], FD['CN_LINE']; OZ0, OZ1 = FD['CN_FLOOR'], FD['CN_OZ1']; OP0, BH = FD['CN_OZ0'], FD['BAND_H']
     SE, SEAT, TOP, TILT = FD['CN_SETOUT'], FD['SEAT_T'], FD['BACK_T'], FD['CN_TILT']
     o = []; a = o.append; _hatch(a)
     a(_t(20, 24, 'The nook seen in section: a cut across the wall at a rib (17 3/4 in from the back mark)', 13.5, 'start', INK, 700))
@@ -269,8 +269,8 @@ def _nook_sec(FD):
     pts = [(-1.5, 60), (3, 60), (3, 58), (.125, 58), (.125, 29.5), (1.5, 29.5), (1.5, 23), (-1.5, 23)]
     a('<polygon points="' + ' '.join(f'{Y(y):.1f},{Z(z):.1f}' for y, z in pts) + '" fill="url(#hst3)" stroke="#9AA0A8" stroke-width="1"/>')
     a('<polyline points="' + ' '.join(f'{Y(y):.1f},{Z(z):.1f}' for y, z in pts[1:7]) + '" fill="none" stroke="#B45309" stroke-width="3" stroke-linejoin="round"/>')
-    # the wall coverings (3/8 in plywood) below 32 and above 55 1/2, the rails on their blocks
-    a(_r(Y(4.5), Z(32), S * .375, S * 9, COV, '#B8975A', 1)); a(_r(Y(4.5), Z(60), S * .375, S * 4.5, COV, '#B8975A', 1))
+    # the wall coverings (3/8 in plywood): the lower band up to 29 1/2 and the sheets above 55 1/2, the rails on their blocks (S4's face shows between the band and the floor)
+    a(_r(Y(4.5), Z(BH), S * .375, S * (BH - 23), COV, '#B8975A', 1)); a(_r(Y(4.5), Z(60), S * .375, S * 4.5, COV, '#B8975A', 1))
     for z0, z1, bz0, bz1 in ((28.5, 32, 29.5, 31), (55.5, 59, 56.5, 58)):
         a(_r(Y(.125), Z(bz1), S * .125, S * 1.5, GOLD, '#8A6A00', .8)); a(_r(Y(.25), Z(bz1), S * 3.5, S * 1.5, '#C8A878', INK, 1.2))
         a(_r(Y(3.75), Z(z1), S * .75, S * (z1 - z0), RAILC, '#B8975A', 1.3))
@@ -286,16 +286,16 @@ def _nook_sec(FD):
     a(_l(Y(-1.5), Z(SEAT), Y(13), Z(SEAT), '#9A9DA3', 1, '3 3')); a(_t(Y(12.9), Z(SEAT) - 4, 'seat 23 1/2', 10, 'end', '#5F5E5A'))
     # the depth, and the opening
     a(_arr(Y(.125 + LN), Z(46), Y(FACE), Z(46))); a(_t(Y((.125 + LN + FACE) / 2), Z(46) - 6, '4 1/2 in deep' if abs(D - 4.5) < .01 else f'{D:g} in deep', 11, 'middle', INK, 700))
-    a(_l(Y(FACE), Z(OZ0) + 3, Y(FACE) + 22, Z(OZ0) + 3, '#534AB7', 1, '3 3')); a(_l(Y(FACE), Z(OZ1) - 3, Y(FACE) + 22, Z(OZ1) - 3, '#534AB7', 1, '3 3'))
+    a(_l(Y(FACE), Z(OP0) + 3, Y(FACE) + 22, Z(OP0) + 3, '#534AB7', 1, '3 3')); a(_l(Y(FACE), Z(OZ1) - 3, Y(FACE) + 22, Z(OZ1) - 3, '#534AB7', 1, '3 3'))
     # the labels, each at its own height to the right of the cushion, with a leader to the part
     LX = Y(13.2)
-    lab = [(59.6, 'covering', ['the 3/8 in plywood walls, cut at 32 and 55 1/2'], (4.7, 59.3), '#5F5E5A'),
+    lab = [(59.6, 'covering', ['the 3/8 in plywood walls: the lower band ends at 29 1/2, the sheets above start at 55 1/2 here'], (4.7, 59.3), '#5F5E5A'),
            (57.4, 'S6', ['furring rail S6 (55 1/2 to 59 up) on its block, which lies on the 1 1/2 in strip (56 1/2 to 58)'], (4.1, 57.6), WD),
            (55.5, 'ceiling', ['1/4 in plywood under S6: glued to the back, screwed up into S6'], (3.0, 55.4), WD),
            (53.2, 'steel', ['the rib, 1/8 in off the body (above S6\'s strip the steel is 3 in off)'], (-.5, 53.2), '#B45309'),
            (50.7, 'lining', ['1/4 in plywood back, 23 3/8 tall, on the ribs'], (.25, 50.7), WD),
            (48.2, 'glue', ['polyurethane adhesive on the rib, never screws into the steel'], (.11, 48.2), '#8A6A00'),
-           (32.9, 'floor', ['1/4 in plywood on top of S4 and the covering\'s edge: glued to the back, screwed down into S4'], (3.0, 32.12), WD),
+           (32.9, 'floor', ['1/4 in plywood on top of S4: glued to the back, screwed down into S4 (S4\'s face shows below it)'], (3.0, 32.12), WD),
            (30.3, 'S4', ['furring rail S4 (28 1/2 to 32 up) on its block, lying on the strip (29 1/2 to 31)'], (4.1, 30.0), WD),
            (26.6, 'step', ['below the strip the steel stands 1 1/2 in off the body'], (1.2, 26.6), '#B45309')]
     for z, ttl, ls, (py, pz), col in lab:
@@ -308,7 +308,7 @@ def _nook_sec(FD):
 def _nook_room(FD):
     S = 11.4; X0 = 52; ZB = 448
     X = lambda x: X0 + S * x; Z = lambda z: ZB - S * (z - 28)
-    OX0, OX1, OZ0, OZ1 = FD['CN_X0'], FD['CN_X1'], FD['CN_OZ0'], FD['CN_OZ1']; LN = FD['CN_LINE']
+    OX0, OX1, OZ0, OZ1 = FD['CN_X0'], FD['CN_X1'], FD['CN_FLOOR'], FD['CN_OZ1']; LN = FD['CN_LINE']
     o = []; a = o.append; _hatch(a)
     a(_t(20, 24, 'The nook seen from the room with the wall covering off: the five plywood pieces', 13.5, 'start', INK, 700))
     a(_t(20, 41, 'the lining is behind the floor, the ceiling and the sides; the rails and frames are drawn as they are fixed to the steel', 11, 'start', '#5F5E5A'))
@@ -386,7 +386,7 @@ def _nook_ends(FD):
 
 NOOK_PARTS = [
  ('A', 'Back (lining)', '1/4 in plywood, birch, one good face', '69 x 23 3/8, with a 6 x 4 3/4 notch at the lower rear corner', '1', 'glued to the ribs; 1/8 in shorter than the 23 1/2 in gap between S4 and S6 so it goes in without forcing'),
- ('B', 'Floor', '1/4 in plywood, same sheet', '69 x 4 1/2', '1', 'on top of S4 (its top edge is at 32 up) and of the covering\'s top edge; back edge against the face of A; ends at x = 5 and 74'),
+ ('B', 'Floor', '1/4 in plywood, same sheet', '69 x 4 1/2', '1', 'on top of S4 (its top edge is at 32 up); back edge against the face of A; ends at x = 5 and 74'),
  ('C', 'Ceiling', '1/4 in plywood, same sheet', '69 x 4 1/2', '1', 'under S6 (its bottom edge is at 55 1/2 up); back edge against the face of A'),
  ('D', 'Sides', '1/4 in plywood, same sheet', '23 x 4 1/2', '2', 'one at each end, between B and C, against the inside face of V5 (at 5 in) and V6 (at 74 in); 23 = 23 1/2 less the floor and the ceiling'),
  ('', 'Adhesive', 'polyurethane construction adhesive (or the same Sikaflex-252 as the blocks)', '', '2 tubes', 'two beads down each rib for A, and a bead on each joint for B, C and D; wipe the squeeze-out before it skins'),
@@ -402,12 +402,19 @@ NOOK_STEPS = [
  '<b>The floor.</b> Lay B on top of S4 with its back edge against the face of A, glue it to A and to S4, and screw it down into S4 every 8 in, 3/4 in from the front edge (pilot holes, countersunk). Its front edge ends flush with the face of the walls.',
  '<b>The ceiling.</b> The same under S6: glue C to A and to S6\'s underside and screw it up into S6 every 8 in.',
  '<b>The sides.</b> Fit each D between the floor and the ceiling at the end of the nook, against the inside face of V5 (at 5 in) or V6 (at 74 in). Glue its edges to A, B and C and its back face to the frame, and nail it with 1 in brads every 4 in, through D and into the frame, which is 3/4 in thick. Wipe the glue off at once.',
- '<b>The covering.</b> Cut the opening in the 3/8 in plywood sheets at 5 to 74 in along and 32 to 55 1/2 in up, so the edges of the walls meet the outside faces of D, B and C, and finish the 1/4 in front edges of B, C and D with iron-on veneer tape or a thin nosing (the Walls page has the edge details).',
- '<b>Try the cushion:</b> with the back cushion tilted 12 degrees, its base stands 1 13/16 in out from the wall and its top edge goes about 2 1/2 in into the nook, leaving about 2 in behind it.',
+ '<b>The covering.</b> The lower band (floor to 29 1/2) is already on and the sheets above it start 1/8 in higher, at 29 5/8: cut the nook out of them, 5 to 74 in along and 29 5/8 to 55 1/2 in up, so their edges meet the outside faces of D and C, and finish the 1/4 in front edges of B, C and D with iron-on veneer tape or a thin nosing (the Walls page has the edge details). The face of S4 shows in the opening from 29 5/8 up to the floor B at 32: finish it like the wall (a 3/8 in plywood strip over it is my suggestion if you would rather hide it).',
+ '<b>Try the cushion:</b> with the back cushion tilted {TILT} degrees, its base stands {SETOUT} in out from the wall and its top edge goes about {TOPIN} in into the nook, leaving about {LEFT} in behind it.',
 ]
 def nook_html(FD):
     pt = '<table class="rt"><tr><th>#</th><th>Part</th><th>Material</th><th>Size (in)</th><th>Qty</th><th>Notes</th></tr>' + ''.join(f'<tr><td>{a1}</td><td>{b}</td><td>{c}</td><td>{d}</td><td>{e}</td><td>{f}</td></tr>' for a1, b, c, d, e, f in NOOK_PARTS) + '</table>'
-    st = '<ol class="steps">' + ''.join(f'<li>{x}</li>' for x in NOOK_STEPS) + '</ol>'
+    def _q(v):
+        n = round(v * 16); w, f = divmod(n, 16)
+        if f == 0: return f'{w}'
+        from math import gcd
+        g = gcd(f, 16); fs = f'{f // g}/{16 // g}'
+        return fs if w == 0 else f'{w} {fs}'
+    _vals = dict(TILT=f"{FD['CN_TILT']:g}", SETOUT=_q(FD['CN_SETOUT']), TOPIN=_q(FD['CN_TOPIN']), LEFT=_q(FD['CN_D'] - FD['CN_TOPIN']))
+    st = '<ol class="steps">' + ''.join('<li>' + x.format(**_vals) + '</li>' if '{TILT}' in x else f'<li>{x}</li>' for x in NOOK_STEPS) + '</ol>'
     fig = lambda svg: '<figure style="margin:0 0 14px;border:1px solid #d9d5ca;border-radius:8px;padding:8px;background:#fff;min-width:0">' + svg + '</figure>'
     return ('<h3>The couch nook: the plywood lining and the sides</h3>'
             '<p>The nook behind the couch is lined with 1/4 in plywood, all cut from one sheet: a <b>back</b> glued to the ribs of the steel, a <b>floor</b> on top of S4, a <b>ceiling</b> under S6, and a <b>side</b> at each end against the frames V5 and V6. The lining keeps the cushion off the bare steel and closes the gap behind the rails (S4 and S6 stand 3 3/4 in off the body, so without a floor and a ceiling the nook would open into the wall cavity). It leaves the nook ' + f"{FD['CN_D']:g}" + ' in deep from the face of the walls to the back, which is the number the cushion\'s tilt was worked out for.</p>'

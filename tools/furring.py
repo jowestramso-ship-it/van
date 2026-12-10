@@ -11,7 +11,8 @@ HT_D = dict(HT); HT_D['S7'] = 60
 WID_D = {n: STRIP_W for n in HT}; WID_D['S7'] = 6
 AP = {'S1': [6, 17.75, 31.25, 82.94, 98.9, 119.35, 139.95], 'S2': [15, 30.75, 40, 54, 62, 72, 80, 96, 104, 119.35, 139.95], 'S3': [22, 34, 46, 58, 70, 78, 99, 110, 122, 134, 146], 'S4': [13, 17.75, 31.25, 44.5, 58.6, 71.31, 82.94, 98.9, 114.94, 127.25, 139.75, 147], 'S5': [17.75, 31.25, 44.5, 58.6, 71.31, 82.94, 98.9, 114.94, 127.25, 139.75], 'S6': [10, 17.75, 31.25, 44.5, 58.6, 71.31, 82.94, 98.9, 114.94, 127.25, 139.75, 147], 'S7': [17.75, 31.25, 44.5, 58.6, 71.31, 82.94, 98.9, 114.94, 127.25, 139.75], 'S8': [10, 24, 36, 58.6, 76, 93, 98.9, 114, 127, 140]}
 S4_TOP, S6_BOT = HT['S4'] + STRIP_W / 2, HT['S6'] - STRIP_W / 2      # the top edge of S4 (32) and the bottom edge of S6 (55 1/2): the bottom and top of the couch nook and of the counter nook frames
-assert (S4_TOP, S6_BOT) == (CN_OZ0, CN_OZ1)      # the nook's opening in shelfdata.py is between them
+assert (S4_TOP, S6_BOT) == (CN_FLOOR, CN_OZ1)      # the nook's lining in shelfdata.py is between them: the floor on S4's top edge, the ceiling under S6
+assert S4_TOP - STRIP_W <= CN_OZ0 <= S4_TOP, 'the covering\'s opening must start on S4, so its edge has a rail behind it'      # 29 5/8: 1/8 in over the lower band, which ends on S4 at 29 1/2
 JAMB = 1.5                                  # the window opening is framed with a sill, a head and two jambs of the same 3/4 x 1 1/2 in furring rail
 WL, WR = WIN_CX0 - JAMB, WIN_CX1 + JAMB     # the furring rails stop at the jambs
 FR_Z0, FR_Z1 = WIN_CZ0 - JAMB, WIN_CZ1 + JAMB

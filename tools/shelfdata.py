@@ -13,7 +13,12 @@ BAT = (52, 73); C0 = 74
 COUCH_X0 = 5; COUCH_LEN = C0 - COUCH_X0          # 69
 CN_X0, CN_X1 = 5, 74                                # the opening along the wall (the same span as the couch); its frames V5 (3 1/2 to 5) and V6 (74 to 75 1/2) are outside it
 CN_Z0, CN_Z1 = 31, 57                               # the recess in the steel: the pans (31 to 56 1/2) and the strips of S4 and S6 beside them
-CN_OZ0, CN_OZ1 = 32.0, 55.5                         # the opening in the covering: S4's top edge to S6's bottom edge (the rails stay where they are)
+# THE LOWER WALL BAND BEHIND THE COUCH (user, 2026-12-10: 'I'm putting up the plywood on the wall behind the couch now. the height is 29 1/2', then 'yes make the plan follow 29 1/2, the nook opening starts 1/8 up from there'): the first course of the 3/8 in covering behind the couch is a band floor to 29 1/2,
+# rear-door edge (wall mark -6) to mark 88, 1 in inside the closet's east face at 89 (94 long: user, 2026-12-10, 'I want the sections to meet up behind the closet. So make ws1 an inch less shorter', then 'let's make it 2 in shorter' (I read that as 2 in off the 96, not 2 more); the driver side's sheet joints are 42, 88 and 136 now, the passenger side's stay 42, 90 and 138), cut away over the wheel well (WELL_PROF below); the sheets above it start 1/8 in higher, at 29 5/8, and the nook is cut out of them. The same numbers as `bandH`, `bandEnd` and `L.cnook.oz0` in ia_core.js, so change both
+BAND_H, BAND_GAP, BAND_X0, BAND_X1 = 29.5, .125, -6, 88
+WELL_PROF = ((42, 0), (42, 2), (51.25, 7.5), (66.75, 7.5), (76, 2), (76, 0))     # the wheel well's outline along the wall, from inside the van (the same as WW in gen2.py and wellH in ia_core.js): vertical for the bottom 2 in, then sloping up to a flat top 15.5 in long at 7 1/2 up (the base and the height are measured; the 2 in and the centering of the flat top are assumptions, so scribe the real edge)
+CN_OZ0, CN_OZ1 = BAND_H + BAND_GAP, 55.5            # the opening in the covering: 1/8 in over the lower band (29 5/8) to S6's bottom edge (55 1/2); S4 (28 1/2 to 32 up) is behind the covering below 29 1/2 and its face shows in the opening up to its top edge
+CN_FLOOR = 32.0                                     # S4's top edge: the lining's floor sits on it, so the cushion's set-out is figured from here (the lining and the cushion start at 32 whatever the opening below it does); S4's face shows from the opening's bottom to here
 CN_LINE = .25                                       # the nook is lined with 1/4 in plywood (user: 'add plywood lined in the back of the nook behind couch, and show how to do the sides'): the back on the ribs, a floor on S4, a ceiling under S6 and two sides
 CN_FACE = 3.75 + .75 + .375                         # the face of the wall covering: a furring rail's back 3 3/4 off the body + the rail 3/4 + the 3/8 in plywood = 4 7/8
 CN_RIB = .125                                       # the ribs between the pans stand 1/8 in off the body; the lining is glued to them
@@ -21,9 +26,9 @@ CN_D = CN_FACE - CN_RIB - CN_LINE                   # 4 1/2: from the face of th
 CN_NOTCH = (6, 4.75)                                # the steel angle at the lower rear corner (x 3 to 11, up to 36 3/4) stands 1 1/2 in off the body: the lining has a 6 in x 4 3/4 in notch there
 CN_TILT = 12                                        # degrees the back cushion leans back
 import math as _m
-CN_SETOUT = (CN_OZ0 - SEAT_T) * _m.tan(_m.radians(CN_TILT))      # the cushion's base stands this far out from the wall face, so that at the bottom of the opening its rear edge is just at the face (1 3/4 in)
-CN_TOPIN = (BACK_T - CN_OZ0) * _m.tan(_m.radians(CN_TILT))       # how far the cushion's top rear edge goes into the nook (2 1/2 in)
-CN_MAXTILT = _m.degrees(_m.atan(CN_D / (BACK_T - CN_OZ0)))        # the tilt that would fill the nook's depth (21 degrees: the seat would lose 3 1/2 in)
+CN_SETOUT = (CN_FLOOR - SEAT_T) * _m.tan(_m.radians(CN_TILT))      # the cushion's base stands this far out from the wall face, so that at the lining's floor (S4's top, CN_FLOOR) its rear edge is just at the face (1 1/4 in)
+CN_TOPIN = (BACK_T - CN_FLOOR) * _m.tan(_m.radians(CN_TILT))       # how far the cushion's top rear edge goes into the nook (2 1/2 in)
+CN_MAXTILT = _m.degrees(_m.atan(CN_D / (BACK_T - CN_FLOOR)))        # the tilt that would fill the nook's depth (21 degrees: the seat would lose 3 1/2 in)
 SEAT_DEPTH = 26 - CN_SETOUT - CUSH / _m.cos(_m.radians(CN_TILT))   # the seat cushion's clear depth in front of the back (about 19 in)
 # the shower stall (user: 'the nook is offcenter to the right' ... 'Valve under the nook's rear end (recommended)' ... 'The back wall will be lined with pvc paneling, including the nook. Then the other 3 sides will have shower curtains that cover sides and meet in the front center. They will be hung up from a rail on the ceiling'):
 # the same numbers as the sizes and layout() in ia_core.js (panW, panD, snookLen, snookTop, snookH, headX, headZ, valveX, valveZ, linerT, pvcW, curIn), so change both

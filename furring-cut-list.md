@@ -47,7 +47,7 @@ Not furring: the nook behind the couch is lined with 1/4 in plywood (the Furring
 
 ### Couch nook frames, driver side (2 pieces)
 
-The nook behind the couch is an opening in the wall covering, 5 to 74 in along the wall and 32 to 55 1/2 in up: S4 is its bottom edge and S6 its top edge, so it needs no cross pieces, only a frame of 1x2 at each end to finish the covering's edge. Each stands outside the opening, between S4 and S6, on three blocks.
+The nook behind the couch is an opening in the wall covering, 5 to 74 in along the wall and 29 5/8 to 55 1/2 in up (the lower band ends at 29 1/2, the sheets above it start 1/8 in higher): S4 (its top edge, 32 up, is the nook's floor) and S6 (its bottom edge is the nook's ceiling) stay where they are, so it needs no cross pieces, only a frame of 1x2 at each end to finish the covering's edge. Each stands outside the opening, between S4 and S6, on three blocks.
 
 | Cut | Piece | What it is | Length | Where |
 |---|---|---|---|---|

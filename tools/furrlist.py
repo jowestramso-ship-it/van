@@ -56,11 +56,11 @@ The frame sits {fr16(JAMB)} in outside the cutout on every side, so the opening 
 
 ### Couch nook lining, driver side (5 pieces of 1/4 in plywood, one 4 x 8 sheet)
 
-Not furring: the nook behind the couch is lined with 1/4 in plywood (the Furring page has the drawings and the steps): the back (A) {fr16(CN_X1 - CN_X0)} x {fr16(CN_OZ1 - CN_OZ0 - .125)} in with a 6 x 4 3/4 in notch at the lower rear corner for the steel angle, a floor (B) and a ceiling (C) {fr16(CN_X1 - CN_X0)} x {fr16(CN_D)} in each, and two sides (D) {fr16(CN_OZ1 - CN_OZ0 - 2 * CN_LINE)} x {fr16(CN_D)} in each. The nook is then {fr16(CN_D)} in deep from the face of the walls to the back.
+Not furring: the nook behind the couch is lined with 1/4 in plywood (the Furring page has the drawings and the steps): the back (A) {fr16(CN_X1 - CN_X0)} x {fr16(CN_OZ1 - CN_FLOOR - .125)} in with a 6 x 4 3/4 in notch at the lower rear corner for the steel angle, a floor (B) and a ceiling (C) {fr16(CN_X1 - CN_X0)} x {fr16(CN_D)} in each, and two sides (D) {fr16(CN_OZ1 - CN_FLOOR - 2 * CN_LINE)} x {fr16(CN_D)} in each. The nook is then {fr16(CN_D)} in deep from the face of the walls to the back.
 
 ### Couch nook frames, driver side ({len(VFR_D)} pieces)
 
-The nook behind the couch is an opening in the wall covering, {fr16(CN_X0)} to {fr16(CN_X1)} in along the wall and {fr16(CN_OZ0)} to {fr16(CN_OZ1)} in up: S4 is its bottom edge and S6 its top edge, so it needs no cross pieces, only a frame of 1x2 at each end to finish the covering's edge. Each stands outside the opening, between S4 and S6, on three blocks.
+The nook behind the couch is an opening in the wall covering, {fr16(CN_X0)} to {fr16(CN_X1)} in along the wall and {fr16(CN_OZ0)} to {fr16(CN_OZ1)} in up (the lower band ends at 29 1/2, the sheets above it start 1/8 in higher): S4 (its top edge, {fr16(CN_FLOOR)} up, is the nook's floor) and S6 (its bottom edge is the nook's ceiling) stay where they are, so it needs no cross pieces, only a frame of 1x2 at each end to finish the covering's edge. Each stands outside the opening, between S4 and S6, on three blocks.
 
 | Cut | Piece | What it is | Length | Where |
 |---|---|---|---|---|

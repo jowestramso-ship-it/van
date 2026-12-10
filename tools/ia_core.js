@@ -208,6 +208,8 @@ const PD = [
   { k: 'wallDens', g: 'Walls', l: 'Wood density (lb per cu ft; birch about 41, cedar about 23)', d: 41, s: 1, a: 15, b: 60 },
   { k: 'sheetW', g: 'Walls', l: 'Sheet width (runs floor to ceiling)', d: 48, s: 1, a: 12, b: 60 },
   { k: 'sheetH', g: 'Walls', l: 'Sheet height', d: 96, s: 1, a: 24, b: 120 },
+  { k: 'bandH', g: 'Walls', l: 'Lower wall band behind the couch: its height (user, 2026-12-10: 29 1/2; the sheets above it start 1/8 in higher, and the nook is cut out of them from there; 0 for no band)', d: 29.5, s: .125, a: 0, b: 40 },
+  { k: 'bandEnd', g: 'Walls', l: 'Lower wall band: where it ends along the wall (user, 2026-12-10: the sections meet behind the closet, at 88, 1 in inside its east face at 89, where the wall W1 stands; the driver side\'s other sheet joints are 42 and 136)', d: 88, s: .125, a: 42, b: 100 },
   { k: 'wallSpan', g: 'Walls', l: 'Most the covering may span between furring rails', d: 16, s: 1, a: 6, b: 32 },
   { k: 'ribList', g: 'Roof ribs', l: 'Rib positions along the roof: inches from the back edge (rear doors), separated by commas', d: '21.75, 37.875, 58.375, 97.375, 126.375', t: 'x' },
   { k: 'ribDepth', g: 'Roof ribs', l: 'Rib depth (how far the ribs hang below the steel roof)', d: 2, s: .25, a: .5, b: 6 },
@@ -591,7 +593,8 @@ function layout(P0) {
   { const cx0 = P.winX, cx1 = cx0 + P.winCW, cz0 = P.winZ, cz1 = cz0 + P.winCH, gx0 = cx0 - P.winOL, gz0 = cz0 - P.winOB;
     L.win = P.winOn ? { cx0, cx1, cz0, cz1, gx0, gx1: gx0 + P.winGW, gz0, gz1: gz0 + P.winGH, div: gx0 + 28.625 } : null; }
   // the nook in the wall behind the couch (driver side): an opening in the covering from the top edge of furring rail S4 to the bottom edge of S6, over the pan band of the steel; the back cushion tilts back into it
-  L.cnook = P.cnOn ? { x0: P.cnX0, x1: P.cnX1, z0: P.cnZ0, z1: P.cnZ1, line: P.cnLine, face: 3.75 + .75 + P.wallT, d: 3.75 + .75 + P.wallT - .125 - P.cnLine, tilt: P.cnTilt } : null;
+  L.band = P.wallOn && P.bandH > 0 ? { x0: -6, x1: P.bandEnd, h: P.bandH, gap: .125, z1: P.bandH + .125 } : null;   // the first course of the covering behind the couch (the same as BAND_* in shelfdata.py): floor to bandH, from the rear-door edge to bandEnd, cut away over the wheel well; the sheets above it start 1/8 in higher
+  L.cnook = P.cnOn ? { op0: L.band ? L.band.z1 : null, x0: P.cnX0, x1: P.cnX1, z0: P.cnZ0, z1: P.cnZ1, line: P.cnLine, face: 3.75 + .75 + P.wallT, d: 3.75 + .75 + P.wallT - .125 - P.cnLine, tilt: P.cnTilt } : null;
   L.pan = P.panW; L.fr = [P.panW, P.panW + P.fridgeW]; L.cabS = L.fr[1];
   L.angS = L.cabS + P.flatLen; L.angLen = P.cabD > P.sinkD ? P.angLen : 0;
   L.slope = L.angLen > 0 ? (P.cabD - P.sinkD) / L.angLen : 0.4;

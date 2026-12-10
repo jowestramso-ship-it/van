@@ -39,10 +39,19 @@ function wallSeams(E, L, pass) {
   const P = L.P, { xx, yy } = E, o = [];
   if (!P.wallOn) return '';
   let first = true;
-  for (let x = -6 + P.sheetW; x < P.cab; x += P.sheetW) {
-    const inDoor = pass && x > P.doorX && x < P.doorX + P.slideW, z0 = inDoor ? P.slideH : 0;
+  const bd = !pass ? L.band : null, n = !pass ? L.cnook : null;   // the driver side: the lower band behind the couch ends at bandEnd (behind the closet) and the next sheet starts there, so the joints are 42, bandEnd, bandEnd + 48 (user, 2026-12-10)
+  const xsJ = [];
+  if (bd && bd.x1 > -6 + P.sheetW + .5) { xsJ.push(-6 + P.sheetW); for (let x = bd.x1; x < P.cab; x += P.sheetW) xsJ.push(x); } else for (let x = -6 + P.sheetW; x < P.cab; x += P.sheetW) xsJ.push(x);
+  xsJ.forEach(x => {
+    const inDoor = pass && x > P.doorX && x < P.doorX + P.slideW;
+    let z0 = inDoor ? P.slideH : 0;
+    if (bd && x < bd.x1 - .01) z0 = n && x > n.x0 && x < n.x1 ? FURR[5] - STRIP_W / 2 : bd.z1;   // over the band the joint starts at the band's top edge (and above the nook's opening, where there is no covering)
     o.push(Ln(xx(x), yy(z0), xx(x), yy(L.ceilF), { stroke: '#8A6B4D', so: .7, sw: 1, dash: '2 3' }));
     if (first) { o.push(T(xx(x) + (E.flip ? -3 : 3), yy(L.ceilF) + 11, 'sheet joint', { anchor: E.flip ? 'end' : 'start', size: 8, fill: '#8A6B4D', halo: false })); first = false; }
+  });
+  if (bd) {   // the top edge of the lower band, from the rear-door edge to the joint at bandEnd (not across the nook, which is open there)
+    const segs = n ? [[bd.x0, Math.min(n.x0 - 1.5, bd.x1)], [Math.max(n.x1 + 1.5, bd.x0), bd.x1]] : [[bd.x0, bd.x1]];
+    segs.forEach(s => { if (s[1] > s[0] + .01) o.push(Ln(xx(s[0]), yy(bd.z1), xx(s[1]), yy(bd.z1), { stroke: '#8A6B4D', so: .9, sw: 1.2, dash: '2 3' })); });
   }
   return o.join('');
 }
@@ -112,11 +121,11 @@ function drawDriver(L, V) {
   o.push(GE());
   // the nook in the wall behind the couch: an opening in the covering from the top edge of S4 to the bottom edge of S6 (S5 is cut away there), over the pans; the back cushion tilts back into it
   if (L.cnook) {
-    const n = L.cnook, oz0 = FURR[3] + STRIP_W / 2, oz1 = FURR[5] - STRIP_W / 2, fw = 1.5;
+    const n = L.cnook, oz0 = FURR[3] + STRIP_W / 2, oz1 = FURR[5] - STRIP_W / 2, fw = 1.5, op0 = n.op0 != null ? Math.min(n.op0, oz0) : oz0;   // op0: the opening in the covering starts 1/8 in over the lower band; oz0 is S4's top edge, the lining's floor
     o.push(GB('cnook', 'Nook behind the couch'));
-    o.push(box(n.x0, n.x1, oz0, oz1, { fill: '#534AB7', fo: .07, stroke: '#534AB7', sw: 1.6, dash: '6 3' }));
+    o.push(box(n.x0, n.x1, op0, oz1, { fill: '#534AB7', fo: .07, stroke: '#534AB7', sw: 1.6, dash: '6 3' }));
     o.push(box(n.x0 - fw, n.x0, oz0, oz1, { fill: '#C7792A', fo: .55, stroke: '#3E230B', sw: 1 })); o.push(box(n.x1, n.x1 + fw, oz0, oz1, { fill: '#C7792A', fo: .55, stroke: '#3E230B', sw: 1 }));
-    o.push(LBL(X((n.x0 + n.x1) / 2), Y(oz1 - 5.5), 'Nook behind the couch', `an opening ${fmt(n.x0)} to ${fmt(n.x1)} in along the wall, ${fmt(oz0)} to ${fmt(oz1)} in up (the top edge of S4 to the bottom edge of S6; S5 is cut away; a 1x2 frame at each end, V5 and V6), over the pans of the steel (${fmt(n.z0)} to ${fmt(n.z1)} up), ${fmt(n.d)} in deep; the back cushion tilts ${fmt(n.tilt)} degrees back into it`, { size: 12.5, fill: '#534AB7' }));
+    o.push(LBL(X((n.x0 + n.x1) / 2), Y(oz1 - 5.5), 'Nook behind the couch', `an opening ${fmt(n.x0)} to ${fmt(n.x1)} in along the wall, ${fmt(op0)} to ${fmt(oz1)} in up in the covering (${op0 < oz0 - .01 ? 'it starts 1/8 in over the lower band; the floor of the nook is the top edge of S4 at ' + fmt(oz0) + ' and the face of S4 shows below it, up to the bottom edge of S6' : 'the top edge of S4 to the bottom edge of S6'}; S5 is cut away; a 1x2 frame at each end, V5 and V6), over the pans of the steel (${fmt(n.z0)} to ${fmt(n.z1)} up), ${fmt(n.d)} in deep; the back cushion tilts ${fmt(n.tilt)} degrees back into it`, { size: 12.5, fill: '#534AB7' }));
     o.push(GE());
   }
   // bed / couch with the hanging leaf (user, 2026-11-29): the deck top is the seat base and the seat cushion sits on it; the leaf hangs down over the front of the couch from a hinge under the front edge of the deck and swings up level with the deck for the bed, on four legs, with the back cushion on it

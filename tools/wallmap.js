@@ -40,7 +40,7 @@ async function grab(page, side) {
       }
       add('Seat cushion', P.bedX0, P.bedX1, P.platform, P.platform + P.mattress, `top at ${F(P.platform + P.mattress)}`);
       add('Back cushion, upright', P.bedX0, P.bedX1, P.platform + P.mattress, P.platform + P.mattress + P.bedBack, `${F(P.bedBack)} tall${L.cnook ? ', drawn upright; it tilts back ' + F(L.cnook.tilt) + ' degrees into the nook behind it' : ''}`);
-      if (L.cnook) { const n = L.cnook, oz0 = FURR[3] + STRIP_W / 2, oz1 = FURR[5] - STRIP_W / 2; add('Nook behind the couch (opening in the wall covering)', n.x0, n.x1, oz0, oz1, `${F(n.x1 - n.x0)} long, ${F(oz1 - oz0)} tall, ${F(n.d)} in deep into the wall: S4 is its bottom edge, S6 its top edge, S5 is cut away, a 1x2 frame at each end (V5 at ${F(n.x0 - 1.5)} to ${F(n.x0)}, V6 at ${F(n.x1)} to ${F(n.x1 + 1.5)}); the pans of the steel behind it are ${F(n.z0)} to ${F(n.z1)} up; it is lined with ${F(n.line)} in plywood (a back on the ribs, a floor, a ceiling, two sides), ${F(n.d)} deep`); }
+      if (L.cnook) { const n = L.cnook, oz0 = FURR[3] + STRIP_W / 2, oz1 = FURR[5] - STRIP_W / 2, op0 = n.op0 != null ? Math.min(n.op0, oz0) : oz0; add('Nook behind the couch (opening in the wall covering)', n.x0, n.x1, op0, oz1, `${F(n.x1 - n.x0)} long, ${F(oz1 - op0)} tall${op0 < oz0 - .01 ? ' (it starts 1/8 in over the lower wall band, ' + F(op0) + ' up)' : ''}, ${F(n.d)} in deep into the wall: S4 (top edge ' + F(oz0) + ' up) is its floor${op0 < oz0 - .01 ? ', its face shows below that' : ''}, S6 its ceiling, S5 is cut away, a 1x2 frame at each end (V5 at ${F(n.x0 - 1.5)} to ${F(n.x0)}, V6 at ${F(n.x1)} to ${F(n.x1 + 1.5)}); the pans of the steel behind it are ${F(n.z0)} to ${F(n.z1)} up; it is lined with ${F(n.line)} in plywood (a back on the ribs, a floor, a ceiling, two sides), ${F(n.d)} deep`); }
       add('Wheel well', 42, 76, 0, 7.5, 'sticks out 7 in');
       if (P.battOn) add('Battery', L.batt[0], L.batt[1], 0, 9.5, `${F(L.batt[1] - L.batt[0])} wide, 9 1/2 tall`);
       if (L.gear) {
@@ -156,6 +156,7 @@ function wallSVG(d, side, base) {
   const css = await page2.evaluate(() => [...document.querySelectorAll('style')].map(s => s.textContent).join('\n'));
   await b.close();
   const D = wallSVG(drv, 'driver', baseA), P = wallSVG(pas, 'pass', baseD);
+  fs.writeFileSync(__dirname + '/wall_items.json', JSON.stringify({ driver: drv.items, pass: pas.items }));   // every item's box (along, up), read by wallply.py for the light furniture outlines on the wall plywood layout
 
   const style = css + `
   body { max-width: none; margin: 0; padding: 0; background: #fff; color: #2C2C2A; color-scheme: light; }
