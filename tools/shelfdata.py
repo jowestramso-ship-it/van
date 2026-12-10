@@ -311,13 +311,15 @@ assert BB_X1 <= END_X[0] + .75 + 1e-9, 'the backboard must stand over the west e
 assert BB_PLATE_Z0 + .75 >= BR_Z0 + .5 and BB_PLATE_Z0 + 1.75 <= DECK_U - .25 + 1e-9, 'the two lower screws of a plate must land on the end rail\'s face (16 3/4 to 20 1/4 up)'
 # the wall cabinets: the bottom was 61, raised 2 in to 63 (user: 'make the wall cabinets be 2 in higher'); the top stays at the finished ceiling at the wall
 CAB_BOT = 63; CAB_TOP = 74.0625; DOOR_H = 10; DOOR_Z0 = CAB_BOT + .5; DOOR_Z1 = DOOR_Z0 + DOOR_H   # the dinette side cabinet (89 to 154)
-# the cabinet over the couch (0 to 74) is 2 in higher again (user, 2026-11-14: 'Raise the wall cabinets over the couch to 65'), so a seated head clears the taller couch (then 'Move the cabinet to 66 in', 2026-11-27): 8 1/16 tall, doors 8 in
+# the cabinet over the couch (0 to 74) is 2 in higher again (user, 2026-11-14: 'Raise the wall cabinets over the couch to 65'), so a seated head clears the taller couch (then 'Move the cabinet to 66 in', 2026-11-27; and on 2026-12-10 it became 14 in tall from the ceiling down, see CAB_BOT_C below): was 8 1/16 tall, doors 8 in
 # the wall cabinets go all the way up to the plywood ceiling (user, 2026-11-28), hung before the slats: the top follows the curve of the roof; heights of the plywood underside 0, 2, 4 ... 14 in out from the wall (the plan's ia_core.js: the roof arc minus the 1/2 in strips and the 3/16 plywood; recompute if the roof numbers change)
 CAB_TOP_PROFILE = [(0, 74.8125), (2, 74.8125), (4, 75.0995), (6, 75.6525), (8, 76.1635), (10, 76.6355), (12, 77.0675), (14, 77.4605)]
 CAB_TOP_W = CAB_TOP_PROFILE[0][1]; CAB_TOP_F = CAB_TOP_PROFILE[-1][1]      # at the wall 74 13/16, at the front 77 7/16
 # the closet goes up to the plywood too (user, 2026-11-29): 25 deep, so its front is 78.94 up (the plywood underside at 25 in out), and its door goes up to 78.69
 CLO_TOP_F = 78.94; CLO_DOOR_TOP = 78.69
-CAB_BOT_C = 66; DOOR_H_C = 7; DOOR_Z0_C = CAB_BOT_C + .5; DOOR_Z1_C = DOOR_Z0_C + DOOR_H_C
+# THE CABINET OVER THE COUCH IS 14 IN TALL AT THE WALL, measured down from the plywood ceiling (user, 2026-12-10: 'I'm ready to do the cabinets above the couch. against the back wall, they will be 14in tall', then 'tall from the ceiling down 14 in'; I took the 14 at the wall, so 16 5/8 at the front where the roof arcs up): the bottom is 60 13/16, 5 3/16 in lower than the 66 of 2026-11-27, and the plan's seated headroom check goes red (a 6 ft head, 63 up, is 2 3/16 in into it); the doors keep their tops at 73 1/2 like the dinette side, so they are 12 3/16 tall.
+# The same numbers as `cabBotC` and `doorHC` in ia_core.js (change both).
+CAB_H_C = 14; CAB_BOT_C = CAB_TOP_W - CAB_H_C; DOOR_Z0_C = CAB_BOT_C + .5; DOOR_Z1_C = 73.5; DOOR_H_C = DOOR_Z1_C - DOOR_Z0_C
 assert BB_Z1 + .5 <= CAB_BOT_C, 'the backboard must clear the wall cabinet'
 # the side window over the dinette: Van Windows Direct TL201-SE, driver side forward slider (the numbers of window.py and wtemplate.py)
 WIN_CX0, WIN_CZ0 = 101.75, 39.0       # the cutout's left edge from the back, and its bottom edge up from the floor (centered on the table, sill 1 in over the backrests)

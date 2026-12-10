@@ -87,13 +87,13 @@ const PD = [
   { k: 'tableD', g: 'Dinette', l: 'Table depth', d: 28, s: .5, a: 10, b: 45 },
   { k: 'tableH', g: 'Dinette', l: 'Table height', d: 29, s: .5, a: 20, b: 40 },
   { k: 'cabBot', g: 'Wall cabinets', l: 'Bottom of the dinette side cabinet, up from floor (63 since they were raised 2 in; the top stays at the finished ceiling, so they are 2 in shorter)', d: 63, s: .5, a: 40, b: 80 },
-  { k: 'cabBotC', g: 'Wall cabinets', l: 'Bottom of the cabinet over the couch, up from floor (66: raised another 2 in on 2026-11-14 and 1 in more on 2026-11-27, so a seated head clears the couch with the 20 in leaf hanging: the cabinet is then 8 1/16 tall)', d: 66, s: .5, a: 40, b: 80 },
+  { k: 'cabBotC', g: 'Wall cabinets', l: 'Bottom of the cabinet over the couch, up from floor (60 13/16 since 2026-12-10: 14 in tall at the wall, measured down from the plywood ceiling at 74 13/16, so 16 5/8 at the front; it was 66, raised on 2026-11-14 and 2026-11-27 so a seated head clears it, and the headroom check goes red at 60 13/16)', d: 60.8125, s: .0625, a: 40, b: 80 },
   { k: 'cabBackIn', g: 'Wall cabinets', l: 'Set a solid back of the cabinets in from the wall (0 = open backs: the sides are cut to follow the leaning wall)', d: 0, s: .5, a: 0, b: 8 },
   { k: 'cabDepth', g: 'Wall cabinets', l: 'Depth', d: 14, s: .5, a: 6, b: 24 },
   { k: 'doorH', g: 'Wall cabinets', l: 'Door height on the dinette side (3 doors a side, widths follow the cabinet; 10 now the cabinets are 2 in shorter)', d: 10, s: .5, a: 6, b: 24 },
   { k: 'cabToCeil', g: 'Wall cabinets', l: 'The wall cabinets go all the way up to the plywood ceiling, hung before the slats (user, 2026-11-28): their tops and sides are cut to the curve of the roof, so the front is taller than the back, and the slats stop at their fronts (untick for flat tops at the finished ceiling height at the wall)', d: true, t: 'c' },
   { k: 'closetToCeil', g: 'Closet', l: 'The closet (its door and drawers) goes up to the plywood ceiling too, like the wall cabinets (user, 2026-11-29): its top and sides are cut to the curve of the roof and its door is taller (needs the wall cabinets to ceiling ticked)', d: true, t: 'c' },
-  { k: 'doorHC', g: 'Wall cabinets', l: 'Door height on the couch side (7: the cabinet over the couch is 8 1/16 tall)', d: 7, s: .5, a: 6, b: 24 },
+  { k: 'doorHC', g: 'Wall cabinets', l: 'Door height on the couch side (12 3/16: its top is at 73 1/2 like the dinette doors; it was 7 when the cabinet was 8 13/16 tall at the wall)', d: 12.1875, s: .0625, a: 6, b: 24 },
   { k: 'panW', g: 'Passenger side', l: 'Shower pan length', d: 36, s: .5, a: 20, b: 50 },
   { k: 'panD', g: 'Passenger side', l: 'Shower pan depth', d: 24, s: .5, a: 16, b: 36 },
   { k: 'snookLen', g: 'Passenger side', l: 'Shower nook length along the wall (12: you asked for a narrower nook, so the shower plumbing is to the left of it; it is centered on the pan, so a longer or shorter nook grows or shrinks at both ends; 21 is the longest that keeps its rear frame on the full-depth steel, past 6 in; two toilet paper rolls under the shelf need 9 1/2)', d: 12, s: .25, a: 6, b: 21 },
@@ -551,7 +551,7 @@ function layout(P0) {
   L.tbl = [tx, tx + L.tableLen];
   L.tableLow = Math.max(3, P.seatH - P.pillowT);
   L.cabs = [[0, P.bedX1], [L.c1, P.cab]];
-  L.cabBots = [P.cabBotC, P.cabBot];   // the cabinet over the couch (0 to 74) is 3 in higher than the dinette side one (66 against 63)
+  L.cabBots = [P.cabBotC, P.cabBot];   // the cabinet over the couch (0 to 74) is 14 in tall at the wall (user, 2026-12-10), so its bottom is 2 3/16 in lower than the dinette side one's (60 13/16 against 63); it was 3 in higher (66)
   L.doors = [];
   L.cabs.forEach((c, ci) => {
     const len = c[1] - c[0], w = Math.max(1, (len - 0.5) / 3), dh = ci === 0 ? P.doorHC : P.doorH, z0 = L.cabBots[ci] + 0.5;
