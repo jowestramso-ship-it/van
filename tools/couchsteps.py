@@ -164,7 +164,7 @@ def _cs_f_cut():
     o.append(_cs_t(X0 + (ox0 + ox1) / 2 * S, Y0 + (oy0 + oy1) / 2 * S - 4, f'opening {fr16(LID_X1 - LID_X0)} x {fr16(LID_Y1 - LID_Y0)}', 12, _CS_RED, 'middle', 600)); o.append(_cs_t(X0 + (ox0 + ox1) / 2 * S, Y0 + (oy0 + oy1) / 2 * S + 12, 'lid blank (RB8)', 11.5, _CS_RED, 'middle', 400))
     o.append(_cs_t(X0 + (dk + 1.5) * S, Y0 + 40, 'the opening is cut out of the middle', 11.5, _CS_MUT, 'start', 400)); o.append(_cs_t(X0 + (dk + 1.5) * S, Y0 + 55, 'of the blank (plunge cut)', 11.5, _CS_MUT, 'start', 400))
     kerf = .5
-    o.append(_cs_r(X0, Y0 + (dh + kerf) * S, lf * S, 20 * S, _CS_HIF, _CS_HI, 2)); o.append(_cs_t(X0 + 8, Y0 + (dh + kerf) * S + 20, 'RB11  leaf  68 3/4 x 20', 13, _CS_INK, 'start', 700))
+    o.append(_cs_r(X0, Y0 + (dh + kerf) * S, lf * S, LEAF_D * S, _CS_HIF, _CS_HI, 2)); o.append(_cs_t(X0 + 8, Y0 + (dh + kerf) * S + 20, 'RB11  leaf  68 3/4 x ' + fr8(LEAF_D), 13, _CS_INK, 'start', 700))
     o.append(_cs_t(X0 + 8, Y0 + (dh + kerf) * S + 38, '(vent opening, bracket places, hinge holes and edge banding come later: the leaf steps)', 11.5, _CS_MUT, 'start', 400))
     o.append(_cs_t(X0 + 96 * S - 10, Y0 + 48 * S - 8, 'scrap', 11.5, _CS_MUT, 'end', 400))
     o.append(_cs_dim(X0, Y0 + 48 * S, X0 + 96 * S, Y0 + 48 * S, '96', 18, _CS_MUT)); o.append(_cs_dim(X0 + 96 * S, Y0, X0 + 96 * S, Y0 + 48 * S, '48', -18, _CS_MUT))
@@ -206,7 +206,7 @@ def _cs_f_posts():
     f.parts(['back', 'end', 'cross', 'front'])
     f.parts(['posts', 'legs'], hl=('posts', 'legs'))
     f.label(BLK_X[2] + .75, .75, 7, 'back leg RB20 (3): the old wall blocks,|against the wall, under the back rail', dx=-20, dy=88, sz=11.5)
-    f.label(POST_X[0] + .7, POST_Y[1] - .7, 7, 'post RB5 (3): 15 3/4 long, 1 1/2 square,|under the corner of the end and front rails', dx=60, dy=104, sz=11.5)
+    f.label(POST_X[0] + .7, POST_Y[1] - .7, 7, 'post RB5 (3): 15 1/4 long, 1 1/2 square,|under the corner of the end and front rails', dx=60, dy=104, sz=11.5)
     f.label(POST_X[1] + .75, POST_Y[1] - .7, 7, 'the second post: 36 1/2 to 38 in from the west end', dx=60, dy=70)
     f.label(POST_X[2] + .75, POST_Y[1] - .7, 7, 'the third post, at the east end:|66 3/4 to 68 1/4 in from the west end', dx=-60, dy=104, sz=11.5)
     f.label(POST_X[1] + .75, POST_Y[1] - .75, .3, '3/8-16 T-nut and leveling foot', dx=70, dy=52)
@@ -219,7 +219,7 @@ def _cs_f_posts():
     o.append(_cs_r(px + pw / 2 - 12, y0 + 122, 24, 14, '#8A8F96', _CS_INK, 1.2)); o.append(_cs_l(px + pw / 2, y0 + 136, px + pw / 2, y0 + 168, '#8A8F96', 5))
     o.append(_cs_r(px + pw / 2 - 22, y0 + 168, 44, 8, _CS_DK, _CS_INK, 1)); o.append(_cs_t(px + pw + 12, y0 + 133, '3/8-16 T-nut', 11, _CS_INK, 'start', 600)); o.append(_cs_t(px + pw + 12, y0 + 172, 'leveling foot', 11, _CS_INK, 'start', 600))
     f.over.append(''.join(o))
-    f.note(40, 490, 'Fit the T-nut and the foot before you glue: drill a 7/16 in hole in the bottom end of each post, tap the T-nut in,', 12, _CS_INK, 'start', 400); f.note(40, 506, 'then screw the foot in until the post and foot together are about 16 3/4 in long.', 12, _CS_INK, 'start', 400)
+    f.note(40, 490, 'Fit the T-nut and the foot before you glue: drill a 7/16 in hole in the bottom end of each post, tap the T-nut in,', 12, _CS_INK, 'start', 400); f.note(40, 506, 'then screw the foot in until the post and foot together are about 16 1/4 in long.', 12, _CS_INK, 'start', 400)
     return f.render('The three posts and three back legs with their T-nuts and feet')
 
 
@@ -301,18 +301,18 @@ def _cs_f_back():
     Y = lambda y: 450 + 11 * y; Z = lambda z: 372 - 11 * (z - 15); K = 11
     o.append(_cs_t(440, 30, '2  Glue it on the deck, then screw on the two plates', 13.5, _CS_INK, 'start', 700))
     o.append(_cs_l(Y(0) - 5, Z(35), Y(0) - 5, Z(15), _CS_INK, 4)); o.append(_cs_t(Y(0) - 12, Z(35) + 12, 'wall', 11, _CS_MUT, 'end', 400))
-    o.append(_cs_r(Y(0), Z(20.25), K * 24.5, K * 3.5, _CS_WOOD, _CS_INK, 1.1))                    # the west end of the frame: the back rail's end, the end rail's west face and the front rail's end
-    for yy in (1.5, 23): o.append(_cs_l(Y(yy), Z(20.25), Y(yy), Z(16.75), _CS_INK, .9))
-    o.append(_cs_r(Y(0), Z(21), K * 24.5, K * .75, _CS_PLY, _CS_INK, 1.1)); o.append(_cs_r(Y(24.5), Z(21), K * 1.5, K * .75, _CS_HARD, _CS_INK, 1.1))
+    o.append(_cs_r(Y(0), Z(DECK_U), K * 24.5, K * 3.5, _CS_WOOD, _CS_INK, 1.1))                    # the west end of the frame: the back rail's end, the end rail's west face and the front rail's end
+    for yy in (1.5, 23): o.append(_cs_l(Y(yy), Z(DECK_U), Y(yy), Z(BR_Z0), _CS_INK, .9))
+    o.append(_cs_r(Y(0), Z(DECK_T), K * 24.5, K * .75, _CS_PLY, _CS_INK, 1.1)); o.append(_cs_r(Y(24.5), Z(DECK_T), K * 1.5, K * .75, _CS_HARD, _CS_INK, 1.1))
     rb = 13 * K
-    o.append(f'<path d="M{Y(0):.1f},{Z(21):.1f} A{rb:.1f},{rb:.1f} 0 0 1 {Y(26):.1f},{Z(21):.1f} Z" fill="{_CS_HIF}" fill-opacity=".85" stroke="{_CS_HI}" stroke-width="2.2"/>')
+    o.append(f'<path d="M{Y(0):.1f},{Z(DECK_T):.1f} A{rb:.1f},{rb:.1f} 0 0 1 {Y(26):.1f},{Z(DECK_T):.1f} Z" fill="{_CS_HIF}" fill-opacity=".85" stroke="{_CS_HI}" stroke-width="2.2"/>')
     for yy in BB_PLATE_Y:
         o.append(_cs_r(Y(yy - .75), Z(BB_PLATE_Z1), K * 1.5, K * BB_PLATE_L, '#C7CDD3', _CS_INK, 1.2))
         for zz in (BB_PLATE_Z0 + .9, BB_PLATE_Z0 + 2.0, BB_PLATE_Z1 - 2.0, BB_PLATE_Z1 - .9): o.append(f'<circle cx="{Y(yy):.1f}" cy="{Z(zz):.1f}" r="2.6" fill="#fff" stroke="{_CS_INK}" stroke-width="1"/>')
-    o.append(_cs_t(Y(13), Z(30.5), 'backboard RB19', 12.5, _CS_INK, 'middle', 700)); o.append(_cs_t(Y(13), Z(30.5) + 15, '3/4 plywood, glued flat', 11.5, _CS_INK, 'middle', 400)); o.append(_cs_t(Y(13), Z(30.5) + 29, 'edge down on the deck', 11.5, _CS_INK, 'middle', 400))
+    o.append(_cs_t(Y(13), Z(DECK_T + 9.5), 'backboard RB19', 12.5, _CS_INK, 'middle', 700)); o.append(_cs_t(Y(13), Z(DECK_T + 9.5) + 15, '3/4 plywood, glued flat', 11.5, _CS_INK, 'middle', 400)); o.append(_cs_t(Y(13), Z(DECK_T + 9.5) + 29, 'edge down on the deck', 11.5, _CS_INK, 'middle', 400))
     LX = Y(26) + 26
-    o.append(_cs_t(LX, Z(34) + 4, '13 high: top 34 in up,', 11.5, _CS_INK, 'start', 700)); o.append(_cs_t(LX, Z(34) + 18, '8 in above the seat cushion', 11.5, _CS_INK, 'start', 400))
-    o.append(_cs_l(Y(21) + 8, Z(22.5), LX - 4, Z(27.5), _CS_INK, 1)); o.append(_cs_t(LX, Z(27.5) - 14, 'mending plate 1 1/2 x 6 (2),', 11.5, _CS_INK, 'start', 700)); o.append(_cs_t(LX, Z(27.5), 'at 5 and 21 in out: 2 screws', 11.5, _CS_INK, 'start', 400)); o.append(_cs_t(LX, Z(27.5) + 14, '#8 x 5/8 into the backboard,', 11.5, _CS_INK, 'start', 400)); o.append(_cs_t(LX, Z(27.5) + 28, '2 into the end rail below', 11.5, _CS_INK, 'start', 400))
+    o.append(_cs_t(LX, Z(DECK_T + 13) + 4, '13 high: top 33 1/2 in up,', 11.5, _CS_INK, 'start', 700)); o.append(_cs_t(LX, Z(DECK_T + 13) + 18, '8 in above the seat cushion', 11.5, _CS_INK, 'start', 400))
+    o.append(_cs_l(Y(21) + 8, Z(DECK_T + 1.5), LX - 4, Z(DECK_T + 6.5), _CS_INK, 1)); o.append(_cs_t(LX, Z(DECK_T + 6.5) - 14, 'mending plate 1 1/2 x 6 (2),', 11.5, _CS_INK, 'start', 700)); o.append(_cs_t(LX, Z(DECK_T + 6.5), 'at 5 and 21 in out: 2 screws', 11.5, _CS_INK, 'start', 400)); o.append(_cs_t(LX, Z(DECK_T + 6.5) + 14, '#8 x 5/8 into the backboard,', 11.5, _CS_INK, 'start', 400)); o.append(_cs_t(LX, Z(27.5) + 28, '2 into the end rail below', 11.5, _CS_INK, 'start', 400))
     o.append(_cs_l(Y(24) , Z(18.5), LX - 4, Z(18.0), _CS_INK, 1)); o.append(_cs_t(LX, Z(18.0) + 4, 'west end rail (2x4)', 11.5, _CS_INK, 'start', 600))
     o.append(_cs_dim(Y(0), Z(15.2), Y(26), Z(15.2), '26 wide: the whole depth of the deck', 14, _CS_INK, 12))
     o.append(_cs_t(440, 438, 'Seen from the rear doors. The backboard\'s rear face is flush with the deck\'s end, over the west end rail.', 11.5, _CS_INK, 'start', 400))
@@ -557,22 +557,22 @@ def _cs_f_leaf():
     vv0, vv1 = VENT_X0 - LEAF_X0, VENT_X1 - LEAF_X0
     o.append(_cs_r(X(vv0), Y(VENT_DROP), S * (vv1 - vv0), S * VENT_H, '#fff', _CS_RED, 1.6, '', 1, 6)); o.append(_cs_t(X((vv0 + vv1) / 2), Y(VENT_DROP + VENT_H / 2) + 4, 'vent opening 4 x 12', 12, _CS_RED, 'middle', 700))
     o.append(_cs_t(X((vv0 + vv1) / 2), Y(VENT_DROP + VENT_H) + 15, '14 wide, top 3 in under the hinge edge', 11, _CS_MUT, 'middle', 400))
-    o.append(_cs_r(X(1), Y(20 - CORR_U - 1.3), S * (CORD_X + .7 - LEAF_X0 - 1), S * 2.6, _CS_RED, _CS_RED, 1, '4 3', .07))
-    o.append(_cs_t(X(1) + 4, Y(20 - CORR_U) + 4, f'cord corridor, {fr8(CORR_U)} in up from the free edge (the next step)', 11.5, _CS_RED, 'start', 600))
+    o.append(_cs_r(X(1), Y(LEAF_D - CORR_U - 1.3), S * (CORD_X + .7 - LEAF_X0 - 1), S * 2.6, _CS_RED, _CS_RED, 1, '4 3', .07))
+    o.append(_cs_t(X(1) + 4, Y(LEAF_D - CORR_U) + 4, f'cord corridor, {fr8(CORR_U)} in up from the free edge (the next step)', 11.5, _CS_RED, 'start', 600))
     for i in range(4):
-        c = LEG_X[i] - LEAF_X0; d = 20 - LEG_U[i]
+        c = LEG_X[i] - LEAF_X0; d = LEAF_D - LEG_U[i]
         o.append(_cs_r(X(min(c, c + LEG_DIR[i] * LEG_L)), Y(d - LEG_W / 2), S * LEG_L, S * LEG_W, '#D6B56F', _CS_INK, 1, '4 3', .35))
         xa_, xb_ = BRK_SPAN_X[i][0] - LEAF_X0, BRK_SPAN_X[i][1] - LEAF_X0
         for sg in (-1, 1):
             zi = d + sg * BRK_GAP / 2; zt = zi + sg * BRK_LEGL
             o.append(_cs_r(X(xa_), Y(min(zi, zt)), S * (xb_ - xa_), S * abs(zt - zi), '#B9C0C7', '#555', 1.1)); o.append(_cs_r(X(xa_), Y(min(zi, zi + sg * BRK_EAR_T)), S * (xb_ - xa_), S * BRK_EAR_T, '#555', '#555', .8))
         o.append(f'<circle cx="{X(c):.1f}" cy="{Y(d):.1f}" r="3.5" fill="{_CS_INK}"/>'); o.append(_cs_t(X(c) + (-BRK_EAR_W / 2 * S if i == 0 else (-BRK_EAR_W / 2 * S - 4 if i == 3 else 0)), Y(d + BRK_SPAN_U / 2) + 14 if i % 2 == 0 else Y(d - BRK_SPAN_U / 2) - 5, f'leg {i + 1}: pin at {fr16(c)}', 11, _CS_INK, 'start' if i == 0 else ('end' if i == 3 else 'middle'), 700))
-    o.append(_cs_t(X(8), Y(20) + 46, 'dashed: where each folded leg lies (legs 1, 2 and 3 fold toward the closet, leg 4 toward the rear doors)', 11.5, _CS_MUT, 'start', 400))
-    o.append(_cs_dim(X(0), Y(20), X(LEAF_W), Y(20), '68 3/4', 18, _CS_MUT)); o.append(_cs_dim(X(LEAF_W), Y(0), X(LEAF_W), Y(20), '20', 26, _CS_MUT))
+    o.append(_cs_t(X(8), Y(LEAF_D) + 46, 'dashed: where each folded leg lies (legs 1, 2 and 3 fold toward the closet, leg 4 toward the rear doors)', 11.5, _CS_MUT, 'start', 400))
+    o.append(_cs_dim(X(0), Y(LEAF_D), X(LEAF_W), Y(LEAF_D), '68 3/4', 18, _CS_MUT)); o.append(_cs_dim(X(LEAF_W), Y(0), X(LEAF_W), Y(LEAF_D), fr8(LEAF_D), 26, _CS_MUT))
     o.append(_cs_dim(X(0), Y(0) - 30, X(5), Y(0) - 30, '5', -2, _CS_MUT, 10.5)); o.append(_cs_dim(X(5), Y(0) + 30, X(19.75), Y(0) + 30, '14 3/4 between hinges', 12, _CS_MUT, 10.5))
-    o.append(_cs_dim(X(0) - 18, Y(20 - LEG_U[0]), X(0) - 18, Y(20), '', -2, _CS_MUT)); o.append(_cs_t(X(0) - 24, Y(20 - LEG_U[0] / 2) + 4, fr8(LEG_U[0]), 11, _CS_MUT, 'end', 600))
-    o.append(_cs_t(X0, Y(20) + 66, f'Mark the four pins {fr16(LEG_X[0] - LEAF_X0)}, {fr16(LEG_X[1] - LEAF_X0)}, {fr16(LEG_X[2] - LEAF_X0)} and {fr16(LEG_X[3] - LEAF_X0)} in from the rear end, in two rows: {fr8(LEG_U[0])} in up from the free edge (legs 1 and 3), {fr8(LEG_U[1])} in (legs 2 and 4).', 12, _CS_INK, 'start', 400))
-    o.append(_cs_t(X0, Y(20) + 82, 'Band the edges (iron-on birch banding: my suggestion), sand to 150 and finish like the deck. Both faces stay flat: the legs, brackets and cords are on the back face.', 12, _CS_INK, 'start', 400))
+    o.append(_cs_dim(X(0) - 18, Y(LEAF_D - LEG_U[0]), X(0) - 18, Y(LEAF_D), '', -2, _CS_MUT)); o.append(_cs_t(X(0) - 24, Y(LEAF_D - LEG_U[0] / 2) + 4, fr8(LEG_U[0]), 11, _CS_MUT, 'end', 600))
+    o.append(_cs_t(X0, Y(LEAF_D) + 66, f'Mark the four pins {fr16(LEG_X[0] - LEAF_X0)}, {fr16(LEG_X[1] - LEAF_X0)}, {fr16(LEG_X[2] - LEAF_X0)} and {fr16(LEG_X[3] - LEAF_X0)} in from the rear end, in two rows: {fr8(LEG_U[0])} in up from the free edge (legs 1 and 3), {fr8(LEG_U[1])} in (legs 2 and 4).', 12, _CS_INK, 'start', 400))
+    o.append(_cs_t(X0, Y(LEAF_D) + 82, 'Band the edges (iron-on birch banding: my suggestion), sand to 150 and finish like the deck. Both faces stay flat: the legs, brackets and cords are on the back face.', 12, _CS_INK, 'start', 400))
     o.append('</svg>')
     return ''.join(o)
 
@@ -599,13 +599,13 @@ def _cs_f_leg():
     o.append(_cs_t(ox, 28, 'Night: the leaf is level, the legs stand', 13, _CS_INK, 'start', 700))
     o.append(_cs_r(ox, top, 20 * S, .75 * S, _CS_AMB, _CS_INK, 1.5, '', .9))
     for u, op in ((LEG_U[1], .5), (LEG_U[0], 1)):
-        px = ox + (20 - u) * S
+        px = ox + (LEAF_D - u) * S
         o.append(_cs_r(px - LEG_W / 2 * S, top + (.75 + LEG_PIN_DROP - LEG_PIN_END) * S, LEG_W * S, (LEG_BAR + LEG_PIN_END) * S, '#D6B56F', _CS_INK, 1, '', op))   # seen from the rear the leg is 1 1/2 in wide across the leaf (the pin goes through that width)
         o.append(_cs_l(px, top + (.75 + LEG_PIN_DROP + LEG_BAR) * S, px, floor - 4, '#8A8F96', 4)); o.append(_cs_r(px - LEG_PAD_R * S, floor - 4, 2 * LEG_PAD_R * S, 4, _CS_DK, _CS_INK, 1))
         o.append(f'<circle cx="{px:.1f}" cy="{top + (.75 + LEG_PIN_DROP) * S:.1f}" r="4" fill="#fff" stroke="{_CS_INK}" stroke-width="1.6"/>')
-    px1 = ox + (20 - LEG_U[0]) * S
-    o.append(_cs_t(px1 + 22, top + 5 * S, 'pine leg, 18 3/4 below the pin', 11.5, _CS_INK, 'start', 600)); o.append(_cs_t(px1 + 22, top + 15 * S, 'foot sticks out about 1 in, set once', 11.5, _CS_INK, 'start', 600))
-    o.append(_cs_l(ox - 40, floor, ox + 20 * S + 50, floor, _CS_INK, 2)); o.append(_cs_t(ox + 2, top - 6, 'hinge', 11, _CS_MUT, 'start', 600)); o.append(_cs_t(px1 + 4, top - 6, f'land {fr8(46 - LEG_U[0])} and {fr8(46 - LEG_U[1])} in out', 11.5, _CS_INK, 'start', 600))
+    px1 = ox + (LEAF_D - LEG_U[0]) * S
+    o.append(_cs_t(px1 + 22, top + 5 * S, 'pine leg, 18 1/4 below the pin', 11.5, _CS_INK, 'start', 600)); o.append(_cs_t(px1 + 22, top + 15 * S, 'foot sticks out about 1 in, set once', 11.5, _CS_INK, 'start', 600))
+    o.append(_cs_l(ox - 40, floor, ox + LEAF_D * S + 50, floor, _CS_INK, 2)); o.append(_cs_t(ox + 2, top - 6, 'hinge', 11, _CS_MUT, 'start', 600)); o.append(_cs_t(px1 + 4, top - 6, f'land {fr8(BED_W - LEG_U[0])} and {fr8(BED_W - LEG_U[1])} in out', 11.5, _CS_INK, 'start', 600))
     o.append(_cs_t(gx, 340, 'Each leg swings on a 1/4 in bolt through the bracket\'s two uprights; a second bolt beside it, on the side away from the fold, stops the leg at 90 degrees.', 12, _CS_INK, 'start', 400))
     o.append(_cs_t(gx, 358, 'Folded, a leg and its bracket take about 7/8 in off the back of the leaf; the leaf stays flat on both faces.', 12, _CS_INK, 'start', 400))
     o.append('</svg>')
@@ -652,13 +652,13 @@ def _cs_ring(x, y, r, col=_CS_INK, sw=1.6, fill='#fff'):
 def _cs_f_cord_route():
     """cord figure 1: the whole route, the leaf seen from underneath, legs standing, knob at rest"""
     W, H = 940, 540; S = 12.8; OX = 40; OY = 62
-    X = lambda x: OX + S * (x - LEAF_X0); U = lambda u: OY + S * (20 - u)
+    X = lambda x: OX + S * (x - LEAF_X0); U = lambda u: OY + S * (LEAF_D - u)
     o = [_cs_svg(W, H, 'The four cords: from each leg, through its ring eye, along the corridor, round the turn-around eye and back to the knob')]
     o.append(_cs_t(OX, 22, 'The route of the cords: leaf level, seen from underneath, legs standing, knob at rest', 13, _CS_INK, 'start', 700))
     o.append(_cs_t(OX, 40, 'Rear-door end on the left, closet end on the right. Every position is in from the leaf\'s rear end. The four cords are drawn apart; in real life they lie side by side.', 11, _CS_MUT, 'start', 400))
-    o.append(_cs_r(X(LEAF_X0), U(20), S * LEAF_W, S * 20, _CS_PLY, _CS_INK, 1.4))
-    for h in HINGE_C: o.append(_cs_r(X(h - HINGE_L / 2), U(20), S * HINGE_L, S * HINGE_W, '#B7BDC4', '#555', .8))
-    o.append(_cs_t(OX + 6, U(20) + 24, 'hinge line (top)', 10.5, _CS_MUT, 'start', 600)); o.append(_cs_t(OX + S * LEAF_W / 2, U(0) + 13, 'free edge (the front of the bed)', 10.5, _CS_MUT, 'middle', 600))
+    o.append(_cs_r(X(LEAF_X0), U(LEAF_D), S * LEAF_W, S * LEAF_D, _CS_PLY, _CS_INK, 1.4))
+    for h in HINGE_C: o.append(_cs_r(X(h - HINGE_L / 2), U(LEAF_D), S * HINGE_L, S * HINGE_W, '#B7BDC4', '#555', .8))
+    o.append(_cs_t(OX + 6, U(LEAF_D) + 24, 'hinge line (top)', 10.5, _CS_MUT, 'start', 600)); o.append(_cs_t(OX + S * LEAF_W / 2, U(0) + 13, 'free edge (the front of the bed)', 10.5, _CS_MUT, 'middle', 600))
     o.append(_cs_r(X(LEAF_X0 + 1), U(CORR_U + 1.3), S * (CORD_X + .7 - LEAF_X0 - 1), S * 2.6, '#B3261E', '#B3261E', .8, '4 3', .06))
     o.append(_cs_t(X(14.2), U(CORR_U - 1.3) + 12, 'corridor, 5 3/4 in in from the edge', 10.5, _CS_RED, 'start', 600))
     for i in range(4):                                       # brackets and standing legs, seen end-on from underneath: a 3/4 x 1 1/2 in end and the foot's pad
@@ -711,14 +711,14 @@ def _cs_f_cord_route():
 def _cs_f_cord_path1():
     """cord figure 2 (user, 2026-12-06: 'show me the path on a drawing', 'put the path drawing in the steps'): leg 1's cord alone, A to E, the other legs grey"""
     W, H = 940, 570; S = 12.8; OX = 40; OY = 78
-    X = lambda x: OX + S * (x - LEAF_X0); U = lambda u: OY + S * (20 - u)
+    X = lambda x: OX + S * (x - LEAF_X0); U = lambda u: OY + S * (LEAF_D - u)
     col = _CS_CCOL[0]
     o = [_cs_svg(W, H, "Leg 1's cord from the screw eye in the leg, through ring eye 1 and the guide eyes, round the turn-around ring and back to the knob")]
     o.append(_cs_t(OX, 24, "Leg 1's cord: where it goes (leaf seen from underneath, legs standing, knob at rest)", 13.5, _CS_INK, 'start', 700))
     o.append(_cs_t(OX, 43, "Rear-door end on the left, closet end on the right. Every position is in from the leaf's rear end. Legs 2 to 4 are grey: their cords start further east.", 11, _CS_MUT, 'start', 400))
-    o.append(_cs_r(X(LEAF_X0), U(20), S * LEAF_W, S * 20, _CS_PLY, _CS_INK, 1.4))
-    for h in HINGE_C: o.append(_cs_r(X(h - HINGE_L / 2), U(20), S * HINGE_L, S * HINGE_W, '#B7BDC4', '#555', .8))
-    o.append(_cs_t(OX + 6, U(20) + 24, 'hinge line (top)', 10.5, _CS_MUT, 'start', 600)); o.append(_cs_t(OX + S * LEAF_W / 2, U(0) + 13, 'free edge (the front of the bed)', 10.5, _CS_MUT, 'middle', 600))
+    o.append(_cs_r(X(LEAF_X0), U(LEAF_D), S * LEAF_W, S * LEAF_D, _CS_PLY, _CS_INK, 1.4))
+    for h in HINGE_C: o.append(_cs_r(X(h - HINGE_L / 2), U(LEAF_D), S * HINGE_L, S * HINGE_W, '#B7BDC4', '#555', .8))
+    o.append(_cs_t(OX + 6, U(LEAF_D) + 24, 'hinge line (top)', 10.5, _CS_MUT, 'start', 600)); o.append(_cs_t(OX + S * LEAF_W / 2, U(0) + 13, 'free edge (the front of the bed)', 10.5, _CS_MUT, 'middle', 600))
     o.append(_cs_r(X(LEAF_X0 + 1), U(CORR_U + 1.3), S * (CORD_X + .7 - LEAF_X0 - 1), S * 2.6, '#B3261E', '#B3261E', .8, '4 3', .06))
     o.append(_cs_t(X(15), U(CORR_U - 1.3) + 12, 'the corridor, 5 3/4 in in from the free edge', 10.5, _CS_RED, 'start', 600))
     for i in range(4):                                       # brackets and standing legs, seen end-on from underneath; leg 1 in full, the others pale
@@ -773,11 +773,11 @@ def _cs_f_cord_leg():
     col = _CS_CCOL[0]
     o = [_cs_svg(W, H, 'One leg from the side: the cord from the foot to the ring eye, leg standing and leg folded')]
     o.append(_cs_t(30, 22, 'At the leg (leg 1 shown): the cord is tied to the foot and slides through the ring eye', 13, _CS_INK, 'start', 700))
-    o.append(_cs_t(30, 40, 'Seen from the free edge, looking toward the hinge. The leaf is level, its back face is the bottom face; the floor is 20 1/4 in below it.', 11, _CS_MUT, 'start', 400))
+    o.append(_cs_t(30, 40, 'Seen from the free edge, looking toward the hinge. The leaf is level, its back face is the bottom face; the floor is 19 3/4 in below it.', 11, _CS_MUT, 'start', 400))
     # the leaf, the floor
     o.append(_cs_r(X(-7), Z(-.75), S * 43, S * .75, _CS_PLY, _CS_INK, 1.3)); o.append(_cs_t(X(-6.5), Z(-.75) - 5, 'leaf, back face down', 10.5, _CS_MUT, 'start', 600))
     o.append(f'<path d="M{X(36):.1f} {Z(-.75) - 4:.1f} l6 5 l-6 5 l6 5" stroke="{_CS_MUT}" stroke-width="1.2" fill="none"/>')
-    o.append(_cs_l(X(-7), Z(20.25), X(22), Z(20.25), _CS_INK, 2)); o.append(_cs_t(X(-6.5), Z(20.25) + 14, 'floor', 10.5, _CS_MUT, 'start', 600))
+    o.append(_cs_l(X(-7), Z(DECK_U), X(22), Z(DECK_U), _CS_INK, 2)); o.append(_cs_t(X(-6.5), Z(DECK_U) + 14, 'floor', 10.5, _CS_MUT, 'start', 600))
     # bracket (two pieces of angle, seen end-on: 3/4 tall, 1 1/2 long), the pin and the stop bolt
     o.append(_cs_r(X(-BRK_STOP_OFF - .5), Z(0), S * BRK_EAR_W, S * BRK_EAR_H, '#D5DADF', '#666', 1))
     # the folded leg (ghost): lying flat along the leaf toward the closet
@@ -812,7 +812,7 @@ def _cs_f_cord_leg():
     # dimensions
     o.append(_cs_dim(X(0), Z(-.75) - 40, X(ex), Z(-.75) - 40, '', 0, _CS_INK)); o.append(_cs_t(X(ex / 2), Z(-.75) - 47, '11 in: the ring eye is 11 in from the pin, toward the closet', 10.5, _CS_INK, 'middle', 600))
     o.append(_cs_dim(X(-3.2), Z(LEG_PIN_DROP), X(-3.2), Z(bot), '', 0, _CS_INK)); o.append(_cs_t(X(-3.5), Z(10), f'{fr8(LEG_BAR)} in of leg', 10.5, _CS_INK, 'end', 600)); o.append(_cs_t(X(-3.5), Z(10) + 13, 'below the pin', 10.5, _CS_INK, 'end', 600))
-    o.append(_cs_t(X(0) + 14, Z(20.25) + 15, f'A: screw eye in the side of the leg, {fr8(LEG_EYE_UP)} in above the end (the face toward the corridor, so on the far side of the leg here)', 10.5, _CS_INK, 'start', 600))
+    o.append(_cs_t(X(0) + 14, Z(DECK_U) + 15, f'A: screw eye in the side of the leg, {fr8(LEG_EYE_UP)} in above the end (the face toward the corridor, so on the far side of the leg here)', 10.5, _CS_INK, 'start', 600))
     # the explanation, right
     tx = 520; ty = 250
     lines = (('How it works', 12.5, 700, _CS_INK),
@@ -1070,17 +1070,17 @@ def _cs_steps():
     return [
         ("Cut the wood", _cs_f_cut(), [
             "Mark each piece with its tag (RB1, RB3 and so on, see diagram C6) as you cut. Allow about 1/8 in for each saw cut.",
-            "<b>Plywood:</b> from the 3/4 in birch sheet cut the deck blank, 69 x 24 1/2 in, and the leaf, 68 3/4 x 20 in. Cut along the 8 ft edge.",
+            "<b>Plywood:</b> from the 3/4 in birch sheet cut the deck blank, 69 x 24 1/2 in, and the leaf, 68 3/4 x 19 1/2 in. Cut along the 8 ft edge.",
             "<b>2x4 (1 1/2 x 3 1/2 in actual; straight, dry):</b> board 1: RB1 back rail (69 in) and one RB4 (21 1/2 in). Board 2: RB3 front rail (69 in) and one RB4. Board 3: two RB4.",
-            "<b>1x2:</b> hardwood board 1: RB15 hinge strip (69 in). Hardwood board 2: four RB17 lid ledges, two 23 1/4 in and two 18 1/2 in. Pine: four RB13 leaf legs, 19 1/8 in each (about 19 in left over).",
-            "<b>2x2:</b> three RB5 posts and three RB20 back legs, 15 3/4 in each.",
+            "<b>1x2:</b> hardwood board 1: RB15 hinge strip (69 in). Hardwood board 2: four RB17 lid ledges, two 23 1/4 in and two 18 1/2 in. Pine: four RB13 leaf legs, 18 5/8 in each (about 21 in left over).",
+            "<b>2x2:</b> three RB5 posts and three RB20 back legs, 15 1/4 in each.",
             "<b>Check:</b> every piece square and to length."]),
         ("Build the ladder: back rail, end rails, cross rails and front rail", _cs_f_ladder(), [
             "On a flat bench stand the back rail (RB1) on edge. Glue and screw a 21 1/2 in end rail (RB4) to each end, flush with the ends (0 to 1 1/2 and 67 1/2 to 69 in from the west end), and the two cross rails with their west faces 21 and 41 in from the west end (they run 21 to 22 1/2 and 41 to 42 1/2 in). Put glue on the end grain and drive two #8 x 3 in screws through the back rail into each (pilot holes, or use pocket screws).",
             "Glue and screw the front rail (RB3, 69 in) across the other ends the same way. Keep all tops flush. Its front face ends up 24 1/2 in from the back rail's back face, 1 1/2 in short of the deck's front edge, which leaves room for the hinges.",
             "<b>Check:</b> both diagonals equal. If not, rack it square before the glue sets."]),
         ("Fit the posts, the back legs and their feet", _cs_f_posts(), [
-            "Drill a 7/16 in hole in the bottom end of each post (match the T-nut barrel), tap in a 3/8-16 T-nut and screw in a 3/8-16 heavy-duty leveling foot (base about 1 3/8 in). The foot adds about 1 in; post and foot together reach the floor from the rails' underside, 16 3/4 in up.",
+            "Drill a 7/16 in hole in the bottom end of each post (match the T-nut barrel), tap in a 3/8-16 T-nut and screw in a 3/8-16 heavy-duty leveling foot (base about 1 3/8 in). The foot adds about 1 in; post and foot together reach the floor from the rails' underside, 16 1/4 in up.",
             "<b>Posts:</b> first under the west end of the front rail (0 to 1 1/2 in from the west end); second 36 1/2 to 38 in from the west end; third at the east end, 66 3/4 to 68 1/4 in from the west end. Each stands directly under the rail, flush with its front and back faces (23 to 24 1/2 in from the back edge). Glue each to the rail's bottom edge and fix it with two #8 x 2 1/2 in fine thread pocket-hole screws: a pocket-hole jig set for 1 1/2 in stock drills each pocket in the post's back face at about 15 degrees, so the screw runs up through the post into the rail's bottom edge (a 1 1/4 in screw would barely reach the rail; my suggestion). Posts are permanent: only the feet turn.",
             f"<b>Back legs (RB20):</b> same T-nut and foot. Glue each under the back rail, flush with its back face and against the wall, and fix it with two #8 x 2 1/2 in pocket-hole screws, angled up from its aisle face the same way. Centers at {BLK_X[0]-COUCH_X0:g}, {BLK_X[1]-COUCH_X0:g} and {BLK_X[2]-COUCH_X0:g} in from the west end of the back rail. The one at {BLK_X[1]-COUCH_X0:g} in is optional: fit it if the frame feels springy. They lift out with the base; step 7 screws them to the wall.",
             "Stand the frame on its feet and turn them until all rail tops are level."]),
@@ -1111,7 +1111,7 @@ def _cs_steps():
             "<b>Finger slot</b> (my size and place): a 1 1/2 x 5 in through-slot with rounded ends (drill a 1 1/2 in hole at each end and join them with a jigsaw), centered across the lid (" + fr16(FSLOT_X0 - LID_X0) + " to " + fr16(FSLOT_X1 - LID_X0) + " in from the lid's west edge), its front edge 1 5/8 in behind the lid's front edge (" + fr16(FSLOT_Y0 - LID_Y0) + " to " + fr16(FSLOT_Y1 - LID_Y0) + " in from the lid's back edge). That leaves 1 in of the lid's underside in front of the slot for your fingertips. Round the slot's top edge with a 1/4 in roundover.",
             "<b>Check:</b> the lid lies flat on the four ledges, flush with the deck, and does not rock; it lifts straight out by the slot."]),
         ("Make the leaf: vent, hinge and leg positions", _cs_f_leaf(), [
-            "The leaf is a plain 3/4 in plywood slab, 20 x 68 3/4 in, with no leg slots. Mark the four leg pins on its back face (the face toward the couch): " + ", ".join(fr16(LEG_X[i] - LEAF_X0) for i in range(4)) + f" in from the rear end; legs 1 and 3 {fr8(LEG_U[0])} in up from the free edge, legs 2 and 4 {fr8(LEG_U[1])} in up.",
+            "The leaf is a plain 3/4 in plywood slab, 19 1/2 x 68 3/4 in, with no leg slots. Mark the four leg pins on its back face (the face toward the couch): " + ", ".join(fr16(LEG_X[i] - LEAF_X0) for i in range(4)) + f" in from the rear end; legs 1 and 3 {fr8(LEG_U[0])} in up from the free edge, legs 2 and 4 {fr8(LEG_U[1])} in up.",
             f"<b>Vent (RB18):</b> a {fr16(VENT_W)} x {fr16(VENT_H)} in opening for the louvered grille, {fr16(VENT_X0 - LEAF_X0)} to {fr16(VENT_X1 - LEAF_X0)} in from the leaf's rear end, {fr8(VENT_DROP)} to {fr8(VENT_DROP + VENT_H)} in down from the hinge edge. That leaves {fr8(VENT_DROP)} in of solid plywood at the hinges and {fr8(VENT_Z0 - .25 - LEG_U[1] - LEG_W / 2)} in clear of legs 2 and 4. Drill a 1/2 in hole in each corner and join them with a jigsaw.",
             "Band the edges, including the vent opening (iron-on birch; my suggestion), sand, and finish like the deck. The grille has no screw holes: lay a bead of polyurethane construction adhesive (or 2-part epoxy) on the back face round the opening, press the grille's flange on from the back and tape it until the adhesive cures (my suggestion), so nothing is proud on the sleeping surface. Check that its body is no deeper than the 3/4 in plywood, or it would poke through the sleeping face.",
             "Mark the five hinge positions on the top edge: 5, 19 3/4, 34 1/2, 49 1/4 and 63 3/4 in from the rear end."]),

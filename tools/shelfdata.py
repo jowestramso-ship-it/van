@@ -1,11 +1,13 @@
 # The charging gear on ONE pull-out shelf over the battery, and the raised couch. The same numbers as layout() in ia_core.js (sizes: inverter 14.8 x 7.7 x 3.9, DC-DC 16 x 9 x 4.5, VEVOR 9.5 x 7 x 4).
 # Shared by gen2.py (diagram B), plan.py (F), couch.py (C), leaf.py (C2, C3) and shelf.py (C4) through exec, so the static drawings cannot drift from each other.
-PLAT = 21                        # the seat base = the TOP OF THE DECK (user, 2026-11-29: the hanging leaf is the design): the seat cushion sits straight on the deck and the leaf hangs from the underside of its front edge, so the deck underside is 3/4 in lower and 20 in off the floor for a 20 in leaf (it was 18 1/2: deck top 17 3/4 with the leaf folded back on it, then 14, 17 1/2)
-DECK_T = PLAT                    # deck top 21
-DECK_U = PLAT - .75              # deck underside 20 1/4: the hinge of the leaf is here, so the leaf can hang 20 in and stop 1/4 in off the floor
+PLAT = 20.5                      # AS BUILT (user, 2026-12-11: 'the couch is 20 1/2 tall without the cushion', 'the cushin is 5 in thinck'): the deck top is 20 1/2, so the deck underside is 19 3/4, the leaf hangs 19 1/2 (1/4 in off the floor) and the seat cushion top is 25 1/2; it was planned at 21 (underside 20 1/4, leaf 20, seat top 26). Same as `platform` in ia_core.js, so change both. The seat base = the TOP OF THE DECK (user, 2026-11-29: the hanging leaf is the design): the seat cushion sits straight on the deck and the leaf hangs from the underside of its front edge, so the deck underside is 3/4 in lower and 19 3/4 in off the floor for a 19 1/2 in leaf (it was 18 1/2: deck top 17 3/4 with the leaf folded back on it, then 14, 17 1/2)
+DECK_T = PLAT                    # deck top 20 1/2
+DECK_U = PLAT - .75              # deck underside 19 3/4: the hinge of the leaf is here, so the leaf can hang 19 1/2 in and stop 1/4 in off the floor
 CUSH = 5                         # seat and back cushion thickness (was 6; 5 keeps a seated head under the wall cabinets)
-SEAT_T = PLAT + CUSH             # seat cushion top 26
-BACK_T = SEAT_T + 20             # back cushion top 46
+SEAT_T = PLAT + CUSH             # seat cushion top 25 1/2
+LEAF_D = DECK_U - .25            # the hanging leaf is as wide as its hinge is high, less 1/4 in off the floor: 19 1/2 (it was 20 when the deck was planned at 21; user, 2026-12-11, deck 20 1/2); it is also the back cushion's length, so the bed made up is the seat's 26 + this
+BED_W = 26 + LEAF_D              # the bed made up, across the van: 45 1/2 (was 46)
+BACK_T = SEAT_T + LEAF_D         # back cushion top 45 (the cushion is as long as the leaf: it lies down on it for the bed)
 BAT = (52, 73); C0 = 74
 # the nook behind the couch (user: 'I'm gonna put in a nook behind the couch and the couch will become 69in long. so the back will tilt into the nook' ... 'it will go from 31 to 57'):
 # the couch is 69 long, 5 to 74 (the front end stays at the gear cabinet and the closet, the rear end moved forward 5 in); the nook behind it is an opening in the wall covering from the top edge of
@@ -54,7 +56,7 @@ TOILET_X = (PAN_W - CUR_IN - .5 - 14.5, PAN_W - CUR_IN - .5)    # the toilet's b
 # THE GEAR BOX (user, 2026-11-30: 'The box with the gear has a top and two sides only that go under the top. Then the parts are on top and on the left side of it with the battery under. The dimentions are 25 wide x 20 deep x 17 heigh',
 # 'sorry the height includes the gear', '25in is only the box', 'the right side can fit against the outside wall of the closet', 'wheel well is under the back of the box'; this REPLACES the gear cabinet of the earlier plan (two 26 deep panels
 # carrying the deck, a tray on ledgers, a lid): the box is a free-standing plywood piece, 25 wide x 20 deep, 17 in up with the gear on it, its right side against the closet's outside wall (74 in), the wheel well under its back; the couch
-# base no longer rests on it (the deck is 20 1/4 up, 3 1/4 in above the gear), it has its own posts, wall blocks and a cleat on the closet's side panel
+# base no longer rests on it (the deck is 19 3/4 up, 2 3/4 in above the gear), it has its own posts, wall blocks and a cleat on the closet's side panel
 BOX_X0, BOX_X1, BOX_D, BOX_T, BOX_H = C0 - 25, C0, 20, .75, 17        # 49 to 74 along the wall, 20 out from it; the 17 includes the gear on the top plate
 GEAR_H = 4.5                                                          # the tallest unit (the DC-DC charger)
 BOX_ZT = BOX_H - GEAR_H                                               # the top of the top plate, 12 1/2 up (the tallest unit then reaches 17)
@@ -75,7 +77,7 @@ BOARD = {k: (round(v[0] + 1.5, 3), round(v[1] + 1.5, 3), round(v[2] - 6.25, 3), 
 def _bu(k): x0, x1, y0, y1, h = BOARD[k]; return dict(x0=x0, x1=x1, y0=y0, y1=y1, h=h)
 DC, INV, CHG, BUS_R, BUS_K, BRKR = (_bu(k) for k in ('dc', 'inv', 'ch', 'rb', 'bb', 'br'))
 SH_DIV = BOX_X0                   # the box's west (left) side, its outer face: the TS-30, the AC panel and the fuse block are on it
-# the loose lid in the deck over the box (the gear is under it, 3 1/4 in below the deck): a hole in the middle of the deck plywood, 1 in bigger than the plate on every side but the back; the plywood is left in front of it
+# the loose lid in the deck over the box (the gear is under it, 2 3/4 in below the deck): a hole in the middle of the deck plywood, 1 in bigger than the plate on every side but the back; the plywood is left in front of it
 LID_X0, LID_X1 = BOX_X0 + 1, C0 - 1.5                  # 50 to 72 1/2 along (the east edge is the east end rail's west face since the rails are 2x4)
 LID_Y0, LID_Y1 = 1.5, BOX_D + 1.5                      # 1 1/2 to 21 1/2 out (the back edge is the back rail's front face since the rails are 2x4)
 LEDGE_T, LEDGE_W = .75, 1.5                            # the lid rests on four ledges of 3/4 x 1 1/2 in hardwood glued flat under the deck, centered on the opening's edges (3/4 under the deck, 3/4 into the opening)
@@ -94,20 +96,20 @@ BR_H = 3.5                       # the rails are 2x4 on edge: 1 1/2 thick x 3 1/
 # on the back and east sides no longer fit under the deck (the rails now run to the opening's edge), so they are screwed to the rails' faces on edge (see LEDGES). Same numbers as railT in ia_core.js (L.cmod), so change both.
 RAIL_T = 1.5
 RAIL_SHORT = 24.5 - 2 * RAIL_T       # 21 1/2: the end and cross rails (FR_Y is 24 1/2; asserted below)
-BR_Z0 = DECK_U - BR_H            # 16 3/4
+BR_Z0 = DECK_U - BR_H            # 16 1/4
 # THE FOLDING LEGS OF THE BED LEAF (user, 2026-12-01: 'I don't want to use metal legs', 'wood legs and Im using pine'; then 'how can we have the foots for the bed portion to open and close on its own', 'the problem is theres no room on the end of the bed
 # where the shower and fridge is to close them by hand', 'I only have the area in the hallway in front of the bed next to the closet and fridge', and after the 3D proposal 'go ahead and change the plan to this'): the four pine legs no longer fold into
 # slots in the leaf (there are NO slots now). They LIE FLAT on the back of the leaf (the face toward the couch while it hangs), along the free edge, each on a locking bracket whose pin points up the width of the leaf. While the leaf hangs the pins stand
 # upright, so gravity cannot drop a leg; with the leaf level they lie flat and gravity swings a folded leg down to upright, where a stop pin holds it at 90 degrees. One cord per leg runs from the foot, through eyes along a corridor on the back of the leaf, to a
-# turn-around eye at the east end and back to one knob; a cam cleat holds the knob when you pull it. Everything is done from the hallway at the east end, reaching under the free edge. The pine bar is a 1x2, 3/4 x 1 1/2 in (user, 2026-12-03; it was 11/16 x 1 1/4 in), cut 19 1/8 in long with the
-# pin hole 3/8 in from the rounded top end, so 18 3/4 in of wood below the pin, plus a leveling foot that sticks out about 1 in (set once). The pin is 0.5 in below the leaf's back face (the ears of the bracket; it was .45 with the thinner leg), so it is 19.75 in from pin to floor with the leaf
+# turn-around eye at the east end and back to one knob; a cam cleat holds the knob when you pull it. Everything is done from the hallway at the east end, reaching under the free edge. The pine bar is a 1x2, 3/4 x 1 1/2 in (user, 2026-12-03; it was 11/16 x 1 1/4 in), cut 18 5/8 in long with the
+# pin hole 3/8 in from the rounded top end, so 18 1/4 in of wood below the pin, plus a leveling foot that sticks out about 1 in (set once). The pin is 0.5 in below the leaf's back face (the ears of the bracket; it was .45 with the thinner leg), so it is 19.75 in from pin to floor with the leaf
 # level (the same as the leg in the 3D proposal). Same numbers as legBar, legIn, legIn2 in ia_core.js (and typed in leaf3d.js, legfold3d.js), so change all of them.
 LEG_T, LEG_W = .75, 1.5                              # a 1x2 pine board as sold (user, 2026-12-03: 'yes change the plan to 1x2 legs, i'll buy 1x2 pine'; I had advised against a 2x2, 1 1/2 in thick, which would not fit the 1 1/8 in behind the hanging leaf with the posts 1/2 in proud as they were then; since 2026-12-04 the posts are flush under the rail and 1 5/8 in is free): 3/4 x 1 1/2 in actual; it was 11/16 x 1 1/4 ripped from a board. If the real board is thinner, the gap to the plate and the posts only grows
-LEG_BAR = 18.75                                      # from the pin to the end of the wood
+LEG_BAR = 18.25                                      # from the pin to the end of the wood (18 3/4 until the deck was measured at 20 1/2 on 2026-12-11: the pin is 19 1/4 up now, so the wood is 1/2 in shorter and the 1 in foot stays)
 LEG_PIN_END = .4                                     # the pin hole is 3/8 in from the rounded top end, so the end clears the leaf's back face (the pin is .45 under it); the load pushes the pin toward the foot, not toward this end
-LEG_CUT = LEG_BAR + LEG_PIN_END                      # 19.15: the pine bar, cut length (19 1/8 in)
+LEG_CUT = LEG_BAR + LEG_PIN_END                      # 18.65: the pine bar, cut length (18 5/8 in)
 LEG_PIN_DROP = .5                                    # the pin is this far below the leaf's back face (the bracket's ears); it was .45 with the 11/16 in leg: a 3/4 in leg lying under a 1/16 in plate leaves .0625 in above it and .25 in to the posts (1 1/8 in behind the hanging leaf) with the pin at .5; at .45 it would have been only 1/80 in under the plate
-LEG_PIN_Z = DECK_U - LEG_PIN_DROP                    # 19.75 up with the leaf level: pin to floor
+LEG_PIN_Z = DECK_U - LEG_PIN_DROP                    # 19.25 up with the leaf level: pin to floor
 LEG_FOOT = round(LEG_PIN_Z - LEG_BAR, 3)             # 1.0: the leveling foot sticks out about 1 in (adjust it once with the leaf level; it was 1.05 with the pin .45 under the leaf)
 LEG_PAD_R = .375                                     # the foot's pad is 3/4 in across (user, 2026-12-01, 'show me the foot and screw eye in 3D': a 1 1/2 in pad would poke .3 in into the leaf when the leg folds, because the leg lies only .45 in under it)
 LEG_PAD_T = .25                                      # the pad nut's pad is 1/4 in thick
@@ -119,13 +121,13 @@ LEG_EYE_UP, EYE_OUT, EYE_PILOT, EYE_SHANK = 1.5, .25, 1 / 16, .625   # THE SCREW
 # (4 #8 x 3 in screws a leg), which the user unscrews to take the couch out. The old names BLK_* stay (they were the wall blocks, GB10, now retired).
 BLK_X = (8, 20, 41)              # centers along the wall; the middle one 'if needed'; the rear one is 3 in in from the rear end of the couch (5)
 BLK_W, BLK_D = 1.5, 1.5          # a 2x2 (1 1/2 x 1 1/2 actual), standing on the floor against the wall (so they carry the back of the couch to the floor), tops at the rail's underside
-BLK_Z0, BLK_Z1 = 0, BR_Z0; BLK_H = BLK_Z1 - BLK_Z0   # 0 to 16 3/4 with the foot: a leg is 15 3/4 long plus the screw-out foot (about 1 in), screwed through the planks into the furring rails S1 (3 up) and S2 (12 up)
+BLK_Z0, BLK_Z1 = 0, BR_Z0; BLK_H = BLK_Z1 - BLK_Z0   # 0 to 16 1/4 with the foot: a leg is 15 1/4 long plus the screw-out foot (about 1 in), screwed through the planks into the furring rails S1 (3 up) and S2 (12 up)
 BLK_SCREW_Z = (3.0, 12.0)        # the two screw rows, up from the floor: the centers of S1 and S2 (each rail is 3 1/2 wide, so a leg screw has 1 3/4 in either way)
 BLK_SCREWS_PER_LEG = 4           # two in each row, 1/2 in either side of the leg's middle
 POST = 1.5
 # the hinge strip (user, 2026-11-30: 'Add a blocking strip under the deck edge for the hinges'; asked whether it goes under the deck, which lowers the hinge line and shortens the leaf, or into the deck edge: 'strip let into the deck edge'):
 # the front 1 1/2 in of the deck is a 3/4 x 1 1/2 in hardwood strip, glued edge to edge to the plywood, flush with it top and bottom, the whole 69 in; the hinge halves (about 1 1/2 in wide) screw up into it from below, so the hinge
-# line stays where it was (the deck's underside) and the leaf stays 20 in. The rails and posts under the deck stop behind it (their front face is FR_Y), so the hinge halves lie clear.
+# line stays where it was (the deck's underside) and the leaf stays 19 1/2 in. The rails and posts under the deck stop behind it (their front face is FR_Y), so the hinge halves lie clear.
 HS_W, HS_T = 1.5, .75
 HS_Y0 = CB_Y1 - HS_W             # 24 1/2: the strip's back edge
 FR_Y = HS_Y0                     # the front face of the rails and posts under the deck
@@ -163,7 +165,7 @@ assert max(b - a for a, b in zip(HS_SCREW_X, HS_SCREW_X[1:])) < 10              
 # the vent in the hanging leaf (user, 2026-11-30: 'The vent in the leaf.'): the leaf closes the front of the couch 6 in in front of the gear box, so the gear needs air. One 4 x 12 in louvered grille (the register the user bought, 2026-12-05, with no screw holes, so it is glued in; it was a standard 4 x 14 held by four screws; a standard
 # 4 x 14 register, opening 4 x 14) in the leaf high up in front of the gear, as an exhaust (the hot air collects under the deck above the gear), with the 1/4 in gap along the bottom of the leaf as the intake.
 # It sits clear of the legs and the cord corridor on the back of the leaf (user, 2026-12-01: there are no leg slots now), 54 to 66 along (centered 60, in front of the DC-DC charger and the east end of the inverter), its top 3 in under the hinge line (so 3 in of solid plywood is left at the hinges),
-# 13 1/4 to 17 1/4 up when the leaf hangs. The same numbers as ventW, ventH, ventX, ventDrop in ia_core.js (L.vent), so change both.
+# 12 3/4 to 16 3/4 up when the leaf hangs (13 1/4 to 17 1/4 before the deck was measured at 20 1/2, 2026-12-11). The same numbers as ventW, ventH, ventX, ventDrop in ia_core.js (L.vent), so change both.
 VENT_W, VENT_H, VENT_CX, VENT_DROP = 12, 4, 60, 3      # 4 x 12 (user, 2026-12-05: 'the register is 4 x12 and doesn't have wholes for screwing'; it was a 4 x 14 held by four screws, now glued)
 VENT_X0, VENT_X1 = VENT_CX - VENT_W / 2, VENT_CX + VENT_W / 2
 VENT_Z1 = DECK_U - VENT_DROP; VENT_Z0 = VENT_Z1 - VENT_H
@@ -171,7 +173,7 @@ VENT_OPEN = .6                     # about 60 percent of a louvered grille's ope
 # the four legs' places along the leaf (the pins; the old slot places, so the legs still stand 21 3/4 in apart), their distance in from the free edge (legs 2 and 4 sit 8 in in so that no two folded legs meet) and the way each folds along the wall
 LEAF_X1 = LEAF_X0 + LEAF_W                                  # 73 7/8: the east end of the leaf
 LEG_X = tuple(LEAF_X0 + v for v in (1.75, 23.5, 45.25, 67))
-LEG_U = (3.5, 8.0, 3.5, 8.0)                                # the pins' distance in from the free edge: legs 1 and 3 land 42 1/2 in out (1 1/8 in short of the shower pan's front edge at 44 with the 3/4 in pad), legs 2 and 4 land 38 in out
+LEG_U = (3.5, 8.0, 3.5, 8.0)                                # the pins' distance in from the free edge: legs 1 and 3 land 42 in out (1 5/8 in short of the shower pan's front edge at 44 with the 3/4 in pad; 42 1/2 and 1 1/8 before the deck was measured at 20 1/2, 2026-12-11), legs 2 and 4 land 37 1/2 in out
 LEG_DIR = (1, 1, 1, -1)                                     # +1: the leg lies toward the east (the closet), -1 toward the rear doors: legs 1, 2 and 3 fold east, leg 4 (at the closet end) folds west because there is no room east of it
 LEG_BAND = {3.5: 'A', 8.0: 'B'}
 LEG_L = LEG_BAR + LEG_FOOT                                  # 19.75: from the pin to the pad, which is how far a folded leg reaches along the leaf (plus the pad's radius)
@@ -295,20 +297,20 @@ assert LID_Y1 + LEDGE_T <= FR_Y - RAIL_T + 1e-9, 'the front ledge would hit the 
 assert all(abs(l[1] - l[0]) > 0 and abs(l[3] - l[2]) > 0 for l in LEDGES)
 # the backboard (user, 2026-11-30: 'I will have a piece of plywood at the end by the back door that will be like a backboard for the couch', then 'the backboard is half moon and prevents a pillow from falling between the couch and back door';
 # the size, the place and the fixing are mine, none was given): a half disc of 3/4 in plywood, its flat edge down on the deck at the rear end of the couch (5 to 5 3/4 in along, over the west end rail), as wide as the deck (the wall to the front edge, 26 in),
-# so its radius is 13 in and its top is 13 in above the deck (34 in up, 8 in over the seat cushion), where the pillow stops. It is glued to the deck and held by two flat steel mending plates on its rear (door side) face, each straddling the joint with the end rail
+# so its radius is 13 in and its top is 13 in above the deck (33 1/2 in up, 8 in over the seat cushion), where the pillow stops. It is glued to the deck and held by two flat steel mending plates on its rear (door side) face, each straddling the joint with the end rail
 # (screws into the plywood above and into the rail below), so nothing shows on the cushion side. The seat and back cushions end against its face. The handholds the user will cut 'under' it are not drawn (where and how big is not given).
 # The same numbers as L.cmod.bb in ia_core.js, so change both.
 BB_T = .75
 BB_X0, BB_X1 = COUCH_X0, COUCH_X0 + BB_T
 BB_Y0, BB_Y1 = 0, CB_Y1
 BB_R = (BB_Y1 - BB_Y0) / 2; BB_CY = (BB_Y0 + BB_Y1) / 2
-BB_Z0 = PLAT; BB_Z1 = PLAT + BB_R                # 21 to 34
+BB_Z0 = PLAT; BB_Z1 = PLAT + BB_R                # 20 1/2 to 33 1/2
 BB_ABOVE = BB_Z1 - SEAT_T                        # 8 in over the seat cushion at the middle
 BB_PLATE_Y = (5.0, 21.0)                         # the two mending plates' centers, out from the wall
 BB_PLATE_W, BB_PLATE_L = 1.5, 6                  # 1 1/2 x 6 in, 2 in up the board and 4 in down over the rail's face (18 to 24 up); the screws are #8 x 5/8
 BB_PLATE_Z0 = PLAT - 3; BB_PLATE_Z1 = BB_PLATE_Z0 + BB_PLATE_L
 assert BB_X1 <= END_X[0] + .75 + 1e-9, 'the backboard must stand over the west end rail'
-assert BB_PLATE_Z0 + .75 >= BR_Z0 + .5 and BB_PLATE_Z0 + 1.75 <= DECK_U - .25 + 1e-9, 'the two lower screws of a plate must land on the end rail\'s face (16 3/4 to 20 1/4 up)'
+assert BB_PLATE_Z0 + .75 >= BR_Z0 + .5 and BB_PLATE_Z0 + 1.75 <= DECK_U - .25 + 1e-9, 'the two lower screws of a plate must land on the end rail\'s face (16 1/4 to 19 3/4 up)'
 # the wall cabinets: the bottom was 61, raised 2 in to 63 (user: 'make the wall cabinets be 2 in higher'); the top stays at the finished ceiling at the wall
 CAB_BOT = 63; CAB_TOP = 74.0625; DOOR_H = 10; DOOR_Z0 = CAB_BOT + .5; DOOR_Z1 = DOOR_Z0 + DOOR_H   # the dinette side cabinet (89 to 154)
 # the cabinet over the couch (0 to 74) is 2 in higher again (user, 2026-11-14: 'Raise the wall cabinets over the couch to 65'), so a seated head clears the taller couch (then 'Move the cabinet to 66 in', 2026-11-27; and on 2026-12-10 it became 14 in tall from the ceiling down, see CAB_BOT_C below): was 8 1/16 tall, doors 8 in
