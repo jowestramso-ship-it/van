@@ -1709,3 +1709,8 @@ User: 'show me the driver side wall locations for everything' (I sent the wall m
 - The wall map's nook item printed the raw text `' + F(oz0) + '` where S4's top edge should be (a `' + ... + '` inside a template literal in `tools/wallmap.js`); it now reads 'S4 (top edge 32 up) is its floor'.
 - The furring cut list (`tools/furrlist.py`) had a broken quote since the wall band commit (85a58d9): the driver side's nook frame rows (V5, V6) printed as code text and were missing from the table, on the Furring page of the build guide and in `furring-cut-list.md`. Fixed: C01 V5 and C02 V6, 23 1/2 in each.
 - Nothing about the design changed. The 3D pages are still on hold.
+
+## C5's breaker clearance label read -1 3/4 in, it is -1/4 in (2026-12-12)
+User: 'showme diagram c5'.
+- The red marker in C5 drawing 4 (the closet cleat over the 100 A breaker) printed '-1 3/4 in'. The number was right, -1/4 in (the cleat's bottom, 15 1/4 up, is 1/4 in below the breaker's top, 15 1/2 up), but `fr8` and `fr16` in `tools/shelfdata.py` broke a negative number into a whole part and a fraction (-2 eighths became -1 and 6/8). They now put the sign on the whole value, so it reads '-1/4 in'.
+- Only that one label changed (`sides.html`, `site/diagrams.html`, `site/build/11-couch-frame.html`). The cleat-over-breaker conflict is still open (notch the cleat or make it 1/2 in tall). The 3D pages are still on hold.

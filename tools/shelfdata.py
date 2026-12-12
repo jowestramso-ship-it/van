@@ -332,13 +332,15 @@ WIN_GX0 = WIN_CX0 - WIN_OL; WIN_GX1 = WIN_GX0 + WIN_GW; WIN_GZ0 = WIN_CZ0 - WIN_
 WIN_CX1 = WIN_CX0 + WIN_CW; WIN_CZ1 = WIN_CZ0 + WIN_CH
 AIR = DECK_U - (SH_Z1 + max(DC['h'], INV['h'], CHG['h']))   # air above the tallest unit
 def fr8(v):
-    """inches as a whole number and eighths: 41.6 -> '41 5/8'"""
+    """inches as a whole number and eighths: 41.6 -> '41 5/8' (negative: -0.25 -> '-1/4', not '-1 3/4')"""
+    if v < 0 and round(-v * 8) > 0: return '-' + fr8(-v)
     n = round(v * 8); w, e = divmod(n, 8)
     if e == 0: return str(w)
     from math import gcd
     g = gcd(e, 8); return (f'{w} ' if w else '') + f'{e // g}/{8 // g}'
 def fr16(v):
-    """inches as a whole number and sixteenths, the way the interactive page prints them: 41.05 -> '41 1/16'"""
+    """inches as a whole number and sixteenths, the way the interactive page prints them: 41.05 -> '41 1/16' (negative: -0.25 -> '-1/4')"""
+    if v < 0 and round(-v * 16) > 0: return '-' + fr16(-v)
     n = round(v * 16); w, e = divmod(n, 16)
     if e == 0: return str(w)
     from math import gcd
