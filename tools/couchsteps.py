@@ -130,8 +130,8 @@ def _cs_scene(f, name, mode='n', dz=0, dy=0):
             f.box(sx, sx + BOX_T, SIDE_NOTCH[0], BOX_D, 0, BOX_ZB, '#8A6B4D', mode, dz=dz, dy=dy); f.box(sx, sx + BOX_T, 0, SIDE_NOTCH[0], SIDE_NOTCH[1], BOX_ZB, '#8A6B4D', mode, dz=dz, dy=dy)
         f.box(BOX_X0, BOX_X1, 0, BOX_D, BOX_ZB, BOX_ZT, '#D6B27A', mode, dz=dz, dy=dy)
     elif name == 'backboard': f.disc(BB_X0, BB_X1, BB_CY, BB_R, BB_Z0, '#C9A263', mode, dz=dz, dy=dy)
-    elif name == 'cleat':      # three boxes: the notch (user, 2026-12-12) over the breaker is cut out of the lower edge
-        f.box(CLEAT_X0, C0, CLEAT_Y0, CLEAT_NOTCH_Y0, CLEAT_Z0, CLEAT_Z1, _CS_HARD, mode, dz=dz, dy=dy); f.box(CLEAT_X0, C0, CLEAT_NOTCH_Y0, CLEAT_NOTCH_Y1, CLEAT_Z0 + CLEAT_NOTCH_H, CLEAT_Z1, _CS_HARD, mode, dz=dz, dy=dy); f.box(CLEAT_X0, C0, CLEAT_NOTCH_Y1, CLEAT_Y1, CLEAT_Z0, CLEAT_Z1, _CS_HARD, mode, dz=dz, dy=dy)
+    elif name == 'socket':    # the floor socket for the east post (user, 2026-12-12): a 3/4 in block on the floor, a dark patch for its 1 1/2 in hole
+        f.box(SOCK_X0, SOCK_X1, SOCK_Y0, SOCK_Y1, 0, SOCK_T, _CS_HARD, mode, dz=dz, dy=dy); f.box(SOCK_CX - SOCK_HOLE / 2, SOCK_CX + SOCK_HOLE / 2, SOCK_CY - SOCK_HOLE / 2, SOCK_CY + SOCK_HOLE / 2, SOCK_T, SOCK_T + .06, '#2B2D31', mode, dz=dz, dy=dy)
     elif name == 'closet': f.box(C0, C0 + 3, 0, CB_Y1 - 1, 0, 28, '#C9CCD1', 'g', dz=dz, dy=dy)
     elif name == 'legs':      # the three back legs: legs of the couch base (user, 2026-12-01), screwed to the wall, with the same T-nut and foot as the posts
         for bx in BLK_X:
@@ -184,7 +184,7 @@ def _cs_f_cut():
             o.append(_cs_t(xx + ln * S2 - 3, y + hh + 11, fr8(ln), 10, _CS_MUT, 'end', 400))
             xx += ln * S2 + .125 * S2
         y += 36
-    o.append(_cs_t(X0, y + 14, 'Left over: about 5 in of 2x4 on boards (1) and (2), about 52 in of 2x4 on board (3) and about 19 in of the third 1x2. The cleat and the gear box are on the earlier pages.', 11.5, _CS_MUT, 'start', 400))
+    o.append(_cs_t(X0, y + 14, 'Left over: about 5 in of 2x4 on boards (1) and (2), about 52 in of 2x4 on board (3) and about 19 in of the third 1x2. The floor socket and the gear box are on the earlier pages.', 11.5, _CS_MUT, 'start', 400))
     o.append('</svg>')
     return ''.join(o)
 
@@ -374,21 +374,19 @@ def _cs_f_catch():
 
 
 def _cs_f_dry():
-    """step 6: set the base in the van: the cleat, the back legs screwed to the wall, the dowels and paint marks"""
-    f = _cs_base_fig(h=560, oy=500); f.parts(['floor']); f.parts(['closet', 'box', 'gear', 'cleat'])
+    """step 7: set the base in the van: the east post's foot into the floor socket, the back legs screwed to the wall"""
+    f = _cs_base_fig(h=560, oy=500); f.parts(['floor']); f.parts(['closet', 'box', 'gear', 'socket'])
     lift = 12
     for n in _CS_BASE + ('legs',): _cs_scene(f, n, 'n', dz=lift)
-    # the dowels: red pegs on the cleat top
-    def peg(x, y, ztop): f.box(x - .19, x + .19, y - .19, y + .19, ztop, ztop + 1, _CS_RED, 'n')
-    for y in CLEAT_DOWELS: peg(C0 - .375, y, CLEAT_Z1)
     f.arrow((26, 12, DECK_U + lift + 3), (26, 12, DECK_U + lift + .2), _CS_HI)
+    f.arrow((SOCK_CX, SOCK_CY, lift + 3), (SOCK_CX, SOCK_CY, SOCK_T + .6), _CS_RED)
     for bx in BLK_X:
         for z in BLK_SCREW_Z: f.line((bx - .5, 0, z + lift), (bx + .5, 0, z + lift), _CS_RED, 3)
     f.label(BLK_X[1], .75, BLK_SCREW_Z[1] + lift, 'after lowering: 4 screws #8 x 3 in in each back leg|into S1 (3 up) and S2 (12 up)', dx=-20, dy=-20, col=_CS_RED)
-    f.label(C0 - .375, CLEAT_DOWELS[0], CLEAT_Z1 + 1, '2 dowels in the cleat|(6 and 18 in out from the wall)', dx=-30, dy=-70, col=_CS_RED)
-    f.note(40, 520, 'Dab paint on each dowel tip, lower the base straight down, lift it, and the paint marks where the two holes go.', 12, _CS_INK, 'start', 600)
-    f.note(40, 538, 'Drill 3/8 in holes 3/4 in deep in the underside of the east end rail over the cleat. Then lower it again and screw the back legs to the wall.', 12, _CS_INK, 'start', 400)
-    return f.render('Lowering the couch base into the van: the dowel holes and the back legs screwed to the wall')
+    f.label(SOCK_CX, SOCK_CY, SOCK_T, 'floor socket under the east post:|4 screws #10 x 2 in into the floor ribs', dx=-20, dy=60, col=_CS_RED)
+    f.note(40, 520, 'Lower the base with the east post\'s foot in the socket\'s hole, mark the four screw holes, lift it off and screw the socket down.', 12, _CS_INK, 'start', 600)
+    f.note(40, 538, 'Then lower it again, level it on its feet and screw the back legs to the wall.', 12, _CS_INK, 'start', 400)
+    return f.render('Lowering the couch base into the van: the east post in its floor socket and the back legs screwed to the wall')
 
 
 def _cs_f_lid():
@@ -1014,7 +1012,7 @@ def _cs_f_test():
     o.append(f'<polygon points="{Y(23):.1f},{Z(SEAT_T) - 4:.1f} {Y(23) - 7:.1f},{Z(SEAT_T) - 22:.1f} {Y(23) + 7:.1f},{Z(SEAT_T) - 22:.1f}" fill="{_CS_HI}"/>'); o.append(_cs_l(Y(23), Z(SEAT_T) - 22, Y(23), Z(SEAT_T) - 56, _CS_HI, 3))
     o.append(_cs_t(Y(23) + 14, Z(SEAT_T) - 44, 'a person sits on the front edge', 12, _CS_HI, 'start', 700)); o.append(_cs_t(Y(23) + 14, Z(SEAT_T) - 29, 'before the cushions go on: it should feel solid, about 1/16 in of give', 11.5, _CS_INK, 'start', 400))
     o.append(_cs_dim(Y(CB_Y1 + 1.5), Z(0), Y(CB_Y1 + 1.5), Z(DECK_U - .25), '', 0, _CS_MUT))
-    o.append(_cs_t(40, 424, 'The back legs are screwed to the wall (S1 and S2) and the two dowels in the cleat hold the east end; nothing is screwed to the gear box or the closet but the cleat.', 12, _CS_INK, 'start', 400))
+    o.append(_cs_t(40, 424, 'The back legs are screwed to the wall (S1 and S2) and the east post stands in its floor socket; nothing is screwed to the gear box or the closet.', 12, _CS_INK, 'start', 400))
     o.append('</svg>')
     return ''.join(o)
 
@@ -1028,7 +1026,7 @@ def _cs_f_out():
     for k in range(4):
         ox, oy0 = (k % 2) * PW, (k // 2) * PH
         f = _CSFig(PW, PH, 4.9, 14, 318)
-        _cs_scene(f, 'floor'); _cs_scene(f, 'closet'); _cs_scene(f, 'box'); _cs_scene(f, 'gear'); _cs_scene(f, 'cleat')
+        _cs_scene(f, 'floor'); _cs_scene(f, 'closet'); _cs_scene(f, 'box'); _cs_scene(f, 'gear'); _cs_scene(f, 'socket')
         if k == 0:
             for n in base + ('lid', 'leaf'): _cs_scene(f, n, 'g' if n == 'leaf' else 'n')
             _cs_scene(f, 'backboard'); _cs_scene(f, 'legs', 'h')
@@ -1060,7 +1058,7 @@ def _cs_f_out():
         o.append(f'<g transform="translate({ox},{oy0})">' + body.replace(f'<rect width="{PW}" height="{PH}" fill="#fff"/>', '') + '</g>')
         o.append(_cs_t(ox + 14, oy0 + 24, titles[k], 13, _CS_INK, 'start', 700))
     o.append(_cs_l(PW, 8, PW, 2 * PH, '#D8D4C6', 1)); o.append(_cs_l(8, PH, W - 8, PH, '#D8D4C6', 1))
-    o.append(_cs_t(30, H - 30, 'To put it back, do it in the reverse order: the base lowered over the dowels, the lid on its ledges, the leaf hung on its hinges', 12, _CS_INK, 'start', 400)); o.append(_cs_t(30, H - 14, 'and the two rods pushed in, the cushions on; and the back legs screwed to the wall again.', 12, _CS_INK, 'start', 400))
+    o.append(_cs_t(30, H - 30, 'To put it back, do it in the reverse order: the base lowered with the east post\'s foot in the floor socket, the lid on its ledges, the leaf hung on its hinges', 12, _CS_INK, 'start', 400)); o.append(_cs_t(30, H - 14, 'and the two rods pushed in, the cushions on; and the back legs screwed to the wall again.', 12, _CS_INK, 'start', 400))
     o.append('</svg>')
     return ''.join(o)
 
@@ -1102,11 +1100,12 @@ def _cs_steps():
             f"<b>Add the plates:</b> screw two flat mending plates (1 1/2 x 6 in) to its rear face at {BB_PLATE_Y[0]:g} and {BB_PLATE_Y[1]:g} in from the back edge, each from 3 in below the deck's top to 3 in above it: two #8 x 5/8 in screws into the backboard and two into the end rail's face below (pilot holes).",
             f"Its top is {fr8(BB_Z1)} in up, {fr8(BB_ABOVE)} in over the seat cushion. Size and fixing: my suggestion. Cut your handholds under it.",
             "<b>Check:</b> the backboard stands square to the deck and does not move when you push it."]),
-        ("Set it in the van, drill the dowel holes and screw the back legs to the wall", _cs_f_dry(), [
-            "Needs the gear box and the cleat (notched over the breaker, glued, 8 #8 x 1 in screws, diagram C5 part 8) in the van, with two 3/8 x 1 in dowels glued into the cleat's top, 6 and 18 in out from the wall, 1/2 in proud.",
-            "Dab paint on the dowel tips. Lower the base: back legs on the floor against the wall, east end rail on the cleat, posts on the floor. Lift it off. Drill a 3/8 in hole, 3/4 in deep, at each paint mark in the underside of the east end rail.",
-            "<b>Screw the back legs to the wall:</b> lower the base so the dowels enter their holes, then turn the feet until the rail tops are level. Through each back leg and the 3/8 in planks drive two #8 x 3 in screws into S1 (3 up) and two into S2 (12 up), 1/2 in either side of the leg's middle, in pilot holes, heads below the leg's face: 12 screws (8 without the middle leg). The furring rails are glued to the steel only at a few dots: tighten until the leg is snug, no further.",
-            "<b>Check:</b> the base sits flat on the legs, cleat and posts and cannot be moved by hand; the lid opening is over the gear box's plate; the deck is 3 1/4 in over the tallest unit and touches nothing of the box."]),
+        ("Set it in the van, fix the floor socket and screw the back legs to the wall", _cs_f_dry(), [
+            "Needs the gear box in the van (diagram C5 part 8, drawing 6: the floor socket is a 3 x 3 in block of 3/4 in hardwood with a 1 1/2 in hole through its middle and four 3/16 in countersunk screw holes 1 1/8 in from the center each way, made on the bench).",
+            "Lower the base: back legs on the floor against the wall, posts on the floor. Slide the socket under the east post's foot so the foot stands in the hole and the block's east edge touches the closet's west face. Mark the four screw holes on the floor and lift the base off.",
+            "<b>Fix the socket:</b> four #10 x 2 in screws into the floor's ribs (find them first; on bare steel use self-drilling screws with a little sealant). Lower the base again with the foot in the hole, and turn the feet until the rail tops are level; keep the post's bottom at least 1/8 in above the block.",
+            "<b>Screw the back legs to the wall:</b> with the base lowered and level, through each back leg and the 3/8 in planks drive two #8 x 3 in screws into S1 (3 up) and two into S2 (12 up), 1/2 in either side of the leg's middle, in pilot holes, heads below the leg's face: 12 screws (8 without the middle leg). The furring rails are glued to the steel only at a few dots: tighten until the leg is snug, no further.",
+            "<b>Check:</b> the base sits flat on the legs and posts and cannot be moved by hand; the lid opening is over the gear box's plate; the deck is 2 3/4 in over the tallest unit and touches nothing of the box."]),
         ("Make the gear lid", _cs_f_lid(), [
             "Cut the lid blank 1/8 in smaller on every edge (1/8 in clearance all round). Ease the edges and finish it like the deck.",
             "<b>Finger slot</b> (my size and place): a 1 1/2 x 5 in through-slot with rounded ends (drill a 1 1/2 in hole at each end and join them with a jigsaw), centered across the lid (" + fr16(FSLOT_X0 - LID_X0) + " to " + fr16(FSLOT_X1 - LID_X0) + " in from the lid's west edge), its front edge 1 5/8 in behind the lid's front edge (" + fr16(FSLOT_Y0 - LID_Y0) + " to " + fr16(FSLOT_Y1 - LID_Y0) + " in from the lid's back edge). That leaves 1 in of the lid's underside in front of the slot for your fingertips. Round the slot's top edge with a 1/4 in roundover.",
@@ -1158,19 +1157,19 @@ def _cs_steps():
         ("Set it in place and test it", _cs_f_test(), [
             "With the base screwed to the wall (step 7), set the lid on its ledges and hang the leaf. Check that the deck is level along its length.",
             "<b>Front edge test,</b> before the cushions: put a person on the front edge over the gear box (the front rail spans about 28 3/4 in there; the longest span is about 35 in, between the first and second posts). Expect no more than about 1/16 in of give (rough figure). If it springs more, glue a second 2x4 rail under the deck beside the front rail.",
-            "Only the three back legs' wall screws (step 7) hold the base to the van; the two cleat dowels just stop the east end sliding. If it creaks or shifts, check those 12 screws first.",
+            "The three back legs' wall screws and the floor socket's four screws (step 7) hold the base to the van. If it creaks or shifts, check those 12 screws and the socket's four first.",
             "Cushions: the seat cushion (5 in, 26 x 69) lies on the deck; the back cushion (5 in, 20 x 69) leans against the wall."]),
         ("Taking it out and putting it back", _cs_f_out(), [
             "Unscrew the three back legs from the wall (4 screws each: 12, or 8 without the middle leg; the holes in S1 and S2 stay). Take off the cushions. Loosen each rod's collar, pull the long rod out toward the rear doors and the short rod toward the closet, and lift the leaf off (about 33 lb with its legs). Lift out the gear lid (about 10 lb).",
-            "Two people lift the whole base (frame, deck and backboard, about 45 lb) straight up off the cleat's dowels, one with a hand in the handhold under the backboard and the other through the lid opening, and carry it out end first through the rear doors. The back legs come with it. The gear, battery, gear box and cleat stay.",
-            "To put it back, reverse the order: base onto the dowels with the back legs against the wall, legs screwed to S1 and S2, lid in, leaf on its hinges, rods in."]),
+            "Two people lift the whole base (frame, deck and backboard, about 45 lb) straight up (the east post's foot comes out of the socket), one with a hand in the handhold under the backboard and the other through the lid opening, and carry it out end first through the rear doors. The back legs come with it. The gear, battery, gear box and floor socket stay.",
+            "To put it back, reverse the order: base down with the east post's foot in the socket and the back legs against the wall, legs screwed to S1 and S2, lid in, leaf on its hinges, rods in."]),
     ]
 
 
 def couchsteps_html():
     steps = _cs_steps()
     o = ["<h3>Building the couch base, step by step</h3>",
-         "<p>The couch base lifts out of the van (diagram C6, parts RB1 to RB22): the frame (a ladder of rails), the deck with its hinge strip, lid ledges and gear lid, and the hanging leaf with its legs, vent grille and hinges. It stands on three back legs (screwed to the furring rails on the wall), three front posts and the cleat on the closet's side panel (earlier pages), with two dowels at the east end. It does not touch the gear box. Build on the bench in this order: frame (steps 2 and 3), deck (4 and 5), backboard (6), lid (8), leaf and vent (9), the leg brackets (10), the legs on their brackets (11), cord (12), hinges (13). Step 7 needs the gear box and cleat in the van; steps 1 to 6 and 8 to 13 can be done before.</p>",
+         "<p>The couch base lifts out of the van (diagram C6, parts RB1 to RB22): the frame (a ladder of rails), the deck with its hinge strip, lid ledges and gear lid, and the hanging leaf with its legs, vent grille and hinges. It stands on three back legs (screwed to the furring rails on the wall), three front posts, the east one standing in a floor socket screwed to the floor (earlier pages). It does not touch the gear box or the closet. Build on the bench in this order: frame (steps 2 and 3), deck (4 and 5), backboard (6), lid (8), leaf and vent (9), the leg brackets (10), the legs on their brackets (11), cord (12), hinges (13). Step 7 needs the gear box in the van; steps 1 to 6 and 8 to 13 can be done before.</p>",
          "<p><b>Reading the measurements:</b> every position along the board is measured from its west end, the rear-door end, and \"from the back edge\" means from the deck's back edge, the side against the wall. The base is 69 in long and 24 1/2 in deep (26 in with the hinge strip). The leaf's own positions are from the leaf's rear end. These steps use only these bench measurements, never the van's numbers.</p>",
          "<p><b>Tools:</b> a saw that cuts square (track saw, table saw or circular saw with a guide), a jigsaw, a drill/driver with countersink, 1/4, 3/8 and 1 1/2 in bits, 6 or more clamps at least 3 ft long, a square, tape, straightedge, hammer, pliers, a router with a 1/4 in roundover bit (or sandpaper), and a pocket-hole jig (set for 1 1/2 in stock).</p>",
          "<p><b>What is the plan's:</b> the sizes, the order of parts and the hardware (diagrams C3, C5 and C6 and the hardware table). Anything marked <i>my suggestion</i> is not in the plan: check it against the real parts. The lid ledges (RB17) and the size and place of the vent grille (RB18) are also mine.</p>"]
@@ -1178,7 +1177,7 @@ def couchsteps_html():
         o.append(f"<h3>{n}. {title}</h3>")
         for fig in (svg if isinstance(svg, (list, tuple)) else [svg]): o.append('<div class="wide">' + fig + '</div>')
         o.append('<ul>' + ''.join(f'<li>{t}</li>' for t in texts) + '</ul>')
-    o.append("<p><b>Not settled:</b> the leg brackets and the cord (untested: build one leg first); the cleat (the closet's panel is only 1/2 in, so its screws bite 1/4 in and the glue does the work: test it with a person on the end); and the frame's stiffness over its longest span (about 32 in): test before the cushions go on. Weights are estimates.</p>")
+    o.append("<p><b>Not settled:</b> the leg brackets and the cord (untested: build one leg first); the floor socket (its size and fit are mine) and the east back corner of the base, which has no support of its own: test it with a person on the very end; and the frame's stiffness over its longest span (about 32 in): test before the cushions go on. Weights are estimates.</p>")
     return '\n'.join(o)
 
 

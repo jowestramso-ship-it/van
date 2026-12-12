@@ -151,9 +151,8 @@ function drawPlan(L, V) {
     o.push(it(c.x1 - W, c.x1, 0, c.y1, '#8A6B4D', '', null, { fo: .85 }));
     o.push(it(c.x0 - c.leftParts, c.x0, 3, c.y1 - 3, '#8A8F96', '', null, { fo: .6, dash: '3 2' }));
     o.push(it(c.x0 - c.leftClear, c.x0, 0, c.y1, '#B3261E', '', null, { fo: 0, dash: '3 3' }));
+    o.push(it(m.sock.x0, m.sock.x1, m.sock.y0, m.sock.y1, '#B5833C', '', null, { fo: .9 })); o.push(it(m.sock.cx - m.sock.hole / 2, m.sock.cx + m.sock.hole / 2, m.sock.cy - m.sock.hole / 2, m.sock.cy + m.sock.hole / 2, '#fff', '', null, { fo: .9 }));      // the floor socket of the east post (user, 2026-12-12), drawn under the post
     m.posts.forEach(px => o.push(it(px, px + 1.5, m.postY[0], m.postY[1], COL.G, '', null, { fo: .85 })));
-    o.push(it(m.cleat.x0, m.cleat.x1, m.cleat.y0, m.cleat.y1, '#B5833C', '', null, { fo: .9 }));
-    o.push(it(m.cleat.x0, m.cleat.x1, m.cleat.notch.y0, m.cleat.notch.y1, '#5A3A00', '', null, { fo: .15, dash: '2 2' }));      // the notch in the cleat's lower edge over the breaker (seen through the cleat)
     m.ledges.forEach(ld => o.push(it(ld.x0, ld.x1, ld.y0, ld.y1, '#C9A263', '', null, { fo: .7 })));      // the four lid ledges under the deck around the opening
     o.push(it(m.hs.x0, m.hs.x1, m.hs.y0, m.hs.y1, '#C9A263', '', null, { fo: .5 }));      // the hinge strip, the deck's front rim
     m.hinges.forEach(hx => o.push(it(hx - m.hingeL / 2, hx + m.hingeL / 2, m.hs.y0, m.hs.y1, '#55595F', '', null, { fo: .8 })));
@@ -163,7 +162,7 @@ function drawPlan(L, V) {
       b.plateY.forEach(py => o.push(it(b.x0 - .12, b.x0, py - b.plateW / 2, py + b.plateW / 2, '#55595F', '', null, { fo: 1 })));
     }
     L.cblk.forEach(b => o.push(it(b.x0, b.x1, b.y0, b.y1, '#8A6B4D', '', null, { fo: .9 })));      // the back legs, part of the couch base, screwed to the wall
-    o.push(T(xx(c.x0 - c.leftClear - .6), yy(c.y1 + 2.6), 'gear box (top plate and two sides), left-face parts (grey) and the clear zone (red dashes), cleat, posts, lid ledges, hinge strip, backboard, back legs', { anchor: 'end', size: 9, fill: '#5A3A00' }));
+    o.push(T(xx(c.x0 - c.leftClear - .6), yy(c.y1 + 2.6), 'gear box (top plate and two sides), left-face parts (grey) and the clear zone (red dashes), floor socket, posts, lid ledges, hinge strip, backboard, back legs', { anchor: 'end', size: 9, fill: '#5A3A00' }));
     o.push(GE());
   }
   if (L.chairs) {
