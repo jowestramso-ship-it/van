@@ -130,7 +130,8 @@ def _cs_scene(f, name, mode='n', dz=0, dy=0):
             f.box(sx, sx + BOX_T, SIDE_NOTCH[0], BOX_D, 0, BOX_ZB, '#8A6B4D', mode, dz=dz, dy=dy); f.box(sx, sx + BOX_T, 0, SIDE_NOTCH[0], SIDE_NOTCH[1], BOX_ZB, '#8A6B4D', mode, dz=dz, dy=dy)
         f.box(BOX_X0, BOX_X1, 0, BOX_D, BOX_ZB, BOX_ZT, '#D6B27A', mode, dz=dz, dy=dy)
     elif name == 'backboard': f.disc(BB_X0, BB_X1, BB_CY, BB_R, BB_Z0, '#C9A263', mode, dz=dz, dy=dy)
-    elif name == 'cleat': f.box(CLEAT_X0, C0, CLEAT_Y0, CLEAT_Y1, CLEAT_Z0, CLEAT_Z1, _CS_HARD, mode, dz=dz, dy=dy)
+    elif name == 'cleat':      # three boxes: the notch (user, 2026-12-12) over the breaker is cut out of the lower edge
+        f.box(CLEAT_X0, C0, CLEAT_Y0, CLEAT_NOTCH_Y0, CLEAT_Z0, CLEAT_Z1, _CS_HARD, mode, dz=dz, dy=dy); f.box(CLEAT_X0, C0, CLEAT_NOTCH_Y0, CLEAT_NOTCH_Y1, CLEAT_Z0 + CLEAT_NOTCH_H, CLEAT_Z1, _CS_HARD, mode, dz=dz, dy=dy); f.box(CLEAT_X0, C0, CLEAT_NOTCH_Y1, CLEAT_Y1, CLEAT_Z0, CLEAT_Z1, _CS_HARD, mode, dz=dz, dy=dy)
     elif name == 'closet': f.box(C0, C0 + 3, 0, CB_Y1 - 1, 0, 28, '#C9CCD1', 'g', dz=dz, dy=dy)
     elif name == 'legs':      # the three back legs: legs of the couch base (user, 2026-12-01), screwed to the wall, with the same T-nut and foot as the posts
         for bx in BLK_X:
@@ -1102,7 +1103,7 @@ def _cs_steps():
             f"Its top is {fr8(BB_Z1)} in up, {fr8(BB_ABOVE)} in over the seat cushion. Size and fixing: my suggestion. Cut your handholds under it.",
             "<b>Check:</b> the backboard stands square to the deck and does not move when you push it."]),
         ("Set it in the van, drill the dowel holes and screw the back legs to the wall", _cs_f_dry(), [
-            "Needs the gear box and the cleat (glued, 9 #8 x 1 in screws, diagram C5 part 8) in the van, with two 3/8 x 1 in dowels glued into the cleat's top, 6 and 18 in out from the wall, 1/2 in proud.",
+            "Needs the gear box and the cleat (notched over the breaker, glued, 8 #8 x 1 in screws, diagram C5 part 8) in the van, with two 3/8 x 1 in dowels glued into the cleat's top, 6 and 18 in out from the wall, 1/2 in proud.",
             "Dab paint on the dowel tips. Lower the base: back legs on the floor against the wall, east end rail on the cleat, posts on the floor. Lift it off. Drill a 3/8 in hole, 3/4 in deep, at each paint mark in the underside of the east end rail.",
             "<b>Screw the back legs to the wall:</b> lower the base so the dowels enter their holes, then turn the feet until the rail tops are level. Through each back leg and the 3/8 in planks drive two #8 x 3 in screws into S1 (3 up) and two into S2 (12 up), 1/2 in either side of the leg's middle, in pilot holes, heads below the leg's face: 12 screws (8 without the middle leg). The furring rails are glued to the steel only at a few dots: tighten until the leg is snug, no further.",
             "<b>Check:</b> the base sits flat on the legs, cleat and posts and cannot be moved by hand; the lid opening is over the gear box's plate; the deck is 3 1/4 in over the tallest unit and touches nothing of the box."]),

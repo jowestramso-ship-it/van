@@ -153,6 +153,7 @@ function drawPlan(L, V) {
     o.push(it(c.x0 - c.leftClear, c.x0, 0, c.y1, '#B3261E', '', null, { fo: 0, dash: '3 3' }));
     m.posts.forEach(px => o.push(it(px, px + 1.5, m.postY[0], m.postY[1], COL.G, '', null, { fo: .85 })));
     o.push(it(m.cleat.x0, m.cleat.x1, m.cleat.y0, m.cleat.y1, '#B5833C', '', null, { fo: .9 }));
+    o.push(it(m.cleat.x0, m.cleat.x1, m.cleat.notch.y0, m.cleat.notch.y1, '#5A3A00', '', null, { fo: .15, dash: '2 2' }));      // the notch in the cleat's lower edge over the breaker (seen through the cleat)
     m.ledges.forEach(ld => o.push(it(ld.x0, ld.x1, ld.y0, ld.y1, '#C9A263', '', null, { fo: .7 })));      // the four lid ledges under the deck around the opening
     o.push(it(m.hs.x0, m.hs.x1, m.hs.y0, m.hs.y1, '#C9A263', '', null, { fo: .5 }));      // the hinge strip, the deck's front rim
     m.hinges.forEach(hx => o.push(it(hx - m.hingeL / 2, hx + m.hingeL / 2, m.hs.y0, m.hs.y1, '#55595F', '', null, { fo: .8 })));

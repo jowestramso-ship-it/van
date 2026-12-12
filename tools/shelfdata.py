@@ -257,12 +257,19 @@ POST_X = (COUCH_X0, 41.5, C0 - .75 - POST)       # three posts under the front r
 POST_FOOT, POST_FOOT_BASE, POST_TNUT_HOLE = '3/8-16', 1.375, 7 / 16     # the feet of the three posts and the three back legs (user, 2026-12-03: a heavy-duty 3/8-16 leveling foot kit with T-nuts and a large base; was 1/4-20): the base is about 1 3/8 in across (from the listings), so it sits inside the 1 1/2 in post; the T-nut hole is about 7/16 in (match the kit's barrel)
 assert POST_FOOT_BASE <= POST, 'the foot base would stick out beside the post'
 # the cleat on the closet's side panel (user, 2026-11-30: 'use a cleat'): 3/4 x 1 1/2 in hardwood on the closet panel's west face, the whole depth of the couch (24 1/2 out), its top at the rails' underside; the east end rail and the ends of the back and front rails rest on it
-CLEAT_X0, CLEAT_T, CLEAT_H = C0 - .75, .75, 1                   # 3/4 x 1 (not 1 1/2: the 100 A breaker at the east end of the plate reaches 15 1/2 up and the cleat's underside is 15 3/4)
+CLEAT_X0, CLEAT_T, CLEAT_H = C0 - .75, .75, 1                   # 3/4 x 1 (not 1 1/2: the 100 A breaker at the east end of the plate reaches 15 1/2 up; with the deck at 20 1/2 the cleat's underside is 15 1/4, so it is notched over the breaker, see CLEAT_NOTCH_*)
 assert POST_X[2] + POST <= CLEAT_X0 + 1e-9, 'the east post would hit the closet cleat'
 assert POST_Y[0] > BOX_D + 1, 'the east post would be too close to the gear box'
 assert POST_X[2] >= BOX_X0 and POST_X[2] + POST <= BOX_X1, 'the east post is in front of the gear box'
 CLEAT_Z1 = BR_Z0; CLEAT_Z0 = CLEAT_Z1 - CLEAT_H
 CLEAT_Y0, CLEAT_Y1 = 0, FR_Y
+# THE NOTCH OVER THE BREAKER (user, 2026-12-12: 'notch the cleat over the breaker', after the deck was measured at 20 1/2 and the 1 in cleat, 15 1/4 to 16 1/4 up, reached 1/4 in down onto the 100 A breaker, top 15 1/2 up; the size is mine): a notch in the cleat's lower edge,
+# 1/2 in bigger than the breaker at each end (the breaker is 1 1/2 to 4 out, so the notch is 1 to 4 1/2 out) and 1/2 in deep (15 1/4 to 15 3/4 up), so the breaker has 1/4 in of air under the cleat and the cleat is still 1/2 in tall over it; the rest of the cleat stays 1 in
+CLEAT_NOTCH_Y0, CLEAT_NOTCH_Y1, CLEAT_NOTCH_H = BRKR['y0'] - .5, BRKR['y1'] + .5, .5
+CLEAT_NOTCH_CLEAR = CLEAT_Z0 + CLEAT_NOTCH_H - (BOX_ZT + BRKR['h'])          # the air between the notch's ceiling and the breaker's top: 1/4 in
+assert CLEAT_NOTCH_CLEAR >= .25 - 1e-9, 'the notch is too shallow: the cleat would touch the breaker'
+assert CLEAT_Z1 - (CLEAT_Z0 + CLEAT_NOTCH_H) >= .5 - 1e-9, 'the notch leaves less than 1/2 in of cleat over the breaker'
+assert BRKR['x1'] >= CLEAT_X0 and BRKR['x0'] <= C0, 'the breaker is not under the cleat'
 CLEAT_DOWELS = (6.0, 18.0)                      # two dowels in its top, 6 and 18 in out from the wall
 # how the cleat is fixed to the closet's panel (user, 2026-11-30: 'The cleat on the closet panel.'; the method is mine): glued with waterproof glue and screwed to the closet's west face (the outside of its side panel) every 3 in, countersunk in pilot holes.
 # The panel is 1/2 in (user, 2026-11-30: 'The closet side panel's real thickness - 1/2 in'; I had assumed 3/4 in and #8 x 1 1/4 in screws, which would now come out through the inside face): so the screws are #8 x 1 in, 3/4 in cleat + 1 in screw = 1/4 in into the panel,
@@ -270,11 +277,14 @@ CLEAT_DOWELS = (6.0, 18.0)                      # two dowels in its top, 6 and 1
 CLOSET_PANEL_T = .5
 CLEAT_SCREW_LEN = 1
 CLEAT_BITE = CLEAT_SCREW_LEN - CLEAT_T                    # 1/4 in into the panel
-CLEAT_SCREW_PITCH = 3
-CLEAT_SCREWS = _m.ceil(CLEAT_Y1 / CLEAT_SCREW_PITCH)       # 9: 2, 5, 8 ... 23 in out from the wall (about 3 in apart, staggered 1/4 in up and down)
+CLEAT_SCREW_PITCH = 2.5
+# the screws start 1 in past the notch (5 1/2 in out from the wall) and run every 2 1/2 in to 23 in out, 1 1/2 in short of the front end, staggered 1/4 in up and down about the cleat's middle: 8 screws, none in the notch (the one that was at 2 in is gone; it would have come out through the notch's 1/2 in ceiling)
+CLEAT_SCREW_YS = tuple(CLEAT_NOTCH_Y1 + 1 + CLEAT_SCREW_PITCH * k for k in range(int((CLEAT_Y1 - 1.5 - CLEAT_NOTCH_Y1 - 1) / CLEAT_SCREW_PITCH + 1e-9) + 1))
+CLEAT_SCREWS = len(CLEAT_SCREW_YS)                          # 8: 5 1/2, 8, 10 1/2 ... 23 in out from the wall
+assert all(y > CLEAT_NOTCH_Y1 + .75 for y in CLEAT_SCREW_YS), 'a cleat screw is too near the notch'
 assert CLOSET_PANEL_T - CLEAT_BITE >= .25 - 1e-9, 'the cleat screws would go through the closet panel'
-CLEAT_LOAD_LB, CLEAT_SCREW_LB = 250, 25          # my rough worst case on the east end (a person on the end of the couch plus the base) and my rough lateral value of one #8 screw 1/4 in into 1/2 in plywood: 9 screws carry only about 225 lb, a little under the worst case, so the glue is what holds it
-CLEAT_GLUE_SQIN = CLEAT_H * CLEAT_Y1                       # about 24 sq in of glue line
+CLEAT_LOAD_LB, CLEAT_SCREW_LB = 250, 25          # my rough worst case on the east end (a person on the end of the couch plus the base) and my rough lateral value of one #8 screw 1/4 in into 1/2 in plywood: 8 screws carry only about 200 lb (it was 9 and 225 before the notch took the first one), under the worst case, so the glue is what holds it
+CLEAT_GLUE_SQIN = CLEAT_H * CLEAT_Y1 - CLEAT_NOTCH_H * (CLEAT_NOTCH_Y1 - CLEAT_NOTCH_Y0)    # 22 3/4 sq in of glue line (24 1/2 less the notch's 1 3/4)
 assert LID_Y1 <= HS_Y0 - 3 + 1e-9, 'there must be plywood in front of the lid hole'
 # the lid ledges (my addition, 2026-11-30: with the rail across the old cabinet and the tray lip gone, nothing under the deck carried the lid), 3/4 x 1 1/2 in hardwood. Since the rails are 2x4 (2026-12-02) the opening's back edge (1 1/2 out) is exactly the back
 # rail's front face and its east edge (72 1/2) the east end rail's west face, so there is no room for a ledge under the plywood on those two sides: the back ledge and the east ledge are stood ON EDGE against the rails' faces (3/4 proud of the face into the opening,
