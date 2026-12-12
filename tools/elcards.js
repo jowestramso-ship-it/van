@@ -105,6 +105,8 @@ function routeSVG(w, view, ctx) {
   EW.allIn(w, view).forEach(pl => pl.forEach(p => pts.push([c.X(p[0]), c.Y(p[1])])));
   if (e.start.v === view) pts.push([c.X(e.start.pt[0]), c.Y(e.start.pt[1])]);
   e.ends.filter(x => x.v === view).forEach(x => pts.push([c.X(x.pt[0]), c.Y(x.pt[1])]));
+  const hl = (w.holes && w.holes[view]) || [];                       // holes the wire passes through (WH#)
+  hl.forEach(h => pts.push([c.X(h[0]), c.Y(h[1])]));
   let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; pts.forEach(p => { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); });
   const W = 1070, H = c.H, asp = H / W, pad = 80, bw = x1 - x0, bh = y1 - y0;
   let vw = Math.max(bw + 2 * pad, 560), vh = vw * asp; if (bh + 2 * pad > vh) { vh = bh + 2 * pad; vw = vh / asp; }
@@ -114,7 +116,8 @@ function routeSVG(w, view, ctx) {
   const trace = EW.traceLayer(w, view, c.X, c.Y).replace(/^<g class="wtr"[^>]*>/, '<g>');
   const lab = w.lab && w.lab[view];
   const pill = lab ? EW.wirePill(w.id, w.g, c.X(lab[0]), c.Y(lab[1])) : '';
-  return `<svg viewBox="${vx.toFixed(1)} ${vy.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}" role="img" aria-label="${w.id} on the ${c.name}" style="min-width:820px">${c.use}${lines}${pill}${trace}</svg>`;
+  const hm = hl.map(h => { const x = c.X(h[0]), y = c.Y(h[1]); return `<circle cx="${x}" cy="${y}" r="8" fill="#fff" fill-opacity=".55" stroke="#B3261E" stroke-width="2.4" stroke-dasharray="3.5 2.5"/><circle cx="${x}" cy="${y}" r="2.4" fill="#B3261E"/><text x="${x - 12}" y="${y + 4}" text-anchor="end" style="font-size:11px;font-weight:700;fill:#B3261E;paint-order:stroke;stroke:#fff;stroke-width:3.2px">${h[2]}</text>`; }).join('');
+  return `<svg viewBox="${vx.toFixed(1)} ${vy.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}" role="img" aria-label="${w.id} on the ${c.name}" style="min-width:820px">${c.use}${lines}${pill}${trace}${hm}</svg>`;
 }
 
 const VIEW_NAME = { D: 'Driver side wall', P: 'Passenger side wall', C: 'Ceiling' };
