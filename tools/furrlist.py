@@ -64,7 +64,7 @@ The nook behind the couch is an opening in the wall covering, {fr16(CN_X0)} to {
 
 | Cut | Piece | What it is | Length | Where |
 |---|---|---|---|---|
-' + '\n'.join(dnk) + f'
+''' + '\n'.join(dnk) + f'''
 
 ## Passenger side ({len(PASS_PIECES)} furring rail pieces)
 

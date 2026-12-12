@@ -1703,3 +1703,9 @@ User (2026-12-11): 'the couch is 20 1/2 tall without the cushion', then 'the cus
 - **Seated headroom** under the 60 13/16 cabinet over the couch: a 6 ft head at 62 1/2 is **1 11/16 in into it** (it was 2 3/16); the plan's check stays red, as agreed for the 14 in cabinet.
 - **NEW CONFLICT, not decided:** the closet cleat is 1 in tall and its top follows the rail underside, so it is now 15 1/4 to 16 1/4 and reaches 1/4 in down onto the 100 A breaker (top 15 1/2). The plan's couch base check is red. A notch in the cleat's lower edge over the breaker (1 to 4 1/2 in out from the wall) or a 1/2 in cleat would clear it. Asked the user which.
 - Changed: `shelfdata.py`, `ia_core.js`, `ia_ui.js` (the cleat check's hint), `leaf.py`, `couch.py`, `couchmod.py`, `couchsteps.py` (the leaf drawings use `LEAF_D`, the frame end and backboard figures `DECK_U`, `DECK_T`, `BR_Z0`), `plan.py`, `gen2.py`, `buildguide.py`, `twoparts.py`, `CLAUDE.md`, and the regenerated pages. Not changed: the 3D pages (on hold; they still show the deck at 21 and the 20 in leaf, and `leaf3d.js` and `legparts3d.js` type the leg numbers in).
+
+## Two page bugs found while showing the driver wall locations (2026-12-12)
+User: 'show me the driver side wall locations for everything' (I sent the wall map's driver figure and the list of its 37 items).
+- The wall map's nook item printed the raw text `' + F(oz0) + '` where S4's top edge should be (a `' + ... + '` inside a template literal in `tools/wallmap.js`); it now reads 'S4 (top edge 32 up) is its floor'.
+- The furring cut list (`tools/furrlist.py`) had a broken quote since the wall band commit (85a58d9): the driver side's nook frame rows (V5, V6) printed as code text and were missing from the table, on the Furring page of the build guide and in `furring-cut-list.md`. Fixed: C01 V5 and C02 V6, 23 1/2 in each.
+- Nothing about the design changed. The 3D pages are still on hold.

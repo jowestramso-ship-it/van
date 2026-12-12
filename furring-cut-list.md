@@ -51,8 +51,8 @@ The nook behind the couch is an opening in the wall covering, 5 to 74 in along t
 
 | Cut | Piece | What it is | Length | Where |
 |---|---|---|---|---|
-' + '
-'.join(dnk) + f'
+| C01 | V5 | vertical, couch nook rear end | **23 1/2** | 3 1/2 to 5 in from the back, 32 to 55 1/2 in up |
+| C02 | V6 | vertical, couch nook front end | **23 1/2** | 74 to 75 1/2 in from the back, 32 to 55 1/2 in up |
 
 ## Passenger side (17 furring rail pieces)
 
