@@ -45,6 +45,10 @@ The frame sits 1 1/2 in outside the cutout on every side, so the opening that is
 
 Not furring: the nook behind the couch is lined with 1/4 in plywood (the Furring page has the drawings and the steps): the back (A) 69 x 23 3/8 in with a 6 x 4 3/4 in notch at the lower rear corner for the steel angle, a floor (B) and a ceiling (C) 69 x 4 1/2 in each, and two sides (D) 23 x 4 1/2 in each. The nook is then 4 1/2 in deep from the face of the walls to the back.
 
+### Passenger nook linings (6 pieces of 1/4 in plywood, from the offcut of the couch nook's sheet)
+
+Not furring: the shower nook and the counter nook are lined with 1/4 in plywood too (user, 2026-12-15: the back is thinner than the 3/8 in walls and is attached to the sides; the Furring page has the drawing and the steps). Each nook is a box of a back and two sides, built on the bench and fixed to its frames: shower nook NL1 back 12 x 16 (cut 11 7/8 x 15 7/8), NL2 and NL3 sides 15 7/8 x about 4 (cut 4 1/2 deep and scribe); counter nook NL4 back 17 1/4 x 16 (cut 17 1/8 x 15 7/8), NL5 and NL6 sides 15 7/8 x about 4. The back stands about 1 in off the steel, with the Siless Liner on the steel behind it, and nothing is fixed to the van's body.
+
 ### Couch nook frames, driver side (2 pieces)
 
 The nook behind the couch is an opening in the wall covering, 5 to 74 in along the wall and 29 5/8 to 55 1/2 in up (the lower band ends at 29 1/2, the sheets above it start 1/8 in higher): S4 (its top edge, 32 up, is the nook's floor) and S6 (its bottom edge is the nook's ceiling) stay where they are, so it needs no cross pieces, only a frame of 1x2 at each end to finish the covering's edge. Each stands outside the opening, between S4 and S6, on three blocks.
