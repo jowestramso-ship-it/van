@@ -28,7 +28,7 @@ def _blocks(FD, side):
                 out.append((n, x, HT[n], n in FD['LYING']))
         for nm, x0, x1, b, t, sp in FD['VFR']:
             if sp:
-                for hh in (b + 5, (b + t) / 2, t - 5): out.append((nm, (x0 + x1) / 2, hh, False))
+                for hh in FD['VBLK_Z'](b, t): out.append((nm, (x0 + x1) / 2, hh, False))
     return [(g, i + 1, x, z, fl) for i, (g, x, z, fl) in enumerate(out)]
 
 def _map(FD, side):
@@ -70,8 +70,8 @@ def _map(FD, side):
             a(_r(xx(x0), yy(t), S * (x1 - x0), S * (t - b), '#E9D3AA', '#B8975A', 1))
     else:
         a(_r(xx(155), yy(67), S * (155 - 104), S * 67, '#fff', '#8A5A00', 1.4, 'stroke-dasharray="6 4"')); a(_t(xx(129.5), yy(33), 'sliding door opening', 11, 'middle', '#8A5A00', 600)); a(_t(xx(129.5), yy(33) + 14, '(no wall behind it)', 10, 'middle', '#8A5A00'))
-        for nx0, nx1 in ((FD['SN_X0'], FD['SN_X1']), (76, 93.25)):
-            a(_r(xx(nx1), yy(54), S * (nx1 - nx0), S * 16, '#F6EBD4', '#7A4A1E', 1.2, 'stroke-dasharray="5 3"')); a(_t(xx((nx0 + nx1) / 2), yy(46), 'nook', 10, 'middle', '#7A4A1E'))
+        for nx0, nx1, nz0, nz1 in ((FD['SN_X0'], FD['SN_X1'], FD['SN_Z0'], FD['SN_Z1']), (76, 93.25, 38, 54)):
+            a(_r(xx(nx1), yy(nz1), S * (nx1 - nx0), S * (nz1 - nz0), '#F6EBD4', '#7A4A1E', 1.2, 'stroke-dasharray="5 3"')); a(_t(xx((nx0 + nx1) / 2), yy((nz0 + nz1) / 2), 'nook', 10, 'middle', '#7A4A1E'))
         for nm, x0, x1, b, t, sp in FD['VFR']:
             xa, xb = sorted((xx(x0), xx(x1)))
             a(_r(xa, yy(t), xb - xa, S * (t - b), '#E9D3AA', '#B8975A', 1))
@@ -454,9 +454,9 @@ def _pnook_top(FD):
     return _svg(900, 330, ''.join(o), 'The passenger nooks from above, with the plywood back and sides')
 
 PNOOK_PARTS = [
- ('NL1', 'Shower nook back', '1/4 in plywood, birch, one good face', '15 5/8 x 16 (the opening); cut 15 1/2 x 15 7/8', '1', 'from the offcut of the couch nook\'s sheet; 8 7/8 to 24 1/2 in along, 38 to 54 up'),
- ('NL2', 'Shower nook side, rear', '1/4 in plywood, same sheet', '15 7/8 x about 4 (measure)', '1', 'against V1 (7 3/8 to 8 7/8 in); glued to NL1\'s front face and to the frame; the PVC floor, ceiling and sides go over it'),
- ('NL3', 'Shower nook side, cab end', '1/4 in plywood, same sheet', '15 7/8 x about 4 (measure)', '1', 'against V2 (24 1/2 to 26 in)'),
+ ('NL1', 'Shower nook back', '1/4 in plywood, birch, one good face', '15 5/8 x 14 1/4 (the opening); cut 15 1/2 x 14 1/8', '1', 'from the offcut of the couch nook\'s sheet; 8 7/8 to 24 1/2 in along, 41 to 55 1/4 up'),
+ ('NL2', 'Shower nook side, rear', '1/4 in plywood, same sheet', '14 1/8 x about 4 (measure)', '1', 'against V1 (7 3/8 to 8 7/8 in); glued to NL1\'s front face and to the frame; the PVC floor, ceiling and sides go over it'),
+ ('NL3', 'Shower nook side, cab end', '1/4 in plywood, same sheet', '14 1/8 x about 4 (measure)', '1', 'against V2 (24 1/2 to 26 in)'),
  ('NL4', 'Counter nook back', '1/4 in plywood, birch, one good face', '17 1/4 x 16 (the opening); cut 17 1/8 x 15 7/8', '1', '76 to 93 1/4 in along, 38 to 54 up'),
  ('NL5', 'Counter nook side, rear', '1/4 in plywood, same sheet', '15 7/8 x about 4 (measure)', '1', 'against V3 (74 1/2 to 76 in)'),
  ('NL6', 'Counter nook side, cab end', '1/4 in plywood, same sheet', '15 7/8 x about 4 (measure)', '1', 'against V4 (93 1/4 to 94 3/4 in)'),
@@ -465,7 +465,7 @@ PNOOK_PARTS = [
  ('', 'Finish', 'water-based polyurethane, two coats; iron-on veneer edge tape', 'about 8 ft of tape', '', 'finish every piece on both faces and all edges before it goes in; the tape covers the 1/4 in front edges of the sides'),
 ]
 PNOOK_STEPS = [
- '<b>Cut the six pieces</b> from the offcut of the couch nook\'s 1/4 in sheet (the sizes are in the table). The backs are cut 1/8 in less than the opening each way; the sides are 15 7/8 tall and about 4 in deep, so <b>cut them 4 1/2 in deep and scribe them</b> once the box is in place (the depth from the back to the face of the walls was not measured with a tape).',
+ '<b>Cut the six pieces</b> from the offcut of the couch nook\'s 1/4 in sheet (the sizes are in the table). The backs are cut 1/8 in less than the opening each way; the sides are 14 1/8 tall (the shower nook) or 15 7/8 tall (the counter nook) and about 4 in deep, so <b>cut them 4 1/2 in deep and scribe them</b> once the box is in place (the depth from the back to the face of the walls was not measured with a tape).',
  '<b>Finish every piece</b> on both faces and all edges (water-based polyurethane, two coats, cured for a few days) before it is glued: a nook is hard to reach once it is built.',
  '<b>Build the box on the bench.</b> Lay the back face up. Run a bead of adhesive along the rear edge of each side and stand it on the back\'s front face, flush with the back\'s side edge and square to it. Pin it with 3/4 in brads through the back into the side\'s edge, and put a bead in each inside corner. The box is a back with a side at each end; the side is what carries the back.',
  '<b>The foam and the frames.</b> The Siless Liner is on the clean steel (the Insulation page) and the nook frames are on (V1 and V2, or V3 and V4). Nothing is fixed to the van\'s body.',

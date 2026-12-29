@@ -99,8 +99,8 @@ const PD = [
   { k: 'panD', g: 'Passenger side', l: 'Shower pan depth', d: 24, s: .5, a: 16, b: 36 },
   { k: 'snookX0', g: 'Passenger side', l: 'Shower nook: where it starts along the wall, from the back (user, 2026-12-29: 8 7/8, running to 24 1/2, so it is not centered on the pan any more; it was 12; 7 1/2 is the least that keeps its rear frame on the full-depth steel, past 6 in)', d: 8.875, s: .125, a: 7.5, b: 20 },
   { k: 'snookLen', g: 'Passenger side', l: 'Shower nook length along the wall (user, 2026-12-29: 15 5/8, 8 7/8 to 24 1/2; it was 12, \'the nook will be not as wide\', and 17 1/4 before that; it grows toward the cab end from where it starts; two toilet paper rolls under the shelf need 9 1/2)', d: 15.625, s: .125, a: 6, b: 21 },
-  { k: 'snookH', g: 'Passenger side', l: 'Shower nook height (the recess in the shower wall)', d: 16, s: .5, a: 6, b: 40 },
-  { k: 'snookTop', g: 'Passenger side', l: 'Shower nook top, up from the floor (54 is level with the top of the jar nook and the bottom of the TV)', d: 54, s: .5, a: 20, b: 70 },
+  { k: 'snookH', g: 'Passenger side', l: 'Shower nook height (user, 2026-12-29: 14 1/4, 41 to 55 1/4; it was 16, 38 to 54)', d: 14.25, s: .25, a: 6, b: 40 },
+  { k: 'snookTop', g: 'Passenger side', l: 'Shower nook top, up from the floor (user, 2026-12-29: 55 1/4, 1/4 in under the bottom of furring rail S6, so S6 is its ceiling; it was 54, level with the jar nook)', d: 55.25, s: .25, a: 20, b: 70 },
   { k: 'nookLen', g: 'Passenger side', l: 'Jar nook length along the wall (the nook ends at 93 1/4 on the cab side; a shorter nook comes off the rear end)', d: 17.25, s: .25, a: 6, b: 35.25 },
   { k: 'jarW', g: 'Passenger side', l: 'Jar width, center to center along the shelf (quart jars 3 3/4)', d: 3.75, s: .25, a: 2, b: 6 },
   { k: 'nookH', g: 'Passenger side', l: 'Jar nook height above the countertop (16 puts its top level with the bottom of the TV)', d: 16, s: .5, a: 8, b: 24 },
@@ -115,7 +115,7 @@ const PD = [
   { k: 'tbarBay', g: 'Shower nook contents', l: 'Towel bar bay: width from the rear end of the nook (the rest of the nook holds the toilet paper and the bottles)', d: 6, s: .25, a: 3, b: 12 },
   { k: 'tbarDrop', g: 'Shower nook contents', l: 'Towel bar: how far below the top of the nook', d: 3.5, s: .25, a: 1, b: 8 },
   { k: 'snCord', g: 'Shower nook contents', l: 'Bungee cord across the nook front: height above the shelf board (0 for none; it keeps the bottles from falling out)', d: 5.5, s: .25, a: 0, b: 9 },
-  { k: 'snShelf', g: 'Shower nook contents', l: 'Shelf board: its top, up from the floor (toilet paper under it, bottles on it)', d: 43.75, s: .25, a: 38, b: 54 },
+  { k: 'snShelf', g: 'Shower nook contents', l: 'Shelf board: its top, up from the floor (toilet paper under it, bottles on it; 46 3/4 is 5 3/4 over the nook floor, as it was at 43 3/4 over 38)', d: 46.75, s: .25, a: 41, b: 55 },
   { k: 'linerT', g: 'Shower liner and drain', l: 'Liner thickness (PVC paneling planks are 8 mm, which is 5/16 in: a placeholder, measure yours)', d: .3125, s: .005, a: .05, b: .5 },
   { k: 'pvcSheet', g: 'Shower liner and drain', l: 'The back wall is ONE solid 4 x 8 ft PVC paneling sheet stood on end (you chose it: no joints; untick for tongue and groove planks)', d: true, t: 'c' },
   { k: 'vdoorOn', g: 'Shower liner and drain', l: 'Small hinged door in the paneling that carries the shower valve, so the back of the valve and its two elbows and lines can be reached (4 stainless screws, hinge on the cab side)', d: true, t: 'c' },
@@ -512,7 +512,7 @@ function layout(P0) {
     sn.bar = { x0: nk0 + .5, x1: Math.max(nk0 + .5, sn.bay - .5), z: top - P.tbarDrop };
     sn.cord = P.snCord > 0 ? { x0: nk0 + .6, x1: nkx - .6, z: Math.min(top - .75, sn.shelfTop + P.snCord) } : null;   // a bungee cord stretched across the front of the nook between two screw eyes
     sn.rolls = [[nkx - 4.75, nkx - .25], [nkx - 9.5, nkx - 5]].map(r => ({ x0: r[0], x1: r[1], z0: bot, z1: bot + 4.5 }));
-    let bx0 = sn.bay + .5; sn.bottles = [[2.6, 8.5], [3, 9], [2.6, 7.5]].map(b => { const o = { x0: bx0, x1: bx0 + b[0], z0: sn.shelfTop, z1: sn.shelfTop + b[1] }; bx0 += b[0] + .5; return o; });
+    let bx0 = sn.bay + .5; sn.bottles = [[2.6, 8.5], [3, 9], [2.6, 7.5]].map(b => { const o = { x0: bx0, x1: bx0 + b[0], z0: sn.shelfTop, z1: sn.shelfTop + Math.min(b[1], top - sn.shelfTop - .5) }; bx0 += b[0] + .5; return o; });      // the sample bottles are cut down to fit under the nook top (the 14 1/4 in nook leaves 8 1/2 in over the shelf)
     sn.bottlesEnd = bx0 - .5; sn.rollClear = sn.shelfTop - .75 - bot - 4.5; sn.bottleClear = top - sn.shelfTop;
     L.sn = P.snItemsOn ? sn : null;
   }

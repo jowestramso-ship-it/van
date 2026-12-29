@@ -47,7 +47,7 @@ Not furring: the nook behind the couch is lined with 1/4 in plywood (the Furring
 
 ### Passenger nook linings (6 pieces of 1/4 in plywood, from the offcut of the couch nook's sheet)
 
-Not furring: the shower nook and the counter nook are lined with 1/4 in plywood too (user, 2026-12-15: the back is thinner than the 3/8 in walls and is attached to the sides; the Furring page has the drawing and the steps). Each nook is a box of a back and two sides, built on the bench and fixed to its frames: shower nook NL1 back 15 5/8 x 16 (cut 15 1/2 x 15 7/8), NL2 and NL3 sides 15 7/8 x about 4 (cut 4 1/2 deep and scribe); counter nook NL4 back 17 1/4 x 16 (cut 17 1/8 x 15 7/8), NL5 and NL6 sides 15 7/8 x about 4. The back stands about 1 in off the steel, with the Siless Liner on the steel behind it, and nothing is fixed to the van's body.
+Not furring: the shower nook and the counter nook are lined with 1/4 in plywood too (user, 2026-12-15: the back is thinner than the 3/8 in walls and is attached to the sides; the Furring page has the drawing and the steps). Each nook is a box of a back and two sides, built on the bench and fixed to its frames: shower nook NL1 back 15 5/8 x 14 1/4 (cut 15 1/2 x 14 1/8), NL2 and NL3 sides 14 1/8 x about 4 (cut 4 1/2 deep and scribe); counter nook NL4 back 17 1/4 x 16 (cut 17 1/8 x 15 7/8), NL5 and NL6 sides 15 7/8 x about 4. The back stands about 1 in off the steel, with the Siless Liner on the steel behind it, and nothing is fixed to the van's body.
 
 ### Couch nook frames, driver side (2 pieces)
 
@@ -82,25 +82,26 @@ The nook behind the couch is an opening in the wall covering, 5 to 74 in along t
 
 The passenger furring rails stop at the sliding door opening (104 in); only S8 carries on above the door. S5 is cut away at the two nooks, so it is three short pieces with no joint.
 
-### Nook frames and cross pieces, passenger side (9 pieces)
+### Nook frames and cross pieces, passenger side (8 pieces)
 
 | Cut | Piece | What it is | Length | Where |
 |---|---|---|---|---|
-| E01 | V1 | vertical, shower nook rear end | **16** | 7 3/8 to 8 7/8 in from the back, 38 to 54 in up |
-| E02 | V2 | vertical, shower nook front end | **16** | 24 1/2 to 26 in from the back, 38 to 54 in up |
+| E01 | V1 | vertical, shower nook rear end | **14 1/4** | 7 3/8 to 8 7/8 in from the back, 41 to 55 1/4 in up |
+| E02 | V2 | vertical, shower nook front end | **14 1/4** | 24 1/2 to 26 in from the back, 41 to 55 1/4 in up |
 | E03 | V3 | vertical, counter nook rear end | **23 1/2** | 74 1/2 to 76 in from the back, 32 to 55 1/2 in up |
 | E04 | V4 | vertical, counter nook right end | **23 1/2** | 93 1/4 to 94 3/4 in from the back, 32 to 55 1/2 in up |
-| E05 | X1 | cross piece, shower nook floor | **17 1/4** | between V1 and V2, top edge at 38 in up |
-| E06 | X2 | cross piece, shower nook top | **17 1/4** | between V1 and V2, bottom edge at 54 in up |
-| E07 | X3 | cross piece, counter nook top | **17 1/4** | between V3 and V4, bottom edge at 54 in up |
-| E08 | VD1 | valve door cab-side jamb, between S4 and S5, no spacer blocks (the hinge and the cab-side screws go into it) | **9 3/4** | 34 to 35 1/2 in from the back, 32 to 41 3/4 in up |
-| E09 | VD2 | valve door rear jamb, in line under V2, no spacer blocks | **6** | 24 1/2 to 26 in from the back, 32 to 38 in up |
+| E05 | X1 | cross piece, shower nook floor | **15 5/8** | between V1 and V2, top edge at 41 in up |
+| E06 | X3 | cross piece, counter nook top | **17 1/4** | between V3 and V4, bottom edge at 54 in up |
+| E07 | VD1 | valve door cab-side jamb, between S4 and S5, no spacer blocks (the hinge and the cab-side screws go into it) | **9 3/4** | 34 to 35 1/2 in from the back, 32 to 41 3/4 in up |
+| E08 | VD2 | valve door rear jamb, in line under V2, no spacer blocks | **9** | 24 1/2 to 26 in from the back, 32 to 41 in up |
+
+The shower nook has no top cross piece (X2 is retired and its number is not reused): the nook is 41 to 55 1/4 in up (user, 2026-12-29), so its top is 1/4 in under the bottom edge of S6 (55 1/2) and S6 itself is the nook's ceiling.
 
 ## Totals
 
 - Driver side furring rails: 1037 1/8 in (86.4 ft), 17 pieces; window frame 130 5/8 in, 4 pieces; couch nook frames 47 in, 2 pieces.
-- Passenger side furring rails: 809 1/8 in (67.4 ft), 17 pieces; frames and cross pieces 146 1/2 in, 9 pieces.
-- Everything: **2170 3/8 in (181 ft), 49 pieces**. Packed onto 8 ft sticks with a 1/8 in saw kerf: the 34 furring rails S1 to S8 are **23 sticks of 1x4**, buy about 27; the 15 frame and cross pieces are **4 sticks of 1x2**, buy about 5 (some spare for bad boards and cutting mistakes).
+- Passenger side furring rails: 809 1/8 in (67.4 ft), 17 pieces; frames and cross pieces 127 1/8 in, 8 pieces.
+- Everything: **2151 in (179 ft), 48 pieces**. Packed onto 8 ft sticks with a 1/8 in saw kerf: the 34 furring rails S1 to S8 are **23 sticks of 1x4**, buy about 27; the 14 frame and cross pieces are **4 sticks of 1x2**, buy about 5 (some spare for bad boards and cutting mistakes).
 - The wall diagrams say about 97 ft for the driver side alone; this list agrees (1167 3/4 in is 97.3 ft).
 
 ## Also cut: spacer blocks (not furring rails), and what holds them

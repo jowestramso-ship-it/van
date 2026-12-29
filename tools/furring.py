@@ -42,6 +42,10 @@ PAP = {'S1': [6, 17.75, 31.25, 82.94, 98.9], 'S2': [15, 30.75, 40, 54, 62, 72, 8
 # the nook frames: (name, x0, x1, bottom, top, spacer?)
 # the counter nook frames run from the top of S4 to the bottom of S6 (32 to 55 1/2)
 VFR = (('V1', SN_X0 - FRAME_W, SN_X0, SN_Z0, SN_Z1, True), ('V2', SN_X1, SN_X1 + FRAME_W, SN_Z0, SN_Z1, True), ('V3', 74.5, 76, S4_TOP, S6_BOT, True), ('V4', 93.25, 94.75, S4_TOP, S6_BOT, False))
+def VBLK_Z(b, t):
+    """the three spacer blocks under a nook frame: 5 in in from each end, or closer in a short frame so that the blocks (3 1/2 in tall, standing up) keep 4 in between their centers (V1 and V2 are 14 1/4 in tall now: 44 1/8, 48 1/8, 52 1/8)"""
+    i = min(5, (t - b) / 2 - 4)
+    return (b + i, (b + t) / 2, t - i)
 # where the long furring rails are joined (a furring rail over 96 in does not come in one stick); the joint sits on a dot
 JOINT_D = {'S2': 80, 'S3': 78, 'S4': 71.25, 'S6': 71.25, 'S7': 71.25, 'S8': 76}      # S5 has no joint now: its piece next to the nook is 24 3/4 in long
 JOINT_P = {'S2': 54, 'S3': 46, 'S4': 58.625, 'S6': 58.625, 'S7': 58.625, 'S8': 76}
@@ -70,7 +74,8 @@ import math as _m
 FRAME_LEN = {nm: max(z1 - z0, x1 - x0) for nm, x0, x1, z0, z1 in WIN_FRAME}
 # the valve door's frame (passenger side, behind the shower wall, user 2026-11-02: one 4 x 8 PVC sheet with a small door for the valve): two short 1x2 jambs in the layer of the furring rails, with no spacer blocks (they are screwed to S4 and S5): VD1 the cab-side jamb (the hinge and the cab-side screws go into it) and VD2 a short piece under the nook frame V2 (the door's rear edge)
 VDJ = (('VD1', VD_X1, VD_X1 + FRAME_W, VD_Z0, VD_Z1), ('VD2', SN_X1, SN_X1 + FRAME_W, VD_Z0, SN_Z0))
-NOOK_LEN = [t - b for nm, x0, x1, b, t, sp in VFR] + [17.25] * 3 + [t - b for nm, x0, x1, b, t, sp in VFR_D] + [z1 - z0 for nm, x0, x1, z0, z1 in VDJ]
+XPC = (('X1', SN_LEN), ('X3', 17.25))      # the nook cross pieces: X1 under the shower nook (between V1 and V2) and X3 over the counter nook (between V3 and V4); X2, the shower nook's top, is RETIRED (user, 2026-12-29: the nook is 41 to 55 1/4 and S6's bottom edge, 55 1/2, is 1/4 in over its top, so S6 is its ceiling); the tag is not reused
+NOOK_LEN = [t - b for nm, x0, x1, b, t, sp in VFR] + [l for nm, l in XPC] + [t - b for nm, x0, x1, b, t, sp in VFR_D] + [z1 - z0 for nm, x0, x1, z0, z1 in VDJ]
 ALL_LENGTHS = [p[3] - p[2] for p in DRV_PIECES + PASS_PIECES] + list(FRAME_LEN.values()) + NOOK_LEN
 N_PIECES = len(ALL_LENGTHS)
 def pack_sticks(lengths, stick=96, kerf=.125):

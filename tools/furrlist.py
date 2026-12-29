@@ -19,13 +19,12 @@ frame_rows = [f'| W{i + 1:02d} | {nm} | {"vertical jamb" if z1 - z0 > x1 - x0 el
 dnk = [f'| C{i + 1:02d} | {nm} | vertical, couch nook {["rear", "front"][i]} end | **{fr16(t - b)}** | {fr16(x0)} to {fr16(x1)} in from the back, {fr16(b)} to {fr16(t)} in up |' for i, (nm, x0, x1, b, t, sp) in enumerate(VFR_D)]
 # nook frames (passenger)
 efr = [f'| E{i + 1:02d} | {nm} | vertical, {["shower nook rear end", "shower nook front end", "counter nook rear end", "counter nook right end"][i]} | **{fr16(t - b)}** | {fr16(x0)} to {fr16(x1)} in from the back, {fr16(b)} to {fr16(t)} in up |' for i, (nm, x0, x1, b, t, sp) in enumerate(VFR)]
-efr += ['| E05 | X1 | cross piece, shower nook floor | **17 1/4** | between V1 and V2, top edge at 38 in up |',
-        '| E06 | X2 | cross piece, shower nook top | **17 1/4** | between V1 and V2, bottom edge at 54 in up |',
-        '| E07 | X3 | cross piece, counter nook top | **17 1/4** | between V3 and V4, bottom edge at 54 in up |']
-efr += [f'| E{8 + i:02d} | {nm} | {["valve door cab-side jamb, between S4 and S5, no spacer blocks (the hinge and the cab-side screws go into it)", "valve door rear jamb, in line under V2, no spacer blocks"][i]} | **{fr16(z1 - z0)}** | {fr16(x0)} to {fr16(x1)} in from the back, {fr16(z0)} to {fr16(z1)} in up |' for i, (nm, x0, x1, z0, z1) in enumerate(VDJ)]
+efr += [f'| E05 | X1 | cross piece, shower nook floor | **{fr16(SN_LEN)}** | between V1 and V2, top edge at {fr16(SN_Z0)} in up |',
+        '| E06 | X3 | cross piece, counter nook top | **17 1/4** | between V3 and V4, bottom edge at 54 in up |']
+efr += [f'| E{7 + i:02d} | {nm} | {["valve door cab-side jamb, between S4 and S5, no spacer blocks (the hinge and the cab-side screws go into it)", "valve door rear jamb, in line under V2, no spacer blocks"][i]} | **{fr16(z1 - z0)}** | {fr16(x0)} to {fr16(x1)} in from the back, {fr16(z0)} to {fr16(z1)} in up |' for i, (nm, x0, x1, z0, z1) in enumerate(VDJ)]
 d_len = sum(p[3] - p[2] for p in DRV_PIECES); p_len = sum(p[3] - p[2] for p in PASS_PIECES)
-f_len = sum(frame_len.values()); e_len = sum(t - b for nm, x0, x1, b, t, sp in VFR[:4]) + 3 * 17.25 + sum(z1 - z0 for nm, x0, x1, z0, z1 in VDJ)
-allp = [p[3] - p[2] for p in DRV_PIECES + PASS_PIECES] + list(frame_len.values()) + [t - b for nm, x0, x1, b, t, sp in VFR] + [17.25] * 3 + [t - b for nm, x0, x1, b, t, sp in VFR_D] + [z1 - z0 for nm, x0, x1, z0, z1 in VDJ]
+f_len = sum(frame_len.values()); e_len = sum(t - b for nm, x0, x1, b, t, sp in VFR[:4]) + sum(l for nm, l in XPC) + sum(z1 - z0 for nm, x0, x1, z0, z1 in VDJ)
+allp = [p[3] - p[2] for p in DRV_PIECES + PASS_PIECES] + list(frame_len.values()) + [t - b for nm, x0, x1, b, t, sp in VFR] + [l for nm, l in XPC] + [t - b for nm, x0, x1, b, t, sp in VFR_D] + [z1 - z0 for nm, x0, x1, z0, z1 in VDJ]
 total_len = sum(allp); npieces = len(allp)
 stk = N_STICKS
 spare = N_BUY
@@ -60,7 +59,7 @@ Not furring: the nook behind the couch is lined with 1/4 in plywood (the Furring
 
 ### Passenger nook linings (6 pieces of 1/4 in plywood, from the offcut of the couch nook's sheet)
 
-Not furring: the shower nook and the counter nook are lined with 1/4 in plywood too (user, 2026-12-15: the back is thinner than the 3/8 in walls and is attached to the sides; the Furring page has the drawing and the steps). Each nook is a box of a back and two sides, built on the bench and fixed to its frames: shower nook NL1 back 15 5/8 x 16 (cut 15 1/2 x 15 7/8), NL2 and NL3 sides 15 7/8 x about 4 (cut 4 1/2 deep and scribe); counter nook NL4 back 17 1/4 x 16 (cut 17 1/8 x 15 7/8), NL5 and NL6 sides 15 7/8 x about 4. The back stands about 1 in off the steel, with the Siless Liner on the steel behind it, and nothing is fixed to the van's body.
+Not furring: the shower nook and the counter nook are lined with 1/4 in plywood too (user, 2026-12-15: the back is thinner than the 3/8 in walls and is attached to the sides; the Furring page has the drawing and the steps). Each nook is a box of a back and two sides, built on the bench and fixed to its frames: shower nook NL1 back 15 5/8 x 14 1/4 (cut 15 1/2 x 14 1/8), NL2 and NL3 sides 14 1/8 x about 4 (cut 4 1/2 deep and scribe); counter nook NL4 back 17 1/4 x 16 (cut 17 1/8 x 15 7/8), NL5 and NL6 sides 15 7/8 x about 4. The back stands about 1 in off the steel, with the Siless Liner on the steel behind it, and nothing is fixed to the van's body.
 
 ### Couch nook frames, driver side ({len(VFR_D)} pieces)
 
@@ -82,6 +81,8 @@ The passenger furring rails stop at the sliding door opening (104 in); only S8 c
 | Cut | Piece | What it is | Length | Where |
 |---|---|---|---|---|
 ''' + '\n'.join(efr) + f'''
+
+The shower nook has no top cross piece (X2 is retired and its number is not reused): the nook is {fr16(SN_Z0)} to {fr16(SN_Z1)} in up (user, 2026-12-29), so its top is 1/4 in under the bottom edge of S6 (55 1/2) and S6 itself is the nook's ceiling.
 
 ## Totals
 
