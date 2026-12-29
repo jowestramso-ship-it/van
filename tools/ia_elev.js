@@ -31,7 +31,7 @@ function elevFrame(E, L, title) {
   o.push(GE());
   return o.join('');
 }
-// wall covering: the sheet joints (sheets run floor to ceiling from the rear edge, 6 in behind the 0 mark), left out below the top of the sliding door opening
+// wall covering: the sheet joints (sheets run floor to ceiling from the rear edge, 6 in behind the 0 mark on the driver side, from the 0 mark on the passenger side), left out below the top of the sliding door opening
 const FURR = [3, 12, 21.25, 30.25, 43.5, 57.25, 66, 76.75];   // center heights of the main furring rails S1 to S8
 const FURR_D = [3, 12, 21.25, 30.25, 43.5, 57.25, 60, 76.75], FURR_DW = [3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 6, 3.5];   // the DRIVER wall as built (user, 2026-11-29: 'S7 is now double wide from 57 to 63', heights up from the floor; S6 stays, the cabinet hangs from S8): the same as HT_D and WID_D in furring.py, so change both. The passenger wall keeps FURR
 const STRIP_W = 3.5;                                           // they are 1x4 laid flat: 3 1/2 wide, 3/4 thick (the window and nook frames are 1x2)
@@ -41,7 +41,8 @@ function wallSeams(E, L, pass) {
   let first = true;
   const bd = !pass ? L.band : null, n = !pass ? L.cnook : null;   // the driver side: the lower band behind the couch ends at bandEnd (behind the closet) and the next sheet starts there, so the joints are 42, bandEnd, bandEnd + 48 (user, 2026-12-10)
   const xsJ = [];
-  if (bd && bd.x1 > -6 + P.sheetW + .5) { xsJ.push(-6 + P.sheetW); for (let x = bd.x1; x < P.cab; x += P.sheetW) xsJ.push(x); } else for (let x = -6 + P.sheetW; x < P.cab; x += P.sheetW) xsJ.push(x);
+  const sx0 = pass ? P.wallP0 : -6;   // the passenger side's first sheet starts at the 0 mark (a wall at the back of the van, user 2026-12-29); the driver side's at the rear-door edge
+  if (bd && bd.x1 > sx0 + P.sheetW + .5) { xsJ.push(sx0 + P.sheetW); for (let x = bd.x1; x < P.cab; x += P.sheetW) xsJ.push(x); } else for (let x = sx0 + P.sheetW; x < P.cab; x += P.sheetW) xsJ.push(x);
   xsJ.forEach(x => {
     const inDoor = pass && x > P.doorX && x < P.doorX + P.slideW;
     let z0 = inDoor ? P.slideH : 0;

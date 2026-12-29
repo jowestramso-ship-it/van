@@ -97,7 +97,8 @@ const PD = [
   { k: 'doorHC', g: 'Wall cabinets', l: 'Door height on the couch side (11 1/2: its top is at 73 1/2 like the dinette doors, so it follows the cabinet bottom; it was 12 3/16 at 60 13/16 and 7 when the cabinet was 8 13/16 tall at the wall)', d: 11.5, s: .0625, a: 6, b: 24 },
   { k: 'panW', g: 'Passenger side', l: 'Shower pan length', d: 36, s: .5, a: 20, b: 50 },
   { k: 'panD', g: 'Passenger side', l: 'Shower pan depth', d: 24, s: .5, a: 16, b: 36 },
-  { k: 'snookLen', g: 'Passenger side', l: 'Shower nook length along the wall (12: you asked for a narrower nook, so the shower plumbing is to the left of it; it is centered on the pan, so a longer or shorter nook grows or shrinks at both ends; 21 is the longest that keeps its rear frame on the full-depth steel, past 6 in; two toilet paper rolls under the shelf need 9 1/2)', d: 12, s: .25, a: 6, b: 21 },
+  { k: 'snookX0', g: 'Passenger side', l: 'Shower nook: where it starts along the wall, from the back (user, 2026-12-29: 8 7/8, running to 24 1/2, so it is not centered on the pan any more; it was 12; 7 1/2 is the least that keeps its rear frame on the full-depth steel, past 6 in)', d: 8.875, s: .125, a: 7.5, b: 20 },
+  { k: 'snookLen', g: 'Passenger side', l: 'Shower nook length along the wall (user, 2026-12-29: 15 5/8, 8 7/8 to 24 1/2; it was 12, \'the nook will be not as wide\', and 17 1/4 before that; it grows toward the cab end from where it starts; two toilet paper rolls under the shelf need 9 1/2)', d: 15.625, s: .125, a: 6, b: 21 },
   { k: 'snookH', g: 'Passenger side', l: 'Shower nook height (the recess in the shower wall)', d: 16, s: .5, a: 6, b: 40 },
   { k: 'snookTop', g: 'Passenger side', l: 'Shower nook top, up from the floor (54 is level with the top of the jar nook and the bottom of the TV)', d: 54, s: .5, a: 20, b: 70 },
   { k: 'nookLen', g: 'Passenger side', l: 'Jar nook length along the wall (the nook ends at 93 1/4 on the cab side; a shorter nook comes off the rear end)', d: 17.25, s: .25, a: 6, b: 35.25 },
@@ -209,6 +210,7 @@ const PD = [
   { k: 'wallDens', g: 'Walls', l: 'Wood density (lb per cu ft; birch about 41, cedar about 23)', d: 41, s: 1, a: 15, b: 60 },
   { k: 'sheetW', g: 'Walls', l: 'Sheet width (runs floor to ceiling)', d: 48, s: 1, a: 12, b: 60 },
   { k: 'sheetH', g: 'Walls', l: 'Sheet height', d: 96, s: 1, a: 24, b: 120 },
+  { k: 'wallP0', g: 'Walls', l: 'Passenger side covering: where its first sheet starts along the wall (user, 2026-12-29: 0, the back mark; there is a wall at the back of the van behind it, so it does not start at the rear-door edge, -6, like the driver side; the same as PASS_X0 in shelfdata.py)', d: 0, s: .5, a: -6, b: 6 },
   { k: 'bandH', g: 'Walls', l: 'Lower wall band behind the couch: its height (user, 2026-12-10: 29 1/2; the sheets above it start 1/8 in higher, and the nook is cut out of them from there; 0 for no band)', d: 29.5, s: .125, a: 0, b: 40 },
   { k: 'bandEnd', g: 'Walls', l: 'Lower wall band: where it ends along the wall (user, 2026-12-10: the sections meet behind the closet, at 88, 1 in inside its east face at 89, where the wall W1 stands; the driver side\'s other sheet joints are 42 and 136)', d: 88, s: .125, a: 42, b: 100 },
   { k: 'wallSpan', g: 'Walls', l: 'Most the covering may span between furring rails', d: 16, s: 1, a: 6, b: 32 },
@@ -495,7 +497,7 @@ function layout(P0) {
   // the wall covering takes its thickness off each side of the inside width, only if the 'take it off' box is on
   const P = Object.assign({}, P0, { vanW: P0.vanW - (P0.wallOn && P0.wallSub ? 2 * P0.wallT : 0), bedX1: P0.bedX0 + P0.bedLen });
   const L = { P };
-  L.snx = [(P.panW - P.snookLen) / 2, (P.panW + P.snookLen) / 2];      // the shower nook is centered on the pan
+  L.snx = [P.snookX0, P.snookX0 + P.snookLen];      // the shower nook: 8 7/8 to 24 1/2 (user, 2026-12-29), not centered on the pan; the same as SN_X0, SN_X1 in shelfdata.py
   L.c0 = P.bedX1; L.c1 = P.bedX1 + P.closetW;
   L.bA = [L.c1, L.c1 + P.benchLen]; L.bB = [P.cab - P.benchLen, P.cab];
   // the closet: the clothes hang from the rod (the garment's shoulder is hangDrop below it), the longest one ends cloClear above the drawers, and the drawers fill the space under it

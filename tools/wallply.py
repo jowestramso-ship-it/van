@@ -1,7 +1,7 @@
 # The layout of the 3/8 in plywood on the two side walls (user, 2026-12-10: 'show me the layout of the wall plywood for both sides'): the sheets as they stand on each wall, with
 # their joints, the cut-outs and the pieces named WS1 to WS9 (new prefix: Wall Sheets; WS1 to WS5 on the driver side, WS6 to WS9 on the passenger side).
 # Exec'd after shelfdata.py and furring.py (their numbers are in FD), and by buildguide.py for the Walls page; run alone it writes a test page.
-# Everything is from the plan: joints every 48 in from the rear-door edge (wall mark -6), the lower band behind the couch (BAND_*), the nook (CN_*), the wheel well (WELL_PROF),
+# Everything is from the plan: joints every 48 in from the rear-door edge (wall mark -6) on the driver side and from the 0 mark on the passenger side (PASS_X0: a wall at the back of the van, user 2026-12-29), the lower band behind the couch (BAND_*), the nook (CN_*), the wheel well (WELL_PROF),
 # the side window (WIN_C*), the shower nook and the valve door (SN_*, VD_*), the counter nook (76 to 93 1/4, 38 to 54 up) and the sliding door (104 on, 67 up).
 # The sheets are drawn as they stand, from the plan's wall height at the ceiling plywood (74 13/16 at the wall); each top is scribed to the ceiling on the job.
 
@@ -21,7 +21,8 @@ def wallply_data(FD):
     WP = FD['WELL_PROF']                      # (42,0) (42,2) (51.25,7.5) (66.75,7.5) (76,2) (76,0)
     wx = [p[0] for p in WP]; w0, w1 = min(wx), max(wx)
     J = [BX0 + 48, BX1, BX1 + 48]             # the DRIVER side's joints: 42, 88 (behind the closet, 1 in inside its east face at 89: the band ends here and the upper sheets meet it) and 136
-    JP = [BX0 + 48 * k for k in range(1, 4)]  # the passenger side's: 42, 90, 138
+    PX0 = FD['PASS_X0']; JP = list(FD['PASS_J'])   # the passenger side starts at the 0 mark (user, 2026-12-29: a wall at the back of the van) and its joints are 48, 96, 144
+    PWP = FD['PWELL_PROF']; pw0, pnh = FD['PWELL_X0'], FD['PWELL_NOTCH_H']   # the passenger wheel well: starts at 41 1/2, 7 in tall where WS6 ends at 48
     CAB = 154
     wcx0, wcx1, wcz0, wcz1 = FD['WIN_CX0'], FD['WIN_CX1'], FD['WIN_CZ0'], FD['WIN_CZ1']
     # each piece: name, outline (x, z), what it is, holes [(name, x0, x1, z0, z1)]
@@ -37,14 +38,15 @@ def wallply_data(FD):
     vx0, vx1, vz0, vz1 = FD['VD_X0'], FD['VD_X1'], FD['VD_Z0'], FD['VD_Z1']
     cn0, cn1, cz0, cz1 = 76, 93.25, 38, 54
     dx0, dz = 104, 67
-    J_d, J = J, JP                            # below, the passenger pieces use J (42, 90, 138)
+    J_d, J = J, JP                            # below, the passenger pieces use J (48, 96, 144)
+    pwell = [(x, z) for x, z in PWP[2:-1]]    # WS7's bottom edge: from 7 up at 48, over the well, down to 2 at 76 (then 0)
     pas = [
-        ('WS6', [(BX0, 0), (J[0], 0), (J[0], H), (BX0, H)], f'{_fr(J[0] - BX0)} x {_fr(H)}', 'shower nook and valve door cut out of it', [('shower nook', sx0, sx1, sz0, sz1), ('valve door', vx0, vx1, vz0, vz1)]),
-        ('WS7', [(J[0], 2)] + well[1:-1] + [(w1, 2)] + [(w1, 0), (J[1], 0), (J[1], cz0), (cn0, cz0), (cn0, cz1), (J[1], cz1), (J[1], H), (J[0], H)], f'{_fr(J[1] - J[0])} x {_fr(H)}', f'wheel well cut, {w0} to {w1}|counter nook {cn0} to {cn1} cut from its right edge', []),
-        ('WS8', [(J[1], 0), (dx0, 0), (dx0, dz), (J[2], dz), (J[2], H), (J[1], H), (J[1], cz1), (cn1, cz1), (cn1, cz0), (J[1], cz0)], f'{_fr(J[2] - J[1])} x {_fr(H)}', f'sliding door opening from {dx0}, {dz} up|the nook\'s last {_fr(cn1 - J[1])} in cut from its left edge', []),
+        ('WS6', [(PX0, 0), (pw0, 0), (pw0, pnh), (J[0], pnh), (J[0], H), (PX0, H)], f'{_fr(J[0] - PX0)} x {_fr(H)}', f'wheel well notch {_fr(J[0] - pw0)} x {_fr(pnh)}|shower nook and valve door cut out', [('shower nook', sx0, sx1, sz0, sz1), ('valve door', vx0, vx1, vz0, vz1)]),
+        ('WS7', pwell + [(w1, 0), (J[1], 0), (J[1], H), (J[0], H)], f'{_fr(J[1] - J[0])} x {_fr(H)}', f'wheel well cut, {J[0]} to {w1} (7 up at {J[0]})|counter nook {cn0} to {cn1} cut out of it', [('counter nook', cn0, cn1, cz0, cz1)]),
+        ('WS8', [(J[1], 0), (dx0, 0), (dx0, dz), (J[2], dz), (J[2], H), (J[1], H)], f'{_fr(J[2] - J[1])} x {_fr(H)}', f'sliding door opening from {dx0}, {dz} up', []),
         ('WS9', [(J[2], dz), (CAB, dz), (CAB, H), (J[2], H)], f'{_fr(CAB - J[2])} x {_fr(H - dz)}', 'the header over the door opening', []),
     ]
-    return dict(H=H, UZ=UZ, J=J_d, JP=J, CAB=CAB, drv=drv, pas=pas, door=(dx0, dz), win=(wcx0, wcx1, wcz0, wcz1), well=WP)
+    return dict(H=H, UZ=UZ, J=J_d, JP=J, PX0=PX0, CAB=CAB, drv=drv, pas=pas, door=(dx0, dz), win=(wcx0, wcx1, wcz0, wcz1), well=WP, wellP=PWP)
 
 def _furniture(side):
     """the light outlines of the furniture and cabinets in front of each wall: (label or '', x0, x1, z0, z1, label x, label z), from wall_items.json (written by wallmap.js
@@ -100,8 +102,12 @@ def wallply_svg(FD):
                 a(f'<rect x="{xa:.1f}" y="{Z(hz1):.1f}" width="{xb - xa:.1f}" height="{S * (hz1 - hz0):.1f}" fill="#fff" stroke="#534AB7" stroke-width="1.5" stroke-dasharray="5 3"/>')
         # the wheel well ghost
         for xs, zs in extras.get('wells', []): pass
-        a('<polygon points="' + ' '.join(f'{X(x):.1f},{Z(z):.1f}' for x, z in d['well']) + '" fill="#E24B4A" fill-opacity=".3" stroke="#A32D2D" stroke-width="1.3" stroke-dasharray="5 3"/>')
+        a('<polygon points="' + ' '.join(f'{X(x):.1f},{Z(z):.1f}' for x, z in extras.get('well', d['well'])) + '" fill="#E24B4A" fill-opacity=".3" stroke="#A32D2D" stroke-width="1.3" stroke-dasharray="5 3"/>')
         T(X(59), Z(3.4), 'wheel well', 10.5, 'middle', 700, '#791F1F')
+        if extras.get('back'):      # the wall at the back of the van, where the passenger sheets start 6 in in (user, 2026-12-29)
+            xa, xb = sorted((X(extras['back'][0]), X(extras['back'][1])))
+            a(f'<rect x="{xa:.1f}" y="{Z(H):.1f}" width="{xb - xa:.1f}" height="{S * H:.1f}" fill="#D9DCE0" fill-opacity=".7" stroke="#8a8f96" stroke-width="1"/>')
+            T((xa + xb) / 2, Z(H / 2), 'wall', 10, 'middle', 700, '#5F5E5A'); 
         # the furniture and cabinets in front of the wall, as light dashed outlines (labels in grey)
         for lab, fx0, fx1, fz0, fz1, lx, lz in extras.get('furn', []):
             xa, xb = sorted((X(fx0), X(fx1)))
@@ -117,13 +123,13 @@ def wallply_svg(FD):
             if note and extras.get('note', {}).get(nm, True):
                 for i, ln in enumerate(note.split('|')): T(X(cx), Z(cz) + 27 + 11 * i, ln, 9.5, 'middle', 400, '#5F5E5A')
         # the joints and the ends along the top, and the wall marks along the bottom
-        J = extras['J']; ys = Z(H) - 12
-        for x in [RX0] + J + [CAB]:
+        J = extras['J']; ys = Z(H) - 12; x00 = extras.get('x0', RX0)
+        for x in [x00] + J + [CAB]:
             line(X(x), Z(H) - 4, X(x), ys - 6, '#888', .8)
-        for x0, x1 in zip([RX0] + J, J + [CAB]):
+        for x0, x1 in zip([x00] + J, J + [CAB]):
             T((X(x0) + X(x1)) / 2, ys, f'{_fr(x1 - x0)}', 11, 'middle', 700, '#1f4e8c')
         yb = Z(0) + 22
-        for x in [0] + J + [CAB]:
+        for x in sorted({0} | set(J) | {CAB}):
             line(X(x), Z(0) + 3, X(x), yb - 12, '#aaa', .7, '2 3'); T(X(x), yb, f'{_fr(x)}', 10.5, 'middle', 600, '#555', False)
         T(OX + S * (CAB - RX0) / 2, yb + 15, 'wall marks, inches from the back mark (6 in in from the rear-door edge)', 10.5, 'middle', 400, '#5F5E5A', False)
         # which end is which
@@ -135,20 +141,21 @@ def wallply_svg(FD):
     panel(0, False, 'Driver side (the couch wall), as you face it from inside: rear doors on the left, cab on the right',
           f'WS1 is the lower band, floor to 29 1/2, ending at {_fr(d["J"][1])} behind the closet, where the sheets above meet it (they start 1/8 in higher).', d['drv'],
           dict(name=names_d, labels=labels_d, note={'WS5': False}, furn=_furniture('driver'), J=d['J']))
-    names_p = {'WS6': (18, 66), 'WS7': (66, 66), 'WS8': (121, 72.2), 'WS9': (146, 72.2)}
-    labels_p = [(18, 46, 'shower|nook', '#3C3489'), (29.5, 37, 'valve', '#3C3489'), (84.5, 46, 'counter nook', '#3C3489'), (129, 52, 'sliding door opening: no plywood', '#854F0B')]
+    names_p = {'WS6': (24, 66), 'WS7': (72, 66), 'WS8': (126, 72.2), 'WS9': (149, 72.2)}
+    labels_p = [((FD['SN_X0'] + FD['SN_X1']) / 2, 46, 'shower|nook', '#3C3489'), ((FD['VD_X0'] + FD['VD_X1']) / 2, 37, 'valve', '#3C3489'), (84.6, 46, 'counter nook', '#3C3489'), (129, 52, 'sliding door opening: no plywood', '#854F0B')]
     panel(1, True, 'Passenger side, as you face it from inside: cab on the left, rear doors on the right',
-          'Joints at 42, 90 and 138, 4 ft sheets floor to ceiling; the wheel well is taken as the driver side\'s (not measured).', d['pas'],
-          dict(name=names_p, labels=labels_p, note={'WS9': False, 'WS8': False}, furn=_furniture('pass'), J=d['JP']))
+          f'WS6 starts at the 0 mark (a wall stands at the back of the van); joints at {_fr(d["JP"][0])}, {_fr(d["JP"][1])} and {_fr(d["JP"][2])}. The well starts at 41 1/2 and is 7 in tall at 48 (measured); the rest is the driver side\'s.', d['pas'],
+          dict(name=names_p, labels=labels_p, note={'WS9': False, 'WS8': False}, furn=_furniture('pass'), J=d['JP'], x0=d['PX0'], back=(RX0, d['PX0']), well=d['wellP']))
     # notes
     ny = 96 + 2 * PH - 52
     notes = ['Grey dashed outlines: the furniture and cabinets standing in front of each wall (from the plan).',
              'Each piece is 3/8 in birch plywood; every top is scribed to the ceiling plywood and every bottom to the floor, with 1/16 in between sheets (the Walls page has the trim).',
              'Stock (my arithmetic, 4 x 8 ft sheets): driver side 3 sheets: WS2 and WS3 stood end to end on one (WS3 is ' + _fr(d['J'][1] - d['J'][0]) + ' wide, ' + _fr(48 - (d['J'][1] - d['J'][0])) + ' in off its width), WS1 lying (' + _fr(d['J'][1] + 6) + ' of the 96 in),',
              'WS5 (' + _fr(CAB - d['J'][2]) + ' wide) ripped from WS1\'s 18 1/2 in offcut, WS4 whole; the driver joint is at ' + _fr(d['J'][1]) + ', behind the closet (its east face is at 89). Passenger side 3 sheets: WS6, WS7 and WS8, each whole',
-             '(WS9 comes from any offcut). Six sheets for both walls. Two cable holes in WS5 for the dinette wiring: WH1 (3/4 in, 1 in back from W2, 46 3/8 up) and WH2 (1/2 in, 2 1/8 back, 69 3/8 up): measure from the face of W2.']
+             '(WS9 comes from any offcut). Six sheets for both walls.',
+             'Two cable holes in WS5 for the dinette wiring: WH1 (3/4 in, 1 in back from W2, 46 3/8 up) and WH2 (1/2 in, 2 1/8 back, 69 3/8 up): measure from the face of W2.']
     for i, n in enumerate(notes): T(OX - 60, ny + 15 * i, n, 10.5, 'start', 400, '#444', False)
-    W = int(PW + 40); Ht = int(ny + 62)
+    W = int(PW + 40); Ht = int(ny + 78)
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {Ht}" width="{W}" height="{Ht}" role="img" style="max-width:100%;height:auto;font-family:Helvetica,Arial,sans-serif"><title>Layout of the wall plywood, both sides</title><rect width="{W}" height="{Ht}" fill="#fff"/>' + ''.join(o) + '</svg>'
 
 if __name__ == '__main__':

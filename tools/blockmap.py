@@ -428,7 +428,7 @@ def _pnook_top(FD):
     n0, n1 = 76, 93.25; bk = 1.0; bkf = 1.25                       # the counter nook is drawn: 76 to 93 1/4; the back's rear face about 1 in off the steel
     o = []; a = o.append; _hatch(a)
     a(_t(20, 24, 'A passenger nook from above: a 1/4 in plywood back carried by two plywood sides', 13.5, 'start', INK, 700))
-    a(_t(20, 41, 'the counter nook; the shower nook is the same, 12 in long. Steel at the top, room below. Depth not to scale.', 11, 'start', '#5F5E5A'))
+    a(_t(20, 41, 'the counter nook; the shower nook is the same, 15 5/8 in long. Steel at the top, room below. Depth not to scale.', 11, 'start', '#5F5E5A'))
     a(f'<rect x="{X(72.5):.1f}" y="{Yq(-.7):.1f}" width="{S * 24:.1f}" height="{S * .7:.1f}" fill="url(#hst3)" stroke="#9A9DA3" stroke-width="1"/>')
     a(_l(X(72.5), Yq(0), X(96.5), Yq(0), '#B45309', 2.6))
     # the foam on the clean steel, the air behind the back, the back
@@ -454,9 +454,9 @@ def _pnook_top(FD):
     return _svg(900, 330, ''.join(o), 'The passenger nooks from above, with the plywood back and sides')
 
 PNOOK_PARTS = [
- ('NL1', 'Shower nook back', '1/4 in plywood, birch, one good face', '12 x 16 (the opening); cut 11 7/8 x 15 7/8', '1', 'from the offcut of the couch nook\'s sheet; 12 to 24 in along, 38 to 54 up'),
- ('NL2', 'Shower nook side, rear', '1/4 in plywood, same sheet', '15 7/8 x about 4 (measure)', '1', 'against V1 (10 1/2 to 12 in); glued to NL1\'s front face and to the frame; the PVC floor, ceiling and sides go over it'),
- ('NL3', 'Shower nook side, cab end', '1/4 in plywood, same sheet', '15 7/8 x about 4 (measure)', '1', 'against V2 (24 to 25 1/2 in)'),
+ ('NL1', 'Shower nook back', '1/4 in plywood, birch, one good face', '15 5/8 x 16 (the opening); cut 15 1/2 x 15 7/8', '1', 'from the offcut of the couch nook\'s sheet; 8 7/8 to 24 1/2 in along, 38 to 54 up'),
+ ('NL2', 'Shower nook side, rear', '1/4 in plywood, same sheet', '15 7/8 x about 4 (measure)', '1', 'against V1 (7 3/8 to 8 7/8 in); glued to NL1\'s front face and to the frame; the PVC floor, ceiling and sides go over it'),
+ ('NL3', 'Shower nook side, cab end', '1/4 in plywood, same sheet', '15 7/8 x about 4 (measure)', '1', 'against V2 (24 1/2 to 26 in)'),
  ('NL4', 'Counter nook back', '1/4 in plywood, birch, one good face', '17 1/4 x 16 (the opening); cut 17 1/8 x 15 7/8', '1', '76 to 93 1/4 in along, 38 to 54 up'),
  ('NL5', 'Counter nook side, rear', '1/4 in plywood, same sheet', '15 7/8 x about 4 (measure)', '1', 'against V3 (74 1/2 to 76 in)'),
  ('NL6', 'Counter nook side, cab end', '1/4 in plywood, same sheet', '15 7/8 x about 4 (measure)', '1', 'against V4 (93 1/4 to 94 3/4 in)'),
@@ -479,7 +479,7 @@ def pnook_html(FD):
     st = '<ol class="steps">' + ''.join(f'<li>{x}</li>' for x in PNOOK_STEPS) + '</ol>'
     fig = lambda svg: '<figure style="margin:0 0 14px;border:1px solid #d9d5ca;border-radius:8px;padding:8px;background:#fff;min-width:0">' + svg + '</figure>'
     return ('<h3>The passenger nooks: the plywood backs and sides</h3>'
-            '<p>The shower nook (12 to 24 in) and the counter nook (76 to 93 1/4 in) are built the same way as the nook behind the couch: each is lined at the back with <b>1/4 in plywood</b> (thinner than the 3/8 in walls), and the back is <b>attached to two plywood sides</b>, one against each frame, so the back stands on its own about 1 in off the steel with the Siless Liner behind it. The sides lie inside the opening, so the clear width is 5/8 in less than the opening (16 5/8 in at the jars, 11 3/8 in in the shower nook, before the PVC goes in). These pieces are tagged NL1 to NL6; the sizes, the order and the drawing are my suggestion, nothing is tested.</p>'
+            '<p>The shower nook (8 7/8 to 24 1/2 in) and the counter nook (76 to 93 1/4 in) are built the same way as the nook behind the couch: each is lined at the back with <b>1/4 in plywood</b> (thinner than the 3/8 in walls), and the back is <b>attached to two plywood sides</b>, one against each frame, so the back stands on its own about 1 in off the steel with the Siless Liner behind it. The sides lie inside the opening, so the clear width is 5/8 in less than the opening (16 5/8 in at the jars, 11 3/8 in in the shower nook, before the PVC goes in). These pieces are tagged NL1 to NL6; the sizes, the order and the drawing are my suggestion, nothing is tested.</p>'
             + fig(_pnook_top(FD))
             + '<p><b>Parts</b> (the tags are on the drawing):</p><div class="wide">' + pt + '</div><p><b>How to build each box, in order:</b></p>' + st)
 
