@@ -42,7 +42,7 @@ def wallply_data(FD):
     pwell = [(x, z) for x, z in PWP[2:-1]]    # WS7's bottom edge: from 7 up at 48, over the well, down to 2 at 76 (then 0)
     pas = [
         ('WS6', [(PX0, 0), (pw0, 0), (pw0, pnh), (J[0], pnh), (J[0], H), (PX0, H)], f'{_fr(J[0] - PX0)} x {_fr(H)}', f'wheel well notch {_fr(J[0] - pw0)} x {_fr(pnh)}|shower nook and valve door cut out', [('shower nook', sx0, sx1, sz0, sz1), ('valve door', vx0, vx1, vz0, vz1)]),
-        ('WS7', pwell + [(w1, 0), (J[1], 0), (J[1], H), (J[0], H)], f'{_fr(J[1] - J[0])} x {_fr(H)}', f'wheel well cut, {J[0]} to {w1} (7 up at {J[0]})|counter nook {cn0} to {cn1} cut out of it', [('counter nook', cn0, cn1, cz0, cz1)]),
+        ('WS7', pwell + [(w1, 0), (J[1], 0), (J[1], H), (J[0], H)], f'{_fr(J[1] - J[0])} x {_fr(H)}', f'wheel well cut, {J[0]} to {w1} (7 up at {J[0]})|counter nook {cn0} to {cn1} and three electric cut-outs', [('counter nook', cn0, cn1, cz0, cz1), ('BX6', FD['BX6_X0'], FD['BX6_X1'], FD['BX6_Z0'], FD['BX6_Z1']), ('BX8', FD['BX8_X0'], FD['BX8_X1'], FD['BX8_Z0'], FD['BX8_Z1']), ('control panel', FD['CP_X0'], FD['CP_X1'], FD['CP_Z0'], FD['CP_Z1'])]),
         ('WS8', [(J[1], 0), (dx0, 0), (dx0, dz), (J[2], dz), (J[2], H), (J[1], H)], f'{_fr(J[2] - J[1])} x {_fr(H)}', f'sliding door opening from {dx0}, {dz} up', []),
         ('WS9', [(J[2], dz), (CAB, dz), (CAB, H), (J[2], H)], f'{_fr(CAB - J[2])} x {_fr(H - dz)}', 'the header over the door opening', []),
     ]
@@ -96,10 +96,11 @@ def wallply_svg(FD):
             a('<polygon points="' + ' '.join(f'{X(x):.1f},{Z(z):.1f}' for x, z in pts) + f'" fill="{FILL}" stroke="{BRN}" stroke-width="2.2" stroke-linejoin="round"/>')
             for hn, hx0, hx1, hz0, hz1 in holes:
                 xa, xb = sorted((X(hx0), X(hx1)))
+                hcol = '#B3261E' if hn in ('BX6', 'BX8', 'control panel') else '#534AB7'
                 if hn.startswith('cable hole'):        # a small hole is drawn as a ring big enough to see (the real size is in the label and the notes)
                     a(f'<circle cx="{(xa + xb) / 2:.1f}" cy="{Z((hz0 + hz1) / 2):.1f}" r="5" fill="#fff" stroke="#B3261E" stroke-width="1.8"/><circle cx="{(xa + xb) / 2:.1f}" cy="{Z((hz0 + hz1) / 2):.1f}" r="1.7" fill="#B3261E"/>')
                     continue
-                a(f'<rect x="{xa:.1f}" y="{Z(hz1):.1f}" width="{xb - xa:.1f}" height="{S * (hz1 - hz0):.1f}" fill="#fff" stroke="#534AB7" stroke-width="1.5" stroke-dasharray="5 3"/>')
+                a(f'<rect x="{xa:.1f}" y="{Z(hz1):.1f}" width="{xb - xa:.1f}" height="{S * (hz1 - hz0):.1f}" fill="#fff" stroke="{hcol}" stroke-width="1.5" stroke-dasharray="5 3"/>')
         # the wheel well ghost
         for xs, zs in extras.get('wells', []): pass
         a('<polygon points="' + ' '.join(f'{X(x):.1f},{Z(z):.1f}' for x, z in extras.get('well', d['well'])) + '" fill="#E24B4A" fill-opacity=".3" stroke="#A32D2D" stroke-width="1.3" stroke-dasharray="5 3"/>')
@@ -142,7 +143,7 @@ def wallply_svg(FD):
           f'WS1 is the lower band, floor to 29 1/2, ending at {_fr(d["J"][1])} behind the closet, where the sheets above meet it (they start 1/8 in higher).', d['drv'],
           dict(name=names_d, labels=labels_d, note={'WS5': False}, furn=_furniture('driver'), J=d['J']))
     names_p = {'WS6': (24, 66), 'WS7': (72, 66), 'WS8': (126, 72.2), 'WS9': (149, 72.2)}
-    labels_p = [((FD['SN_X0'] + FD['SN_X1']) / 2, 46, 'shower|nook', '#3C3489'), ((FD['VD_X0'] + FD['VD_X1']) / 2, 37, 'valve', '#3C3489'), ((FD['JNK_X0'] + FD['JNK_X1']) / 2, 47.5, 'counter nook', '#3C3489'), (129, 52, 'sliding door opening: no plywood', '#854F0B')]
+    labels_p = [((FD['SN_X0'] + FD['SN_X1']) / 2, 46, 'shower|nook', '#3C3489'), ((FD['VD_X0'] + FD['VD_X1']) / 2, 37, 'valve', '#3C3489'), ((FD['JNK_X0'] + FD['JNK_X1']) / 2, 47.5, 'counter nook', '#3C3489'), (129, 52, 'sliding door opening: no plywood', '#854F0B'), ((FD['BX6_X0'] + FD['BX6_X1']) / 2, FD['BX6_Z1'] + 2.3, 'BX6 (two gang)', '#B3261E'), (FD['BX8_X1'] + 8.5, FD['BX8_Z0'] + .6, 'BX8 (TV outlet)', '#B3261E'), ((FD['CP_X0'] + FD['CP_X1']) / 2 + .8, FD['CP_Z1'] + 4, 'control|panel', '#B3261E')]
     panel(1, True, 'Passenger side, as you face it from inside: cab on the left, rear doors on the right',
           f'WS6 starts at the 0 mark (a wall stands at the back of the van); joints at {_fr(d["JP"][0])}, {_fr(d["JP"][1])} and {_fr(d["JP"][2])}. The well starts at 41 1/2 and is 7 in tall at 48 (measured); the rest is the driver side\'s.', d['pas'],
           dict(name=names_p, labels=labels_p, note={'WS9': False, 'WS8': False}, furn=_furniture('pass'), J=d['JP'], x0=d['PX0'], back=(RX0, d['PX0']), well=d['wellP']))
@@ -153,9 +154,11 @@ def wallply_svg(FD):
              'Stock (my arithmetic, 4 x 8 ft sheets): driver side 3 sheets: WS2 and WS3 stood end to end on one (WS3 is ' + _fr(d['J'][1] - d['J'][0]) + ' wide, ' + _fr(48 - (d['J'][1] - d['J'][0])) + ' in off its width), WS1 lying (' + _fr(d['J'][1] + 6) + ' of the 96 in),',
              'WS5 (' + _fr(CAB - d['J'][2]) + ' wide) ripped from WS1\'s 18 1/2 in offcut, WS4 whole; the driver joint is at ' + _fr(d['J'][1]) + ', behind the closet (its east face is at 89). Passenger side 3 sheets: WS6, WS7 and WS8, each whole',
              '(WS9 comes from any offcut). Six sheets for both walls.',
+             'Three electric cut-outs in WS7 (user, 2027-01-01; in from the WS6 edge, up from the floor): BX6 two gang box 16 3/4 to 20 3/4 and 47 to 50 3/4 (4 x 3 3/4); BX8 TV outlet 26 5/8 to 30 1/2',
+             'and 56 1/4 to 58 1/2 (3 7/8 x 2 1/4); control panel 42 5/8 to 46 7/8 and 45 1/8 to 49 1/4 (4 1/4 x 4 1/8). Which box is which is my reading, from the sizes.',
              'Two cable holes in WS5 for the dinette wiring: WH1 (3/4 in, 1 in back from W2, 46 3/8 up) and WH2 (1/2 in, 2 1/8 back, 69 3/8 up): measure from the face of W2.']
     for i, n in enumerate(notes): T(OX - 60, ny + 15 * i, n, 10.5, 'start', 400, '#444', False)
-    W = int(PW + 40); Ht = int(ny + 78)
+    W = int(PW + 40); Ht = int(ny + 108)
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {Ht}" width="{W}" height="{Ht}" role="img" style="max-width:100%;height:auto;font-family:Helvetica,Arial,sans-serif"><title>Layout of the wall plywood, both sides</title><rect width="{W}" height="{Ht}" fill="#fff"/>' + ''.join(o) + '</svg>'
 
 if __name__ == '__main__':
