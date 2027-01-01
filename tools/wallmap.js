@@ -101,9 +101,9 @@ async function grab(page, side) {
       if (L.jug) add('Drain jug', L.jug.x0, L.jug.x1, L.jug.z0, L.jug.z1, `${F(P.jugD)} across x ${F(P.jugH)} tall`);
       if (P.towelOn) add('Paper towel recess', L.sinkS - 11.5, L.sinkS - .5, 29.75, 35.25, 'in the angled front');
       if (L.hook) add('Dish towel hook and towel', L.hook.x0, L.hook.x1, L.hook.z0, L.hook.z1, `hook at ${F(L.hook.z)} up`);
-      if (P.tvOn) add('TV', 76.5, 103.5, ch + 16, ch + 31.4, `bottom at ${F(ch + 16)} up`);
+      if (P.tvOn) add('TV', 76.5, 103.5, TVZ(P), TVZ(P) + 15.4, `bottom at ${F(TVZ(P))} up`);
       if (P.nookOn) {
-        add('Jar nook', NK(P)[0], NK(P)[1], ch, ch + P.nookH, `${F(NK(P)[1] - NK(P)[0])} wide x ${F(P.nookH)} tall, 4 1/2 deep`);
+        add('Jar nook', NK(P)[0], NK(P)[1], NZ(P)[0], NZ(P)[1], `${F(NK(P)[1] - NK(P)[0])} wide x ${F(P.nookH)} tall, ${F(NZ(P)[0])} to ${F(NZ(P)[1])} up, 4 1/2 deep`);
         add('Jar shelf and jars', L.nookX[0], L.nookX[1], L.nookZ, L.nookZ + 7.75, `shelf at ${F(L.nookZ)} up`);
       }
       add('Wheel well', 42, 76, 0, 7.5, 'sticks out 7 in');

@@ -2,7 +2,7 @@
 # their joints, the cut-outs and the pieces named WS1 to WS9 (new prefix: Wall Sheets; WS1 to WS5 on the driver side, WS6 to WS9 on the passenger side).
 # Exec'd after shelfdata.py and furring.py (their numbers are in FD), and by buildguide.py for the Walls page; run alone it writes a test page.
 # Everything is from the plan: joints every 48 in from the rear-door edge (wall mark -6) on the driver side and from the 0 mark on the passenger side (PASS_X0: a wall at the back of the van, user 2026-12-29), the lower band behind the couch (BAND_*), the nook (CN_*), the wheel well (WELL_PROF),
-# the side window (WIN_C*), the shower nook and the valve door (SN_*, VD_*), the counter nook (76 to 93 1/4, 38 to 54 up) and the sliding door (104 on, 67 up).
+# the side window (WIN_C*), the shower nook and the valve door (SN_*, VD_*), the counter nook (72 to 90, 40 to 55 up: user, 2027-01-01) and the sliding door (104 on, 67 up).
 # The sheets are drawn as they stand, from the plan's wall height at the ceiling plywood (74 13/16 at the wall); each top is scribed to the ceiling on the job.
 
 def _fr(v):
@@ -36,7 +36,7 @@ def wallply_data(FD):
     ]
     sx0, sx1, sz0, sz1 = FD['SN_X0'], FD['SN_X1'], FD['SN_Z0'], FD['SN_Z1']
     vx0, vx1, vz0, vz1 = FD['VD_X0'], FD['VD_X1'], FD['VD_Z0'], FD['VD_Z1']
-    cn0, cn1, cz0, cz1 = 76, 93.25, 38, 54
+    cn0, cn1, cz0, cz1 = FD['JNK_X0'], FD['JNK_X1'], FD['JNK_Z0'], FD['JNK_Z1']
     dx0, dz = 104, 67
     J_d, J = J, JP                            # below, the passenger pieces use J (48, 96, 144)
     pwell = [(x, z) for x, z in PWP[2:-1]]    # WS7's bottom edge: from 7 up at 48, over the well, down to 2 at 76 (then 0)
@@ -142,7 +142,7 @@ def wallply_svg(FD):
           f'WS1 is the lower band, floor to 29 1/2, ending at {_fr(d["J"][1])} behind the closet, where the sheets above meet it (they start 1/8 in higher).', d['drv'],
           dict(name=names_d, labels=labels_d, note={'WS5': False}, furn=_furniture('driver'), J=d['J']))
     names_p = {'WS6': (24, 66), 'WS7': (72, 66), 'WS8': (126, 72.2), 'WS9': (149, 72.2)}
-    labels_p = [((FD['SN_X0'] + FD['SN_X1']) / 2, 46, 'shower|nook', '#3C3489'), ((FD['VD_X0'] + FD['VD_X1']) / 2, 37, 'valve', '#3C3489'), (84.6, 46, 'counter nook', '#3C3489'), (129, 52, 'sliding door opening: no plywood', '#854F0B')]
+    labels_p = [((FD['SN_X0'] + FD['SN_X1']) / 2, 46, 'shower|nook', '#3C3489'), ((FD['VD_X0'] + FD['VD_X1']) / 2, 37, 'valve', '#3C3489'), ((FD['JNK_X0'] + FD['JNK_X1']) / 2, 47.5, 'counter nook', '#3C3489'), (129, 52, 'sliding door opening: no plywood', '#854F0B')]
     panel(1, True, 'Passenger side, as you face it from inside: cab on the left, rear doors on the right',
           f'WS6 starts at the 0 mark (a wall stands at the back of the van); joints at {_fr(d["JP"][0])}, {_fr(d["JP"][1])} and {_fr(d["JP"][2])}. The well starts at 41 1/2 and is 7 in tall at 48 (measured); the rest is the driver side\'s.', d['pas'],
           dict(name=names_p, labels=labels_p, note={'WS9': False, 'WS8': False}, furn=_furniture('pass'), J=d['JP'], x0=d['PX0'], back=(RX0, d['PX0']), well=d['wellP']))

@@ -432,27 +432,27 @@ function drawPass(L, V) {
 
   o.push(GE());
   // counter nook (a recess in the wall) with the jar shelf
-  const [nx0, nx1] = NK(P), nj = JN(P);
+  const [nx0, nx1] = NK(P), nj = JN(P), [nzb, nzt] = NZ(P);
   o.push(GB('Nook', 'Nook and jar shelf'));
-  o.push(box(nx0, nx1, ch, ch + P.nookH, { fill: '#7A4A1E', fo: .2, stroke: '#7A4A1E', sw: 1.5, rx: 3, dash: '5 3' }));
+  o.push(box(nx0, nx1, nzb, nzt, { fill: '#7A4A1E', fo: .2, stroke: '#7A4A1E', sw: 1.5, rx: 3, dash: '5 3' }));
   const nd = P.dzNook, ndx = P.dxNook;
-  if (P.nookOn) o.push(box(nx0 + ndx, nx1 + ndx, ch + 7.5 + nd, ch + 8.25 + nd, { fill: '#8A6B4D', stroke: '#3E230B', sw: 1 }));
-  if (P.nookOn) [ch, ch + 8.25 + nd].forEach(base => {
+  if (P.nookOn) o.push(box(nx0 + ndx, nx1 + ndx, nzb + 7.25 + nd, nzb + 8 + nd, { fill: '#8A6B4D', stroke: '#3E230B', sw: 1 }));
+  if (P.nookOn) [nzb, nzb + 8 + nd].forEach(base => {
     for (let i = 0; i < nj; i++) {
-      const jx = nx0 + .75 + (base === ch ? 0 : ndx) + P.jarW * i;
+      const jx = nx0 + .75 + (base === nzb ? 0 : ndx) + P.jarW * i;
       o.push(box(jx + .1, jx + P.jarW - .1, base, base + 6.25, { fill: '#A9D4F5', fo: .6, stroke: COL.BL, sw: .9, rx: 2.5 }));
       o.push(box(jx + .45, jx + P.jarW - .45, base + 6.25, base + 7, { fill: '#8A8A8A', stroke: COL.G, sw: .6 }));
     }
-    if (nj > 0) o.push(Ln(X(nx0 + .4 + (base === ch ? 0 : ndx)), Y(base + 3.5), X(nx1 - .4 + (base === ch ? 0 : ndx)), Y(base + 3.5), { stroke: '#7A4A1E', sw: 1.6, dash: '3 2' }));
+    if (nj > 0) o.push(Ln(X(nx0 + .4 + (base === nzb ? 0 : ndx)), Y(base + 3.5), X(nx1 - .4 + (base === nzb ? 0 : ndx)), Y(base + 3.5), { stroke: '#7A4A1E', sw: 1.6, dash: '3 2' }));
   });
-  o.push(LBL(X(P.numLbl ? (nx0 + nx1) / 2 : nx0 - 9), Y(P.numLbl ? ch + P.nookH - 1.8 : ch + P.nookH / 2), P.nookOn ? 'Nook: quart jars' : 'Nook (empty: jars and shelf taken out)', '', { size: 11, fill: '#7A4A1E', keyMore: P.nookOn ? `${fmt(nx1 - nx0)} long, jar shelf ${fmt(ch + 7.5 + nd)} up, ${nj} jars a tier` : '' }));
-  if (P.nookOn) o.push(NOTE(X(110), Y(ch + 8 + nd), `shelf ${fmt(ch + 7.5 + nd)} up`, { size: 10, fill: '#5A3510' }));
-  if (P.nookOn) o.push(NOTE(X(110), Y(ch + 8 + nd) + 12, `${nj} jars a tier`, { size: 10, fill: '#5A3510' }));
+  o.push(LBL(X(P.numLbl ? (nx0 + nx1) / 2 : nx0 - 9), Y(P.numLbl ? nzt - 1.8 : (nzb + nzt) / 2), P.nookOn ? 'Nook: quart jars' : 'Nook (empty: jars and shelf taken out)', '', { size: 11, fill: '#7A4A1E', keyMore: P.nookOn ? `${fmt(nx1 - nx0)} long, jar shelf ${fmt(nzb + 7.25 + nd)} up, ${nj} jars a tier` : '' }));
+  if (P.nookOn) o.push(NOTE(X(110), Y(nzb + 7.75 + nd), `shelf ${fmt(nzb + 7.25 + nd)} up`, { size: 10, fill: '#5A3510' }));
+  if (P.nookOn) o.push(NOTE(X(110), Y(nzb + 7.75 + nd) + 12, `${nj} jars a tier`, { size: 10, fill: '#5A3510' }));
   o.push(GE());
   // TV
   o.push(GB('tv', 'TV'));
-  o.push(box(76.5, 103.5, ch + 16, ch + 31.4, { fill: COL.G, fo: .25, stroke: COL.G, sw: 1.5, rx: 3 }));
-  o.push(LBL(X(90), Y(ch + 25), 'TV 30 in', '27 x 15.4, over the cabinet', { size: 12, fill: COL.G }));
+  o.push(box(76.5, 103.5, TVZ(P), TVZ(P) + 15.4, { fill: COL.G, fo: .25, stroke: COL.G, sw: 1.5, rx: 3 }));
+  o.push(LBL(X(90), Y(TVZ(P) + 9), 'TV 30 in', '27 x 15.4, over the cabinet', { size: 12, fill: COL.G }));
 
   o.push(GE());
   if (L.hook) {
@@ -642,7 +642,7 @@ function drawPass(L, V) {
     L.parts.filter(p => p.kind === 'shelf').forEach(p => o.push(HIT(p.id, hx(p.x0, p.x1), Y(p.z1) - 4, S * (p.x1 - p.x0), S * (p.z1 - p.z0) + 8, [p.dxk, -1 / S, p.dzk, -1 / S], L.coll.ids.has(p.id), cap(p.n) + ' (along the wall and up)', '', 'drawers')));
     if (L.hook) o.push(HIT('Hook', hx(L.hook.x0, L.hook.x1), Y(L.hook.z1), S * 8, S * (L.hook.z1 - L.hook.z0), ['dxHook', -1 / S, 'dzHook', -1 / S], L.coll.ids.has('Hook'), 'The dish towel hook and its towel (along the wall and up)'));
     if (L.can) o.push(HIT('Can', hx(L.can.x0, L.can.x1), Y(L.can.z1), S * P.canW, S * P.canH, ['dxCan', -1 / S, 'dzCan', -1 / S], L.coll.ids.has('Can'), 'The trash can on its pull-out (along the wall and up)'));
-    if (P.nookOn) o.push(HIT('Nook', hx(nx0 + ndx, nx1 + ndx), Y(ch + 8.25 + nd) - 4, S * (nx1 - nx0), S * .75 + 8, ['dxNook', -1 / S, 'dzNook', -1 / S], L.coll.ids.has('Nook'), 'The jar shelf in the nook with its upper row of jars (along the wall and up)'));
+    if (P.nookOn) o.push(HIT('Nook', hx(nx0 + ndx, nx1 + ndx), Y(nzb + 8 + nd) - 4, S * (nx1 - nx0), S * .75 + 8, ['dxNook', -1 / S, 'dzNook', -1 / S], L.coll.ids.has('Nook'), 'The jar shelf in the nook with its upper row of jars (along the wall and up)'));
     o.push(HIT('Micro', hx(q0 + mx, q1 + mx), Y(ft + 12.75 + md), S * (q1 - q0), S * 10.75, ['dxMicro', -1 / S, 'dzMicro', -1 / S], L.coll.ids.has('Micro'), 'The microwave and its shelf (along the wall and up)'));
   }
   if (L.jug) o.push(HIT('Jug', Math.min(X(L.jug.x0), X(L.jug.x1)), Y(L.jug.z1), S * P.jugD, S * P.jugH, ['dxJug', -1 / S, 'dzJug', -1 / S], L.coll.ids.has('Jug'), 'The drain jug (along the wall and up)'));

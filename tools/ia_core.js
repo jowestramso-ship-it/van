@@ -101,9 +101,10 @@ const PD = [
   { k: 'snookLen', g: 'Passenger side', l: 'Shower nook length along the wall (user, 2026-12-29: 15 5/8, 8 7/8 to 24 1/2; it was 12, \'the nook will be not as wide\', and 17 1/4 before that; it grows toward the cab end from where it starts; two toilet paper rolls under the shelf need 9 1/2)', d: 15.625, s: .125, a: 6, b: 21 },
   { k: 'snookH', g: 'Passenger side', l: 'Shower nook height (user, 2026-12-29: 14 1/4, 41 to 55 1/4; it was 16, 38 to 54)', d: 14.25, s: .25, a: 6, b: 40 },
   { k: 'snookTop', g: 'Passenger side', l: 'Shower nook top, up from the floor (user, 2026-12-29: 55 1/4, 1/4 in under the bottom of furring rail S6, so S6 is its ceiling; it was 54, level with the jar nook)', d: 55.25, s: .25, a: 20, b: 70 },
-  { k: 'nookLen', g: 'Passenger side', l: 'Jar nook length along the wall (the nook ends at 93 1/4 on the cab side; a shorter nook comes off the rear end)', d: 17.25, s: .25, a: 6, b: 35.25 },
+  { k: 'nookLen', g: 'Passenger side', l: 'Jar nook length along the wall (user, 2027-01-01: 18, 72 to 90; it was 17 1/4, 76 to 93 1/4; the nook ends at 90 on the cab side; a shorter nook comes off the rear end)', d: 18, s: .25, a: 6, b: 35.25 },
   { k: 'jarW', g: 'Passenger side', l: 'Jar width, center to center along the shelf (quart jars 3 3/4)', d: 3.75, s: .25, a: 2, b: 6 },
-  { k: 'nookH', g: 'Passenger side', l: 'Jar nook height above the countertop (16 puts its top level with the bottom of the TV)', d: 16, s: .5, a: 8, b: 24 },
+  { k: 'nookRise', g: 'Passenger side', l: 'Jar nook floor: how far it is over the countertop (user, 2027-01-01: 2, so the floor is 40 up; it was 0, the jars stood on the counter)', d: 2, s: .25, a: 0, b: 8 },
+  { k: 'nookH', g: 'Passenger side', l: 'Jar nook height, floor to top (user, 2027-01-01: 15, 40 to 55; it was 16 over the countertop, 38 to 54; 15 puts its top level with the bottom of the TV, which is 17 over the countertop)', d: 15, s: .25, a: 8, b: 24 },
   { k: 'headX', g: 'Passenger side', l: 'Shower head: along the wall, from the back (the stall is 0 to the shower pan length; you asked for the plumbing to the left of the nook in the passenger-wall view and around 30 in along, so it is on the cab side of the nook, over the toilet end; 29 keeps its wall run between the blocks of S4 to S7)', d: 29, s: .5, a: 1, b: 35 },
   { k: 'headZ', g: 'Passenger side', l: 'Shower head: height up from the floor (the finished ceiling at the wall is about 74 1/2)', d: 70, s: .5, a: 50, b: 74 },
   { k: 'headOut', g: 'Passenger side', l: 'Shower head: how far it sticks out from the wall on its arm', d: 6, s: .5, a: 2, b: 14 },
@@ -292,8 +293,11 @@ function T(x, y, s, o) {
   const size = o.size || 12, fill = o.fill || '#2C2C2A', anchor = o.anchor || 'middle', w = o.w || 400, halo = o.halo !== false;
   return `<text x="${f1(x)}" y="${f1(y)}" text-anchor="${anchor}"${o.op != null && o.op < 1 ? ` opacity="${f1(o.op)}"` : ''} style="font-size:${size}px;font-weight:${w};fill:${fill};${halo ? HALO : ''}">${s}</text>`;
 }
-// The jar nook: it ends at 93 1/4 on the cab side and its length comes off the rear end; how many jars fit in a row
-const NK = P => [93.25 - P.nookLen, 93.25];
+// The jar nook: it ends at 90 on the cab side and its length comes off the rear end; how many jars fit in a row
+const NOOK_END = 90;                                  // the jar nook ends at 90 on the cab side (user, 2027-01-01; it was 93 1/4); JNK_X1 in shelfdata.py
+const NK = P => [NOOK_END - P.nookLen, NOOK_END];
+const NZ = P => [P.counterH + P.nookRise, P.counterH + P.nookRise + P.nookH];      // the jar nook's floor and top, up from the floor: 40 and 55
+const TVZ = P => P.counterH + 17;                   // the TV's bottom: level with the nook's top (55; it was 54); TV_Z0 in shelfdata.py
 const JN = P => Math.max(0, Math.floor((P.nookLen - 1) / P.jarW + 1e-9));
 // An item label: the name and its size written on the drawing, or (the Number the items box) a small numbered badge with the name and size listed under the drawing.
 // The badge carries a token that render() replaces with the final number, once it knows which labels are really in the picture and where they sit.
@@ -440,8 +444,8 @@ function collisions(L) {
     bx('', 'the floor', -10, P.cab + 10, -5, 45, -40, 0), bx('', 'the ceiling', -10, P.cab + 10, -5, 45, L.ceilF, L.ceilF + 40),
     bx('', 'the counter and its rail', L.cabS, L.angS - .75, 0, P.cabD, ch - 2.25, ch), bx('', 'the countertop', L.angS - .75, L.sinkE, 0, P.cabD, ch - 1.2, ch),
     bx('', 'the sink under the counter', L.sinkS, L.sinkE, 0, P.sinkD, ch - P.sinkBowlD, ch - 1.2),
-    P.nookOn && JN(P) > 0 && bx('', 'the lower row of jars', nx0 + .75, nx0 + .75 + JN(P) * P.jarW, 0, 4.5, ch, ch + 7), bx('', 'the top of the nook', nx0, nx1, 0, 4.5, ch + P.nookH, ch + 40),
-    P.tvOn && bx('', 'the TV', 76.5, 103.5, 0, 4.5, ch + 16, ch + 31.4),
+    P.nookOn && JN(P) > 0 && bx('', 'the lower row of jars', nx0 + .75, nx0 + .75 + JN(P) * P.jarW, 0, 4.5, NZ(P)[0], NZ(P)[0] + 7), bx('', 'the top of the nook', nx0, nx1, 0, 4.5, NZ(P)[1], NZ(P)[1] + 40),
+    P.tvOn && bx('', 'the TV', 76.5, 103.5, 0, 4.5, TVZ(P), TVZ(P) + 15.4),
     // the paper towel roll sits in a recess in the angled front, 6 in deep from the door face (a tank may touch its bottom, not reach into it)
     P.towelOn && bx('', 'the paper towel recess', L.sinkS - 11.5, L.sinkS - .5, Math.max(0, Math.min(L.angS < L.sinkS ? Math.max(P.sinkD, P.cabD - L.slope * (L.sinkS - L.angS)) : P.sinkD, P.cabD) - 6.75), P.cabD, 29.75, 35.25, { vs: ['tank'] }),
     // the sink cabinet door (3/4 in, at the sink end depth) and the wall: the drain jug has to stay between them
@@ -714,12 +718,12 @@ function layout(P0) {
   }
   // the drawers and shelves under the counter (as planned plus dragged), the jar shelf in the nook and the microwave shelf above the fridge
   L.parts = cabinetParts(L); L.partById = {}; L.parts.forEach(p => { L.partById[p.id] = p; });
-  L.nookZ = P.counterH + 7.5 + P.dzNook; L.nookX = [NK(P)[0] + P.dxNook, NK(P)[1] + P.dxNook];
+  L.nookZ = NZ(P)[0] + 7.25 + P.dzNook; L.nookX = [NK(P)[0] + P.dxNook, NK(P)[1] + P.dxNook];
   // the microwave's shelf spans the fridge bay, but starts at the face of the wall W5 when it stands there (user, 2026-11-14: the shelf overlapped W5 by 3/4 in); the microwave itself (18.5 wide) stays centered in the full bay, 1 3/4 in in from each end
   { const w5 = L.walls.find(w => w.id === 'W5'), x0 = Math.max(L.fr[0], w5 ? w5.x1 : L.fr[0]);
     L.microX = [x0 + P.dxMicro, L.fr[1] + P.dxMicro]; L.microBody = [L.fr[0] + 1.75 + P.dxMicro, L.fr[1] - 1.75 + P.dxMicro]; }
   L.microZ = [8.25 + P.fridgeH + 2.75 + P.dzMicro, 8.25 + P.fridgeH + 12.75 + P.dzMicro];   // the microwave bottom and top; its shelf is the 3/4 in under it, 2 in over the fridge top
-  // the dish towel hook on the wall strip between the end of the nook (93 1/4) and the sliding door opening, under the TV; the folded towel (8 in wide) hangs from it
+  // the dish towel hook on the wall strip between the end of the nook (90) and the sliding door opening, under the TV; the folded towel (8 in wide) hangs from it
   L.hook = null;
   if (P.hookOn) {
     const hx = 98.5 + P.dxHook, hz = 50 + P.dzHook;

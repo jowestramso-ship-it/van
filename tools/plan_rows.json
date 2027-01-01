@@ -242,10 +242,10 @@
 [
 "Passenger",
 "Nook (P6, P7)",
-"76 to 93.25",
-"17.25 long x 4.5 deep",
-"38 to 54 up (16 tall, its top level with the bottom of the TV)",
-"recess in the wall behind the countertop, open above the counter; the pans are the body (0 deep) and the planks sit 4.5 in off the body, so it is 4.5 deep (4 3/8 over the ribs); its back is 1/4 in plywood (NL4) glued to two 1/4 in plywood sides (NL5, NL6) fixed to V3 and V4, about 1 in off the steel; the part behind the fridge (46 to 58) is not usable; storage: shelf at 45.5 up (3/4 thick) and 2 tiers of 4 quart canning jars (3 3/4 wide, 7 tall), 8 in all; the TV (bottom 54, 76.5 to 103.5) sits right on top of its end, so the top row of jars has about 3/4 in under the nook top"
+"72 to 90 (user, 2027-01-01: 24 to 42 in from the joint of WS6 and WS7; it was 76 to 93.25)",
+"18 long x 4.5 deep (it was 17.25)",
+"40 to 55 up (15 tall; its floor is 2 in over the countertop and its top level with the bottom of the TV; it was 38 to 54)",
+"recess in the wall behind the countertop, open above the counter; the pans are the body (0 deep) and the planks sit 4.5 in off the body, so it is 4.5 deep (4 3/8 over the ribs); its back is 1/4 in plywood (NL4) glued to two 1/4 in plywood sides (NL5, NL6) fixed to V3 and V4, about 1 in off the steel; the part behind the fridge (46 to 58) is not usable; its floor is carried by a cross piece X4 (top edge at 40; my addition) and S6 is its ceiling (1/2 in over the opening: no top cross piece, X3 is retired); storage: shelf at 47 1/4 up (3/4 thick) and 2 tiers of 4 quart canning jars (3 3/4 wide, 7 tall), 8 in all, so the top row of jars reaches the nook top with nothing to spare; the TV (bottom 55, 76.5 to 103.5) sits right on top of it"
 ],
 [
 "Passenger",
@@ -284,8 +284,8 @@
 "TV",
 "76.5 to 103.5",
 "27 wide (15.4 is its height; depth not set)",
-"bottom 54, top 69.4",
-"30 in, over the cabinet, clear of the door opening that starts at 104; its bottom (54) is level with the top of the P4-P7 nook (to 93.25), so it does not overlap it"
+"bottom 55, top 70.4 (it was 54 and 69.4: the bottom follows the top of the nook, 55 since 2027-01-01)",
+"30 in, over the cabinet, clear of the door opening that starts at 104; its bottom (55) is level with the top of the nook (72 to 90, 40 to 55), so it does not overlap it"
 ],
 [
 "Passenger",
@@ -308,8 +308,8 @@
 "Dish towel hook",
 "98 1/2 (the towel hangs from 94 1/2 to 102 1/2)",
 "sticks out 2 in; the folded towel is about 8 wide and hangs 11",
-"hook 50 up, 4 in under the TV (which starts at 54); the towel hangs down to 39, 1 in over the countertop (38)",
-"on the strip of wall between the end of the nook (93 1/4) and the sliding door opening (104), 10 3/4 in wide, so the hook is 1 1/4 in from the nook end on that side and the towel 1 1/2 in from the door opening; fasten it with a screw into a furring rail or backing behind the wall covering"
+"hook 50 up, 5 in under the TV (which starts at 55); the towel hangs down to 39, 1 in over the countertop (38)",
+"on the strip of wall between the end of the nook (90) and the sliding door opening (104), 14 in wide, so the hook is 4 1/2 in from the nook end on that side and the towel 1 1/2 in from the door opening; fasten it with a screw into a furring rail or backing behind the wall covering"
 ],
 [
 "Passenger",
@@ -444,7 +444,7 @@
 "Wall plywood sheets (WS6 to WS9)",
 "0 to 154",
 "3/8 in birch plywood, 4 sheets standing floor to ceiling: WS6 0 to 48, WS7 48 to 96, WS8 96 to 144 (the sliding door opening starts at 104, 67 up), WS9 the header 144 to 154",
-"WS6 is 48 wide with a plain 6 1/2 x 7 in notch in its bottom corner for the wheel well (from 41 1/2 to 48, 7 tall); WS7 starts 7 in up there and follows the well to 76; the counter nook (76 to 93 1/4) is cut out of WS7 whole",
+"WS6 is 48 wide with a plain 6 1/2 x 7 in notch in its bottom corner for the wheel well (from 41 1/2 to 48, 7 tall); WS7 starts 7 in up there and follows the well to 76; the counter nook (72 to 90 in along, 40 to 55 up) is cut out of WS7 whole",
 "user, 2026-12-29: \"ws6 is wrong. it starts past where theres a wall in the back of the van. 48 goes from the 0 point to 6 1/2 past the wheel well. the height of the wheel well where the plywood ends is 7 inches. that would clean the wheel well\" (I read it as: the passenger sheets start at the 0 mark, not at the rear-door edge; the well starts 6 1/2 in before WS6 ends, so at 41 1/2, and is 7 in tall at 48; I used a plain rectangular notch; the rest of the well is the driver side's guess, scribe the real edge); the driver side still starts at the rear-door edge; the layout is on the Walls page of the build guide"
 ],
 [

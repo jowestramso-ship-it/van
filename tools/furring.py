@@ -37,11 +37,11 @@ for _nm, _x0, _x1, _z0, _z1 in WIN_FRAME:
     else:                      # the sill and the head
         FRAME_BLK += [(_nm[:2], _x0 + (_x1 - _x0) * _f, (_z0 + _z1) / 2) for _f in (1 / 6, .5, 5 / 6)]
 # the passenger side, which has no window: the furring rails stop at the sliding door (104 in) and are cut away at the two nooks (S5 stops at the nook's two frames V1 and V2)
-SEG_P = {'S1': [(0, 42), (76, 104)], 'S2': [(0, 104)], 'S3': [(0, 104)], 'S4': [(0, 104)], 'S5': [(0, SN_X0 - FRAME_W), (SN_X1 + FRAME_W, 74.5), (94.75, 104)], 'S6': [(0, 104)], 'S7': [(0, 104)], 'S8': [(0, 154)]}
-PAP = {'S1': [6, 17.75, 31.25, 82.94, 98.9], 'S2': [15, 30.75, 40, 54, 62, 72, 80, 96, 104], 'S3': [22, 34, 46, 58, 70, 78, 99], 'S4': [13, 17.75, 31.25, 44.5, 58.6, 71.31, 82.94, 98.9], 'S5': [2, 6.5, 31.25, 44.5, 58.6, 71.31, 98.9], 'S6': [10, 17.75, 31.25, 44.5, 58.6, 71.31, 82.94, 98.9], 'S7': [x for x in AP['S7'] if x <= 104], 'S8': AP['S8']}
+SEG_P = {'S1': [(0, 42), (76, 104)], 'S2': [(0, 104)], 'S3': [(0, 104)], 'S4': [(0, 104)], 'S5': [(0, SN_X0 - FRAME_W), (SN_X1 + FRAME_W, JNK_X0 - FRAME_W), (JNK_X1 + FRAME_W, 104)], 'S6': [(0, 104)], 'S7': [(0, 104)], 'S8': [(0, 154)]}
+PAP = {'S1': [6, 17.75, 31.25, 82.94, 98.9], 'S2': [15, 30.75, 40, 54, 62, 72, 80, 96, 104], 'S3': [22, 34, 46, 58, 70, 78, 99], 'S4': [13, 17.75, 31.25, 44.5, 58.6, 71.31, 82.94, 98.9], 'S5': [2, 6.5, 31.25, 44.5, 58.6, 98.9], 'S6': [10, 17.75, 31.25, 44.5, 58.6, 71.31, 82.94, 98.9], 'S7': [x for x in AP['S7'] if x <= 104], 'S8': AP['S8']}
 # the nook frames: (name, x0, x1, bottom, top, spacer?)
-# the counter nook frames run from the top of S4 to the bottom of S6 (32 to 55 1/2)
-VFR = (('V1', SN_X0 - FRAME_W, SN_X0, SN_Z0, SN_Z1, True), ('V2', SN_X1, SN_X1 + FRAME_W, SN_Z0, SN_Z1, True), ('V3', 74.5, 76, S4_TOP, S6_BOT, True), ('V4', 93.25, 94.75, S4_TOP, S6_BOT, False))
+# the counter nook frames run from the top of S4 to the bottom of S6 (32 to 55 1/2); the nook is 72 to 90 now (user, 2027-01-01), so V3 (70 1/2 to 72) stands on the rib between P5 and P6 (69 5/8 to 73: no spacer, straight on the steel) and V4 (90 to 91 1/2) on pan P7 (84 5/8 to 93 1/4: with spacers); S5's dot at 71 5/16 went with the piece of S5 it was on (S5 now stops at V3)
+VFR = (('V1', SN_X0 - FRAME_W, SN_X0, SN_Z0, SN_Z1, True), ('V2', SN_X1, SN_X1 + FRAME_W, SN_Z0, SN_Z1, True), ('V3', JNK_X0 - FRAME_W, JNK_X0, S4_TOP, S6_BOT, False), ('V4', JNK_X1, JNK_X1 + FRAME_W, S4_TOP, S6_BOT, True))
 def VBLK_Z(b, t):
     """the three spacer blocks under a nook frame: 5 in in from each end, or closer in a short frame so that the blocks (3 1/2 in tall, standing up) keep 4 in between their centers (V1 and V2 are 14 1/4 in tall now: 44 1/8, 48 1/8, 52 1/8)"""
     i = min(5, (t - b) / 2 - 4)
@@ -66,7 +66,7 @@ def cut_pieces(seg, joint, dots):
 DRV_PIECES = cut_pieces(SEG_D, JOINT_D, AP)
 PASS_PIECES = cut_pieces(SEG_P, JOINT_P, PAP)
 DRV_BLOCKS = sum(len(AP[n]) for n in ('S4', 'S5', 'S6')) + len(FRAME_BLK) + len(NOOK_BLK_D)
-PASS_BLOCKS = len(PAP['S4']) + sum(1 for x in PAP['S5'] if 31.25 <= x <= 74.5) + len(PAP['S6']) + 3 * 3      # S4, S5 (middle piece only), S6, and three under each of V1 to V3
+PASS_BLOCKS = len(PAP['S4']) + sum(1 for x in PAP['S5'] if 31.25 <= x <= JNK_X0 - FRAME_W) + len(PAP['S6']) + 3 * 3      # S4, S5 (middle piece only), S6, and three under each of V1, V2 and V4 (V3 is straight on the steel)
 DRV_SHIMS = len(AP['S7']) + len(AP['S8'])
 PASS_SHIMS = len(PAP['S7']) + len(PAP['S8'])
 # the totals for the cut list and the build guide
@@ -74,7 +74,7 @@ import math as _m
 FRAME_LEN = {nm: max(z1 - z0, x1 - x0) for nm, x0, x1, z0, z1 in WIN_FRAME}
 # the valve door's frame (passenger side, behind the shower wall, user 2026-11-02: one 4 x 8 PVC sheet with a small door for the valve): two short 1x2 jambs in the layer of the furring rails, with no spacer blocks (they are screwed to S4 and S5): VD1 the cab-side jamb (the hinge and the cab-side screws go into it) and VD2 a short piece under the nook frame V2 (the door's rear edge)
 VDJ = (('VD1', VD_X1, VD_X1 + FRAME_W, VD_Z0, VD_Z1), ('VD2', SN_X1, SN_X1 + FRAME_W, VD_Z0, SN_Z0))
-XPC = (('X1', SN_LEN), ('X3', 17.25))      # the nook cross pieces: X1 under the shower nook (between V1 and V2) and X3 over the counter nook (between V3 and V4); X2, the shower nook's top, is RETIRED (user, 2026-12-29: the nook is 41 to 55 1/4 and S6's bottom edge, 55 1/2, is 1/4 in over its top, so S6 is its ceiling); the tag is not reused
+XPC = (('X1', SN_LEN), ('X4', JNK_LEN))      # the nook cross pieces: X1 under the shower nook (between V1 and V2) and X4 under the counter nook (between V3 and V4, top edge at 40: the nook's floor is 2 in over the countertop now; my addition, 2027-01-01); X2, the shower nook's top, is RETIRED (user, 2026-12-29: the nook is 41 to 55 1/4 and S6's bottom edge, 55 1/2, is 1/4 in over its top, so S6 is its ceiling) and so is X3, the counter nook's top (2027-01-01: the nook is 40 to 55, 1/2 in under S6's bottom edge, too little for a 1 1/2 in piece); the tags are not reused
 NOOK_LEN = [t - b for nm, x0, x1, b, t, sp in VFR] + [l for nm, l in XPC] + [t - b for nm, x0, x1, b, t, sp in VFR_D] + [z1 - z0 for nm, x0, x1, z0, z1 in VDJ]
 ALL_LENGTHS = [p[3] - p[2] for p in DRV_PIECES + PASS_PIECES] + list(FRAME_LEN.values()) + NOOK_LEN
 N_PIECES = len(ALL_LENGTHS)
@@ -99,7 +99,7 @@ N_2X4 = _m.ceil(TOT_BLOCKS / BLK_PER_STICK * 1.1)
 TOT_SHIMS = DRV_SHIMS + PASS_SHIMS
 # the glossary of the three attachment marks, shown under the furring maps, the block chart and the wall map: one text so they cannot disagree
 PAD_D = len(AP['S1']) + len(AP['S2']) + len(AP['S3'])
-PAD_P = len(PAP['S1']) + len(PAP['S2']) + len(PAP['S3']) + 3 + sum(1 for x in PAP['S5'] if not 31.25 <= x <= 74.5)      # plus V4 (3 dots) and the S5 pieces that sit straight on the steel
+PAD_P = len(PAP['S1']) + len(PAP['S2']) + len(PAP['S3']) + 3 + sum(1 for x in PAP['S5'] if not 31.25 <= x <= JNK_X0 - FRAME_W)      # plus V3 (3 dots, straight on the steel) and the S5 pieces that sit straight on the steel
 def marks_html():
     def ic(bar, mid, sp, dot=True):
         t = lambda x, y, txt, col, w=600, halo=True: f'<text x="{x}" y="{y}" text-anchor="{"middle" if x > 60 else "start"}" style="font-size:9.5px;font-weight:{w};fill:{col}' + (';paint-order:stroke;stroke:#fffdf6;stroke-width:2.4px;stroke-linejoin:round' if halo else '') + f'">{txt}</text>'
@@ -111,6 +111,6 @@ def marks_html():
     shim = ic('#D9A05B', '<rect x="95" y="20" width="18" height="16" fill="#F2D8A8" stroke="#5A2E0A" stroke-dasharray="2 1.5"/>', 'spacer: shim')
     li = 'style="display:flex;align-items:flex-start;gap:0;margin:0 0 8px"'
     return ('<div class="marks" style="border:1px solid #d9d5ca;border-radius:8px;padding:10px 14px;margin:12px 0;background:#fffdf6"><p style="margin:0 0 8px"><b>What the three kinds of attachment mark mean</b> (every white dot on the maps is a place where a <b>furring rail</b> is fixed to the van. A furring rail is one of the boards that run along the wall and carry the plywood: 1x4 for the eight main rows S1 to S8, 1x2 for the window and nook frames. What goes between the steel and the furring rail is a <b>spacer</b>, and there are three kinds):</p>'
-            f'<div {li}>{pad}<div style="flex:1 1 0;min-width:0"><b>Adhesive pad (S1, S2, S3; also the S5 pieces and V4 that sit on flat steel): {PAD_D} on the driver wall, {PAD_P} on the passenger wall.</b> A plain white dot on a dark brown furring rail. The furring rail lies straight on the steel with no spacer. A patch of structural adhesive or VHB tape (about the size of a block\'s face, 1 1/2 x 3 1/2 in, is a good match) on solid steel, kept clear of the holes.</div></div>'
-            f'<div {li}>{blk}<div style="flex:1 1 0;min-width:0"><b>Spacer block, 3 1/2 in (S4, S5, S6, the window frame, the nook frames V1 to V3): {DRV_BLOCKS} on the driver wall, {PASS_BLOCKS} on the passenger wall, {TOT_BLOCKS} in all.</b> A dark rectangle with a small white dot on an orange striped furring rail. A 3 1/2 in cut of 2x4, 3 1/2 in out (3 5/8 with the glue or tape). On S4 and S6 it lies on its side, 3 1/2 along the wall by 1 1/2 up, on their 1 1/2 in strips of steel; on S5 and under the frames it stands up, 1 1/2 along the wall by 3 1/2 up (the window sill and head ones lie on their side too). It is glued to the steel, never screwed, and the furring rail is then glued and screwed to it.</div></div>'
+            f'<div {li}>{pad}<div style="flex:1 1 0;min-width:0"><b>Adhesive pad (S1, S2, S3; also the S5 pieces and V3 that sit on flat steel): {PAD_D} on the driver wall, {PAD_P} on the passenger wall.</b> A plain white dot on a dark brown furring rail. The furring rail lies straight on the steel with no spacer. A patch of structural adhesive or VHB tape (about the size of a block\'s face, 1 1/2 x 3 1/2 in, is a good match) on solid steel, kept clear of the holes.</div></div>'
+            f'<div {li}>{blk}<div style="flex:1 1 0;min-width:0"><b>Spacer block, 3 1/2 in (S4, S5, S6, the window frame, the nook frames V1, V2 and V4): {DRV_BLOCKS} on the driver wall, {PASS_BLOCKS} on the passenger wall, {TOT_BLOCKS} in all.</b> A dark rectangle with a small white dot on an orange striped furring rail. A 3 1/2 in cut of 2x4, 3 1/2 in out (3 5/8 with the glue or tape). On S4 and S6 it lies on its side, 3 1/2 along the wall by 1 1/2 up, on their 1 1/2 in strips of steel; on S5 and under the frames it stands up, 1 1/2 along the wall by 3 1/2 up (the window sill and head ones lie on their side too). It is glued to the steel, never screwed, and the furring rail is then glued and screwed to it.</div></div>'
             f'<div {li}>{shim}<div style="flex:1 1 0;min-width:0"><b>Thin shim (S7, S8): {DRV_SHIMS} on the driver wall, {PASS_SHIMS} on the passenger wall, {TOT_SHIMS} in all.</b> The mark is a light dashed square with a small white dot, on a light tan furring rail. S7 and S8 are ordinary 1x4 furring rails like the others; only what sits under them is different: a plywood square, 1 1/2 x 1 1/2 in, 1/4 in thick under S7 and 5/8 in under S8, glued to the steel: the steel up there is already about 3 1/2 in deep, so it only makes up the last 1/4 to 5/8 in.</div></div></div>')

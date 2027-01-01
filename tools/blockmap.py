@@ -70,7 +70,7 @@ def _map(FD, side):
             a(_r(xx(x0), yy(t), S * (x1 - x0), S * (t - b), '#E9D3AA', '#B8975A', 1))
     else:
         a(_r(xx(155), yy(67), S * (155 - 104), S * 67, '#fff', '#8A5A00', 1.4, 'stroke-dasharray="6 4"')); a(_t(xx(129.5), yy(33), 'sliding door opening', 11, 'middle', '#8A5A00', 600)); a(_t(xx(129.5), yy(33) + 14, '(no wall behind it)', 10, 'middle', '#8A5A00'))
-        for nx0, nx1, nz0, nz1 in ((FD['SN_X0'], FD['SN_X1'], FD['SN_Z0'], FD['SN_Z1']), (76, 93.25, 38, 54)):
+        for nx0, nx1, nz0, nz1 in ((FD['SN_X0'], FD['SN_X1'], FD['SN_Z0'], FD['SN_Z1']), (FD['JNK_X0'], FD['JNK_X1'], FD['JNK_Z0'], FD['JNK_Z1'])):
             a(_r(xx(nx1), yy(nz1), S * (nx1 - nx0), S * (nz1 - nz0), '#F6EBD4', '#7A4A1E', 1.2, 'stroke-dasharray="5 3"')); a(_t(xx((nx0 + nx1) / 2), yy((nz0 + nz1) / 2), 'nook', 10, 'middle', '#7A4A1E'))
         for nm, x0, x1, b, t, sp in FD['VFR']:
             xa, xb = sorted((xx(x0), xx(x1)))
@@ -91,7 +91,7 @@ def _map(FD, side):
         elif fl:                                                        # the sill and the head: the distance along, below the sill and above the head
             a(_t(xx(x), yy(z) + (S * 1.8 + 9 if g == 'J3' else -S * 1.8 - 3), fr16(x), 8.5, 'middle', '#3E230B', 700))
         else:                                                           # a nook frame: its name and height up, beside it (V3's on the counter nook side)
-            left = g == 'V3'                                      # V3's label goes on the counter nook side; V5's goes inside the couch nook, clear of the height numbers
+            left = g == 'V3'                                      # (V3 has no blocks now: it stands on the rib) V4's label goes on the counter nook side, which is the right of the frame on this drawing; V5's goes inside the couch nook, clear of the height numbers
             a(_t(xx(x) + (-S * 2.1 if left else S * 2.1), yy(z) + 3, g + ' ' + fr16(z) + ' up', 8.5, 'end' if left else 'start', '#3E230B', 700))
     return _svg(1100, 610, ''.join(o), f'Where every spacer block goes on the {"driver" if not flip else "passenger"} wall'), bl
 
@@ -101,12 +101,12 @@ def _svg(w, h, body, title):
 def _table(FD, side, bl):
     fr16, fr8, HT = FD['fr16'], FD['fr8'], FD['HT']
     rows = []
-    for g in ('S4', 'S5', 'S6', 'J1', 'J2', 'J3', 'J4', 'V5', 'V6', 'V1', 'V2', 'V3'):
+    for g in ('S4', 'S5', 'S6', 'J1', 'J2', 'J3', 'J4', 'V5', 'V6', 'V1', 'V2', 'V4'):
         it = [(i, x, z) for gg, i, x, z, fl in bl if gg == g]
         if not it: continue
         if g in HT: what = f'furring rail {g}, {fr8(HT[g])} up'
         elif g.startswith('J'): what = {'J1': 'window frame, left jamb', 'J2': 'window frame, right jamb', 'J3': 'window frame, sill', 'J4': 'window frame, head'}[g]
-        else: what = {'V1': 'shower nook rear frame', 'V2': 'shower nook front frame', 'V3': 'counter nook rear frame', 'V5': 'couch nook rear frame', 'V6': 'couch nook front frame'}[g]
+        else: what = {'V1': 'shower nook rear frame', 'V2': 'shower nook front frame', 'V4': 'counter nook cab-side frame', 'V5': 'couch nook rear frame', 'V6': 'couch nook front frame'}[g]
         if g in HT or g in ('J3', 'J4'): pos = ', '.join(fr16(x) for _i, x, _z in it)
         else: pos = f'{fr16(it[0][1])} in from the back, at ' + ', '.join(fr16(z) for _i, _x, z in it) + ' in up'
         rows.append(f'<tr><td><b>{g}</b></td><td>{what}</td><td>{len(it)}</td><td>{pos}</td></tr>')
@@ -119,7 +119,7 @@ def block_html(FD):
     return (CSS + '<h3>Where every spacer block goes (' + str(len(bd) + len(bp)) + ' blocks)</h3>'
             '<p>A block is a 3 1/2 in cut of 2x4, <b>3 5/8 in out</b> with the glue. On <b>S5 and under the frames it stands up: 1 1/2 along the wall x 3 1/2 up</b>. On <b>S4 and S6 it lies on its side: 3 1/2 along the wall x 1 1/2 up</b>, because it sits on the 1 1/2 in strip of steel and the steel next to the strip stands out (1 1/2 in off the body below S4\'s strip, 3 in above S6\'s), so a block standing up would run into it; the window sill and head blocks lie on their side too. Its center sits on the dot, and its vertical center is the furring rail\'s height. Each dark block below shows its distance from the back mark; the tables list the same numbers. S1, S2 and S3 take adhesive pads and S7 and S8 thin shims at their dots, not blocks (the maps and the glossary below the diagrams show all three).</p>' + FD['marks_html']() +
             '<div class="bmap"><figure>' + d + f'<figcaption><b>Driver wall: {len(bd)} blocks</b> (S4, S5 and S6 at their dots, three under each of the four window frame pieces, and three under each of the two couch nook frames V5 and V6).</figcaption></figure>' + _table(FD, 'D', bd) +
-            '<figure style="margin-top:14px">' + p + f'<figcaption><b>Passenger wall: {len(bp)} blocks</b> (S4, S6, the middle piece of S5, and three under each nook frame V1 to V3; V4 sits straight on the steel).</figcaption></figure>' + _table(FD, 'P', bp) + '</div>')
+            '<figure style="margin-top:14px">' + p + f'<figcaption><b>Passenger wall: {len(bp)} blocks</b> (S4, S6, the middle piece of S5, and three under each of the nook frames V1, V2 and V4; V3 sits straight on the rib).</figcaption></figure>' + _table(FD, 'P', bp) + '</div>')
 
 
 def _arr(x1, y1, x2, y2, col=INK, sw=1):
@@ -424,21 +424,24 @@ def nook_html(FD):
 # ---------------------------------------------------------------- the passenger nooks: a 1/4 in plywood back carried by two plywood sides (user, 2026-12-15: 'when the nooks are built the back should be lined with a thinner piece of plywood and attached to the sides'; answers: all three nooks, 1/4 in, plywood side pieces; the sizes, the order and the drawing are mine, nothing tested)
 def _pnook_top(FD):
     S = 30; X0 = 70; YB = 78
-    X = lambda x: X0 + S * (x - 72.5); Yq = lambda y: YB + S * y
-    n0, n1 = 76, 93.25; bk = 1.0; bkf = 1.25                       # the counter nook is drawn: 76 to 93 1/4; the back's rear face about 1 in off the steel
+    n0, n1 = FD['JNK_X0'], FD['JNK_X1']; xo = n0 - 3.5
+    X = lambda x: X0 + S * (x - xo); Yq = lambda y: YB + S * y
+    bk = 1.0; bkf = 1.25                       # the counter nook is drawn: 72 to 90 (user, 2027-01-01; it was 76 to 93 1/4); the back's rear face about 1 in off the steel
     o = []; a = o.append; _hatch(a)
     a(_t(20, 24, 'A passenger nook from above: a 1/4 in plywood back carried by two plywood sides', 13.5, 'start', INK, 700))
     a(_t(20, 41, 'the counter nook; the shower nook is the same, 15 5/8 in long. Steel at the top, room below. Depth not to scale.', 11, 'start', '#5F5E5A'))
-    a(f'<rect x="{X(72.5):.1f}" y="{Yq(-.7):.1f}" width="{S * 24:.1f}" height="{S * .7:.1f}" fill="url(#hst3)" stroke="#9A9DA3" stroke-width="1"/>')
-    a(_l(X(72.5), Yq(0), X(96.5), Yq(0), '#B45309', 2.6))
+    a(f'<rect x="{X(xo):.1f}" y="{Yq(-.7):.1f}" width="{S * (n1 - n0 + 7):.1f}" height="{S * .7:.1f}" fill="url(#hst3)" stroke="#9A9DA3" stroke-width="1"/>')
+    a(_l(X(xo), Yq(0), X(n1 + 3.5), Yq(0), '#B45309', 2.6))
     # the foam on the clean steel, the air behind the back, the back
     a(_r(X(n0), Yq(0), S * (n1 - n0), S * .157, '#C9CED6', '#8B929C', .8))
     a(_r(X(n0 + .0625), Yq(bk), S * (n1 - n0 - .125), S * .36, PLY, INK, 1.3))
     # the frames V3 and V4 on their blocks, the covering
-    for fx0, fx1, nm in ((74.5, 76, 'V3'), (93.25, 94.75, 'V4')):
-        a(_r(X(fx0), Yq(0), S * 1.5, S * 3.625, '#C8A878', INK, 1.2)); a(_r(X(fx0), Yq(3.625), S * 1.5, S * .75, RAILC, '#B8975A', 1.3))
-        a(_t(X((fx0 + fx1) / 2), Yq(2.0), 'block', 10, 'middle', '#5A3A00', 600)); a(_t(X((fx0 + fx1) / 2), Yq(4.0) + 4, nm, 10.5, 'middle', '#5A3A00', 700))
-    a(_r(X(72.5), Yq(4.375), S * 3.5, S * .375, COV, '#B8975A', 1.2)); a(_r(X(93.25), Yq(4.375), S * 3.25, S * .375, COV, '#B8975A', 1.2))
+    for fx0, fx1, nm in ((n0 - 1.5, n0, 'V3'), (n1, n1 + 1.5, 'V4')):
+        if nm == 'V3': a(f'<rect x="{X(fx0):.1f}" y="{Yq(0):.1f}" width="{S * 1.5:.1f}" height="{S * 3.625:.1f}" fill="url(#hst3)" stroke="#9A9DA3" stroke-width="1"/>')      # V3 stands straight on the rib (no block)
+        else: a(_r(X(fx0), Yq(0), S * 1.5, S * 3.625, '#C8A878', INK, 1.2))
+        a(_r(X(fx0), Yq(3.625), S * 1.5, S * .75, RAILC, '#B8975A', 1.3))
+        a(_t(X((fx0 + fx1) / 2), Yq(2.0), 'rib' if nm == 'V3' else 'block', 10, 'middle', '#5A3A00', 600)); a(_t(X((fx0 + fx1) / 2), Yq(4.0) + 4, nm, 10.5, 'middle', '#5A3A00', 700))
+    a(_r(X(xo), Yq(4.375), S * 3.5, S * .375, COV, '#B8975A', 1.2)); a(_r(X(n1 + 1.5), Yq(4.375), S * 2, S * .375, COV, '#B8975A', 1.2))
     # the two sides: glued to the back's front face, flush with its side edges, and to the frames
     th = .36
     a(_r(X(n0 + .0625), Yq(bkf + .1), S * th, S * (4.75 - bkf - .1), PLYD, INK, 1.3)); a(_r(X(n1 - .0625 - th), Yq(bkf + .1), S * th, S * (4.75 - bkf - .1), PLYD, INK, 1.3))
@@ -446,10 +449,10 @@ def _pnook_top(FD):
     def tag(x, y, s): a(_r(x - 17, y - 9, 34, 17, '#fff', INK, 1.4, 'rx="4"')); a(_t(x, y + 4, s, 11, 'middle', INK, 700).replace('stroke-width:2.6px', 'stroke-width:0px'))
     tag(X((n0 + n1) / 2), Yq(1.18) + 24, 'NL4'); tag(X(n0 + .27) + 24, Yq(3.1), 'NL5'); tag(X(n1 - .27) - 24, Yq(3.1), 'NL6')
     # the notes
-    a(_arr(X(n0), Yq(5.5), X(n1), Yq(5.5))); a(_t(X((n0 + n1) / 2), Yq(5.5) - 6, '17 1/4 in: the opening; the back is 17 1/8 and the clear width inside the sides 16 5/8', 11, 'middle', INK, 700))
+    a(_arr(X(n0), Yq(5.5), X(n1), Yq(5.5))); a(_t(X((n0 + n1) / 2), Yq(5.5) - 6, '18 in: the opening; the back is 17 7/8 and the clear width inside the sides 17 3/8', 11, 'middle', INK, 700))
     a(_t(X(n0 + 2.2), Yq(.62) + 4, 'foam 0.157 in on the steel, then about 7/8 in of air: the back stands about 1 in off the steel', 10.5, 'start', '#5F5E5A', 600))
-    a(_t(X(72.5) + 4, Yq(4.375) - 5, 'covering', 10, 'start', '#5F5E5A', 600))
-    for k, ln in enumerate(['NL4  the back: 1/4 in plywood, glued to the rear edges of the two sides (the box is built on the bench)', 'NL5, NL6  the sides: 1/4 in plywood, glued to the back and to the faces of V3 and V4, with 1 in brads through each side into its frame', 'foam: Siless Liner stuck to the steel behind the back; the rest of the space behind it is air, nothing is screwed into the van\'s body', 'below the nook: the counter top (38 in up); above it the wall plywood over the frames (the TV is in front of the nook\'s end)']):
+    a(_t(X(xo) + 4, Yq(4.375) - 5, 'covering', 10, 'start', '#5F5E5A', 600))
+    for k, ln in enumerate(['NL4  the back: 1/4 in plywood, glued to the rear edges of the two sides (the box is built on the bench)', 'NL5, NL6  the sides: 1/4 in plywood, glued to the back and to the faces of V3 and V4, with 1 in brads through each side into its frame', 'foam: Siless Liner stuck to the steel behind the back; the rest of the space behind it is air, nothing is screwed into the van\'s body', 'below the nook: the floor piece X4 (top edge 40 up), 2 in over the counter top (38); above it S6, then the TV (bottom 55)']):
         a(_t(60, 258 + 15 * k, ln, 10.5, 'start', INK, 700 if k == 0 else 400))
     return _svg(900, 330, ''.join(o), 'The passenger nooks from above, with the plywood back and sides')
 
@@ -457,29 +460,29 @@ PNOOK_PARTS = [
  ('NL1', 'Shower nook back', '1/4 in plywood, birch, one good face', '15 5/8 x 14 1/4 (the opening); cut 15 1/2 x 14 1/8', '1', 'from the offcut of the couch nook\'s sheet; 8 7/8 to 24 1/2 in along, 41 to 55 1/4 up'),
  ('NL2', 'Shower nook side, rear', '1/4 in plywood, same sheet', '14 1/8 x about 4 (measure)', '1', 'against V1 (7 3/8 to 8 7/8 in); glued to NL1\'s front face and to the frame; the PVC floor, ceiling and sides go over it'),
  ('NL3', 'Shower nook side, cab end', '1/4 in plywood, same sheet', '14 1/8 x about 4 (measure)', '1', 'against V2 (24 1/2 to 26 in)'),
- ('NL4', 'Counter nook back', '1/4 in plywood, birch, one good face', '17 1/4 x 16 (the opening); cut 17 1/8 x 15 7/8', '1', '76 to 93 1/4 in along, 38 to 54 up'),
- ('NL5', 'Counter nook side, rear', '1/4 in plywood, same sheet', '15 7/8 x about 4 (measure)', '1', 'against V3 (74 1/2 to 76 in)'),
- ('NL6', 'Counter nook side, cab end', '1/4 in plywood, same sheet', '15 7/8 x about 4 (measure)', '1', 'against V4 (93 1/4 to 94 3/4 in)'),
+ ('NL4', 'Counter nook back', '1/4 in plywood, birch, one good face', '18 x 15 (the opening); cut 17 7/8 x 14 7/8', '1', '72 to 90 in along, 40 to 55 up'),
+ ('NL5', 'Counter nook side, rear', '1/4 in plywood, same sheet', '14 7/8 x about 4 (measure)', '1', 'against V3 (70 1/2 to 72 in)'),
+ ('NL6', 'Counter nook side, cab end', '1/4 in plywood, same sheet', '14 7/8 x about 4 (measure)', '1', 'against V4 (90 to 91 1/2 in)'),
  ('', 'Adhesive', 'polyurethane construction adhesive (the same as the couch nook\'s)', '', '1 tube', 'a bead on every glued edge and in each inside corner; wipe the squeeze-out before it skins'),
  ('', 'Brads', '3/4 in and 1 in brads', 'about 12 each box', '', '3/4 in through the back into the sides\' edges on the bench; 1 in every 4 in through each side into its frame'),
  ('', 'Finish', 'water-based polyurethane, two coats; iron-on veneer edge tape', 'about 8 ft of tape', '', 'finish every piece on both faces and all edges before it goes in; the tape covers the 1/4 in front edges of the sides'),
 ]
 PNOOK_STEPS = [
- '<b>Cut the six pieces</b> from the offcut of the couch nook\'s 1/4 in sheet (the sizes are in the table). The backs are cut 1/8 in less than the opening each way; the sides are 14 1/8 tall (the shower nook) or 15 7/8 tall (the counter nook) and about 4 in deep, so <b>cut them 4 1/2 in deep and scribe them</b> once the box is in place (the depth from the back to the face of the walls was not measured with a tape).',
+ '<b>Cut the six pieces</b> from the offcut of the couch nook\'s 1/4 in sheet (the sizes are in the table). The backs are cut 1/8 in less than the opening each way; the sides are 14 1/8 tall (the shower nook) or 14 7/8 tall (the counter nook) and about 4 in deep, so <b>cut them 4 1/2 in deep and scribe them</b> once the box is in place (the depth from the back to the face of the walls was not measured with a tape).',
  '<b>Finish every piece</b> on both faces and all edges (water-based polyurethane, two coats, cured for a few days) before it is glued: a nook is hard to reach once it is built.',
  '<b>Build the box on the bench.</b> Lay the back face up. Run a bead of adhesive along the rear edge of each side and stand it on the back\'s front face, flush with the back\'s side edge and square to it. Pin it with 3/4 in brads through the back into the side\'s edge, and put a bead in each inside corner. The box is a back with a side at each end; the side is what carries the back.',
  '<b>The foam and the frames.</b> The Siless Liner is on the clean steel (the Insulation page) and the nook frames are on (V1 and V2, or V3 and V4). Nothing is fixed to the van\'s body.',
  '<b>Slide the box in from the front</b> between the two frames until the back\'s rear face is about 1 in off the steel (the foam takes 0.157 in of that, the rest is air: your 1 1/4 in spare behind the jars, less the 1/4 in plywood). Hold it there with a few light props from the front. Scribe the sides to the face of the walls and trim them.',
  '<b>Fix the sides to the frames.</b> Run adhesive on the faces of the frames and press each side against its frame, then fire 1 in brads every 4 in through the side into the frame (3/4 in thick). The back is held by the sides and nothing else. Wipe the glue off at once.',
  '<b>The covering.</b> The wall plywood is cut out to the nook\'s opening, so its edges meet the outside faces of the sides; finish the 1/4 in front edges of the sides with iron-on veneer tape or a thin nosing.',
- '<b>Shower nook only:</b> the PVC sheet goes on afterwards (the Shower pan page): its cut-out is glued to NL1 as the nook\'s back, and its floor, ceiling and sides are glued over the plywood. <b>Counter nook:</b> the shelf at 45 1/2 in up is screwed through the sides into the frames (not worked out yet).',
+ '<b>Shower nook only:</b> the PVC sheet goes on afterwards (the Shower pan page): its cut-out is glued to NL1 as the nook\'s back, and its floor, ceiling and sides are glued over the plywood. <b>Counter nook:</b> its floor is 2 in over the counter top now (40 up), so the jars stand on a floor board carried by the cross piece X4 (not worked out yet), and the shelf at 47 1/4 in up is screwed through the sides into the frames (not worked out yet).',
 ]
 def pnook_html(FD):
     pt = '<table class="rt"><tr><th>#</th><th>Part</th><th>Material</th><th>Size (in)</th><th>Qty</th><th>Notes</th></tr>' + ''.join(f'<tr><td>{a1}</td><td>{b}</td><td>{c}</td><td>{d}</td><td>{e}</td><td>{f}</td></tr>' for a1, b, c, d, e, f in PNOOK_PARTS) + '</table>'
     st = '<ol class="steps">' + ''.join(f'<li>{x}</li>' for x in PNOOK_STEPS) + '</ol>'
     fig = lambda svg: '<figure style="margin:0 0 14px;border:1px solid #d9d5ca;border-radius:8px;padding:8px;background:#fff;min-width:0">' + svg + '</figure>'
     return ('<h3>The passenger nooks: the plywood backs and sides</h3>'
-            '<p>The shower nook (8 7/8 to 24 1/2 in) and the counter nook (76 to 93 1/4 in) are built the same way as the nook behind the couch: each is lined at the back with <b>1/4 in plywood</b> (thinner than the 3/8 in walls), and the back is <b>attached to two plywood sides</b>, one against each frame, so the back stands on its own about 1 in off the steel with the Siless Liner behind it. The sides lie inside the opening, so the clear width is 5/8 in less than the opening (16 5/8 in at the jars, 11 3/8 in in the shower nook, before the PVC goes in). These pieces are tagged NL1 to NL6; the sizes, the order and the drawing are my suggestion, nothing is tested.</p>'
+            '<p>The shower nook (8 7/8 to 24 1/2 in) and the counter nook (72 to 90 in) are built the same way as the nook behind the couch: each is lined at the back with <b>1/4 in plywood</b> (thinner than the 3/8 in walls), and the back is <b>attached to two plywood sides</b>, one against each frame, so the back stands on its own about 1 in off the steel with the Siless Liner behind it. The sides lie inside the opening, so the clear width is 5/8 in less than the opening (17 3/8 in at the jars, 15 in in the shower nook, before the PVC goes in). These pieces are tagged NL1 to NL6; the sizes, the order and the drawing are my suggestion, nothing is tested.</p>'
             + fig(_pnook_top(FD))
             + '<p><b>Parts</b> (the tags are on the drawing):</p><div class="wide">' + pt + '</div><p><b>How to build each box, in order:</b></p>' + st)
 

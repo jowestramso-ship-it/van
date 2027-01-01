@@ -300,9 +300,10 @@ const PD = [
   { k: 'snookLen', g: 'Passenger side', l: 'Shower nook length along the wall (user, 2026-12-29: 15 5/8, 8 7/8 to 24 1/2; it was 12, \'the nook will be not as wide\', and 17 1/4 before that; it grows toward the cab end from where it starts; two toilet paper rolls under the shelf need 9 1/2)', d: 15.625, s: .125, a: 6, b: 21 },
   { k: 'snookH', g: 'Passenger side', l: 'Shower nook height (user, 2026-12-29: 14 1/4, 41 to 55 1/4; it was 16, 38 to 54)', d: 14.25, s: .25, a: 6, b: 40 },
   { k: 'snookTop', g: 'Passenger side', l: 'Shower nook top, up from the floor (user, 2026-12-29: 55 1/4, 1/4 in under the bottom of furring rail S6, so S6 is its ceiling; it was 54, level with the jar nook)', d: 55.25, s: .25, a: 20, b: 70 },
-  { k: 'nookLen', g: 'Passenger side', l: 'Jar nook length along the wall (the nook ends at 93 1/4 on the cab side; a shorter nook comes off the rear end)', d: 17.25, s: .25, a: 6, b: 35.25 },
+  { k: 'nookLen', g: 'Passenger side', l: 'Jar nook length along the wall (user, 2027-01-01: 18, 72 to 90; it was 17 1/4, 76 to 93 1/4; the nook ends at 90 on the cab side; a shorter nook comes off the rear end)', d: 18, s: .25, a: 6, b: 35.25 },
   { k: 'jarW', g: 'Passenger side', l: 'Jar width, center to center along the shelf (quart jars 3 3/4)', d: 3.75, s: .25, a: 2, b: 6 },
-  { k: 'nookH', g: 'Passenger side', l: 'Jar nook height above the countertop (16 puts its top level with the bottom of the TV)', d: 16, s: .5, a: 8, b: 24 },
+  { k: 'nookRise', g: 'Passenger side', l: 'Jar nook floor: how far it is over the countertop (user, 2027-01-01: 2, so the floor is 40 up; it was 0, the jars stood on the counter)', d: 2, s: .25, a: 0, b: 8 },
+  { k: 'nookH', g: 'Passenger side', l: 'Jar nook height, floor to top (user, 2027-01-01: 15, 40 to 55; it was 16 over the countertop, 38 to 54; 15 puts its top level with the bottom of the TV, which is 17 over the countertop)', d: 15, s: .25, a: 8, b: 24 },
   { k: 'headX', g: 'Passenger side', l: 'Shower head: along the wall, from the back (the stall is 0 to the shower pan length; you asked for the plumbing to the left of the nook in the passenger-wall view and around 30 in along, so it is on the cab side of the nook, over the toilet end; 29 keeps its wall run between the blocks of S4 to S7)', d: 29, s: .5, a: 1, b: 35 },
   { k: 'headZ', g: 'Passenger side', l: 'Shower head: height up from the floor (the finished ceiling at the wall is about 74 1/2)', d: 70, s: .5, a: 50, b: 74 },
   { k: 'headOut', g: 'Passenger side', l: 'Shower head: how far it sticks out from the wall on its arm', d: 6, s: .5, a: 2, b: 14 },
@@ -491,8 +492,11 @@ function T(x, y, s, o) {
   const size = o.size || 12, fill = o.fill || '#2C2C2A', anchor = o.anchor || 'middle', w = o.w || 400, halo = o.halo !== false;
   return `<text x="${f1(x)}" y="${f1(y)}" text-anchor="${anchor}"${o.op != null && o.op < 1 ? ` opacity="${f1(o.op)}"` : ''} style="font-size:${size}px;font-weight:${w};fill:${fill};${halo ? HALO : ''}">${s}</text>`;
 }
-// The jar nook: it ends at 93 1/4 on the cab side and its length comes off the rear end; how many jars fit in a row
-const NK = P => [93.25 - P.nookLen, 93.25];
+// The jar nook: it ends at 90 on the cab side and its length comes off the rear end; how many jars fit in a row
+const NOOK_END = 90;                                  // the jar nook ends at 90 on the cab side (user, 2027-01-01; it was 93 1/4); JNK_X1 in shelfdata.py
+const NK = P => [NOOK_END - P.nookLen, NOOK_END];
+const NZ = P => [P.counterH + P.nookRise, P.counterH + P.nookRise + P.nookH];      // the jar nook's floor and top, up from the floor: 40 and 55
+const TVZ = P => P.counterH + 17;                   // the TV's bottom: level with the nook's top (55; it was 54); TV_Z0 in shelfdata.py
 const JN = P => Math.max(0, Math.floor((P.nookLen - 1) / P.jarW + 1e-9));
 // An item label: the name and its size written on the drawing, or (the Number the items box) a small numbered badge with the name and size listed under the drawing.
 // The badge carries a token that render() replaces with the final number, once it knows which labels are really in the picture and where they sit.
@@ -639,8 +643,8 @@ function collisions(L) {
     bx('', 'the floor', -10, P.cab + 10, -5, 45, -40, 0), bx('', 'the ceiling', -10, P.cab + 10, -5, 45, L.ceilF, L.ceilF + 40),
     bx('', 'the counter and its rail', L.cabS, L.angS - .75, 0, P.cabD, ch - 2.25, ch), bx('', 'the countertop', L.angS - .75, L.sinkE, 0, P.cabD, ch - 1.2, ch),
     bx('', 'the sink under the counter', L.sinkS, L.sinkE, 0, P.sinkD, ch - P.sinkBowlD, ch - 1.2),
-    P.nookOn && JN(P) > 0 && bx('', 'the lower row of jars', nx0 + .75, nx0 + .75 + JN(P) * P.jarW, 0, 4.5, ch, ch + 7), bx('', 'the top of the nook', nx0, nx1, 0, 4.5, ch + P.nookH, ch + 40),
-    P.tvOn && bx('', 'the TV', 76.5, 103.5, 0, 4.5, ch + 16, ch + 31.4),
+    P.nookOn && JN(P) > 0 && bx('', 'the lower row of jars', nx0 + .75, nx0 + .75 + JN(P) * P.jarW, 0, 4.5, NZ(P)[0], NZ(P)[0] + 7), bx('', 'the top of the nook', nx0, nx1, 0, 4.5, NZ(P)[1], NZ(P)[1] + 40),
+    P.tvOn && bx('', 'the TV', 76.5, 103.5, 0, 4.5, TVZ(P), TVZ(P) + 15.4),
     // the paper towel roll sits in a recess in the angled front, 6 in deep from the door face (a tank may touch its bottom, not reach into it)
     P.towelOn && bx('', 'the paper towel recess', L.sinkS - 11.5, L.sinkS - .5, Math.max(0, Math.min(L.angS < L.sinkS ? Math.max(P.sinkD, P.cabD - L.slope * (L.sinkS - L.angS)) : P.sinkD, P.cabD) - 6.75), P.cabD, 29.75, 35.25, { vs: ['tank'] }),
     // the sink cabinet door (3/4 in, at the sink end depth) and the wall: the drain jug has to stay between them
@@ -913,12 +917,12 @@ function layout(P0) {
   }
   // the drawers and shelves under the counter (as planned plus dragged), the jar shelf in the nook and the microwave shelf above the fridge
   L.parts = cabinetParts(L); L.partById = {}; L.parts.forEach(p => { L.partById[p.id] = p; });
-  L.nookZ = P.counterH + 7.5 + P.dzNook; L.nookX = [NK(P)[0] + P.dxNook, NK(P)[1] + P.dxNook];
+  L.nookZ = NZ(P)[0] + 7.25 + P.dzNook; L.nookX = [NK(P)[0] + P.dxNook, NK(P)[1] + P.dxNook];
   // the microwave's shelf spans the fridge bay, but starts at the face of the wall W5 when it stands there (user, 2026-11-14: the shelf overlapped W5 by 3/4 in); the microwave itself (18.5 wide) stays centered in the full bay, 1 3/4 in in from each end
   { const w5 = L.walls.find(w => w.id === 'W5'), x0 = Math.max(L.fr[0], w5 ? w5.x1 : L.fr[0]);
     L.microX = [x0 + P.dxMicro, L.fr[1] + P.dxMicro]; L.microBody = [L.fr[0] + 1.75 + P.dxMicro, L.fr[1] - 1.75 + P.dxMicro]; }
   L.microZ = [8.25 + P.fridgeH + 2.75 + P.dzMicro, 8.25 + P.fridgeH + 12.75 + P.dzMicro];   // the microwave bottom and top; its shelf is the 3/4 in under it, 2 in over the fridge top
-  // the dish towel hook on the wall strip between the end of the nook (93 1/4) and the sliding door opening, under the TV; the folded towel (8 in wide) hangs from it
+  // the dish towel hook on the wall strip between the end of the nook (90) and the sliding door opening, under the TV; the folded towel (8 in wide) hangs from it
   L.hook = null;
   if (P.hookOn) {
     const hx = 98.5 + P.dxHook, hz = 50 + P.dzHook;
@@ -1420,27 +1424,27 @@ function drawPass(L, V) {
 
   o.push(GE());
   // counter nook (a recess in the wall) with the jar shelf
-  const [nx0, nx1] = NK(P), nj = JN(P);
+  const [nx0, nx1] = NK(P), nj = JN(P), [nzb, nzt] = NZ(P);
   o.push(GB('Nook', 'Nook and jar shelf'));
-  o.push(box(nx0, nx1, ch, ch + P.nookH, { fill: '#7A4A1E', fo: .2, stroke: '#7A4A1E', sw: 1.5, rx: 3, dash: '5 3' }));
+  o.push(box(nx0, nx1, nzb, nzt, { fill: '#7A4A1E', fo: .2, stroke: '#7A4A1E', sw: 1.5, rx: 3, dash: '5 3' }));
   const nd = P.dzNook, ndx = P.dxNook;
-  if (P.nookOn) o.push(box(nx0 + ndx, nx1 + ndx, ch + 7.5 + nd, ch + 8.25 + nd, { fill: '#8A6B4D', stroke: '#3E230B', sw: 1 }));
-  if (P.nookOn) [ch, ch + 8.25 + nd].forEach(base => {
+  if (P.nookOn) o.push(box(nx0 + ndx, nx1 + ndx, nzb + 7.25 + nd, nzb + 8 + nd, { fill: '#8A6B4D', stroke: '#3E230B', sw: 1 }));
+  if (P.nookOn) [nzb, nzb + 8 + nd].forEach(base => {
     for (let i = 0; i < nj; i++) {
-      const jx = nx0 + .75 + (base === ch ? 0 : ndx) + P.jarW * i;
+      const jx = nx0 + .75 + (base === nzb ? 0 : ndx) + P.jarW * i;
       o.push(box(jx + .1, jx + P.jarW - .1, base, base + 6.25, { fill: '#A9D4F5', fo: .6, stroke: COL.BL, sw: .9, rx: 2.5 }));
       o.push(box(jx + .45, jx + P.jarW - .45, base + 6.25, base + 7, { fill: '#8A8A8A', stroke: COL.G, sw: .6 }));
     }
-    if (nj > 0) o.push(Ln(X(nx0 + .4 + (base === ch ? 0 : ndx)), Y(base + 3.5), X(nx1 - .4 + (base === ch ? 0 : ndx)), Y(base + 3.5), { stroke: '#7A4A1E', sw: 1.6, dash: '3 2' }));
+    if (nj > 0) o.push(Ln(X(nx0 + .4 + (base === nzb ? 0 : ndx)), Y(base + 3.5), X(nx1 - .4 + (base === nzb ? 0 : ndx)), Y(base + 3.5), { stroke: '#7A4A1E', sw: 1.6, dash: '3 2' }));
   });
-  o.push(LBL(X(P.numLbl ? (nx0 + nx1) / 2 : nx0 - 9), Y(P.numLbl ? ch + P.nookH - 1.8 : ch + P.nookH / 2), P.nookOn ? 'Nook: quart jars' : 'Nook (empty: jars and shelf taken out)', '', { size: 11, fill: '#7A4A1E', keyMore: P.nookOn ? `${fmt(nx1 - nx0)} long, jar shelf ${fmt(ch + 7.5 + nd)} up, ${nj} jars a tier` : '' }));
-  if (P.nookOn) o.push(NOTE(X(110), Y(ch + 8 + nd), `shelf ${fmt(ch + 7.5 + nd)} up`, { size: 10, fill: '#5A3510' }));
-  if (P.nookOn) o.push(NOTE(X(110), Y(ch + 8 + nd) + 12, `${nj} jars a tier`, { size: 10, fill: '#5A3510' }));
+  o.push(LBL(X(P.numLbl ? (nx0 + nx1) / 2 : nx0 - 9), Y(P.numLbl ? nzt - 1.8 : (nzb + nzt) / 2), P.nookOn ? 'Nook: quart jars' : 'Nook (empty: jars and shelf taken out)', '', { size: 11, fill: '#7A4A1E', keyMore: P.nookOn ? `${fmt(nx1 - nx0)} long, jar shelf ${fmt(nzb + 7.25 + nd)} up, ${nj} jars a tier` : '' }));
+  if (P.nookOn) o.push(NOTE(X(110), Y(nzb + 7.75 + nd), `shelf ${fmt(nzb + 7.25 + nd)} up`, { size: 10, fill: '#5A3510' }));
+  if (P.nookOn) o.push(NOTE(X(110), Y(nzb + 7.75 + nd) + 12, `${nj} jars a tier`, { size: 10, fill: '#5A3510' }));
   o.push(GE());
   // TV
   o.push(GB('tv', 'TV'));
-  o.push(box(76.5, 103.5, ch + 16, ch + 31.4, { fill: COL.G, fo: .25, stroke: COL.G, sw: 1.5, rx: 3 }));
-  o.push(LBL(X(90), Y(ch + 25), 'TV 30 in', '27 x 15.4, over the cabinet', { size: 12, fill: COL.G }));
+  o.push(box(76.5, 103.5, TVZ(P), TVZ(P) + 15.4, { fill: COL.G, fo: .25, stroke: COL.G, sw: 1.5, rx: 3 }));
+  o.push(LBL(X(90), Y(TVZ(P) + 9), 'TV 30 in', '27 x 15.4, over the cabinet', { size: 12, fill: COL.G }));
 
   o.push(GE());
   if (L.hook) {
@@ -1630,7 +1634,7 @@ function drawPass(L, V) {
     L.parts.filter(p => p.kind === 'shelf').forEach(p => o.push(HIT(p.id, hx(p.x0, p.x1), Y(p.z1) - 4, S * (p.x1 - p.x0), S * (p.z1 - p.z0) + 8, [p.dxk, -1 / S, p.dzk, -1 / S], L.coll.ids.has(p.id), cap(p.n) + ' (along the wall and up)', '', 'drawers')));
     if (L.hook) o.push(HIT('Hook', hx(L.hook.x0, L.hook.x1), Y(L.hook.z1), S * 8, S * (L.hook.z1 - L.hook.z0), ['dxHook', -1 / S, 'dzHook', -1 / S], L.coll.ids.has('Hook'), 'The dish towel hook and its towel (along the wall and up)'));
     if (L.can) o.push(HIT('Can', hx(L.can.x0, L.can.x1), Y(L.can.z1), S * P.canW, S * P.canH, ['dxCan', -1 / S, 'dzCan', -1 / S], L.coll.ids.has('Can'), 'The trash can on its pull-out (along the wall and up)'));
-    if (P.nookOn) o.push(HIT('Nook', hx(nx0 + ndx, nx1 + ndx), Y(ch + 8.25 + nd) - 4, S * (nx1 - nx0), S * .75 + 8, ['dxNook', -1 / S, 'dzNook', -1 / S], L.coll.ids.has('Nook'), 'The jar shelf in the nook with its upper row of jars (along the wall and up)'));
+    if (P.nookOn) o.push(HIT('Nook', hx(nx0 + ndx, nx1 + ndx), Y(nzb + 8 + nd) - 4, S * (nx1 - nx0), S * .75 + 8, ['dxNook', -1 / S, 'dzNook', -1 / S], L.coll.ids.has('Nook'), 'The jar shelf in the nook with its upper row of jars (along the wall and up)'));
     o.push(HIT('Micro', hx(q0 + mx, q1 + mx), Y(ft + 12.75 + md), S * (q1 - q0), S * 10.75, ['dxMicro', -1 / S, 'dzMicro', -1 / S], L.coll.ids.has('Micro'), 'The microwave and its shelf (along the wall and up)'));
   }
   if (L.jug) o.push(HIT('Jug', Math.min(X(L.jug.x0), X(L.jug.x1)), Y(L.jug.z1), S * P.jugD, S * P.jugH, ['dxJug', -1 / S, 'dzJug', -1 / S], L.coll.ids.has('Jug'), 'The drain jug (along the wall and up)'));
@@ -2512,8 +2516,8 @@ function computeChecks(L, V) {
         push(out < need - .01 ? 'warn' : 'ok', `Trash can: a ${fmt(P.canGal)} gallon can, ${fmt(P.canW)} wide along the wall x ${fmt(P.canD)} deep x ${fmt(P.canH)} tall with the lid shut, on a pull-out tray and slides in the cab-side column (${fmt(c.x0)} to ${fmt(c.x1)} in from the back, ${fmt(c.y0)} to ${fmt(c.y1)} in out from the wall, ${fmt(Math.max(0, door - c.y1))} in behind the door). It takes the place of the two lower cab-side drawers and their shelves; the divider beside it runs down to the floor, and the fresh water tank (${fmt(L.tankLen)} in long) starts at ${fmt(L.tankX[0])} in, ${L.tankX[0] >= c.x1 - .06 ? 'past' : 'under'} the can. The bottom of the can is ${fmt(c.z0)} in up: the tray (3/4 in) and slides (1/2 in) under it ride ${fmt(c.z0 - 1.25 - wh)} in over the wheel well edge, which is ${fmt(wh)} in tall at the edge of the tray. Its top is ${fmt(c.z1)} in up, ${fmt(above)} in under ${P.drawersOn ? 'the top drawer above it' : 'the counter rail above it (the drawers are taken out)'} (${fmt(tdz)} in up). Pulled out ${fmt(out)} in (the slide travel) the front of the can is ${fmt(c.y1 + out)} in from the wall and the front of the tray ${fmt(c.ty1 + out)} in; ${P.drawersOn ? `to lift a bag up and out, the back edge of the can has to come past the front of the top drawers above it (20 in from the wall), so the slides must carry it at least ${fmt(need)} in${out >= need - .01 ? ', which they do' : ', which they do not: the bag cannot come up clear'}.` : 'with the drawers out nothing is over the can but the counter rail, so it only has to come out far enough to reach the bag.'} With it out, the aisle across from it is ${rA.v < 0 ? 'blocked' : fmt(rA.v) + ' in'} at its narrowest, at the tray${rA.dn ? ' (' + rA.dn + ' against ' + rA.qn + ')' : ''}: you stand beside the can to change the bag and nobody walks past while it is out${P.closetOn ? ', with the closet door shut' : ''}. Fit a latch so it cannot slide out while the van is moving, and a strap or bracket so the can cannot tip.`);
       }
       if (L.hook) {
-        const h = L.hook, tvBot = P.counterH + 16, strip = P.doorX - 93.25;
-        push('ok', `Dish towel hook: on the wall ${fmt(h.x)} in from the back, ${fmt(h.z)} in up and ${fmt(P.hookOut)} in out, on the strip of wall between the end of the nook (93 1/4 in) and the sliding door opening (${fmt(P.doorX)} in), which is ${fmt(strip)} in wide. ${P.tvOn ? `The TV above it starts at ${fmt(tvBot)} in up, ${fmt(tvBot - h.z)} in over the hook. ` : ''}A dish towel folded over it (about 8 in wide) hangs ${fmt(P.hookTowel)} in, down to ${fmt(h.z0)} in: ${fmt(h.z0 - P.counterH)} in over the countertop (${fmt(P.counterH)} in), with the hook ${fmt(h.x0 - 93.25)} in from the nook end on that side and ${fmt(P.doorX - h.x1)} in from the door opening. The nook's shelf label moved to the right of the strip on the Passenger side tab. NOT set: how the hook is fastened to the wall covering (use a screw into a furring rail or the backing behind it).`);
+        const h = L.hook, tvBot = TVZ(P), nkEnd = NK(P)[1], strip = P.doorX - nkEnd;
+        push('ok', `Dish towel hook: on the wall ${fmt(h.x)} in from the back, ${fmt(h.z)} in up and ${fmt(P.hookOut)} in out, on the strip of wall between the end of the nook (${fmt(nkEnd)} in) and the sliding door opening (${fmt(P.doorX)} in), which is ${fmt(strip)} in wide. ${P.tvOn ? `The TV above it starts at ${fmt(tvBot)} in up, ${fmt(tvBot - h.z)} in over the hook. ` : ''}A dish towel folded over it (about 8 in wide) hangs ${fmt(P.hookTowel)} in, down to ${fmt(h.z0)} in: ${fmt(h.z0 - P.counterH)} in over the countertop (${fmt(P.counterH)} in), with the hook ${fmt(h.x0 - nkEnd)} in from the nook end on that side and ${fmt(P.doorX - h.x1)} in from the door opening. The nook's shelf label moved to the right of the strip on the Passenger side tab. NOT set: how the hook is fastened to the wall covering (use a screw into a furring rail or the backing behind it).`);
       }
       if (L.chairs) {
         const c = L.chairs, free = P.platform - .75, along = 42 - c.x1;
@@ -2773,14 +2777,14 @@ const DRAG_SAYS = {
   ac: L => `Air conditioner: ${fmt(L.ac.x)} in from the back, ${fmt(L.ac.y)} in across from the driver wall`,
   Can: L => L.can ? `Trash can: ${fmt(L.can.x0)} to ${fmt(L.can.x1)} in from the back, ${fmt(L.can.y0)} to ${fmt(L.can.y1)} in out from the wall, ${fmt(L.can.z0)} to ${fmt(L.can.z1)} in up (the tray under it is ${fmt(L.can.z0 - 1.25)} up)` : '',
   Jug: L => L.jug ? `Drain jug: ${fmt(L.jug.x0)} to ${fmt(L.jug.x1)} in from the back, ${fmt(L.jug.y0)} to ${fmt(L.jug.y1)} in out from the wall, ${fmt(L.jug.z0)} to ${fmt(L.jug.z1)} in up (the sink underside is ${fmt(L.P.counterH - L.P.sinkBowlD)} up)` : '',
-  Hook: L => L.hook ? `Dish towel hook: ${fmt(L.hook.x)} in from the back, ${fmt(L.hook.z)} in up; the towel hangs to ${fmt(L.hook.z0)} (the TV starts at ${fmt(L.P.counterH + 16)}, the countertop is at ${fmt(L.P.counterH)})` : '',
+  Hook: L => L.hook ? `Dish towel hook: ${fmt(L.hook.x)} in from the back, ${fmt(L.hook.z)} in up; the towel hangs to ${fmt(L.hook.z0)} (the TV starts at ${fmt(TVZ(L.P))}, the countertop is at ${fmt(L.P.counterH)})` : '',
   Chairs: L => L.chairs ? `Lawn chairs: ${fmt(L.chairs.x0)} to ${fmt(L.chairs.x1)} in from the back, ${fmt(L.chairs.d0)} to ${fmt(L.chairs.d1)} in out from the driver wall, ${fmt(L.chairs.z0)} to ${fmt(L.chairs.z1)} in up (under the deck: ${fmt(L.P.platform - .75)} tall, ${fmt(L.P.bedD)} deep)` : ''
 };
 // drawers, boards, the jar shelf and the microwave (their ids are in L.partById, Nook and Micro)
 const sayMore = (L, id) => {
   const p = L.partById[id];
   if (p) return `${cap(p.n)}: ${fmt(p.x0)} to ${fmt(p.x1)} in from the back, ${fmt(p.z0)} to ${fmt(p.z1)} in up`;
-  if (id === 'Nook') return `Jar shelf in the nook: ${fmt(L.nookX[0])} to ${fmt(L.nookX[1])} in from the back, ${fmt(L.nookZ)} in up (${fmt(L.nookZ - L.P.counterH)} in over the counter); the upper row of jars reaches ${fmt(L.nookZ + .75 + 7)} in, the nook top is ${fmt(L.P.counterH + L.P.nookH)} in`;
+  if (id === 'Nook') return `Jar shelf in the nook: ${fmt(L.nookX[0])} to ${fmt(L.nookX[1])} in from the back, ${fmt(L.nookZ)} in up (${fmt(L.nookZ - L.P.counterH)} in over the counter); the upper row of jars reaches ${fmt(L.nookZ + .75 + 7)} in, the nook top is ${fmt(NZ(L.P)[1])} in`;
   if (id === 'Micro') return `Microwave: ${fmt(L.microX[0])} to ${fmt(L.microX[1])} in from the back, ${fmt(L.P.microIn)} in from the wall, ${fmt(L.microZ[0])} to ${fmt(L.microZ[1])} in up, its shelf at ${fmt(L.microZ[0] - .75)} in (the fridge top is ${fmt(8.25 + L.P.fridgeH)} in)`;
   return '';
 };

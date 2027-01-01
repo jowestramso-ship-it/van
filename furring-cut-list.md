@@ -47,7 +47,7 @@ Not furring: the nook behind the couch is lined with 1/4 in plywood (the Furring
 
 ### Passenger nook linings (6 pieces of 1/4 in plywood, from the offcut of the couch nook's sheet)
 
-Not furring: the shower nook and the counter nook are lined with 1/4 in plywood too (user, 2026-12-15: the back is thinner than the 3/8 in walls and is attached to the sides; the Furring page has the drawing and the steps). Each nook is a box of a back and two sides, built on the bench and fixed to its frames: shower nook NL1 back 15 5/8 x 14 1/4 (cut 15 1/2 x 14 1/8), NL2 and NL3 sides 14 1/8 x about 4 (cut 4 1/2 deep and scribe); counter nook NL4 back 17 1/4 x 16 (cut 17 1/8 x 15 7/8), NL5 and NL6 sides 15 7/8 x about 4. The back stands about 1 in off the steel, with the Siless Liner on the steel behind it, and nothing is fixed to the van's body.
+Not furring: the shower nook and the counter nook are lined with 1/4 in plywood too (user, 2026-12-15: the back is thinner than the 3/8 in walls and is attached to the sides; the Furring page has the drawing and the steps). Each nook is a box of a back and two sides, built on the bench and fixed to its frames: shower nook NL1 back 15 5/8 x 14 1/4 (cut 15 1/2 x 14 1/8), NL2 and NL3 sides 14 1/8 x about 4 (cut 4 1/2 deep and scribe); counter nook NL4 back 18 x 15 (cut 17 7/8 x 14 7/8), NL5 and NL6 sides 14 7/8 x about 4. The back stands about 1 in off the steel, with the Siless Liner on the steel behind it, and nothing is fixed to the van's body.
 
 ### Couch nook frames, driver side (2 pieces)
 
@@ -71,8 +71,8 @@ The nook behind the couch is an opening in the wall covering, 5 to 74 in along t
 | P07 | S4a | 30 1/4 | 0 | 58 5/8 | **58 5/8** | joins its other half | 13, 17.75, 31.25, 44.5, 58.6 |
 | P08 | S4b | 30 1/4 | 58 5/8 | 104 | **45 3/8** | joins its other half | 71.31, 82.94, 98.9 |
 | P09 | S5a | 43 1/2 | 0 | 7 3/8 | **7 3/8** |  | 2, 6.5 |
-| P10 | S5b | 43 1/2 | 26 | 74 1/2 | **48 1/2** |  | 31.25, 44.5, 58.6, 71.31 |
-| P11 | S5c | 43 1/2 | 94 3/4 | 104 | **9 1/4** |  | 98.9 |
+| P10 | S5b | 43 1/2 | 26 | 70 1/2 | **44 1/2** |  | 31.25, 44.5, 58.6 |
+| P11 | S5c | 43 1/2 | 91 1/2 | 104 | **12 1/2** |  | 98.9 |
 | P12 | S6a | 57 1/4 | 0 | 58 5/8 | **58 5/8** | joins its other half | 10, 17.75, 31.25, 44.5, 58.6 |
 | P13 | S6b | 57 1/4 | 58 5/8 | 104 | **45 3/8** | joins its other half | 71.31, 82.94, 98.9 |
 | P14 | S7a | 66 | 0 | 58 5/8 | **58 5/8** | joins its other half | 17.75, 31.25, 44.5, 58.6 |
@@ -88,25 +88,27 @@ The passenger furring rails stop at the sliding door opening (104 in); only S8 c
 |---|---|---|---|---|
 | E01 | V1 | vertical, shower nook rear end | **14 1/4** | 7 3/8 to 8 7/8 in from the back, 41 to 55 1/4 in up |
 | E02 | V2 | vertical, shower nook front end | **14 1/4** | 24 1/2 to 26 in from the back, 41 to 55 1/4 in up |
-| E03 | V3 | vertical, counter nook rear end | **23 1/2** | 74 1/2 to 76 in from the back, 32 to 55 1/2 in up |
-| E04 | V4 | vertical, counter nook right end | **23 1/2** | 93 1/4 to 94 3/4 in from the back, 32 to 55 1/2 in up |
+| E03 | V3 | vertical, counter nook rear end | **23 1/2** | 70 1/2 to 72 in from the back, 32 to 55 1/2 in up |
+| E04 | V4 | vertical, counter nook right end | **23 1/2** | 90 to 91 1/2 in from the back, 32 to 55 1/2 in up |
 | E05 | X1 | cross piece, shower nook floor | **15 5/8** | between V1 and V2, top edge at 41 in up |
-| E06 | X3 | cross piece, counter nook top | **17 1/4** | between V3 and V4, bottom edge at 54 in up |
+| E06 | X4 | cross piece, counter nook floor | **18** | between V3 and V4, top edge at 40 in up |
 | E07 | VD1 | valve door cab-side jamb, between S4 and S5, no spacer blocks (the hinge and the cab-side screws go into it) | **9 3/4** | 34 to 35 1/2 in from the back, 32 to 41 3/4 in up |
 | E08 | VD2 | valve door rear jamb, in line under V2, no spacer blocks | **9** | 24 1/2 to 26 in from the back, 32 to 41 in up |
 
 The shower nook has no top cross piece (X2 is retired and its number is not reused): the nook is 41 to 55 1/4 in up (user, 2026-12-29), so its top is 1/4 in under the bottom edge of S6 (55 1/2) and S6 itself is the nook's ceiling.
 
+The counter nook has no top cross piece either (X3 is retired and its number is not reused): the nook is 72 to 90 in along and 40 to 55 in up (user, 2027-01-01; it was 76 to 93 1/4 and 38 to 54), so its top is 1/2 in under the bottom edge of S6 and S6 is its ceiling. Its floor is 2 in over the countertop now, so it has a floor cross piece, X4 (my addition: 18 long between V3 and V4, top edge at 40).
+
 ## Totals
 
 - Driver side furring rails: 1037 1/8 in (86.4 ft), 17 pieces; window frame 130 5/8 in, 4 pieces; couch nook frames 47 in, 2 pieces.
-- Passenger side furring rails: 809 1/8 in (67.4 ft), 17 pieces; frames and cross pieces 127 1/8 in, 8 pieces.
+- Passenger side furring rails: 808 3/8 in (67.4 ft), 17 pieces; frames and cross pieces 127 7/8 in, 8 pieces.
 - Everything: **2151 in (179 ft), 48 pieces**. Packed onto 8 ft sticks with a 1/8 in saw kerf: the 34 furring rails S1 to S8 are **23 sticks of 1x4**, buy about 27; the 14 frame and cross pieces are **4 sticks of 1x2**, buy about 5 (some spare for bad boards and cutting mistakes).
 - The wall diagrams say about 97 ft for the driver side alone; this list agrees (1167 3/4 in is 97.3 ft).
 
 ## Also cut: spacer blocks (not furring rails), and what holds them
 
-The wood blocks are the spacers that hold S4, S5, S6, the window frame (J1 to J4), the shower and counter nook frames V1 to V3 and the couch nook frames V5 and V6 off the steel so every furring rail's back sits on the same line, 3 3/4 in off the body. Each is a 3 1/2 in cut of 2x4 that is **3 1/2 in out** from the steel. On **S4 and S6 it lies on its side: 3 1/2 along the wall, 1 1/2 up**, exactly the height of the 1 1/2 in strip of steel it sits on (the steel stands 1 1/2 in off the body below S4's strip and 3 in off above S6's, so a block standing up would run into it). On **S5 and under the frames it stands up: 1 1/2 along the wall, 3 1/2 up**, on the ribs, where the steel is flat above and below.
+The wood blocks are the spacers that hold S4, S5, S6, the window frame (J1 to J4), the shower nook frames V1 and V2, the counter nook frame V4 (V3 stands straight on the rib) and the couch nook frames V5 and V6 off the steel so every furring rail's back sits on the same line, 3 3/4 in off the body. Each is a 3 1/2 in cut of 2x4 that is **3 1/2 in out** from the steel. On **S4 and S6 it lies on its side: 3 1/2 along the wall, 1 1/2 up**, exactly the height of the 1 1/2 in strip of steel it sits on (the steel stands 1 1/2 in off the body below S4's strip and 3 in off above S6's, so a block standing up would run into it). On **S5 and under the frames it stands up: 1 1/2 along the wall, 3 1/2 up**, on the ribs, where the steel is flat above and below.
 
 - **Size and stock: cut 3 1/2 in pieces off a 2x4** (a 2x4 is really 1 1/2 x 3 1/2 in) so each block is 1 1/2 x 3 1/2 in on the steel and 3 1/2 in out (lying on its side on S4 and S6, standing up on S5 and the frames). The 1/8 in glue line under it makes the 3 5/8 in standoff, and the grain runs along the 3 1/2 in cut, which is never the direction out from the wall, so the furring rail's screw goes into side grain (a block with its grain pointing at the furring rail would take that screw in end grain, which holds about half as well). On S4 and S6 the block lies on the 1 1/2 in strip of steel (29 1/2 to 31 and 56 1/2 to 58 up): the steel is 1/8 in off the body there, so the 3 5/8 in standoff puts the furring rail's back on the common line.
 - **Block to the steel: adhesive, not screws.** Nothing is drilled into the van's body. Use a polyurethane construction adhesive (the kind van builders use is Sikaflex 252 or a similar one; check the label for steel and for a bond line of about 1/8 in) or 3M VHB tape. Put it only on solid steel, away from the holes, and test one block on a scrap of your own steel (pull it off after a day) before you do the wall.
@@ -115,7 +117,7 @@ The wood blocks are the spacers that hold S4, S5, S6, the window frame (J1 to J4
 - **If you use VHB tape, steel prep:** (1) remove loose paint, rust and dust, and make sure the factory paint under the tape is sound, because the tape is only as good as the paint it sticks to; (2) if the steel is oily or waxy, wipe it first with a degreaser or solvent; (3) scuff lightly to dull the gloss, with a gray (ultra fine) or maroon (very fine) Scotch-Brite pad or 400 to 420 grit sandpaper, only until the paint looks evenly dull and not through to bare steel (if you do hit bare steel, touch it up with a rust-inhibiting primer before taping), then wipe the dust off; (4) wipe with a 70/30 mix of isopropyl alcohol and water on a clean lint-free cloth, then wipe dry with another; (5) do not touch the cleaned spot. Seal the face of each wood block (a coat of polyurethane or similar, dry) or sand it smooth first, because raw wood is porous.
 - **If you use VHB tape, applying it:** put the tape on the block first, press it firmly, peel the liner, set the block in place (no sliding it around), then press hard, about 15 psi, which on a 1 1/2 x 3 1/2 in block (5 1/4 sq in) is about 79 lb, for a minute, and hold or brace it. The bond keeps building for a day or more, so leave the furring rails off it until the next day. Choose a foam thickness near 1/8 in (110 mil) so the 3 1/2 in block plus the tape is the 3 5/8 in standoff. Read the data sheet of the exact tape you buy: the numbers above are the ones 3M gives for its VHB tapes in general.
 - **Furring rail to the block:** wood glue or construction adhesive plus one #8 x 1 1/2 in screw through the furring rail into the block.
-- **How many:** 42 on the driver side (S4 12, S5 3, S6 9, 12 under the window frame, 3 under each of J1 to J4, and 6 under the couch nook frames V5 and V6) and 29 on the passenger side (S4 8, S5 4 in the middle piece only, S6 8, and 3 each under V1, V2 and V3), so **71**. A 2x4x8 ft stick gives about 26 blocks of 3 1/2 in with a 1/8 in kerf, so **4 sticks of 2x4** (with 10 percent spare).
+- **How many:** 42 on the driver side (S4 12, S5 3, S6 9, 12 under the window frame, 3 under each of J1 to J4, and 6 under the couch nook frames V5 and V6) and 28 on the passenger side (S4 8, S5 3 in the middle piece only, S6 8, and 3 each under V1, V2 and V4), so **70**. A 2x4x8 ft stick gives about 26 blocks of 3 1/2 in with a 1/8 in kerf, so **3 sticks of 2x4** (with 10 percent spare).
 - **Where each one goes:** one at every dot of those furring rails, drawn as a dark square on the furring maps (diagram A for the driver side, diagram D for the passenger side) with the count printed on each furring rail.
 - **Driver S7 is as built (user, 2026-11-29: "S7 is now double wide from 57 to 63")**: one wide rail from 57 to 63 in up (6 in, not 3 1/2), so it overlaps the top 2 in of S6 (55 1/2 to 59). The piece lengths above are the plan's, and the stick and spacer counts still count it as a 1x4 (what it is made of, and what is under it, were not given). The passenger S7 is as planned, 64 1/4 to 67 3/4.
 - **S7 and S8** only need thin shims at their dots: 1/4 in thick for S7 and 5/8 in for S8 (1 1/2 x 1 1/2 in, cut from plywood), glued the same way: 37 in all (driver S7 10 and S8 10, passenger S7 7 and S8 10), drawn as light dashed squares.
